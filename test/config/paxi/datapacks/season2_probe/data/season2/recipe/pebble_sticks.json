@@ -1,5 +1,5 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [{"item": "minecraft:cobblestone"}, {"item": "minecraft:stick"}],
-  "result": {"id": "minecraft:stick", "count": 2}
+  "result": {"id": "minecraft:stick", "count": 3}
 }

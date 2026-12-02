@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/paxi/datapacks/season2_probe/data/season2/recipe/pebble_sticks.json"
-hash = "e4b94e2bb1e122e4d70092cb85d02598a90ac9ee69aff35e817a0484c21a8b15"
+hash = "f3ec7419458e9f22cee392bb491ef1350c518728f95dc5bba77c04a2d0028a13"
 
 [[files]]
 file = "config/paxi/datapacks/season2_probe/pack.mcmeta"
