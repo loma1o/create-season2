@@ -17,6 +17,18 @@ file = "configureddefaults/config/coldsweat/client.toml"
 hash = "92da1d695c3753285984b9170fda1e6b99c34a62163a5b1af665abbc11c01ae2"
 
 [[files]]
+file = "configureddefaults/config/fancymenu/options.txt"
+hash = "f485259a8ea3ef0cfe4b34075a2bc4386650137ca8478df8ecabf1eb88de388a"
+
+[[files]]
+file = "configureddefaults/config/wover/client.json"
+hash = "3ad9b15f4b1bf5445b7a06c3df69ba6b39b9c148494f5ab94b9ae4041d2172d4"
+
+[[files]]
+file = "configureddefaults/options.txt"
+hash = "005e77188a7843e80261fa364f3f284b82865957ed1edd2fc4cf7e8e202fe688"
+
+[[files]]
 file = "mods/3dskinlayers.pw.toml"
 hash = "20c342d39db14985b06a744393e80b844ebf6485407bdc21f2f15aeba051d5e0"
 metafile = true
@@ -1397,4 +1409,9 @@ metafile = true
 [[files]]
 file = "mods/zetter-painting-mod.pw.toml"
 hash = "a14662cc35e2839dfe34099e6e2dc606df9588474bfd14496662396bcd7c1c40"
+metafile = true
+
+[[files]]
+file = "shaderpacks/complementary-reimagined.pw.toml"
+hash = "2840dff2a38133f58c3a860cc6b606917e695c350bbe54f41e612c1141eb95e2"
 metafile = true
