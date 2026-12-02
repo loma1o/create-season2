@@ -1,0 +1,12 @@
+name = "Sophisticated Storage"
+filename = "sophisticatedstorage-1.21.1-1.6.24.2256.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/hMlaZH8f/versions/Nvhhh8x5/sophisticatedstorage-1.21.1-1.6.24.2256.jar"
+hash-format = "sha1"
+hash = "cbad9c766a7ab21f68431a56f6c83de56d540108"
+
+[update.modrinth]
+mod-id = "hMlaZH8f"
+version = "Nvhhh8x5"

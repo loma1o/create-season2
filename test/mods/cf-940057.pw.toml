@@ -1,0 +1,12 @@
+name = "TerraBlender-neoforge-1.21.1-4.1.0.8"
+filename = "TerraBlender-neoforge-1.21.1-4.1.0.8.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/940057/files/6054947/download"
+hash-format = "sha256"
+hash = "edb34c388fe17ea88d0a7fd11174bbf8ae8f28a4c8ce886f1bf9a5cf0ebc36b8"
+
+[update.curseforge]
+project-id = 940057
+file-id = 6054947

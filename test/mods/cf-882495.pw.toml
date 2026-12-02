@@ -1,0 +1,12 @@
+name = "gpumemleakfix-1.21-1.8"
+filename = "gpumemleakfix-1.21-1.8.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/882495/files/5513549/download"
+hash-format = "sha256"
+hash = "4bd0682e26b8d4ba78442ce8d969fc7fa3cac2c21fc600de34a54b2ff7814931"
+
+[update.curseforge]
+project-id = 882495
+file-id = 5513549

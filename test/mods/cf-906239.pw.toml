@@ -1,0 +1,12 @@
+name = "interiors-0.6.1 v3"
+filename = "interiors-0.6.1 v3.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/906239/files/8974633/download"
+hash-format = "sha256"
+hash = "d230a2960dcb0c3d5753bc1d4adb71c8c18c9491b8e3cfd4a6b56533dae7a2c6"
+
+[update.curseforge]
+project-id = 906239
+file-id = 8974633

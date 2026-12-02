@@ -1,0 +1,12 @@
+name = "i_architecture-0.1.1b"
+filename = "i_architecture-0.1.1b.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1316585/files/7350975/download"
+hash-format = "sha256"
+hash = "295edfb0f3dec36bc294debe377425a9ad21f7ce98305ca9f7b03d4b0605a544"
+
+[update.curseforge]
+project-id = 1316585
+file-id = 7350975

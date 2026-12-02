@@ -1,0 +1,12 @@
+name = "shtreimel-neoforge-1.21.1-0.7.0"
+filename = "shtreimel-neoforge-1.21.1-0.7.0.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1529625/files/9350960/download"
+hash-format = "sha256"
+hash = "dde0dba382dfe3741656e97dba8c67889c01d5c9d38dd19dd600ba5f601af512"
+
+[update.curseforge]
+project-id = 1529625
+file-id = 9350960

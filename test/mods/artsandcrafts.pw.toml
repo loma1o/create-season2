@@ -1,0 +1,12 @@
+name = "Arts & Crafts"
+filename = "arts_and_crafts-neoforge-1.21.1-1.6.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/JI9mEkvq/versions/V3ejW6pn/arts_and_crafts-neoforge-1.21.1-1.6.1.jar"
+hash-format = "sha1"
+hash = "b3f2ed2078e1d908aa55fe6738f5e087c4b80ece"
+
+[update.modrinth]
+mod-id = "JI9mEkvq"
+version = "V3ejW6pn"

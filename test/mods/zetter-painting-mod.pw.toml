@@ -1,0 +1,12 @@
+name = "Zetter — Painting Mod"
+filename = "zetter-1.21.1-0.21.7.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/ZmLgjf6f/versions/vs8wxHPC/zetter-1.21.1-0.21.7.jar"
+hash-format = "sha1"
+hash = "b74c997797d98326c7ec540095087ab66fd5307c"
+
+[update.modrinth]
+mod-id = "ZmLgjf6f"
+version = "vs8wxHPC"

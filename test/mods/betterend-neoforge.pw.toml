@@ -1,0 +1,12 @@
+name = "BetterEnd: New Dawn"
+filename = "BetterEnd-21.0.40.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/IcERKldh/versions/fs8Lo4Wq/BetterEnd-21.0.40.jar"
+hash-format = "sha1"
+hash = "387e9222182469a6fb6b4fc7479e75ad9be3c7b1"
+
+[update.modrinth]
+mod-id = "IcERKldh"
+version = "fs8Lo4Wq"

@@ -1,0 +1,12 @@
+name = "Immersive Melodies"
+filename = "immersive_melodies-neoforge-0.8.5+1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/TaSmHw8V/versions/otut4rwX/immersive_melodies-neoforge-0.8.5%2B1.21.1.jar"
+hash-format = "sha1"
+hash = "dfd9542e45b88bdeec1e54a47f38032d822434d0"
+
+[update.modrinth]
+mod-id = "TaSmHw8V"
+version = "otut4rwX"

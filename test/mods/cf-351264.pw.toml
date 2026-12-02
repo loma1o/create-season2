@@ -1,0 +1,12 @@
+name = "kotlinforforge-5.13.0-all"
+filename = "kotlinforforge-5.13.0-all.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/351264/files/9641139/download"
+hash-format = "sha256"
+hash = "1aa52c3e992d8ee4d1b9e9bdb0c62bf7ad03845195136d63f312ade6f30809de"
+
+[update.curseforge]
+project-id = 351264
+file-id = 9641139

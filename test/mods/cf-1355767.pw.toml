@@ -1,0 +1,12 @@
+name = "createprism-1.2.4"
+filename = "createprism-1.2.4.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1355767/files/9071506/download"
+hash-format = "sha256"
+hash = "c047c242a2e7346e8b0bf22f5680e50adfbf9235c77ccd93442bb97a19620246"
+
+[update.curseforge]
+project-id = 1355767
+file-id = 9071506

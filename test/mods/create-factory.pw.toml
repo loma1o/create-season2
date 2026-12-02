@@ -1,0 +1,12 @@
+name = "Create: Factory"
+filename = "create_factory-0.7b-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/j6Zt3N7W/versions/OA9Dvj5m/create_factory-0.7b-1.21.1.jar"
+hash-format = "sha1"
+hash = "d8d406117a717a0359079b50e987f265378b05b1"
+
+[update.modrinth]
+mod-id = "j6Zt3N7W"
+version = "OA9Dvj5m"

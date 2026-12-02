@@ -1,0 +1,12 @@
+name = "Just Enough Resources (JER)"
+filename = "JustEnoughResources-NeoForge-1.21.1-1.6.0.66.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/uEfK2CXF/versions/pTW8XhMJ/JustEnoughResources-NeoForge-1.21.1-1.6.0.66.jar"
+hash-format = "sha1"
+hash = "731f5673dcaaa861785c2e4596e6982503c7fcba"
+
+[update.modrinth]
+mod-id = "uEfK2CXF"
+version = "pTW8XhMJ"

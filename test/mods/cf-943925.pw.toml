@@ -1,0 +1,12 @@
+name = "ftb-filter-system-neoforge-21.1.5"
+filename = "ftb-filter-system-neoforge-21.1.5.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/943925/files/9698388/download"
+hash-format = "sha256"
+hash = "0d6b9fe2d0d26ed326ed074b18d436d51e2a610042577093b2bba71f895f243b"
+
+[update.curseforge]
+project-id = 943925
+file-id = 9698388

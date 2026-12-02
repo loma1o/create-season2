@@ -1,0 +1,12 @@
+name = "Create: Rubberworks"
+filename = "rubberworks-neoforge-1.21.1-1.1.5.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1425758/files/9880356/download"
+hash-format = "sha256"
+hash = "8f8ac0758666349d9bfe5c163f0937638911f2f4f8bfcdaefef673b41ce3de2d"
+
+[update.curseforge]
+project-id = 1425758
+file-id = 9880356

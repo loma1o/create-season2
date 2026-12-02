@@ -1,0 +1,12 @@
+name = "Create: Chocolate Fountain"
+filename = "create_chocolate_fountain-1.21.1-1.1.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/uAn01eey/versions/mBNDwtat/create_chocolate_fountain-1.21.1-1.1.0.jar"
+hash-format = "sha1"
+hash = "9b748bf4fcb8b5a3b345763c73c4f60f0b981085"
+
+[update.modrinth]
+mod-id = "uAn01eey"
+version = "mBNDwtat"

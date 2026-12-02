@@ -1,0 +1,12 @@
+name = "Create:Mechanical Confection"
+filename = "createmechanicalconfection-0.3.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/CzkEo1V9/versions/NIl9dZdO/createmechanicalconfection-0.3.0.jar"
+hash-format = "sha1"
+hash = "e1de040861fb16cfa15f82cf38e77d13d9990571"
+
+[update.modrinth]
+mod-id = "CzkEo1V9"
+version = "NIl9dZdO"

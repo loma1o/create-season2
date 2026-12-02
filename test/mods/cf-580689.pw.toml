@@ -1,0 +1,12 @@
+name = "lootintegrations-1.21.1-4.9"
+filename = "lootintegrations-1.21.1-4.9.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/580689/files/9600289/download"
+hash-format = "sha256"
+hash = "1414d44d0406c0b68861f76a7e4b36809bd1ee46643ca7d3e98b28170da01d89"
+
+[update.curseforge]
+project-id = 580689
+file-id = 9600289

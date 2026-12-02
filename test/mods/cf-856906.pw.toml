@@ -1,0 +1,12 @@
+name = "leaky-1.21-3.8"
+filename = "leaky-1.21-3.8.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/856906/files/9408843/download"
+hash-format = "sha256"
+hash = "7194fc2756d43e05b926e064ab1a382a650d16ece76e28beb2488cb37ac64627"
+
+[update.curseforge]
+project-id = 856906
+file-id = 9408843

@@ -1,0 +1,12 @@
+name = "EpheroLib-1.21.1-NEO-FORGE-1.2.0"
+filename = "EpheroLib-1.21.1-NEO-FORGE-1.2.0.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/885449/files/5872111/download"
+hash-format = "sha256"
+hash = "875647ca276c2cfc9418ee2d62398c61380eac8d79ab0e555aefa09ac3b07d18"
+
+[update.curseforge]
+project-id = 885449
+file-id = 5872111

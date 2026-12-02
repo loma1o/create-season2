@@ -1,0 +1,12 @@
+name = "Create: Bitterballen"
+filename = "create_bitterballen+1.21.1-1.0.4.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/16DuAG4k/versions/ivtKd3YL/create_bitterballen%2B1.21.1-1.0.4.jar"
+hash-format = "sha1"
+hash = "439714d6e3fb4926dd83356f019bf51b7571cc66"
+
+[update.modrinth]
+mod-id = "16DuAG4k"
+version = "ivtKd3YL"

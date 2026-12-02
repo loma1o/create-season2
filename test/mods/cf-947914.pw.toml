@@ -1,0 +1,12 @@
+name = "create_connected-1.3.4-mc1.21.1"
+filename = "create_connected-1.3.4-mc1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/947914/files/9868814/download"
+hash-format = "sha256"
+hash = "3b270005503a0bad5912d20e58414e1e627cc394bb0bf34f9dd07c4bc2116ffe"
+
+[update.curseforge]
+project-id = 947914
+file-id = 9868814

@@ -1,0 +1,12 @@
+name = "Create: Mechanical Botany"
+filename = "mechanical_botany-1.1.3+1.21.1-neoforged.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/ZDmMjKj7/versions/55jZm9ug/mechanical_botany-1.1.3%2B1.21.1-neoforged.jar"
+hash-format = "sha1"
+hash = "62201ef027c7bfaffa8ea14e3d51a5ab5b88f345"
+
+[update.modrinth]
+mod-id = "ZDmMjKj7"
+version = "55jZm9ug"

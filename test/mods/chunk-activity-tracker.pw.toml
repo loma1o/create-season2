@@ -1,0 +1,12 @@
+name = "Chunk Activity Tracker"
+filename = "chunkactivitytracker-neoforge-1.0.1-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/BNuR43mM/versions/ezAcslcX/chunkactivitytracker-neoforge-1.0.1-1.21.1.jar"
+hash-format = "sha1"
+hash = "cf068831c27693cc49b79a74ed252caa12351275"
+
+[update.modrinth]
+mod-id = "BNuR43mM"
+version = "ezAcslcX"

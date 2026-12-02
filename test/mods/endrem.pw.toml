@@ -1,0 +1,12 @@
+name = "End Remastered"
+filename = "endrem-neoforge-1.21.1-6.3.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/ZJTGwAND/versions/Xzg42PX9/endrem-neoforge-1.21.1-6.3.0.jar"
+hash-format = "sha1"
+hash = "d3fca102a9f5aeb108d5118665b86ead1dd30988"
+
+[update.modrinth]
+mod-id = "ZJTGwAND"
+version = "Xzg42PX9"

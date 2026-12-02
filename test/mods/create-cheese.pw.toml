@@ -1,0 +1,12 @@
+name = "Create: Cheese Factory"
+filename = "create_cheese_factory-1.5.1-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/mdJuXlKN/versions/nCBJh4ds/create_cheese_factory-1.5.1-neoforge-1.21.1.jar"
+hash-format = "sha1"
+hash = "163064aeebddf7908825eae1ccedd084ff353d0c"
+
+[update.modrinth]
+mod-id = "mdJuXlKN"
+version = "nCBJh4ds"

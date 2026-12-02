@@ -1,0 +1,12 @@
+name = "smoothchunk-1.21-4.4"
+filename = "smoothchunk-1.21-4.4.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/582327/files/9255092/download"
+hash-format = "sha256"
+hash = "b12cb6c8de15e65f749ec6421786fe62e2125b9b55b3c1f707d0400493c0fbad"
+
+[update.curseforge]
+project-id = 582327
+file-id = 9255092

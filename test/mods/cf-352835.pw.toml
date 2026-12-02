@@ -1,0 +1,12 @@
+name = "backpacked-neoforge-1.21.1-3.0.5"
+filename = "backpacked-neoforge-1.21.1-3.0.5.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/352835/files/7866688/download"
+hash-format = "sha256"
+hash = "203f673ec7ea9e805ef10aff2725d770e0d9fba7add801dec5e31b312b419c01"
+
+[update.curseforge]
+project-id = 352835
+file-id = 7866688

@@ -1,0 +1,12 @@
+name = "Reliable Recipes"
+filename = "reliable_recipes-3.9.0-1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1414959/files/9567036/download"
+hash-format = "sha256"
+hash = "cc017ef052289a5b477c4f758728f325b4f1c3ffa70f968982e49fbce6415692"
+
+[update.curseforge]
+project-id = 1414959
+file-id = 9567036

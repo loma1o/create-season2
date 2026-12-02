@@ -1,0 +1,12 @@
+name = "connector-2.0.0-beta.17+1.21.1-full"
+filename = "connector-2.0.0-beta.17+1.21.1-full.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/890127/files/8654089/download"
+hash-format = "sha256"
+hash = "5a4ad10e57b8b1690832d9b77fc488fbe5e7cf41ac5a90d9f569bd78fbea25be"
+
+[update.curseforge]
+project-id = 890127
+file-id = 8654089

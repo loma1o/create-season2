@@ -1,0 +1,5 @@
+[modules.public_server_list]
+enabled = false
+
+[modules.server_creator_banner]
+enabled = false

@@ -1,0 +1,12 @@
+name = "Fruits Delight"
+filename = "fruitsdelight-1.2.14+2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/g6sbyCTu/versions/ShFcCgXD/fruitsdelight-1.2.14%2B2.jar"
+hash-format = "sha1"
+hash = "cc24c655751cb4dbc239e1922e180341263d3b1b"
+
+[update.modrinth]
+mod-id = "g6sbyCTu"
+version = "ShFcCgXD"

@@ -1,0 +1,12 @@
+name = "Aoc_Core_1.21_v2"
+filename = "Aoc_Core_1.21_v2.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1288893/files/8210441/download"
+hash-format = "sha256"
+hash = "1a532a1441aa678ae3f46d7c9ba00ec77692c95d7d6291b9568727e1be7abd7a"
+
+[update.curseforge]
+project-id = 1288893
+file-id = 8210441

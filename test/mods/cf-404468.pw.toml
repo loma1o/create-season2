@@ -1,0 +1,12 @@
+name = "ftb-teams-neoforge-2101.1.12"
+filename = "ftb-teams-neoforge-2101.1.12.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/404468/files/9434081/download"
+hash-format = "sha256"
+hash = "b3f33436070b7ae4a706280561f1d2f1d1eb1a089cb13ec9851e99646165aed2"
+
+[update.curseforge]
+project-id = 404468
+file-id = 9434081

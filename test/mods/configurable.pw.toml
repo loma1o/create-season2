@@ -1,0 +1,12 @@
+name = "Configurable"
+filename = "configurable-3.5.3+1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/lGffrQ3O/versions/lycKbfGw/configurable-3.5.3%2B1.21.1-neoforge.jar"
+hash-format = "sha1"
+hash = "694e68c671dacf418c8ed7ab543f62c80fdd0f95"
+
+[update.modrinth]
+mod-id = "lGffrQ3O"
+version = "lycKbfGw"

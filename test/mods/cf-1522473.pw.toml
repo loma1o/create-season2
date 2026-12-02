@@ -1,0 +1,12 @@
+name = "aeroworks-1.5.0"
+filename = "aeroworks-1.5.0.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1522473/files/8743051/download"
+hash-format = "sha256"
+hash = "30bad4bf907ee5ae2849de163634cf9a5bc8507bb4b12d7d291c59f3265d7bad"
+
+[update.curseforge]
+project-id = 1522473
+file-id = 8743051

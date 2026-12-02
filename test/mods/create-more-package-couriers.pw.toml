@@ -1,0 +1,12 @@
+name = "Create More: Package Couriers"
+filename = "cmpackagecouriers-neoforge-2.3.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/GRqrodjM/versions/aG9jHA8l/cmpackagecouriers-neoforge-2.3.1.jar"
+hash-format = "sha1"
+hash = "a4629f9222bd4222d63388de62a46679896078a1"
+
+[update.modrinth]
+mod-id = "GRqrodjM"
+version = "aG9jHA8l"

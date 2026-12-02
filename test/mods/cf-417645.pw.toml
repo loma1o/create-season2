@@ -1,0 +1,12 @@
+name = "JustEnoughProfessions-neoforge-1.21.1-4.0.5"
+filename = "JustEnoughProfessions-neoforge-1.21.1-4.0.5.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/417645/files/7966681/download"
+hash-format = "sha256"
+hash = "b34d6bb434d507874a6ebe49d40169c26f7cad8f51c9ffea615eedb153746696"
+
+[update.curseforge]
+project-id = 417645
+file-id = 7966681

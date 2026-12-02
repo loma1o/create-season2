@@ -1,0 +1,12 @@
+name = "Create: Coasters Simulated"
+filename = "simulatedcoasters-0.1.6.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/W1ZUfWdr/versions/HQOOL6Do/simulatedcoasters-0.1.6.jar"
+hash-format = "sha1"
+hash = "6e92311ebe385c8be822e8a9946fb70b9bffef1a"
+
+[update.modrinth]
+mod-id = "W1ZUfWdr"
+version = "HQOOL6Do"

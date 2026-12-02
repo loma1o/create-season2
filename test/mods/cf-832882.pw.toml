@@ -1,0 +1,12 @@
+name = "structureessentials-1.21.1-5.1"
+filename = "structureessentials-1.21.1-5.1.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/832882/files/9278578/download"
+hash-format = "sha256"
+hash = "5f18930f7c76dff89dce9837ef3a048b202bf5c942777fb0527311923e01e16f"
+
+[update.curseforge]
+project-id = 832882
+file-id = 9278578

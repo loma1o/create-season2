@@ -1,0 +1,12 @@
+name = "snassets-1.0.3"
+filename = "snassets-1.0.3.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1592344/files/9094847/download"
+hash-format = "sha256"
+hash = "03d76f48ac8e1eb1e2b19727fba8ffe08c74976bbf562fd76de52ef1ebf9ac6c"
+
+[update.curseforge]
+project-id = 1592344
+file-id = 9094847

@@ -1,0 +1,12 @@
+name = "extra_create_recipes_1.21.1_v1"
+filename = "extra_create_recipes_1.21.1_v1.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1266786/files/7370449/download"
+hash-format = "sha256"
+hash = "40b20257d3bef83319d2f21e437c2896fc732cfe68fb21f642dc051af17e2a23"
+
+[update.curseforge]
+project-id = 1266786
+file-id = 7370449

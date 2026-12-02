@@ -1,0 +1,12 @@
+name = "Create: Garnished Reworked"
+filename = "creategarnished-0.1.7.4+1.21.1-neoforged.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/f1wEzr0F/versions/wxWA2IgN/creategarnished-0.1.7.4%2B1.21.1-neoforged.jar"
+hash-format = "sha1"
+hash = "dd1526bd1ac76197b15f4b0bbbabc89ab858d623"
+
+[update.modrinth]
+mod-id = "f1wEzr0F"
+version = "wxWA2IgN"

@@ -1,0 +1,12 @@
+name = "Create Aeronautics: Transmission & Linkage"
+filename = "create_aeronautics_transmission_linkage-0.2.9.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/Y1dq5ioE/versions/WoUjC6d4/create_aeronautics_transmission_linkage-0.2.9.jar"
+hash-format = "sha1"
+hash = "408317e1fe8b44512007df662a342888acf67871"
+
+[update.modrinth]
+mod-id = "Y1dq5ioE"
+version = "WoUjC6d4"

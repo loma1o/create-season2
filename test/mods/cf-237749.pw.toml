@@ -1,0 +1,12 @@
+name = "coroutil-neoforge-1.21.0-1.3.9"
+filename = "coroutil-neoforge-1.21.0-1.3.9.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/237749/files/7796187/download"
+hash-format = "sha256"
+hash = "097434e256a428335cc4e9b718ad7bb9c6804c2c775aa3dd7149a6904adca2bc"
+
+[update.curseforge]
+project-id = 237749
+file-id = 7796187

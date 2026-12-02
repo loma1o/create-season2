@@ -1,0 +1,12 @@
+name = "Diet - AppleSeed Edition"
+filename = "appleseed-3.0.2-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/uwTJPjNt/versions/jcplwXwO/appleseed-3.0.2-1.21.1.jar"
+hash-format = "sha1"
+hash = "974d06328051be3985212a6377bf7fdfff64543b"
+
+[update.modrinth]
+mod-id = "uwTJPjNt"
+version = "jcplwXwO"

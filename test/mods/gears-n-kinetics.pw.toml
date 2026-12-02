@@ -1,0 +1,12 @@
+name = "Create: Gears n' Kinetics"
+filename = "GnKinetics-1.21.1-1.0m.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/gEWECBVL/versions/qr9hMBnj/GnKinetics-1.21.1-1.0m.jar"
+hash-format = "sha1"
+hash = "15cc60c8864ac8b5329723a55a97a548980611de"
+
+[update.modrinth]
+mod-id = "gEWECBVL"
+version = "qr9hMBnj"

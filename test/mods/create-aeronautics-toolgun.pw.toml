@@ -1,0 +1,12 @@
+name = "Create Aeronautics: Toolgun"
+filename = "create_aeronautics_toolgun-0.3.9.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/5fUBLqeW/versions/dZDerJVc/create_aeronautics_toolgun-0.3.9.jar"
+hash-format = "sha1"
+hash = "c85b8623a4724354d4536857941ae2b1d09209cc"
+
+[update.modrinth]
+mod-id = "5fUBLqeW"
+version = "dZDerJVc"

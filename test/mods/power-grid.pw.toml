@@ -1,0 +1,12 @@
+name = "Create: Power Grid"
+filename = "powergrid-mc1.21.1-0.6.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/eWiBLJ9R/versions/jCkPHjmP/powergrid-mc1.21.1-0.6.2.jar"
+hash-format = "sha1"
+hash = "e09452dac8202e31f282149d45c49dcdb218bd54"
+
+[update.modrinth]
+mod-id = "eWiBLJ9R"
+version = "jCkPHjmP"

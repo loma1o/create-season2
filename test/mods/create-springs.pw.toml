@@ -1,0 +1,12 @@
+name = "Create: Springs"
+filename = "createsprings-1.2.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/wDCqub60/versions/3tMl04vO/createsprings-1.2.1-neoforge.jar"
+hash-format = "sha1"
+hash = "277fda11b39673e74c9b5b9f1187051f6a95a731"
+
+[update.modrinth]
+mod-id = "wDCqub60"
+version = "3tMl04vO"

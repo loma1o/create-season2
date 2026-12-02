@@ -1,0 +1,12 @@
+name = "Create: Ornithopter Glider"
+filename = "createornithopterglider-1.2.1-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/A30Sq5Gt/versions/DFrFDlu7/createornithopterglider-1.2.1-1.21.1.jar"
+hash-format = "sha1"
+hash = "43170b5cdc7c704de817d81af80a3f093d844b61"
+
+[update.modrinth]
+mod-id = "A30Sq5Gt"
+version = "DFrFDlu7"

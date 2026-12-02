@@ -1,0 +1,291 @@
+ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.0
+Minecraft 1.21.1 · NeoForge 21.1.256
+
+Сверены активные JAR экземпляра Prism. Проверены точные файлы Modrinth, выпуски CurseForge и диапазоны совместимости. Для стабильного установленного мода выбирали стабильные выпуски, для уже тестовых — тот же или более стабильный канал. Пять отключённых файлов перечислены в конце.
+
+Оставлен | aero-shadow-fix-2.1.0.jar | aero-shadow-fix-2.1.0.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://www.curseforge.com/minecraft/mc-mods/aeronautics-iris-fix/files/8589529
+Обновлён | aeroclaims-0.9.4.jar | aeroclaims-0.9.5.jar | https://modrinth.com/project/CwZ8q37q/version/GBQG9g6R
+Оставлен | aerocopycats-1.1.1.jar | aerocopycats-1.1.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/wjpmYU1u/version/wsXjRa7l
+Оставлен | aeroworks-1.5.0.jar | aeroworks-1.5.0.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://www.curseforge.com/minecraft/mc-mods/create-aeroworks/files/8743051
+Обновлён | alltheleaks-1.1.13+1.21.1-neoforge.jar | alltheleaks-1.1.16-1.21.1-neoforge.jar | https://www.curseforge.com/minecraft/mc-mods/alltheleaks/files/9498307
+Обновлён | amendments-1.21-2.1.11-neoforge.jar | amendments-1.21-2.3.4-neoforge.jar | https://modrinth.com/project/6iTJugQR/version/7Co35kkH
+Оставлен | Aoc_Core_1.21_v2.jar | Aoc_Core_1.21_v2.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://www.curseforge.com/minecraft/mc-mods/aoc-core/files/8210441
+Оставлен | appleseed-3.0.2-1.21.1.jar | appleseed-3.0.2-1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/uwTJPjNt/version/jcplwXwO
+Оставлен | appleskin-neoforge-mc1.21-3.0.9.jar | appleskin-neoforge-mc1.21-3.0.9.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/EsAfCjCV/version/uAKA6Laj
+Обновлён | Aquaculture-1.21.1-2.7.21.jar | Aquaculture-1.21.1-2.7.22.jar | https://modrinth.com/project/Vl1uNAuy/version/EVDXfAI9
+Оставлен | aquaculturedelight-1.2.0-neoforge-1.21.1.jar | aquaculturedelight-1.2.0-neoforge-1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/U9GJqWrI/version/VFpyJiVp
+Обновлён | architectury-13.0.11-neoforge.jar | architectury-13.0.12-neoforge.jar | https://modrinth.com/project/lhGA9TYQ/version/xGfBrBzj
+Обновлён | ars_nouveau-1.21.1-5.13.3.jar | ars_nouveau-1.21.1-5.14.0.jar | https://modrinth.com/project/TKB6INcv/version/QdnXYimH
+Обновлён | arts_and_crafts-neoforge-1.21.1-1.6.0.jar | arts_and_crafts-neoforge-1.21.1-1.6.1.jar | https://modrinth.com/project/JI9mEkvq/version/V3ejW6pn
+Оставлен | athena-neoforge-1.21.1-4.0.6.jar | athena-neoforge-1.21.1-4.0.6.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/b1ZV3DIJ/version/dJgL278E
+Оставлен | atmospheric-1.21.1-7.0.1.jar | atmospheric-1.21.1-7.0.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/U9sJOFmJ/version/XIvPRE4O
+Оставлен | autumnity-1.21.1-6.0.1.jar | autumnity-1.21.1-6.0.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/cRh6MJ6n/version/9jUNvDKx
+Оставлен | azimuth-1.4.10.jar | azimuth-1.4.10.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/RpH8tmT1/version/dxtZVosY
+Оставлен | backpacked-neoforge-1.21.1-3.0.5.jar | backpacked-neoforge-1.21.1-3.0.5.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://www.curseforge.com/minecraft/mc-mods/backpacked/files/7866688
+Обновлён | balm-neoforge-1.21.1-21.0.66.jar | balm-neoforge-1.21.1-21.0.67.jar | https://modrinth.com/project/MBAkmtvl/version/gMedgtzL
+Обновлён | bclib-21.0.28.jar | bclib-21.0.31.jar | https://modrinth.com/project/7bdKEtKC/version/Ye6oLivk
+Оставлен | bellsandwhistles-0.4.7-1.21.1.jar | bellsandwhistles-0.4.7-1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/gJ5afkVv/version/w0mifib8
+Оставлен | better-compatability-checker-neoforge-21.1.8.jar | better-compatability-checker-neoforge-21.1.8.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/KJhXPbHQ/version/NYkU1ldY
+Оставлен | betterarcheology-neoforge-1.21.1-1.3.9.jar | betterarcheology-neoforge-1.21.1-1.3.9.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/zCh7omyG/version/zTMR6t3J
+Обновлён | BetterEnd-21.0.38.jar | BetterEnd-21.0.40.jar | https://modrinth.com/project/IcERKldh/version/fs8Lo4Wq
+Оставлен | BHMenu-NeoForge-1.21-2.4.4.jar | BHMenu-NeoForge-1.21-2.4.4.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/yWSAtnfH/version/V1gN58O4
+Оставлен | bits_n_bobs-2.3.5.jar | bits_n_bobs-2.3.5.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/T8bvmqVZ/version/g9Lmjjc5
+Оставлен | blueprint-1.21.1-8.2.0.jar | blueprint-1.21.1-8.2.0.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/VsM5EDoI/version/FHOjk8Ez
+Оставлен | boatiview-neoforge-0.0.6-1.21.1.jar | boatiview-neoforge-0.0.6-1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/BdKIyOLe/version/6EYLZUOH
+Оставлен | boatload-1.21.1-6.0.2.jar | boatload-1.21.1-6.0.2.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/hevpK888/version/cizR5egt
+Оставлен | bookshelf-neoforge-1.21.1-21.1.81.jar | bookshelf-neoforge-1.21.1-21.1.81.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/uy4Cnpcm/version/1sdJl7J1
+Оставлен | BrewinAndChewin-neoforge-4.5.0+1.21.1.jar | BrewinAndChewin-neoforge-4.5.0+1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/hIu9KJTT/version/MbcR48Ou
+Оставлен | bwncr-neoforge-1.21.1-3.20.4.jar | bwncr-neoforge-1.21.1-3.20.4.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/lL2MtE37/version/FRuLJsBp
+Оставлен | caelus-neoforge-7.0.1+1.21.1.jar | caelus-neoforge-7.0.1+1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/40FYwb4z/version/KsfI4QsR
+Оставлен | chat_heads-0.15.7-neoforge-1.21.jar | chat_heads-0.15.7-neoforge-1.21.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/Wb5oqrBJ/version/ZPylso9i
+Оставлен | chipped-neoforge-1.21.1-4.0.2.jar | chipped-neoforge-1.21.1-4.0.2.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/BAscRYKm/version/eqVowbGc
+Оставлен | chunkactivitytracker-neoforge-1.0.1-1.21.1.jar | chunkactivitytracker-neoforge-1.0.1-1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/BNuR43mM/version/ezAcslcX
+Обновлён | climbable_ropes-2.1.4.jar | climbable_ropes-2.2.3.jar | https://modrinth.com/project/jImqv1M5/version/MQNJGin9
+Оставлен | cloth-config-15.0.140-neoforge.jar | cloth-config-15.0.140-neoforge.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/9s6osm5g/version/izKINKFg
+Оставлен | CloudWorksAPI-1.0.4-1.21.1.jar | CloudWorksAPI-1.0.4-1.21.1.jar | Фикс привязан к этой версии | https://modrinth.com/project/tcetgI0m/version/oefy0gPm
+Оставлен | Clumps-neoforge-1.21.1-19.0.0.1.jar | Clumps-neoforge-1.21.1-19.0.0.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/Wnxd13zP/version/jo7lDoK4
+Обновлён | cmpackagecouriers-neoforge-2.3.0.jar | cmpackagecouriers-neoforge-2.3.1.jar | https://modrinth.com/project/GRqrodjM/version/aG9jHA8l
+Обновлён | ColdSweat-2.4.4.jar | ColdSweat-2.4.5.jar | https://modrinth.com/project/uXhSmPjd/version/LTu4f6QB
+Обновлён | collective-1.21.1-8.49.jar | collective-1.21.1-8.88.jar | https://modrinth.com/project/e0M1UDsY/version/MOZ0Ulou
+Обновлён | colorwheel-neoforge-1.3.0+mc1.21.1.jar | colorwheel-neoforge-1.3.2+mc1.21.1.jar | https://modrinth.com/project/BzHgFoGz/version/lV874ox8
+Оставлен | colorwheel_patcher-neoforge-1.0.5+mc1.21.1.jar | colorwheel_patcher-neoforge-1.0.5+mc1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/KPsw5jDu/version/dQqV3sci
+Обновлён | configurable-3.5.2+1.21.1-neoforge.jar | configurable-3.5.3+1.21.1-neoforge.jar | https://modrinth.com/project/lGffrQ3O/version/lycKbfGw
+Оставлен | ConfiguredDefaults-v21.1.3-1.21.1-NeoForge.jar | ConfiguredDefaults-v21.1.3-1.21.1-NeoForge.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/SISoSFPP/version/HJxTPhTM
+Оставлен | connectivity-1.21.1-7.7.jar | connectivity-1.21.1-7.7.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://www.curseforge.com/minecraft/mc-mods/connectivity/files/9008904
+Оставлен | connector-2.0.0-beta.17+1.21.1-full.jar | connector-2.0.0-beta.17+1.21.1-full.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://www.curseforge.com/minecraft/mc-mods/sinytra-connector/files/8654089
+Оставлен | continuity-3.0.0+1.21.neoforge.jar | continuity-3.0.0+1.21.neoforge.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/1IjD5062/version/eXGUs5sy
+Обновлён | Controlling-neoforge-1.21.1-19.0.5.jar | Controlling-neoforge-1.21.1-19.0.7.jar | https://modrinth.com/project/xv94TkTM/version/oxEkNE0l
+Обновлён | cookingforblockheads-neoforge-1.21.1-21.1.24.jar | cookingforblockheads-neoforge-1.21.1-21.1.25.jar | https://modrinth.com/project/vJnhuDde/version/ZjiYlt4A
+Оставлен | coppersplashing_1.21.1_v1.jar | coppersplashing_1.21.1_v1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://www.curseforge.com/minecraft/mc-mods/create-copper-splashing/files/7370476
+Обновлён | copycats-3.0.9+mc.1.21.1-neoforge.jar | copycats-3.0.11+mc.1.21.1-neoforge.jar | https://modrinth.com/project/UT2M39wf/version/zLlVJXf0
+Оставлен | coroutil-neoforge-1.21.0-1.3.9.jar | coroutil-neoforge-1.21.0-1.3.9.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://www.curseforge.com/minecraft/mc-mods/coroutil/files/7796187
+Оставлен | corpse-neoforge-1.21.1-1.1.13.jar | corpse-neoforge-1.21.1-1.1.13.jar | Фикс привязан к этой версии | https://www.curseforge.com/minecraft/mc-mods/corpse/files/7018307
+Оставлен | CrashAssistant-neoforge-1.20.6-1.21.4-1.11.12.jar | CrashAssistant-neoforge-1.20.6-1.21.4-1.11.12.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/ix1qq8Ux/version/18SR4EJw
+Оставлен | CraterLib-Neoforge-1.21-3.1.3.jar | CraterLib-Neoforge-1.21-3.1.3.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/Nn8Wasaq/version/e962b1SA
+Обновлён | Create Encased-1.21.1-1.9.0-ht3.jar | Create Encased-1.21.1-1.10.1-fix1.jar | https://modrinth.com/project/hSSqdyU1/version/tFR79nyG
+Оставлен | create-1.21.1-6.0.10.jar | create-1.21.1-6.0.10.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/LNytGWDc/version/UjX6dr61
+Обновлён | create-aeronautics-bundled-1.21.1-1.3.2.jar | create-aeronautics-bundled-1.21.1-1.3.3.jar | https://modrinth.com/project/oWaK0Q19/version/demX2roU
+Оставлен | create-central-kitchen-2.6.2b.jar | create-central-kitchen-2.6.2b.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/btq68HMO/version/qZxkZR8W
+Оставлен | create-confectionery1.21.1_v1.1.3b.jar | create-confectionery1.21.1_v1.1.3b.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/WPE5gRs9/version/ndnETBEN
+Оставлен | create-enchantment-industry-2.4.2.jar | create-enchantment-industry-2.4.2.jar | Доступен более новый предварительный выпуск 2.5.4b. | https://modrinth.com/project/JWGBpFUP/version/qUpvzZ83
+Обновлён | create-integrated-farming-1.4.3.jar | create-integrated-farming-1.4.4.jar | https://modrinth.com/project/9k1pAsfR/version/3WTN4xaW
+Оставлен | create-new-age-1.2.0+neoforge-mc1.21.1.jar | create-new-age-1.2.0+neoforge-mc1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/FTeXqI9v/version/IwtuwMZy
+Оставлен | create-stockmarket-1.1.1+mc1.21.1.jar | create-stockmarket-1.1.1+mc1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/CnrVw3tZ/version/H8B2METb
+Оставлен | create-stuff-additions1.21.1_v2.1.4b.jar | create-stuff-additions1.21.1_v2.1.4b.jar | На 2.1.5a мод sable_sa_compat падает при регистрации Modelandesite_exoskeleton; проверено запуском. | https://modrinth.com/project/aq9qUUQG/version/gMWQ1LX9
+Обновлён | create_aeronautics_throwable_rope_connector-0.4.3.jar | create_aeronautics_throwable_rope_connector-0.5.1.jar | https://modrinth.com/project/9xiCbKmM/version/appTe0Pt
+Обновлён | create_aeronautics_toolgun-0.3.6.jar | create_aeronautics_toolgun-0.3.9.jar | https://modrinth.com/project/5fUBLqeW/version/dZDerJVc
+Обновлён | create_aeronautics_transmission_linkage-0.2.8.jar | create_aeronautics_transmission_linkage-0.2.9.jar | https://modrinth.com/project/Y1dq5ioE/version/WoUjC6d4
+Оставлен | create_aquatic_ambitions-1.21.1-2.0.4.jar | create_aquatic_ambitions-1.21.1-2.0.4.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/9SyaPzp7/version/DoI3PpXj
+Оставлен | create_bb-1.0.8-1.21.1.jar | create_bb-1.0.8-1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/j4ARnQwY/version/nC19ZMKK
+Оставлен | create_bitterballen+1.21.1-1.0.4.jar | create_bitterballen+1.21.1-1.0.4.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/16DuAG4k/version/ivtKd3YL
+Обновлён | create_blaze_burner_fuels-1.0.2-neoforge-1.21.1.jar | create_blaze_burner_fuels-1.0.3-neoforge-1.21.1.jar | https://modrinth.com/project/f3wjDYg6/version/ANSLqvOI
+Обновлён | create_cheese_factory-1.5.0-neoforge-1.21.1.jar | create_cheese_factory-1.5.1-neoforge-1.21.1.jar | https://modrinth.com/project/mdJuXlKN/version/nCBJh4ds
+Оставлен | create_chocolate_fountain-1.21.1-1.1.0.jar | create_chocolate_fountain-1.21.1-1.1.0.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/uAn01eey/version/mBNDwtat
+Обновлён | create_connected-1.3.3-mc1.21.1.jar | create_connected-1.3.4-mc1.21.1.jar | https://www.curseforge.com/minecraft/mc-mods/create-connected/files/9868814
+Оставлен | create_deep_dark-3.0.2-neoforge-1.21.1.jar | create_deep_dark-3.0.2-neoforge-1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/knrLSB8n/version/3tduJc4Y
+Оставлен | create_deepfried-forge-1.21.1-0.1.3C.jar | create_deepfried-forge-1.21.1-0.1.3C.jar | Новому файлу нужен более новый NeoForge | https://modrinth.com/project/76TqKW7O/version/DZHpQMfB
+Оставлен | create_factory-0.7b-1.21.1.jar | create_factory-0.7b-1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/j6Zt3N7W/version/OA9Dvj5m
+Обновлён | create_fantasizing-1.21.1-1.2.0-b3.jar | create_fantasizing-1.21.1-1.2.1-hotfix.jar | https://modrinth.com/project/UvrmqS41/version/lJEqLIYS
+Оставлен | create_generators-1.2.5-neoforge-1.21.1.jar | create_generators-1.2.5-neoforge-1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/aeW9oim1/version/V6LRJNSI
+Обновлён | create_hypertube-0.6.0-NEOFORGE.jar | create_hypertube-0.6.1-NEOFORGE.jar | https://modrinth.com/project/ATDdrG1y/version/j9cqY9tG
+Обновлён | create_kart-3.0.0-neoforge-1.21.1.jar | create_kart-3.1.0-neoforge-1.21.1.jar | https://www.curseforge.com/minecraft/mc-mods/create-kart/files/9221285
+Оставлен | create_mechanical_extruder-1.21.1-2.2.2-6.0.10.jar | create_mechanical_extruder-1.21.1-2.2.2-6.0.10.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/hGAlcCDJ/version/fFDOEXAA
+Оставлен | create_mob_spawners-1.1.0.jar | create_mob_spawners-1.1.0.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/bklciXlt/version/WxOTJbZI
+Оставлен | create_mobile_packages-1.21.1-0.7.8.jar | create_mobile_packages-1.21.1-0.7.8.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/1vXRfEHZ/version/xSPt2JXH
+Оставлен | create_optical-0.4.2.jar | create_optical-0.4.2.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/kcZ7kwxx/version/emVIaw53
+Оставлен | create_pattern_schematics-2.0.10.jar | create_pattern_schematics-2.0.10.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/cpqKG67r/version/VSJhIkG2
+Оставлен | create_power_loader-2.0.5-mc1.21.1.jar | create_power_loader-2.0.5-mc1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/wPQ6GgFE/version/3Y4r0ItR
+Обновлён | create_ratatouille-1.21.1-1.4.0.jar | create_ratatouille-1.21.1-1.4.1.jar | https://modrinth.com/project/XM0ifg8q/version/dz4k9N24
+Оставлен | create_things_and_misc-4.1.1-neoforge-1.21.1.jar | create_things_and_misc-4.1.1-neoforge-1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/uWrs8XlB/version/zfExofVB
+Обновлён | create_train_parts-0.5.2-1.21.1-6.0.10-281.jar | create_train_parts-0.6.1-1.21.1-6.0.10-281.jar | https://modrinth.com/project/h0bu4oDk/version/2QHL2t0N
+Оставлен | create_tweaked_controllers-1.21.1-1.2.7.jar | create_tweaked_controllers-1.21.1-1.2.7.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/H6bJ8Ju4/version/csCe2v7f
+Оставлен | create_vibrant_vaults-0.3.2.jar | create_vibrant_vaults-0.3.2.jar | Версия 0.3.2 новее 0.3.1, опубликованной позднее в другом каталоге. | https://modrinth.com/project/hddN8ksR/version/t17qYXjn
+Обновлён | create_winery-2.0.2-neoforge-1.21.1.jar | create_winery-2.0.3-neoforge-1.21.1.jar | https://modrinth.com/project/zBuk6egG/version/mbnef0lU
+Оставлен | create_wrapped-1.0.3-neoforge-1.21.1.jar | create_wrapped-1.0.3-neoforge-1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/93UfVKfq/version/nIjl2se6
+Обновлён | createaddition-1.6.0.jar | createaddition-1.7.2.jar | https://modrinth.com/project/kU1G12Nn/version/hsjVajlP
+Оставлен | createaeronauticscurios-neoforge-1.21.1-2.3.jar | createaeronauticscurios-neoforge-1.21.1-2.3.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/XdeUdp2p/version/vE0e9VSi
+Оставлен | createcafe-1.4.3.jar | createcafe-1.4.3.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/O3hKBfwC/version/5CZzXBed
+Оставлен | createclothes-1.0-1.21.1.jar | createclothes-1.0-1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/htYLZ8Hw/version/AaCECJnd
+Оставлен | createdeco-2.1.3.jar | createdeco-2.1.3.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/sMvUb4Rb/version/qrcMVoBD
+Оставлен | createdieselgenerators-1.21.1-1.3.15.jar | createdieselgenerators-1.21.1-1.3.15.jar | Серверный фикс накопления снарядов и клиентский фикс отрисовки помпы привязаны к CDG 1.3.15. Для 1.3.16 нужен отдельный перенос и тест. | https://modrinth.com/project/ZM3tt6p1/version/UoPH8lO1
+Оставлен | CreateDragonsPlus-1.11.9.jar | CreateDragonsPlus-1.11.9.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/dzb1a5WV/version/b0u9vk8C
+Обновлён | CreateFastSchematicCannon-1.4.1-neoforge-1.21.1.jar | CreateFastSchematicCannon-2.6.3-neoforge-1.21.1.jar | https://modrinth.com/project/DebMSCVn/version/tzDRdHwO
+Обновлён | createfood-neoforge-1.21.1-3.0.0.jar | createfood-neoforge-1.21.1-3.1.0.jar | https://modrinth.com/project/4HnO3el1/version/ceXg6dlq
+Оставлен | createframed-1.21.1-1.8.2.jar | createframed-1.21.1-1.8.2.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/15fFZ3f4/version/yioQUGiO
+Оставлен | creategarnished-0.1.7.4+1.21.1-neoforged.jar | creategarnished-0.1.7.4+1.21.1-neoforged.jar | Доступен более новый предварительный выпуск 0.26-april-foods. | https://modrinth.com/project/f1wEzr0F/version/wxWA2IgN
+Оставлен | createmechanicalconfection-0.3.0.jar | createmechanicalconfection-0.3.0.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/CzkEo1V9/version/NIl9dZdO
+Обновлён | createmetalwork-neoforge-1.21.1-3.0.0.jar | createmetalwork-neoforge-1.21.1-3.1.0.jar | https://modrinth.com/project/q5i9RTSJ/version/pOXSlxMI
+Оставлен | CreateNumismatics-1.1.0+neoforge-mc1.21.1.jar | CreateNumismatics-1.1.0+neoforge-mc1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/Jdbbtt0i/version/kVi3TESX
+Обновлён | createornithopterglider-1.2.0-1.21.1.jar | createornithopterglider-1.2.1-1.21.1.jar | https://modrinth.com/project/A30Sq5Gt/version/DFrFDlu7
+Оставлен | createprism-1.2.4.jar | createprism-1.2.4.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://www.curseforge.com/minecraft/mc-mods/create-prismatic-shine/files/9071506
+Обновлён | createpropulsion-1.1.5.jar | createpropulsion-2.1.jar | https://modrinth.com/project/ApkoHNO9/version/wejNGLcX
+Обновлён | createrailwaysnavigator-neoforge-1.21.1-beta-0.10.0-C6.jar | createrailwaysnavigator-0.10.1-beta+mc1.21.1-neoforge.jar | https://modrinth.com/project/Dq3STxps/version/yutkbx5l
+Оставлен | createsprings-1.2.1-neoforge.jar | createsprings-1.2.1-neoforge.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/wDCqub60/version/3tMl04vO
+Оставлен | createtransmission-1.2.2+neoforge-create6-1.21.1.jar | createtransmission-1.2.2+neoforge-create6-1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/QFCkBuIh/version/dOsq88jX
+Оставлен | crittersandcompanions-neoforge-1.21.1-2.7.0.jar | crittersandcompanions-neoforge-1.21.1-2.7.0.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/Yd4wb5wZ/version/aeDUpTJS
+Обновлён | culturaldelights-1.21.1-0.19.5.jar | culturaldelights-1.21.1-0.19.8.jar | https://modrinth.com/project/YttyNOFA/version/LYCtSz7r
+Оставлен | cupboard-1.21.1-4.2.jar | cupboard-1.21.1-4.2.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://www.curseforge.com/minecraft/mc-mods/cupboard/files/8889050
+Оставлен | curios-neoforge-9.5.1+1.21.1.jar | curios-neoforge-9.5.1+1.21.1.jar | Более новый выпуск требует NeoForge выше 21.1.256. | https://modrinth.com/project/vvuO3ImH/version/yohfFbgD
+Оставлен | CutThrough-v21.1.0-1.21.1-NeoForge.jar | CutThrough-v21.1.0-1.21.1-NeoForge.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/Dk6su9JN/version/5P5tLHSh
+Оставлен | delightfulcreators-1.2.1.jar | delightfulcreators-1.2.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/jmJ87gsb/version/xde79BbO
+Оставлен | Design-n-Decor-1.21.1-2.2b.jar | Design-n-Decor-1.21.1-2.2b.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/x49wilh8/version/uQsIRky8
+Оставлен | despawntweaks-neoforge-1.0.0-1.21.1.jar | despawntweaks-neoforge-1.0.0-1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/ahQrpeXp/version/tKu2fTKc
+Оставлен | DnDesires-1.21.1-2.3a-BETA.jar | DnDesires-1.21.1-2.3a-BETA.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/JmybsfWs/version/bqMxf6Ua
+Оставлен | dragonlib-3.0.29+mc1.21.1-neoforge.jar | dragonlib-3.0.29+mc1.21.1-neoforge.jar | Доступен более новый предварительный выпуск 3.1.0-beta.2+1.21.1-neoforge. | https://modrinth.com/project/sbIsGaOV/version/y30Bx41r
+Оставлен | drippyloadingscreen_neoforge_3.1.5_MC_1.21.1.jar | drippyloadingscreen_neoforge_3.1.5_MC_1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/v3CYg2V9/version/MVgsDsSB
+Оставлен | dynamic-fps-3.11.4+minecraft-1.21.0-neoforge.jar | dynamic-fps-3.11.4+minecraft-1.21.0-neoforge.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/LQ3K71Q1/version/T238FZpQ
+Оставлен | e4mc-neoforge-6.2.3.jar | e4mc-neoforge-6.2.3.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/qANg5Jrr/version/HXD8kS5O
+Оставлен | EasyAnvils-v21.1.0-1.21.1-NeoForge.jar | EasyAnvils-v21.1.0-1.21.1-NeoForge.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/OZBR5JT5/version/fSQSKhdF
+Оставлен | EasyMagic-v21.1.4-1.21.1-NeoForge.jar | EasyMagic-v21.1.4-1.21.1-NeoForge.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/9hx3AbJM/version/MxbfrOEv
+Оставлен | ecologics-1.21.1-2.3.7.jar | ecologics-1.21.1-2.3.7.jar | Более новый выпуск требует NeoForge выше 21.1.256. | https://modrinth.com/project/NCKpPR0Z/version/ihEiqSv4
+Исключён по решению команды | electroenergetics-1.21.1-1.1.3.jar | — | https://modrinth.com/project/qYJdIoAx/version/KWxEmmON
+Оставлен | enchdesc-neoforge-1.21.1-21.1.11.jar | enchdesc-neoforge-1.21.1-21.1.11.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/UVtY3ZAC/version/IktklYWh
+Оставлен | endrem-neoforge-1.21.1-6.3.0.jar | endrem-neoforge-1.21.1-6.3.0.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/ZJTGwAND/version/Xzg42PX9
+Обновлён | entity_model_features-3.3.11-1.21-neoforge.jar | entity_model_features-3.3.15-1.21-neoforge.jar | https://modrinth.com/project/4I1XuqiY/version/x3RJQhU6
+Обновлён | entity_texture_features-7.2.5-1.21-neoforge.jar | entity_texture_features-7.2.8-1.21-neoforge.jar | https://modrinth.com/project/BVzZfTc1/version/POS2TzMU
+Обновлён | entityculling-neoforge-1.11.3-mc1.21.1.jar | entityculling-neoforge-1.12.2-mc1.21.1.jar | https://modrinth.com/project/NNAgCjsB/version/8uamSG2K
+Оставлен | EpheroLib-1.21.1-NEO-FORGE-1.2.0.jar | EpheroLib-1.21.1-NEO-FORGE-1.2.0.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://www.curseforge.com/minecraft/mc-mods/epherolib/files/5872111
+Обновлён | escalated-1.3.2-mc.1.21.1.jar | escalated-1.3.2+mc.1.21.1.jar | https://modrinth.com/project/LyOBYG8Q/version/vJ49zRJl
+Оставлен | etched-5.1.0.jar | etched-5.1.0.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/zi3Fnfmc/version/h6eJfwiW
+Обновлён | EuphoriaPatcher-1.10.5-r5.9.3-neoforge.jar | EuphoriaPatcher-1.11.2-r5.10-neoforge.jar | https://modrinth.com/project/4H6sumDB/version/fqKNZqvM
+Обновлён | everycomp-1.21-2.11.55-neoforge.jar | everycomp-1.21-2.11.62-neoforge.jar | https://modrinth.com/project/eiktJyw1/version/qDWWyDgb
+Обновлён | exposure-neoforge-1.21.1-1.9.19.jar | exposure-neoforge-1.21.1-1.9.21.jar | https://modrinth.com/project/hB899VmG/version/tjX0GpFW
+Оставлен | extra_create_recipes_1.21.1_v1.jar | extra_create_recipes_1.21.1_v1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://www.curseforge.com/minecraft/mc-mods/extra-create-recipe/files/7370449
+Обновлён | fancymenu_neoforge_3.9.14_MC_1.21.1.jar | fancymenu_neoforge_3.11.0_MC_1.21.1.jar | https://modrinth.com/project/Wq5SjeWM/version/gooTwZ0B
+Оставлен | FarmersDelight-1.21.1-1.3.4.jar | FarmersDelight-1.21.1-1.3.4.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/R2OftAxM/version/XTVZDOol
+Оставлен | ferritecore-7.0.3-neoforge.jar | ferritecore-7.0.3-neoforge.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/uXXizFIs/version/x7kQWVju
+Оставлен | forgified-fabric-api-0.116.15+2.3.5+1.21.1.jar | forgified-fabric-api-0.116.15+2.3.5+1.21.1.jar | Новому файлу нужен более новый NeoForge | https://www.curseforge.com/minecraft/mc-mods/forgified-fabric-api/files/8726480
+Оставлен | FramedBlocks-10.6.3.jar | FramedBlocks-10.6.3.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/wbgfS34j/version/5g0Yxvfb
+Оставлен | framework-neoforge-1.21.1-0.13.11.jar | framework-neoforge-1.21.1-0.13.11.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://www.curseforge.com/minecraft/mc-mods/framework/files/7530361
+Свой мод | friends-corpse-coordinates-1.0.0.jar | friends-corpse-coordinates-1.0.0.jar
+Обновлён | fruitsdelight-1.2.14.jar | fruitsdelight-1.2.14+2.jar | https://modrinth.com/project/g6sbyCTu/version/ShFcCgXD
+Обновлён | ftb-filter-system-neoforge-21.1.4.jar | ftb-filter-system-neoforge-21.1.5.jar | https://www.curseforge.com/minecraft/mc-mods/ftb-filter-system/files/9698388
+Обновлён | ftb-library-neoforge-2101.1.37.jar | ftb-library-neoforge-2101.1.40.jar | https://www.curseforge.com/minecraft/mc-mods/ftb-library-forge/files/9650381
+Обновлён | ftb-quests-neoforge-2101.1.36.jar | ftb-quests-neoforge-2101.1.39.jar | https://www.curseforge.com/minecraft/mc-mods/ftb-quests-forge/files/9650792
+Обновлён | ftb-teams-neoforge-2101.1.11.jar | ftb-teams-neoforge-2101.1.12.jar | https://www.curseforge.com/minecraft/mc-mods/ftb-teams-forge/files/9434081
+Обновлён | ftb-xmod-compat-neoforge-21.1.12.jar | ftb-xmod-compat-neoforge-21.1.14.jar | https://www.curseforge.com/minecraft/mc-mods/ftb-xmod-compat/files/9344504
+Обновлён | gadgets-and-gizmos-bundled-V1.2.10.jar | gadgets-and-gizmos-bundled-2.1.3.jar | https://modrinth.com/project/Sza3GgEL/version/CODdfp5P
+Оставлен | gallery-1.21.1-2.0.1.jar | gallery-1.21.1-2.0.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/EOA6vv83/version/HzOpAks9
+Обновлён | geckolib-neoforge-1.21.1-4.9.3.jar | geckolib-neoforge-1.21.1-4.9.6.jar | https://modrinth.com/project/8BmcQJ2H/version/k7D9pAsm
+Оставлен | GnKinetics-1.21.1-1.0m.jar | GnKinetics-1.21.1-1.0m.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/gEWECBVL/version/qr9hMBnj
+Оставлен | gpumemleakfix-1.21-1.8.jar | gpumemleakfix-1.21-1.8.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://www.curseforge.com/minecraft/mc-mods/fix-gpu-memory-leak/files/5513549
+Оставлен | handcrafted-neoforge-1.21.1-4.0.3.jar | handcrafted-neoforge-1.21.1-4.0.3.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/pJmCFF0p/version/JfqnpP2Z
+Оставлен | Highlighter-1.21-neoforge-1.1.11.jar | Highlighter-1.21-neoforge-1.1.11.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/cVNW5lr6/version/AsQ0Y2G9
+Оставлен | i_architecture-0.1.1b.jar | i_architecture-0.1.1b.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://www.curseforge.com/minecraft/mc-mods/industrialized-architecture/files/7350975
+Оставлен | Iceberg-1.21.1-neoforge-1.3.2.jar | Iceberg-1.21.1-neoforge-1.3.2.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/5faXoLqX/version/IMssx9du
+Обновлён | idas-1.13.7+1.21.1-neoforge.jar | idas-1.14.0+1.21.1-neoforge.jar | https://modrinth.com/project/Z8OZShAU/version/AIc4TkZo
+Обновлён | ImmediatelyFast-NeoForge-1.6.14+1.21.1.jar | ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar | https://modrinth.com/project/5ZwdcRci/version/EJzmEPZV
+Исключён по решению команды | immersive_aircraft-neoforge-1.6.0+1.21.1.jar | — | https://modrinth.com/project/x3HZvrj6/version/ZCSI1mBS
+Обновлён | immersive_melodies-neoforge-0.8.0+1.21.1.jar | immersive_melodies-neoforge-0.8.5+1.21.1.jar | https://modrinth.com/project/TaSmHw8V/version/otut4rwX
+Обновлён | integrated_api-neoforge-1.21.1-1.9.1.jar | integrated_api-neoforge-1.21.1-1.10.0.jar | https://modrinth.com/project/V6fKbpBN/version/u7wV6T7Y
+Обновлён | integrated_stronghold-1.1.4+1.21.1-neoforge.jar | integrated_stronghold-1.2.0-1.21.1-neoforge.jar | https://www.curseforge.com/minecraft/mc-mods/integrated-stronghold/files/9804405
+Обновлён | integrated_villages-1.3.3+1.21.1-neoforge.jar | integrated_villages-1.4.0-1.21.1-neoforge.jar | https://www.curseforge.com/minecraft/mc-mods/integrated-villages/files/9804662
+Оставлен | interiors-0.6.1 v3.jar | interiors-0.6.1 v3.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://www.curseforge.com/minecraft/mc-mods/interiors/files/8974633
+Оставлен | iris-neoforge-1.8.14-beta.1+mc1.21.1.jar | iris-neoforge-1.8.14-beta.1+mc1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/YL57xq9U/version/KduFYu4t
+Обновлён | IrisSearch-1.8.3-neoforge.jar | IrisSearch-1.8.4-neoforge.jar | https://modrinth.com/project/bkAgg84v/version/CSSRafns
+Оставлен | Jade-1.21.1-NeoForge-15.10.6.jar | Jade-1.21.1-NeoForge-15.10.6.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/nvQzSEkH/version/eYz2YBGT
+Оставлен | JadeAddons-1.21.1-NeoForge-6.1.2.jar | JadeAddons-1.21.1-NeoForge-6.1.2.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/xuDOzCLy/version/O3F6Dkle
+Обновлён | jei-1.21.1-neoforge-19.64.0.453.jar | jei-1.21.1-neoforge-19.76.1.484.jar | https://modrinth.com/project/u6dRKJwZ/version/Eynzc0hl
+Оставлен | jinxedlib-neoforge-1.21.1-1.0.4.jar | jinxedlib-neoforge-1.21.1-1.0.4.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/Vrr7WtS4/version/xcKH5vNL
+Оставлен | justenoughbreeding-neoforge-1.21.1-3.3.1.jar | justenoughbreeding-neoforge-1.21.1-3.3.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/9Pk89J3g/version/tnIqG3cu
+Оставлен | JustEnoughProfessions-neoforge-1.21.1-4.0.5.jar | JustEnoughProfessions-neoforge-1.21.1-4.0.5.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://www.curseforge.com/minecraft/mc-mods/just-enough-professions-jep/files/7966681
+Обновлён | JustEnoughResources-NeoForge-1.21.1-1.6.0.17.jar | JustEnoughResources-NeoForge-1.21.1-1.6.0.66.jar | https://modrinth.com/project/uEfK2CXF/version/pTW8XhMJ
+Оставлен | konkrete_neoforge_1.9.9_MC_1.21.jar | konkrete_neoforge_1.9.9_MC_1.21.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/J81TRJWm/version/stJDU839
+Обновлён | kotlinforforge-5.12.0-all.jar | kotlinforforge-5.13.0-all.jar | https://www.curseforge.com/minecraft/mc-mods/kotlin-for-forge/files/9641139
+Обновлён | leaky-1.21-3.4.jar | leaky-1.21-3.8.jar | https://www.curseforge.com/minecraft/mc-mods/leaky/files/9408843
+Оставлен | lithium-neoforge-0.15.4+mc1.21.1.jar | lithium-neoforge-0.15.4+mc1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/gvQqBUqZ/version/DDUrRVCA
+Обновлён | lithostitched-1.8.0-neoforge-21.1.jar | lithostitched-1.8.1-neoforge-21.1.jar | https://modrinth.com/project/XaDC71GB/version/cZu4cHY3
+Оставлен | lmft-1.1.1+1.21.9-neoforge.jar | lmft-1.1.1+1.21.9-neoforge.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/67kVxsaO/version/poGMd0AE
+Обновлён | lootintegrations-1.21.1-4.7.jar | lootintegrations-1.21.1-4.9.jar | https://www.curseforge.com/minecraft/mc-mods/loot-integrations/files/9600289
+Оставлен | lootr-neoforge-1.21.1-1.11.38.127.jar | lootr-neoforge-1.21.1-1.11.38.127.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/EltpO5cN/version/SPOrIzX8
+Оставлен | mcw-bridges-3.1.2-mc1.21.1neoforge.jar | mcw-bridges-3.1.2-mc1.21.1neoforge.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/GURcjz8O/version/aQ7rY7ng
+Оставлен | mcw-doors-1.1.5-mc1.21.1neoforge.jar | mcw-doors-1.1.5-mc1.21.1neoforge.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/kNxa8z3e/version/u7BRX44F
+Оставлен | mcw-furniture-3.4.1-mc1.21.1neoforge.jar | mcw-furniture-3.4.1-mc1.21.1neoforge.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/dtWC90iB/version/Z5V3Ps7S
+Оставлен | mcw-mcwwindows-2.4.2-mc1.21.1neoforge.jar | mcw-mcwwindows-2.4.2-mc1.21.1neoforge.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/C7I0BCni/version/rQUE4LCz
+Оставлен | mcw-roofs-2.3.2-mc1.21.1neoforge.jar | mcw-roofs-2.3.2-mc1.21.1neoforge.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/B8jaH3P1/version/jiXRXiSt
+Оставлен | mechanical_botany-1.1.3+1.21.1-neoforged.jar | mechanical_botany-1.1.3+1.21.1-neoforged.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/ZDmMjKj7/version/55jZm9ug
+Оставлен | mechanicals-1.21.1-1.1.6.jar | mechanicals-1.21.1-1.1.6.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/ProvjTA7/version/GBSlpwLT
+Оставлен | melody_neoforge_1.0.10_MC_1.21.jar | melody_neoforge_1.0.10_MC_1.21.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/CVT4pFB2/version/efcdRVZP
+Обновлён | mezz_config-1.21.1-neoforge-0.6.8-standalone.jar | mezz_config-1.21.1-neoforge-0.7.1-standalone.jar | https://modrinth.com/project/7tEfOcA7/version/V6oWFnxW
+Обновлён | modernfix-neoforge-5.27.26+mc1.21.1.jar | modernfix-neoforge-5.28.0+mc1.21.1.jar | https://modrinth.com/project/nmDcB62a/version/bxqTIGhS
+Обновлён | moonlight-1.21.1-3.7.2-neoforge.jar | moonlight-1.21.1-3.9.2-neoforge.jar | https://modrinth.com/project/twkfQtEc/version/GqMmkb57
+Оставлен | naturalist-2.0.7-neoforge-1.21.1.jar | naturalist-2.0.7-neoforge-1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/F8BQNPWX/version/9Yn8ig4c
+Обновлён | neruina-3.3.3+1.21.1-neoforge.jar | neruina-3.3.5+1.21.1-neoforge.jar | https://modrinth.com/project/1s5x833P/version/zGwTcpmb
+Оставлен | netherportalfix-neoforge-1.21.1-21.1.1.jar | netherportalfix-neoforge-1.21.1-21.1.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://www.curseforge.com/minecraft/mc-mods/netherportalfix/files/5623547
+Оставлен | NoChatReports-NEOFORGE-1.21.1-v2.9.1.jar | NoChatReports-NEOFORGE-1.21.1-v2.9.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/qQyHxfxd/version/ZV8eL55E
+Обновлён | NoChatRestrictions-NeoForge-MC1.21.11-v1.0.3.jar | NoChatRestrictions-NeoForge-MC1.21.11-v1.1.0.jar | https://modrinth.com/project/z440MEwJ/version/8rgi2fn1
+Оставлен | Northstar-0.6.6+1.21.1.jar | Northstar-0.6.6+1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/UZiq3QVW/version/2xMVbJcV
+Обновлён | notenoughanimations-neoforge-1.12.6-mc1.21.1.jar | notenoughanimations-neoforge-1.12.7-mc1.21.1.jar | https://modrinth.com/project/MPCX6s5C/version/f9RkhlA0
+Оставлен | nowheel-2.1.1+1.21.1neoforge.jar | nowheel-2.1.1+1.21.1neoforge.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/c47YxuuI/version/3NKOvEei
+Обновлён | open-parties-and-claims-neoforge-1.21.1-0.32.7.jar | open-parties-and-claims-neoforge-1.21.1-0.34.1.jar | https://modrinth.com/project/gF3BGWvG/version/ZekDWLzZ
+Оставлен | packetfixer-3.3.1-1.20.5-1.21.X-merged.jar | packetfixer-3.3.1-1.20.5-1.21.X-merged.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/c7m1mi73/version/2C41Q8WX
+Оставлен | Patchouli-1.21.1-93-NEOFORGE.jar | Patchouli-1.21.1-93-NEOFORGE.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/nU0bVIaL/version/BIogJv2D
+Оставлен | Paxi-1.21.1-NeoForge-5.1.3.jar | Paxi-1.21.1-NeoForge-5.1.3.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/CU0PAyzb/version/CLZfFbCx
+Оставлен | personality-1.21.1-5.0.2.jar | personality-1.21.1-5.0.2.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/zrAMu1nt/version/GQKsKYS3
+Оставлен | petrochem-neoforge-1.21.1-1.3.3.jar | petrochem-neoforge-1.21.1-1.3.3.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/evsgEBNC/version/ei3FtAPI
+Оставлен | PickUpNotifier-v21.1.1-1.21.1-NeoForge.jar | PickUpNotifier-v21.1.1-1.21.1-NeoForge.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/ZX66K16c/version/5NZounJc
+Обновлён | pipeorgans-0.8.2+1.21.1.jar | pipeorgans-0.9.2.1+1.21.1.jar | https://modrinth.com/project/yGttHo06/version/mv1qcsse
+Оставлен | Placebo-1.21.1-9.9.4.jar | Placebo-1.21.1-9.9.4.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/tCkE8p2N/version/B5zbSVlT
+Оставлен | player-animation-lib-forge-2.0.4+1.21.1.jar | player-animation-lib-forge-2.0.4+1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/gedNE4y2/version/HJZB6bmA
+Оставлен | powerchip-2.1.2.jar | powerchip-2.1.2.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/xjCy9IA8/version/sQ0nPlqx
+Оставлен | powergrid-mc1.21.1-0.6.2.jar | powergrid-mc1.21.1-0.6.2.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/eWiBLJ9R/version/jCkPHjmP
+Оставлен | prickle-neoforge-1.21.1-21.1.11.jar | prickle-neoforge-1.21.1-21.1.11.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/aaRl8GiW/version/EE1FHDyD
+Оставлен | productivebees-1.21.1-13.14.0.jar | productivebees-1.21.1-13.14.0.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://www.curseforge.com/minecraft/mc-mods/productivebees/files/8987967
+Обновлён | puzzleslib-v21.1.64-mc1.21.1+neoforge.jar | puzzleslib-v21.1.66-mc1.21.1+neoforge.jar | https://modrinth.com/project/QAGBst4M/version/kmN5PWk9
+Обновлён | Quark-4.1-487.jar | Quark-4.1-489.jar | https://modrinth.com/project/qnQsVE2z/version/PVhkl2hW
+Оставлен | redirected-neoforge-1.0.0-1.21.1.jar | redirected-neoforge-1.0.0-1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/hhnR8xqU/version/B9DLRbbX
+Обновлён | redomesticate-neoforge-1.21.1-1.11.2.jar | redomesticate-2.2.0+1.21.1-neoforge.jar | https://modrinth.com/project/4QTKALKe/version/VEnQDhEZ
+Свой мод | relaxed-aeronautics-compat-1.0.0.jar | relaxed-aeronautics-compat-1.0.0.jar
+Обновлён | reliable_recipes-3.5.1+1.21.1-neoforge.jar | reliable_recipes-3.9.0-1.21.1-neoforge.jar | https://www.curseforge.com/minecraft/mc-mods/reliable-recipes/files/9567036
+Обновлён | reliable_remover-3.5.3+1.21.1-neoforge.jar | reliable_remover-3.9.4+1.21.1-neoforge.jar | https://modrinth.com/project/pLxsKvNt/version/s6VYI2JD
+Оставлен | resourcefulconfig-neoforge-1.21-3.0.11.jar | resourcefulconfig-neoforge-1.21-3.0.11.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/M1953qlQ/version/lSbyRD6v
+Оставлен | resourcefullib-neoforge-1.21-3.0.12.jar | resourcefullib-neoforge-1.21-3.0.12.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/G1hIVOrD/version/x99nCLTm
+Оставлен | ResourcePackOverrides-v21.1.0-1.21.1-NeoForge.jar | ResourcePackOverrides-v21.1.0-1.21.1-NeoForge.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/YsFycamt/version/xf3H2eJV
+Оставлен | rolling-tones-0.2.2.jar | rolling-tones-0.2.2.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/eMSbM34C/version/6QNmBE48
+Обновлён | rubberworks-neoforge-1.21.1-1.1.4.jar | rubberworks-neoforge-1.21.1-1.1.5.jar | https://www.curseforge.com/minecraft/mc-mods/create-rubberworks/files/9880356
+Оставлен | sable-neoforge-1.21.1-2.0.6.jar | sable-neoforge-1.21.1-2.0.6.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/T9PomCSv/version/fg9dTRz9
+Оставлен | sable_sa_compat-1.0.4.jar | sable_sa_compat-1.0.4.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/gsAqDfOu/version/iGTmXDCM
+Оставлен | sablejade-1.3.0.jar | sablejade-1.3.0.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/jCrJ4iGH/version/cxUohR7A
+Обновлён | sablexaeromaps-1.21.1-1.4.0.jar | sablexaeromaps-1.21.1-1.4.2.jar | https://www.curseforge.com/minecraft/mc-mods/create-xaeros-map/files/9321190
+Оставлен | Searchables-neoforge-1.21.1-1.0.2.jar | Searchables-neoforge-1.21.1-1.0.2.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/fuuu3xnx/version/iEE85X0w
+Обновлён | shtreimel-neoforge-1.21.1-0.6.0.jar | shtreimel-neoforge-1.21.1-0.7.0.jar | https://www.curseforge.com/minecraft/mc-mods/shtreimel-sable-server-utility/files/9350960
+Оставлен | SimpleRPC-4.1.4.jar | SimpleRPC-4.1.4.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/ObXSoyrn/version/g6OmXHMq
+Обновлён | simulatedcoasters-0.1.5.jar | simulatedcoasters-0.1.6.jar | https://modrinth.com/project/W1ZUfWdr/version/HQOOL6Do
+Обновлён | skinlayers3d-neoforge-1.11.3-mc1.21.1.jar | skinlayers3d-neoforge-1.11.4-mc1.21.1.jar | https://modrinth.com/project/zV5r3pPn/version/GJTnQGfe
+Оставлен | sliceanddice-4.3.4-neoforge.jar | sliceanddice-4.3.4-neoforge.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/GmjmRQ0A/version/D6mQaFRW
+Оставлен | smarterfarmers-1.21-2.2.4-neoforge.jar | smarterfarmers-1.21-2.2.4-neoforge.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/Bh6ZOMvp/version/odppGdXf
+Обновлён | smoothchunk-1.21-4.1.jar | smoothchunk-1.21-4.4.jar | https://www.curseforge.com/minecraft/mc-mods/smooth-chunk-save/files/9255092
+Оставлен | snassets-1.0.3.jar | snassets-1.0.3.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://www.curseforge.com/minecraft/mc-mods/snassets-library/files/9094847
+Обновлён | sodium-extra-neoforge-0.9.4+mc1.21.1.jar | sodium-extra-neoforge-0.9.5+mc1.21.1.jar | https://modrinth.com/project/PtjYWJkn/version/T819dLGI
+Оставлен | sodium-neoforge-0.8.13+mc1.21.1.jar | sodium-neoforge-0.8.13+mc1.21.1.jar | Доступен более новый предварительный выпуск mc1.21.1-0.8.14-beta.3-neoforge. | https://modrinth.com/project/AANobbMI/version/uMOpc5uV
+Оставлен | someassemblyrequired-5.2.8.jar | someassemblyrequired-5.2.8.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/jZi8ogTA/version/G8Lz8Txm
+Обновлён | sophisticatedbackpacks-1.21.1-3.26.20.2244.jar | sophisticatedbackpacks-1.21.1-3.26.23.2263.jar | https://modrinth.com/project/TyCTlI4b/version/8YikAvYD
+Обновлён | sophisticatedcore-1.21.1-1.5.28.2458.jar | sophisticatedcore-1.21.1-1.5.44.2506.jar | https://modrinth.com/project/nmoqTijg/version/rgBL8ySN
+Обновлён | sophisticatedstorage-1.21.1-1.6.8.2196.jar | sophisticatedstorage-1.21.1-1.6.24.2256.jar | https://modrinth.com/project/hMlaZH8f/version/Nvhhh8x5
+Оставлен | StorageDrawers-neoforge-1.21.1-13.11.4.jar | StorageDrawers-neoforge-1.21.1-13.11.4.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/guitPqEi/version/px0CCB06
+Обновлён | structureessentials-1.21.1-5.0.jar | structureessentials-1.21.1-5.1.jar | https://www.curseforge.com/minecraft/mc-mods/structure-essentials-forge-fabric/files/9278578
+Оставлен | struts-1.3.1.jar | struts-1.3.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/sHO3MhQx/version/BOTN7zzN
+Обновлён | supplementaries-1.21.1-4.0.1-neoforge.jar | supplementaries-1.21.1-4.1.4-neoforge.jar | https://modrinth.com/project/fFEIiSDQ/version/JuYIXjpy
+Оставлен | TerraBlender-neoforge-1.21.1-4.1.0.8.jar | TerraBlender-neoforge-1.21.1-4.1.0.8.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://www.curseforge.com/minecraft/mc-mods/terrablender-neoforge/files/6054947
+Оставлен | ToastControl-1.21.1-9.0.1.jar | ToastControl-1.21.1-9.0.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://www.curseforge.com/minecraft/mc-mods/toast-control/files/6751464
+Оставлен | tradeworks-1.0.7.jar | tradeworks-1.0.7.jar | Более новый выпуск требует NeoForge выше 21.1.256. | https://modrinth.com/project/gnOpd0sq/version/zdkVXpwz
+Оставлен | trading_floor-3.0.16.jar | trading_floor-3.0.16.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/WROfLLvn/version/K3nIvcWT
+Оставлен | TradingPost-v21.1.1-1.21.1-NeoForge.jar | TradingPost-v21.1.1-1.21.1-NeoForge.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/8pcjMDgj/version/iAzPpBdI
+Оставлен | txnilib-neoforge-1.0.24-1.21.1.jar | txnilib-neoforge-1.0.24-1.21.1.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/vBbPDuOs/version/M1CyD3Uu
+Оставлен | VisualWorkbench-v21.1.2-1.21.1-NeoForge.jar | VisualWorkbench-v21.1.2-1.21.1-NeoForge.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/kfqD1JRw/version/3646RfLS
+Оставлен | watut-neoforge-1.21.0-1.2.7.jar | watut-neoforge-1.21.0-1.2.7.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/AtB5mHky/version/uWr2aTW9
+Обновлён | worldweaver-21.0.29.jar | worldweaver-21.0.34.jar | https://modrinth.com/project/R8uGDQpB/version/7P9V2qa6
+Оставлен | wunderlib-21.0.11.jar | wunderlib-21.0.11.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/HZmhgdJk/version/OMcJPqz0
+Оставлен | xaerominimap-neoforge-1.21.1-26.6.0.jar | xaerominimap-neoforge-1.21.1-26.6.0.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/1bokaNcj/version/irjR7dHk
+Оставлен | xaeroworldmap-neoforge-1.21.1-1.47.0.jar | xaeroworldmap-neoforge-1.21.1-1.47.0.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/NcUtCpym/version/SnQ4SoDe
+Оставлен | yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar | yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/1eAoo2KR/version/7TVdVtxF
+Оставлен | YungsApi-1.21.1-NeoForge-5.1.9.jar | YungsApi-1.21.1-NeoForge-5.1.9.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/Ua7DFN59/version/2prKITKh
+Обновлён | Zeta-1.1-40.jar | Zeta-1.1-41.jar | https://modrinth.com/project/MVARlG2f/version/K1ud4eOu
+Оставлен | zetter-1.21.1-0.21.7.jar | zetter-1.21.1-0.21.7.jar | Более нового подходящего выпуска в проверенных каталогах не найдено. | https://modrinth.com/project/ZmLgjf6f/version/vs8wxHPC
+
+Отключены в исходном клиенте · установленный файл | доступный файл | источник
+clientcrafting-1.21-2.1.jar.disabled | clientcrafting-1.21-2.1.jar | https://www.curseforge.com/minecraft/mc-mods/client-crafting/files/7920161
+DistantHorizons-3.3.3-1.21.1-fabric-neoforge.jar.disabled | DistantHorizons-3.3.3-1.21.1-fabric-neoforge.jar | https://modrinth.com/project/uCdwusMi/version/9w34y8ai
+MouseTweaks-neoforge-mc1.21-2.26.1.jar.disabled | MouseTweaks-neoforge-mc1.21-2.26.1.jar | https://modrinth.com/project/aC3cM3Vq/version/9I21YYxf
+recipeessentials-1.21.1-4.7.jar.disabled | recipeessentials-1.21.1-4.7.jar | https://www.curseforge.com/minecraft/mc-mods/recipe-essentials-forge-fabric/files/8463998
+serverbrowser-neoforge-1.4.2-1.21.1.jar.disabled | serverbrowser-neoforge-1.4.2-1.21.1.jar | https://www.curseforge.com/minecraft/mc-mods/server-browser/files/6928401

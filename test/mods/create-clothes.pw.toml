@@ -1,0 +1,12 @@
+name = "Create: Clothes"
+filename = "createclothes-1.0-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/htYLZ8Hw/versions/AaCECJnd/createclothes-1.0-1.21.1.jar"
+hash-format = "sha1"
+hash = "d1de181996f0a371f1845c52117f513957ecc751"
+
+[update.modrinth]
+mod-id = "htYLZ8Hw"
+version = "AaCECJnd"

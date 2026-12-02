@@ -1,0 +1,12 @@
+name = "Create: Northstar - Redux"
+filename = "Northstar-0.6.6+1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/UZiq3QVW/versions/2xMVbJcV/Northstar-0.6.6%2B1.21.1.jar"
+hash-format = "sha1"
+hash = "21290951e26b8ca0c73955a13de4aa014f473a11"
+
+[update.modrinth]
+mod-id = "UZiq3QVW"
+version = "2xMVbJcV"

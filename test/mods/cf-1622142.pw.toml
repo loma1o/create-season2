@@ -1,0 +1,12 @@
+name = "sablexaeromaps-1.21.1-1.4.2"
+filename = "sablexaeromaps-1.21.1-1.4.2.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1622142/files/9321190/download"
+hash-format = "sha256"
+hash = "08f5d2582707ecd2c50916c911dd50bad9370c4aa08fc4d6adb43dac3bf128cf"
+
+[update.curseforge]
+project-id = 1622142
+file-id = 9321190

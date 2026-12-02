@@ -1,0 +1,12 @@
+name = "Integrated Stronghold"
+filename = "integrated_stronghold-1.2.0-1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/815548/files/9804405/download"
+hash-format = "sha256"
+hash = "e77d205d71d5d62336329fb55b53cd79b2659e2ef383fa340e55eb477c43ec75"
+
+[update.curseforge]
+project-id = 815548
+file-id = 9804405

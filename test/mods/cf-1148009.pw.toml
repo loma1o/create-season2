@@ -1,0 +1,12 @@
+name = "create_kart-3.1.0-neoforge-1.21.1"
+filename = "create_kart-3.1.0-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1148009/files/9221285/download"
+hash-format = "sha256"
+hash = "fc67b9e0cfde86f414fc0f9c1265499b7f5139dd7506579a7b13aed21343ad66"
+
+[update.curseforge]
+project-id = 1148009
+file-id = 9221285
