@@ -1,0 +1,19 @@
+hash-format = "sha256"
+
+[[files]]
+file = "config/paxi/datapacks/season2_probe/data/season2/recipe/pebble_sticks.json"
+hash = "e4b94e2bb1e122e4d70092cb85d02598a90ac9ee69aff35e817a0484c21a8b15"
+
+[[files]]
+file = "config/paxi/datapacks/season2_probe/pack.mcmeta"
+hash = "f417003cfff162ec0eaa3615feb0e425d0f0a3f27784006df2e26914d6ed6130"
+
+[[files]]
+file = "mods/paxi.pw.toml"
+hash = "900518ac925b357e1a3badf326345a01925c13e4779e95a703c5200b542356c1"
+metafile = true
+
+[[files]]
+file = "mods/yungs-api.pw.toml"
+hash = "4143bd5117694ca57f1128853195bdf9af10e5edf53c0a4ffb7ee2fa8e19e45f"
+metafile = true
