@@ -1,5 +1,8 @@
-ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.19
+ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.20
 Minecraft 1.21.1 · NeoForge 21.1.256
+
+Изменено в 0.2.20
+Create Friends Client Preferences 1.2.0 · водяные частицы Cold Sweat выключены по умолчанию для новых и обновлённых профилей.
 
 Изменено в 0.2.19
 Датапак season2_rivers для Tectonic 3.0.28 · чуть глубже середина речного русла в новых чанках.

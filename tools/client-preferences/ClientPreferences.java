@@ -29,6 +29,7 @@ public final class ClientPreferences extends BuiltInLanguageLoader {
             migrate(game, "wover/client.json", "betterx", ClientPreferences::betterX);
             migrate(game, "fancymenu/options.txt", "fancymenu", ClientPreferences::fancyMenu);
             migrate(game, "coldsweat/client.toml", "coldsweat", ClientPreferences::coldSweat);
+            migrate(game, "coldsweat/client.toml", "coldsweat-water-particles", ClientPreferences::disableWaterParticles);
             migrate(game, "DistantHorizons.toml", "dh-chat-warnings", ClientPreferences::distantHorizons);
             migrate(game, "terralith.json", "terralith-intro", ClientPreferences::terralith);
         }
@@ -111,6 +112,17 @@ public final class ClientPreferences extends BuiltInLanguageLoader {
                 && config.contains(key) && mode.intValue() == water) return text;
         config.set("Preferences.Celsius", true);
         config.set(key, water);
+        return new TomlWriter().writeToString(config);
+    }
+
+    private static String disableWaterParticles(String text) {
+        var config = new TomlParser().parse(text);
+        String key = "Preferences.Show Water Effect";
+        Number mode = config.getOrElse(key, 3);
+        // The player may have enabled the on-screen effect since the previous migration.
+        int screenEffect = mode.intValue() & 2;
+        if (config.contains(key) && mode.intValue() == screenEffect) return text;
+        config.set(key, screenEffect);
         return new TomlWriter().writeToString(config);
     }
 

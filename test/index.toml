@@ -38,7 +38,7 @@ hash = "255ebf6800a055fba11f8b0181c65a600ce3e47c7a9e5226aed9d9957477d940"
 
 [[files]]
 file = "configureddefaults/config/coldsweat/client.toml"
-hash = "de03cf658a5609148b576b89e952e5c59589f7f747d941f0707ac29223039613"
+hash = "f6da4610cfbc5da7f5830326c372ff0082885e8722713cba3050d86fb65cd765"
 
 [[files]]
 file = "configureddefaults/config/DistantHorizons.toml"
@@ -987,7 +987,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-client-preferences.pw.toml"
-hash = "9cd22b0f1704e01c1d07e8d5019de7c987258b3c4b0f9ac4fee294fa8096ca6c"
+hash = "b39595741876ec31390564a8c59be83156b1dca6537144b8e0b9c40ab97bb901"
 metafile = true
 
 [[files]]
