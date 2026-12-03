@@ -2,6 +2,7 @@
 from hashlib import sha512
 import sys
 import json
+import tomllib
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -11,6 +12,7 @@ test = repo / "test"
 datapacks = test / "config/paxi/datapacks"
 pack = datapacks / "season2_dimensions"
 guide = repo / "tools/ore-guide"
+jjthunder_trial = (datapacks / "jjthunder-to-the-max.pw.toml").is_file()
 
 
 def write(path, value):
@@ -32,6 +34,9 @@ def replace(path, value):
 
 
 def patch(name, edits):
+    # The season's ore bands and guide assume Tectonic's floor at -192.
+    if jjthunder_trial and "/worldgen/placed_feature/" in name:
+        return
     if not edits:
         raise ValueError(f"No edits for {name}")
     write(pack / (name + ".patch"), edits)
@@ -53,8 +58,14 @@ order = [source_file(name, label, datapacks, ".zip") for name, label in [
     ("northstar-mars-expansion", "Northstar Mars Expansion"), ("northstar-venus-expansion", "Northstar Venus Expansion")]]
 source_file("patched", "Patched", test / "mods", ".jar")
 source_file("nullscape-mod", "Nullscape", test / "mods", ".jar")
-write(test / "config/paxi/datapack_load_order.json", {"loadOrder": [*order, "season2_rivers", pack.name]})
-write(pack / "pack.mcmeta", {"pack": {"pack_format": 48, "description": "Create Friends: ore bands, End islands and planetary relief"},
+if jjthunder_trial:
+    jjthunder_file = tomllib.loads((datapacks / "jjthunder-to-the-max.pw.toml").read_text(encoding="utf-8"))["filename"]
+    order = [jjthunder_file, "season2_jjthunder_oceans", *order]
+else:
+    order.append("season2_rivers")
+write(test / "config/paxi/datapack_load_order.json", {"loadOrder": [*order, pack.name]})
+description = "Create Friends: Nether, End islands and planetary relief" if jjthunder_trial else "Create Friends: ore bands, End islands and planetary relief"
+write(pack / "pack.mcmeta", {"pack": {"pack_format": 48, "description": description},
                             "patched": {"format_version": 1}})
 
 # The height companion only raises the build ceiling. Move terrain, its upper slide and
