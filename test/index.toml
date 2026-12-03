@@ -1,15 +1,6 @@
 hash-format = "sha256"
 
 [[files]]
-file = "config/paxi/datapack_load_order.json"
-hash = "0a242d43910ddfa3e65bc14038deecb11a8a3a0d5dfa8a324e32b37138f6956d"
-
-[[files]]
-file = "config/paxi/datapacks/orogenesis.pw.toml"
-hash = "d15ad4dc1fbfc5c96b03680caa3b931349494ec42d739c49806d519c584411ba"
-metafile = true
-
-[[files]]
 file = "config/paxi/datapacks/season2_probe/data/season2/recipe/pebble_sticks.json"
 hash = "f3ec7419458e9f22cee392bb491ef1350c518728f95dc5bba77c04a2d0028a13"
 
@@ -1101,6 +1092,11 @@ hash = "81f045bb59e9e3e80c9c06832170aad0d4f3fbd580741c38b7bfaa2ace4e76f1"
 metafile = true
 
 [[files]]
+file = "mods/lithosphere.pw.toml"
+hash = "2d3b7874537657f387396fd2345eee98b4429d9d816febddedf61b2f026d9f1f"
+metafile = true
+
+[[files]]
 file = "mods/lithostitched.pw.toml"
 hash = "ad4b4c469b2cf481bca49eb8adb2b1524d5a4091687d4ba1a6dcd452a67eaa6c"
 metafile = true
@@ -1367,11 +1363,6 @@ metafile = true
 [[files]]
 file = "mods/supplementaries.pw.toml"
 hash = "9bbccdea3999e80195ade296a8228850f029aee3e1d78d888142398a53348753"
-metafile = true
-
-[[files]]
-file = "mods/terralith.pw.toml"
-hash = "9498988b321febf23c8c3b250d0377031cf95bd46cf737d63f64c8a2fb2f1347"
 metafile = true
 
 [[files]]
