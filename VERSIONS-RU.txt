@@ -1,5 +1,9 @@
-ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.7
+ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.8
 Minecraft 1.21.1 · NeoForge 21.1.256
+
+Изменено в 0.2.8
+JJThunder To The Max 0.6.0 · генератор Верхнего мира для сравнения с Larion · загружается через Paxi при создании нового мира · https://modrinth.com/datapack/jjthunder-to-the-max/version/fQwTBBdJ
+Larion 4.3.0 снят на время пробы.
 
 Добавлено в 0.2.7
 World Preview NeoForged 1.3.1 · клиентский предпросмотр биомов, высот и структур при выборе сида · https://modrinth.com/mod/world-preview-neoforged-unofficial/version/AQCgiv4K

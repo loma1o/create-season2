@@ -1,6 +1,15 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/paxi/datapack_load_order.json"
+hash = "6d51b3b9d9490ef74e67f817ef7dbcd24429387b32409149d52573bc4a60b32f"
+
+[[files]]
+file = "config/paxi/datapacks/jjthunder-to-the-max.pw.toml"
+hash = "5cda459d32e98d9f957b3d9333ce7afccf9dd3075d3254f4113d3ed973ca88e1"
+metafile = true
+
+[[files]]
 file = "config/paxi/datapacks/season2_probe/data/season2/recipe/pebble_sticks.json"
 hash = "f3ec7419458e9f22cee392bb491ef1350c518728f95dc5bba77c04a2d0028a13"
 
@@ -1084,11 +1093,6 @@ metafile = true
 [[files]]
 file = "mods/konkrete.pw.toml"
 hash = "b1c985a42d587deadb8c4b814095bbfe45c74c5a4894ac54dcae0837e79b05ad"
-metafile = true
-
-[[files]]
-file = "mods/larion-worldgen.pw.toml"
-hash = "ee813f63f28e7f237b2f48d6a596e468a066c38381e35bf6de7a13773f569ebe"
 metafile = true
 
 [[files]]
