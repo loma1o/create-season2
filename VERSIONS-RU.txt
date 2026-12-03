@@ -1,5 +1,8 @@
-ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.14
+ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.15
 Minecraft 1.21.1 · NeoForge 21.1.256
+
+Изменено в 0.2.15
+Tectonic 3.0.28 · erosion_scale 0.14 → 0.13 для чуть более протяжённых подъёмов к высоким вершинам.
 
 Изменено в 0.2.14
 Настройки Tectonic 3.0.28 для новых миров · erosion_scale 0.14, flat_terrain_skew 0.00, vertical_scale 2.50, elevation_boost 0.85. Цель — чуть шире хребты, заметнее перепады на суше и редкие вершины около Y=800.
