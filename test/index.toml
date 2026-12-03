@@ -17,6 +17,10 @@ file = "configureddefaults/config/coldsweat/client.toml"
 hash = "92da1d695c3753285984b9170fda1e6b99c34a62163a5b1af665abbc11c01ae2"
 
 [[files]]
+file = "configureddefaults/config/DistantHorizons.toml"
+hash = "eb2307d15c4cff3c8778858b939db64bb6dc05dad7b922996b50259d34c882fc"
+
+[[files]]
 file = "configureddefaults/config/fancymenu/options.txt"
 hash = "f485259a8ea3ef0cfe4b34075a2bc4386650137ca8478df8ecabf1eb88de388a"
 
@@ -844,6 +848,11 @@ hash = "b6fac371a06c6c9f6b1e087d998c167d757b3d3820c6f0d3c80db0d48a55e970"
 metafile = true
 
 [[files]]
+file = "mods/distanthorizons.pw.toml"
+hash = "b4911286fbf7d850680364187456735b9e9a39daaa589a32671e797471f6b0a3"
+metafile = true
+
+[[files]]
 file = "mods/dragonlib.pw.toml"
 hash = "ada1a4674ef9a3307507f54570b2240cebd5ba52db944c8b17d6c13659ff143e"
 metafile = true
@@ -1344,6 +1353,16 @@ metafile = true
 [[files]]
 file = "mods/supplementaries.pw.toml"
 hash = "9bbccdea3999e80195ade296a8228850f029aee3e1d78d888142398a53348753"
+metafile = true
+
+[[files]]
+file = "mods/tectonic.pw.toml"
+hash = "85a947323cd58738b6f1d5c565c442d077dba86ae389238e3f24328f78c81b2d"
+metafile = true
+
+[[files]]
+file = "mods/terralith.pw.toml"
+hash = "9498988b321febf23c8c3b250d0377031cf95bd46cf737d63f64c8a2fb2f1347"
 metafile = true
 
 [[files]]

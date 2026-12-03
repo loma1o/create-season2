@@ -1,5 +1,12 @@
-ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.0
+ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.2
 Minecraft 1.21.1 · NeoForge 21.1.256
+
+Добавлено в 0.2.2
+Distant Horizons 3.3.3 · дальняя отрисовка на клиенте · https://modrinth.com/project/uCdwusMi/version/9w34y8ai
+Terralith 2.6.2 · биомы · https://modrinth.com/project/8oi3bsk5/version/IY93YaEe
+Tectonic 3.0.28 · рельеф · https://modrinth.com/project/lWDHr9jE/version/n4iyW7aB
+
+Исходный аудит версии 0.2.0
 
 Сверены активные JAR экземпляра Prism. Проверены точные файлы Modrinth, выпуски CurseForge и диапазоны совместимости. Для стабильного установленного мода выбирали стабильные выпуски, для уже тестовых — тот же или более стабильный канал. Пять отключённых файлов перечислены в конце.
 
