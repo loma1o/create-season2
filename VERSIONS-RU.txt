@@ -1,5 +1,8 @@
-ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.6
+ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.7
 Minecraft 1.21.1 · NeoForge 21.1.256
+
+Добавлено в 0.2.7
+World Preview NeoForged 1.3.1 · клиентский предпросмотр биомов, высот и структур при выборе сида · https://modrinth.com/mod/world-preview-neoforged-unofficial/version/AQCgiv4K
 
 Изменено в 0.2.6
 Larion World Generation 4.3.0 · генератор Верхнего мира с материками, глубокими океанами и горными долинами · https://modrinth.com/mod/larion-worldgen/version/OlUcBPru

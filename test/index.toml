@@ -1391,6 +1391,11 @@ hash = "8c7660e1f30cb6c96be0d3d27e103b0048537083546ac085b0d613a89da193da"
 metafile = true
 
 [[files]]
+file = "mods/world-preview-neoforged.pw.toml"
+hash = "a4c9ae4e352ffcfaf3e6a625019f25f995769e65549700a3b8e789d7c5917840"
+metafile = true
+
+[[files]]
 file = "mods/worldweaver-neoforge.pw.toml"
 hash = "0aff978f125374d8186fe8326c46c0f09b01158eefcd2131f9ac651ca936ff34"
 metafile = true
