@@ -1,5 +1,9 @@
-ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.3
+ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.4
 Minecraft 1.21.1 · NeoForge 21.1.256
+
+Изменено в 0.2.4
+Orogenesis 2.0.0 · генератор рельефа на пробу · датапак для Paxi, совместимость с JAR Terralith включена автором · https://modrinth.com/datapack/orogenesis/version/FpdszpBJ
+Tectonic 3.0.28 удалён из Test на время сравнения генераторов.
 
 Добавлено в 0.2.3
 Create Friends Client Preferences 1.0.0 · однократное обновление настроек клиента BetterX, FancyMenu и Cold Sweat в существующих и новых профилях.

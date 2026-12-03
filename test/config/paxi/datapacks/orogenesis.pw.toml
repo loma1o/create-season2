@@ -1,0 +1,12 @@
+name = "Orogenesis"
+filename = "Orogenesis-2.0.0.zip"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/rlMXU79O/versions/FpdszpBJ/Orogenesis-2.0.0.zip"
+hash-format = "sha512"
+hash = "3266e1921e468238e762fc94e962dac9b833c7a8767c82f71840c1c283e5be9e6dfbd39df9381565f9357c75c0f0e983aa9075347b415fb47fe81829fa8fe0dc"
+
+[update.modrinth]
+mod-id = "rlMXU79O"
+version = "FpdszpBJ"

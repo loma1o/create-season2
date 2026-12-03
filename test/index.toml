@@ -1,6 +1,15 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/paxi/datapack_load_order.json"
+hash = "0a242d43910ddfa3e65bc14038deecb11a8a3a0d5dfa8a324e32b37138f6956d"
+
+[[files]]
+file = "config/paxi/datapacks/orogenesis.pw.toml"
+hash = "d15ad4dc1fbfc5c96b03680caa3b931349494ec42d739c49806d519c584411ba"
+metafile = true
+
+[[files]]
 file = "config/paxi/datapacks/season2_probe/data/season2/recipe/pebble_sticks.json"
 hash = "f3ec7419458e9f22cee392bb491ef1350c518728f95dc5bba77c04a2d0028a13"
 
@@ -1358,11 +1367,6 @@ metafile = true
 [[files]]
 file = "mods/supplementaries.pw.toml"
 hash = "9bbccdea3999e80195ade296a8228850f029aee3e1d78d888142398a53348753"
-metafile = true
-
-[[files]]
-file = "mods/tectonic.pw.toml"
-hash = "85a947323cd58738b6f1d5c565c442d077dba86ae389238e3f24328f78c81b2d"
 metafile = true
 
 [[files]]
