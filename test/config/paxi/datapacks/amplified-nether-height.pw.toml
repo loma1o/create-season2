@@ -1,0 +1,12 @@
+name = "Amplified Nether Height"
+filename = "amplified-nether-height.zip"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/8YzB9eVH/versions/qapsQAbz/amplified-nether-height.zip"
+hash-format = "sha512"
+hash = "9b367c75fa51acb9c75c2c21c2abd3b853062b0ed0fd78a508f2e6f83ae1e65683bb231eb870353821985f88cb56c1cbbc7a094aa2be7ab9fdcc8a5e67af60ba"
+
+[update.modrinth]
+mod-id = "8YzB9eVH"
+version = "qapsQAbz"

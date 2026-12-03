@@ -1,0 +1,682 @@
+[
+  {
+    "op": "add",
+    "path": "/generator/biome_source/biomes/-",
+    "value": {
+      "biome": "betterend:ice_starfield",
+      "parameters": {
+        "temperature": [
+          -0.88,
+          -0.62
+        ],
+        "humidity": [
+          -0.9,
+          -0.7
+        ],
+        "continentalness": [
+          -1,
+          1
+        ],
+        "erosion": [
+          -1,
+          1
+        ],
+        "weirdness": [
+          -1,
+          1
+        ],
+        "depth": [
+          -1.4,
+          1
+        ],
+        "offset": 0.496
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/generator/biome_source/biomes/-",
+    "value": {
+      "biome": "betterend:crystal_mountains",
+      "parameters": {
+        "temperature": [
+          -0.88,
+          -0.62
+        ],
+        "humidity": [
+          -0.5,
+          -0.3
+        ],
+        "continentalness": [
+          -1,
+          1
+        ],
+        "erosion": [
+          -1,
+          1
+        ],
+        "weirdness": [
+          -1,
+          1
+        ],
+        "depth": [
+          -1.4,
+          1
+        ],
+        "offset": 0.496
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/generator/biome_source/biomes/-",
+    "value": {
+      "biome": "betterend:painted_mountains",
+      "parameters": {
+        "temperature": [
+          -0.88,
+          -0.62
+        ],
+        "humidity": [
+          -0.1,
+          0.1
+        ],
+        "continentalness": [
+          -1,
+          1
+        ],
+        "erosion": [
+          -1,
+          1
+        ],
+        "weirdness": [
+          -1,
+          1
+        ],
+        "depth": [
+          -1.4,
+          1
+        ],
+        "offset": 0.496
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/generator/biome_source/biomes/-",
+    "value": {
+      "biome": "betterend:waterfall_ponds",
+      "parameters": {
+        "temperature": [
+          -0.88,
+          -0.62
+        ],
+        "humidity": [
+          0.3,
+          0.5
+        ],
+        "continentalness": [
+          -1,
+          1
+        ],
+        "erosion": [
+          -1,
+          1
+        ],
+        "weirdness": [
+          -1,
+          1
+        ],
+        "depth": [
+          -1.4,
+          1
+        ],
+        "offset": 0.496
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/generator/biome_source/biomes/-",
+    "value": {
+      "biome": "betterend:megalake",
+      "parameters": {
+        "temperature": [
+          -0.88,
+          -0.62
+        ],
+        "humidity": [
+          0.7,
+          0.9
+        ],
+        "continentalness": [
+          -1,
+          1
+        ],
+        "erosion": [
+          -1,
+          1
+        ],
+        "weirdness": [
+          -1,
+          1
+        ],
+        "depth": [
+          -1.4,
+          1
+        ],
+        "offset": 0.496
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/generator/biome_source/biomes/-",
+    "value": {
+      "biome": "betterend:dust_wastelands",
+      "parameters": {
+        "temperature": [
+          -0.38,
+          -0.12
+        ],
+        "humidity": [
+          -0.9,
+          -0.7
+        ],
+        "continentalness": [
+          -1,
+          1
+        ],
+        "erosion": [
+          -1,
+          1
+        ],
+        "weirdness": [
+          -1,
+          1
+        ],
+        "depth": [
+          -1.4,
+          1
+        ],
+        "offset": 0.496
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/generator/biome_source/biomes/-",
+    "value": {
+      "biome": "betterend:shadow_forest",
+      "parameters": {
+        "temperature": [
+          -0.38,
+          -0.12
+        ],
+        "humidity": [
+          -0.5,
+          -0.3
+        ],
+        "continentalness": [
+          -1,
+          1
+        ],
+        "erosion": [
+          -1,
+          1
+        ],
+        "weirdness": [
+          -1,
+          1
+        ],
+        "depth": [
+          -1.4,
+          1
+        ],
+        "offset": 0.496
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/generator/biome_source/biomes/-",
+    "value": {
+      "biome": "betterend:chorus_forest",
+      "parameters": {
+        "temperature": [
+          -0.38,
+          -0.12
+        ],
+        "humidity": [
+          -0.1,
+          0.1
+        ],
+        "continentalness": [
+          -1,
+          1
+        ],
+        "erosion": [
+          -1,
+          1
+        ],
+        "weirdness": [
+          -1,
+          1
+        ],
+        "depth": [
+          -1.4,
+          1
+        ],
+        "offset": 0.496
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/generator/biome_source/biomes/-",
+    "value": {
+      "biome": "betterend:lantern_woods",
+      "parameters": {
+        "temperature": [
+          -0.38,
+          -0.12
+        ],
+        "humidity": [
+          0.3,
+          0.5
+        ],
+        "continentalness": [
+          -1,
+          1
+        ],
+        "erosion": [
+          -1,
+          1
+        ],
+        "weirdness": [
+          -1,
+          1
+        ],
+        "depth": [
+          -1.4,
+          1
+        ],
+        "offset": 0.496
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/generator/biome_source/biomes/-",
+    "value": {
+      "biome": "betterend:megalake_grove",
+      "parameters": {
+        "temperature": [
+          -0.38,
+          -0.12
+        ],
+        "humidity": [
+          0.7,
+          0.9
+        ],
+        "continentalness": [
+          -1,
+          1
+        ],
+        "erosion": [
+          -1,
+          1
+        ],
+        "weirdness": [
+          -1,
+          1
+        ],
+        "depth": [
+          -1.4,
+          1
+        ],
+        "offset": 0.496
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/generator/biome_source/biomes/-",
+    "value": {
+      "biome": "betterend:dragon_graveyards",
+      "parameters": {
+        "temperature": [
+          0.12,
+          0.38
+        ],
+        "humidity": [
+          -0.9,
+          -0.7
+        ],
+        "continentalness": [
+          -1,
+          1
+        ],
+        "erosion": [
+          -1,
+          1
+        ],
+        "weirdness": [
+          -1,
+          1
+        ],
+        "depth": [
+          -1.4,
+          1
+        ],
+        "offset": 0.496
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/generator/biome_source/biomes/-",
+    "value": {
+      "biome": "betterend:blossoming_spires",
+      "parameters": {
+        "temperature": [
+          0.12,
+          0.38
+        ],
+        "humidity": [
+          -0.5,
+          -0.3
+        ],
+        "continentalness": [
+          -1,
+          1
+        ],
+        "erosion": [
+          -1,
+          1
+        ],
+        "weirdness": [
+          -1,
+          1
+        ],
+        "depth": [
+          -1.4,
+          1
+        ],
+        "offset": 0.496
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/generator/biome_source/biomes/-",
+    "value": {
+      "biome": "betterend:glowing_grasslands",
+      "parameters": {
+        "temperature": [
+          0.12,
+          0.38
+        ],
+        "humidity": [
+          -0.1,
+          0.1
+        ],
+        "continentalness": [
+          -1,
+          1
+        ],
+        "erosion": [
+          -1,
+          1
+        ],
+        "weirdness": [
+          -1,
+          1
+        ],
+        "depth": [
+          -1.4,
+          1
+        ],
+        "offset": 0.496
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/generator/biome_source/biomes/-",
+    "value": {
+      "biome": "betterend:foggy_mushroomland",
+      "parameters": {
+        "temperature": [
+          0.12,
+          0.38
+        ],
+        "humidity": [
+          0.3,
+          0.5
+        ],
+        "continentalness": [
+          -1,
+          1
+        ],
+        "erosion": [
+          -1,
+          1
+        ],
+        "weirdness": [
+          -1,
+          1
+        ],
+        "depth": [
+          -1.4,
+          1
+        ],
+        "offset": 0.496
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/generator/biome_source/biomes/-",
+    "value": {
+      "biome": "betterend:umbrella_jungle",
+      "parameters": {
+        "temperature": [
+          0.12,
+          0.38
+        ],
+        "humidity": [
+          0.7,
+          0.9
+        ],
+        "continentalness": [
+          -1,
+          1
+        ],
+        "erosion": [
+          -1,
+          1
+        ],
+        "weirdness": [
+          -1,
+          1
+        ],
+        "depth": [
+          -1.4,
+          1
+        ],
+        "offset": 0.496
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/generator/biome_source/biomes/-",
+    "value": {
+      "biome": "betterend:dry_shrubland",
+      "parameters": {
+        "temperature": [
+          0.62,
+          0.88
+        ],
+        "humidity": [
+          -0.9,
+          -0.7
+        ],
+        "continentalness": [
+          -1,
+          1
+        ],
+        "erosion": [
+          -1,
+          1
+        ],
+        "weirdness": [
+          -1,
+          1
+        ],
+        "depth": [
+          -1.4,
+          1
+        ],
+        "offset": 0.496
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/generator/biome_source/biomes/-",
+    "value": {
+      "biome": "betterend:amber_land",
+      "parameters": {
+        "temperature": [
+          0.62,
+          0.88
+        ],
+        "humidity": [
+          -0.5,
+          -0.3
+        ],
+        "continentalness": [
+          -1,
+          1
+        ],
+        "erosion": [
+          -1,
+          1
+        ],
+        "weirdness": [
+          -1,
+          1
+        ],
+        "depth": [
+          -1.4,
+          1
+        ],
+        "offset": 0.496
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/generator/biome_source/biomes/-",
+    "value": {
+      "biome": "betterend:sulphur_springs",
+      "parameters": {
+        "temperature": [
+          0.62,
+          0.88
+        ],
+        "humidity": [
+          -0.1,
+          0.1
+        ],
+        "continentalness": [
+          -1,
+          1
+        ],
+        "erosion": [
+          -1,
+          1
+        ],
+        "weirdness": [
+          -1,
+          1
+        ],
+        "depth": [
+          -1.4,
+          1
+        ],
+        "offset": 0.496
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/generator/biome_source/biomes/-",
+    "value": {
+      "biome": "betterend:flower_islets",
+      "parameters": {
+        "temperature": [
+          0.62,
+          0.88
+        ],
+        "humidity": [
+          0.3,
+          0.5
+        ],
+        "continentalness": [
+          -1,
+          1
+        ],
+        "erosion": [
+          -1,
+          1
+        ],
+        "weirdness": [
+          -1,
+          1
+        ],
+        "depth": [
+          -1.4,
+          1
+        ],
+        "offset": 0.496
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/generator/biome_source/biomes/-",
+    "value": {
+      "biome": "betterend:neon_oasis",
+      "parameters": {
+        "temperature": [
+          0.62,
+          0.88
+        ],
+        "humidity": [
+          0.7,
+          0.9
+        ],
+        "continentalness": [
+          -1,
+          1
+        ],
+        "erosion": [
+          -1,
+          1
+        ],
+        "weirdness": [
+          -1,
+          1
+        ],
+        "depth": [
+          -1.4,
+          1
+        ],
+        "offset": 0.496
+      }
+    }
+  }
+]

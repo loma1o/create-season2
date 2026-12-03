@@ -1,0 +1,12 @@
+name = "Northstar Mars Expansion"
+filename = "NORTHSTAR_Mars_Overhaul.zip"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/7iYQ7Gu6/versions/DfzyA6N1/NORTHSTAR_Mars_Overhaul.zip"
+hash-format = "sha512"
+hash = "7e87b9a82fe3c935ced5840aff1e29b84f7f80c91ccbbf512c7cf74248003a4410d6c1b21ab6234a1040a1bad41f7d2df8312a8d94f962767d301d84b0a13ad3"
+
+[update.modrinth]
+mod-id = "7iYQ7Gu6"
+version = "DfzyA6N1"

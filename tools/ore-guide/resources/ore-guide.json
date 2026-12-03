@@ -1,0 +1,70 @@
+[
+  {
+    "items": [
+      "minecraft:iron_ore",
+      "minecraft:deepslate_iron_ore",
+      "minecraft:raw_iron",
+      "minecraft:iron_ingot"
+    ],
+    "text": "Верхний мир · сезон 2. Основной поисковый горизонт Y=32. Базовое распределение -16…80, пик в середине. Есть отдельные горные полосы Y=80…384 и 350…650. На самых высоких горах ориентир Y=500."
+  },
+  {
+    "items": [
+      "minecraft:copper_ore",
+      "minecraft:deepslate_copper_ore",
+      "minecraft:raw_copper",
+      "minecraft:copper_ingot"
+    ],
+    "text": "Верхний мир · сезон 2. Основной поисковый горизонт Y=32. Базовое распределение -32…96, пик в середине."
+  },
+  {
+    "items": [
+      "create:zinc_ore",
+      "create:deepslate_zinc_ore",
+      "create:raw_zinc",
+      "create:zinc_ingot"
+    ],
+    "text": "Верхний мир · сезон 2. Основной поисковый горизонт Y=32. Базовое распределение -32…96, пик в середине."
+  },
+  {
+    "items": [
+      "create_new_age:thorium_ore",
+      "create_new_age:thorium"
+    ],
+    "text": "Верхний мир · сезон 2. Основной поисковый горизонт Y=32. Базовое распределение -16…80, пик в середине."
+  },
+  {
+    "items": [
+      "minecraft:gold_ore",
+      "minecraft:deepslate_gold_ore",
+      "minecraft:raw_gold",
+      "minecraft:gold_ingot"
+    ],
+    "text": "Верхний мир · сезон 2. Основной поисковый горизонт Y=-48. Базовое распределение -112…16, пик в середине. Дополнительное золото в бесплодных землях сохраняется."
+  },
+  {
+    "items": [
+      "minecraft:redstone_ore",
+      "minecraft:deepslate_redstone_ore",
+      "minecraft:redstone"
+    ],
+    "text": "Верхний мир · сезон 2. Основной поисковый горизонт Y=-48. Базовое распределение -112…16, пик в середине. Дополнительная глубокая полоса Y=-191…-57, максимум попыток около Y=-124."
+  },
+  {
+    "items": [
+      "minecraft:diamond_ore",
+      "minecraft:deepslate_diamond_ore",
+      "minecraft:diamond"
+    ],
+    "text": "Верхний мир · сезон 2. Основной поисковый горизонт Y=-48. Базовое распределение -88…-8, пик в середине. Дополнительная глубокая полоса Y=-191…-109, максимум попыток около Y=-150."
+  },
+  {
+    "items": [
+      "createpropulsion:platinum_ore",
+      "createpropulsion:deepslate_platinum_ore",
+      "createpropulsion:raw_platinum",
+      "createpropulsion:platinum_ingot"
+    ],
+    "text": "Верхний мир · сезон 2. Основной поисковый горизонт Y=-48. Базовое распределение -88…-8, пик в середине. Дополнительная глубокая полоса Y=-191…-109, максимум попыток около Y=-150."
+  }
+]

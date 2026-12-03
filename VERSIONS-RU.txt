@@ -1,5 +1,12 @@
-ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.20
+ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.21
 Minecraft 1.21.1 · NeoForge 21.1.256
+
+Изменено в 0.2.21
+Amplified Nether 1.2.15 и Amplified Nether Height 1.2 · Незер высотой 256 для рельефа и 384 для строительства.
+Nullscape 1.2.14 и BetterEnd 21.0.40 · крупнее острова, поверхностные биомы BetterEnd в карте Nullscape.
+Northstar Mars Expansion 1.0 и Venus Expansion 1.0 · две отдельные планеты с дополнительной настройкой рельефа.
+Patched 9.0.0 и датапак season2_dimensions · адресные поправки к размещению восьми руд и генерации измерений.
+Create Friends Ore Guide 1.0.0 · клиентские подсказки JEI по добыче в Верхнем мире.
 
 Изменено в 0.2.20
 Create Friends Client Preferences 1.2.0 · водяные частицы Cold Sweat выключены по умолчанию для новых и обновлённых профилей.

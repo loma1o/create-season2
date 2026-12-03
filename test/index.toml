@@ -1,12 +1,148 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/betterend/generator.json"
+hash = "61a686d3d80495593641fd3e4534ccbc5c308715044d0f7a1b3f0d425dbf4a9e"
+
+[[files]]
 file = "config/lmft.json"
 hash = "adf033fbaab1635ff69880952817366a1abe84ff586504abc29ac96f13454f91"
 
 [[files]]
 file = "config/paxi/datapack_load_order.json"
-hash = "40f96ca96c4bf900f96f40af9f73135a96805c8a0ce61c8dc7aa7776ce5c7fca"
+hash = "6fc1616706a6db6ec50b223f3e448c366d612ca3f2a92e66e6c58c192f1da644"
+
+[[files]]
+file = "config/paxi/datapacks/amplified-nether-height.pw.toml"
+hash = "6a857c1773d42558296d38e356b69459f2ffa95fbffa3f0e1c7180384159eb7b"
+metafile = true
+
+[[files]]
+file = "config/paxi/datapacks/amplified-nether.pw.toml"
+hash = "04f329f93e02f3ab119336f6efd0db92fbe9aa559178ef063e9275e50d00dfd5"
+metafile = true
+
+[[files]]
+file = "config/paxi/datapacks/northstar-mars-expansion.pw.toml"
+hash = "1d84afd1f45b99ed82a93fcbd02481a2ea2ebbc0f50a16727cd496212aa6e51e"
+metafile = true
+
+[[files]]
+file = "config/paxi/datapacks/northstar-venus-expansion.pw.toml"
+hash = "f4c610a0625b1c09c9ffa4311c782a16e1d890e58ef5455934a2980c0adb6692"
+metafile = true
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/create/worldgen/placed_feature/zinc_ore.json.patch"
+hash = "77b0e426bd4bb2f7ece13c4eb3fcb5fff1e7feeca5a514a988f42aab8897f52c"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/create_new_age/worldgen/placed_feature/thorium_ore.json.patch"
+hash = "d4a4146cf40a3e46adb146276779fd3f59ff984de5ef7ebb53b6669dcdb91376"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/createpropulsion/worldgen/placed_feature/ore_platinum.json.patch"
+hash = "44ae01d81587b61056b5488223092b59af76b917dfe6a3e6e165131ad6c66b40"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/createpropulsion/worldgen/placed_feature/ore_platinum_buried.json.patch"
+hash = "f24d49a61ab4e1d49c7752e8dc8d21e8d9f7c310e6355e9834338ff5e5c2d48d"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/createpropulsion/worldgen/placed_feature/ore_platinum_large.json.patch"
+hash = "61f5f8f9f350e1f80a764bc07aebd0dcba9ff2d8f5170b1b4c01b85be093b723"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/createpropulsion/worldgen/placed_feature/ore_platinum_medium.json.patch"
+hash = "58cef88b8caf6e7abac2f36546d25d780ab217159320fd076ccd0d6cdf53502a"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/minecraft/dimension/the_end.json.patch"
+hash = "d7876beba2d82696dc4ff549c0d2137b6235d841682eb5c7b5d2fcac8bfcb0c3"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_copper.json.patch"
+hash = "de579f88a8202c65413384d25338ba2ddb56f999d4a30a25bb13e42e07aac5f0"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_copper_large.json.patch"
+hash = "de579f88a8202c65413384d25338ba2ddb56f999d4a30a25bb13e42e07aac5f0"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_diamond.json.patch"
+hash = "44ae01d81587b61056b5488223092b59af76b917dfe6a3e6e165131ad6c66b40"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_diamond_buried.json.patch"
+hash = "f24d49a61ab4e1d49c7752e8dc8d21e8d9f7c310e6355e9834338ff5e5c2d48d"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_diamond_large.json.patch"
+hash = "61f5f8f9f350e1f80a764bc07aebd0dcba9ff2d8f5170b1b4c01b85be093b723"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_diamond_medium.json.patch"
+hash = "58cef88b8caf6e7abac2f36546d25d780ab217159320fd076ccd0d6cdf53502a"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_gold.json.patch"
+hash = "c69eec3cf946d57bbec69e8cd69e8c95a59382c670aed9382675896f71301d0c"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_iron_middle.json.patch"
+hash = "733f6c990d089b3801cf0c355b1fd19b2d51a6ff25c0a866eaf45ebca4f2b114"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_iron_upper.json.patch"
+hash = "027da1a949bcd8e76d8bb47b39e11ae588edf416a15cd4af0efeca93f92fd618"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_redstone.json.patch"
+hash = "c69eec3cf946d57bbec69e8cd69e8c95a59382c670aed9382675896f71301d0c"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_redstone_lower.json.patch"
+hash = "bdbc86aae988d61ca7ce3abdbf7f770be5315c90bd29774e2bc966f29d139ead"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/density_function/mars_canyon_carve.json.patch"
+hash = "b18c8d07a6cc6bcfe548513724a99ef0ac0133d7f4aa46f865f890c30664fbfd"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/density_function/mars_volcano_spike.json.patch"
+hash = "a625021c0e5e51a9b9f182cc2005d94e2a635fce14704047b1711214f9ec6d1e"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/noise_settings/mars.json.patch"
+hash = "bad8b9e92947cb0cc2050279ff41c88335c93b1435c0767bf129bae6c5891de8"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/noise_settings/venus.json.patch"
+hash = "af7a4ba6687a9a9aa448a2141ef4be48508f31db211c407758e484051db6809c"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/nullscape/worldgen/density_function/base/continents.json.patch"
+hash = "f8be78897e21b2f5e4396a3c21cbf0cf5775539768c0acfa9abc125941d6c3e1"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/season2/worldgen/density_function/planet_continents.json"
+hash = "282ae0608f3c61d21dfce6c31ec4043b4c184a2b5122a4f19b04c184021d5ebc"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/season2/worldgen/density_function/planet_depth.json"
+hash = "79cf9bcd5667c6ab9abd2a122436fb146b620f102bcf543d46425bdc97faec3d"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/season2/worldgen/density_function/planet_sloped_cheese.json"
+hash = "41b6e001e81772efe31230de23efd49eab368c886d4e32c33ef14fd374c9933c"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/venusislands/worldgen/configured_feature/sky_island.json.patch"
+hash = "ec3c4d2a3facbab3412188c4b057fed9c8eb5b8fa6f5ac7bbeaff944f88df2fa"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/pack.mcmeta"
+hash = "86ed110991f615e5aa7e720be3ef7e4cff2c64072d6f1c21dbd178c50a33ca8a"
 
 [[files]]
 file = "config/paxi/datapacks/season2_probe/data/season2/recipe/pebble_sticks.json"
@@ -33,16 +169,16 @@ file = "config/tectonic.json"
 hash = "6ffb4ea99d2a589b9fbb1a882d6170f7c8294b347f2e1ef6ed022fa625291522"
 
 [[files]]
+file = "configureddefaults/config/DistantHorizons.toml"
+hash = "46c88cf0df7a6162260e6688e05e2f2a7f5f2b94aedfcd0e8d8289000335c51d"
+
+[[files]]
 file = "configureddefaults/config/bhmenu-client.toml"
 hash = "255ebf6800a055fba11f8b0181c65a600ce3e47c7a9e5226aed9d9957477d940"
 
 [[files]]
 file = "configureddefaults/config/coldsweat/client.toml"
 hash = "f6da4610cfbc5da7f5830326c372ff0082885e8722713cba3050d86fb65cd765"
-
-[[files]]
-file = "configureddefaults/config/DistantHorizons.toml"
-hash = "46c88cf0df7a6162260e6688e05e2f2a7f5f2b94aedfcd0e8d8289000335c51d"
 
 [[files]]
 file = "configureddefaults/config/fancymenu/options.txt"
@@ -995,6 +1131,11 @@ file = "mods/friends-corpse-coordinates-1.0.0.jar"
 hash = "fe6bc920e219de693e443b2e71bab9f92bb388cfcbdfa16f58d741679559cb73"
 
 [[files]]
+file = "mods/friends-ore-guide.pw.toml"
+hash = "bce907c001fea76a58ee35caed0915efd9a0e83ed952875416e1b3dc240d0986"
+metafile = true
+
+[[files]]
 file = "mods/fruits-delight.pw.toml"
 hash = "906717df86ed8c67d1c4b029f11165cbcca7d102fbcdf882f0b4b5f4ef9454ea"
 metafile = true
@@ -1220,6 +1361,11 @@ hash = "bc971c0372e09ae2899487a30dffebbeb369d46f91df3103badf249ad4c84c2f"
 metafile = true
 
 [[files]]
+file = "mods/nullscape.pw.toml"
+hash = "3bc77b731c909685f22e452c067ab9e5c9dd77b8ba2ce43bcf385ab3a3059253"
+metafile = true
+
+[[files]]
 file = "mods/numismatics.pw.toml"
 hash = "2e8875b098c17ca4973e2d1ebf66a036822bbb0a6c555c0d7a9c1cbb240e947c"
 metafile = true
@@ -1232,6 +1378,11 @@ metafile = true
 [[files]]
 file = "mods/packet-fixer.pw.toml"
 hash = "e6e5752949eb5c8bfc5d9ffd870ca50e53034419d9b84c7f400523096888951b"
+metafile = true
+
+[[files]]
+file = "mods/patched.pw.toml"
+hash = "3f68b3d80c008daedd818b21188b2c9b428e81cc7779d24b1aeece0f9a6927ff"
 metafile = true
 
 [[files]]

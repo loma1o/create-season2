@@ -1,0 +1,12 @@
+name = "Amplified Nether"
+filename = "Amplified_Nether_v1.2.15.zip"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/wXiGiyGX/versions/xIayvf8F/Amplified_Nether_v1.2.15.zip"
+hash-format = "sha512"
+hash = "686edbd22e5cfc0956e6d5b2c606400480e6ec19c1b287cddbe59a0840836160ef2291224a411d23687c4e342bc322ecf19ffad763259db99f56ebb83f8200af"
+
+[update.modrinth]
+mod-id = "wXiGiyGX"
+version = "xIayvf8F"

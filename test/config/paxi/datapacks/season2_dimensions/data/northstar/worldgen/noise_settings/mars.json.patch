@@ -1,0 +1,37 @@
+[
+  {
+    "op": "replace",
+    "path": "/noise_router/continents",
+    "value": "season2:planet_continents"
+  },
+  {
+    "op": "replace",
+    "path": "/noise_router/depth",
+    "value": "season2:planet_depth"
+  },
+  {
+    "op": "replace",
+    "path": "/noise_router/initial_density_without_jaggedness/argument2/argument2/argument2/argument2/argument2/argument2/input/argument2/argument2/argument/argument1",
+    "value": "season2:planet_depth"
+  },
+  {
+    "op": "replace",
+    "path": "/noise_router/final_density/argument1/argument/argument2/argument/argument1/argument/argument2/argument2/argument2/argument2/argument2/argument2/input",
+    "value": "season2:planet_sloped_cheese"
+  },
+  {
+    "op": "replace",
+    "path": "/noise_router/final_density/argument1/argument/argument2/argument/argument1/argument/argument2/argument2/argument2/argument2/argument2/argument2/when_in_range/argument1",
+    "value": "season2:planet_sloped_cheese"
+  },
+  {
+    "op": "replace",
+    "path": "/noise_router/final_density/argument1/argument/argument2/argument/argument1/argument/argument2/argument2/argument2/argument2/argument2/argument2/when_out_of_range/argument1/argument1/argument1/argument2/argument2/input/argument2/argument2",
+    "value": "season2:planet_sloped_cheese"
+  },
+  {
+    "op": "replace",
+    "path": "/noise_router/temperature/xz_scale",
+    "value": 0.2
+  }
+]

@@ -1,3 +1,10 @@
 {
-  "loadOrder": ["season2_rivers"]
+  "loadOrder": [
+    "Amplified_Nether_v1.2.15.zip",
+    "amplified-nether-height.zip",
+    "NORTHSTAR_Mars_Overhaul.zip",
+    "NORTHSTAR_Venus_Overhaul_V3.1.zip",
+    "season2_rivers",
+    "season2_dimensions"
+  ]
 }

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:add",
+  "argument1": "minecraft:overworld/depth",
+  "argument2": {
+    "type": "minecraft:add",
+    "argument1": {
+      "type": "minecraft:y_clamped_gradient",
+      "from_y": -64,
+      "to_y": 320,
+      "from_value": -0.152542373,
+      "to_value": 0.305084746
+    },
+    "argument2": {
+      "type": "minecraft:mul",
+      "argument1": 0.17,
+      "argument2": "season2:planet_continents"
+    }
+  }
+}

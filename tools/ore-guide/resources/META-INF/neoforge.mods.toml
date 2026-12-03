@@ -1,0 +1,23 @@
+modLoader="lowcodefml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="friends_ore_guide"
+version="1.0.0"
+displayName="Create Friends Ore Guide"
+description="JEI mining levels for the season's Overworld."
+
+[[dependencies.friends_ore_guide]]
+modId="jei"
+type="required"
+versionRange="[19,20)"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.friends_ore_guide]]
+modId="jeresources"
+type="required"
+versionRange="[1.6,2)"
+ordering="AFTER"
+side="CLIENT"

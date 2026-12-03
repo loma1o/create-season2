@@ -1,0 +1,12 @@
+[
+  {
+    "op": "replace",
+    "path": "/argument2/argument2/input/xz_scale",
+    "value": 0.8
+  },
+  {
+    "op": "replace",
+    "path": "/argument2/argument2/when_out_of_range/argument2/argument2/xz_scale",
+    "value": 0.8
+  }
+]

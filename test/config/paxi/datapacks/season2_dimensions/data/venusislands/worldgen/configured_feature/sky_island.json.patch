@@ -1,0 +1,22 @@
+[
+  {
+    "op": "replace",
+    "path": "/config/layers/filling",
+    "value": 5.0
+  },
+  {
+    "op": "replace",
+    "path": "/config/layers/inner_layer",
+    "value": 7.5
+  },
+  {
+    "op": "replace",
+    "path": "/config/layers/middle_layer",
+    "value": 11.25
+  },
+  {
+    "op": "replace",
+    "path": "/config/layers/outer_layer",
+    "value": 15.0
+  }
+]

@@ -1,0 +1,12 @@
+name = "Northstar Venus Expansion"
+filename = "NORTHSTAR_Venus_Overhaul_V3.1.zip"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/XirsqTIx/versions/gvt15rUn/NORTHSTAR_Venus_Overhaul_V3.1.zip"
+hash-format = "sha512"
+hash = "85496527ffb6ad4b42eee0c15e6d8aae3cd5ef3556a0d192f6571b83949aeac59a197ffc94d2c24ab68b4f7d52f355215f0e58709e251f7d97d4eee724254467"
+
+[update.modrinth]
+mod-id = "XirsqTIx"
+version = "gvt15rUn"

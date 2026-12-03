@@ -1,0 +1,9 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "description": "Create Friends: ore bands, End islands and planetary relief"
+  },
+  "patched": {
+    "format_version": 1
+  }
+}

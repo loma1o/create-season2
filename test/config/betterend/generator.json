@@ -1,0 +1,14 @@
+{
+  "generator": {
+    "layers": {
+      "big_islands": {
+        "distance": 375.0,
+        "scale": 250.0,
+        "average_height": 0.546875,
+        "height_variation": 0.078125,
+        "coverage": 0.5,
+        "contains_central_island": false
+      }
+    }
+  }
+}
