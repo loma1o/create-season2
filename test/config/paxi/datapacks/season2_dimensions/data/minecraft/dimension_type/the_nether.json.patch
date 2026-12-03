@@ -1,0 +1,12 @@
+[
+  {
+    "op": "replace",
+    "path": "/height",
+    "value": 384
+  },
+  {
+    "op": "replace",
+    "path": "/logical_height",
+    "value": 384
+  }
+]

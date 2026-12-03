@@ -57,8 +57,27 @@ write(test / "config/paxi/datapack_load_order.json", {"loadOrder": [*order, "sea
 write(pack / "pack.mcmeta", {"pack": {"pack_format": 48, "description": "Create Friends: ore bands, End islands and planetary relief"},
                             "patched": {"format_version": 1}})
 
+# The height companion only raises the build ceiling. Move terrain, its upper slide and
+# the climate gradient together so that the old Nether roof no longer divides new chunks.
+nether = ZipFile(work / "amplified-nether.zip")
+patch("data/minecraft/dimension_type/the_nether.json", [
+    replace("/height", 384), replace("/logical_height", 384)])
+patch("data/minecraft/worldgen/noise_settings/nether.json", [replace("/noise/height", 384)])
+nether_density = "data/amplified_nether/worldgen/density_function/final_density.json"
+roof_path, = [key for key, value in walk(json.loads(nether.read(nether_density))) if isinstance(value, dict)
+             and value.get("from_y") == 200 and value.get("to_y") == 248]
+patch(nether_density, [replace(roof_path+"/from_y", 328), replace(roof_path+"/to_y", 376)])
+# Stretch the broad terrain profile about the lava sea (Y=32).
+patch("data/amplified_nether/worldgen/density_function/climate/depth.json", [
+    replace("/argument1/from_y", -112), replace("/argument1/to_y", 464)])
+# WorldWeaver also supplies a separate amplified settings key for its BetterX preset.
+# Use the same cavern density there; keep the preset's biome source and surface rules.
+patch("data/wover/worldgen/noise_settings/amplified_nether.json", [
+    replace("/noise/height", 384), replace("/noise_router/final_density", "amplified_nether:final_density")])
+
 # Keep filters, vein sizes and replaceable-stone rules from each source mod.
 ore_pages = {}
+graph_bands = {}
 
 
 def band(ore, feature, low, high, attempts, shape="trapezoid", rare=False):
@@ -67,19 +86,26 @@ def band(ore, feature, low, high, attempts, shape="trapezoid", rare=False):
     patch(f"data/{namespace}/worldgen/placed_feature/{name}.json", [
         replace("/placement/2/height", height), replace("/placement/0/" + ("chance" if rare else "count"), attempts)])
     ore_pages.setdefault(ore, []).append((low, high))
+    # Large copper replaces small copper in its own biomes. The height distribution is identical.
+    if feature != "minecraft:ore_copper_large":
+        graph_bands.setdefault(ore, []).append((low, high, 1 / attempts if rare else attempts, shape))
 
 
 band("iron", "minecraft:ore_iron_middle", -16, 80, 10)
 # Split the existing 90 upper attempts between the original band and true mountains.
+iron_upper = [(8, 80, 384), (1, 350, 650)]
 patch("data/minecraft/worldgen/placed_feature/ore_iron_upper.json", [
     replace("/placement/2/height", {"type": "minecraft:weighted_list", "distribution": [
         {"weight": weight, "data": {"type": "minecraft:trapezoid", "min_inclusive": {"absolute": low}, "max_inclusive": {"absolute": high}}}
-        for weight, low, high in [(8, 80, 384), (1, 350, 650)] ]})])
+        for weight, low, high in iron_upper]})])
+graph_bands["iron"].extend((low, high, 10 * weight, "trapezoid") for weight, low, high in iron_upper)
+graph_bands["iron"].append((-192, 72, 10, "uniform"))
 band("copper", "minecraft:ore_copper", -32, 96, 16)
 band("copper", "minecraft:ore_copper_large", -32, 96, 16)
 band("zinc", "create:zinc_ore", -32, 96, 8)
 band("thorium", "create_new_age:thorium_ore", -16, 80, 2)
 band("gold", "minecraft:ore_gold", -112, 16, 4)
+graph_bands["gold"].append((-64, -48, 0.5, "uniform"))
 band("redstone", "minecraft:ore_redstone", -112, 16, 4)
 band("redstone", "minecraft:ore_redstone_lower", -191, -57, 4)
 for ore, ns in [("diamond", "minecraft"), ("platinum", "createpropulsion")]:
@@ -100,7 +126,7 @@ pages = []
 for ore, (namespace, ids) in items.items():
     low, high = ore_pages[ore][0]
     center = (low + high) // 2
-    lines = [f"Верхний мир · сезон 2. Основной поисковый горизонт Y={center}. Базовое распределение {low}…{high}, пик в середине."]
+    lines = [f"Основной поисковый горизонт Y={center}. Базовое распределение {low}…{high}, пик в середине."]
     if ore == "iron":
         lines.append("Есть отдельные горные полосы Y=80…384 и 350…650. На самых высоких горах ориентир Y=500.")
     if ore == "gold":
@@ -108,7 +134,7 @@ for ore, (namespace, ids) in items.items():
     if ore in ("redstone", "diamond", "platinum"):
         lo, hi = ore_pages[ore][-1]
         lines.append(f"Дополнительная глубокая полоса Y={lo}…{hi}, максимум попыток около Y={(lo+hi)//2}.")
-    pages.append({"items": [namespace + ":" + i for i in ids], "text": " ".join(lines)})
+    pages.append({"items": [namespace + ":" + i for i in ids], "text": " ".join(lines), "bands": graph_bands[ore]})
 write(guide / "resources/ore-guide.json", pages)
 
 big_islands = {"distance": 375.0, "scale": 250.0, "average_height": 0.546875, "height_variation": 0.078125,

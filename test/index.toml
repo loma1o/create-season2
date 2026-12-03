@@ -33,6 +33,14 @@ hash = "f4c610a0625b1c09c9ffa4311c782a16e1d890e58ef5455934a2980c0adb6692"
 metafile = true
 
 [[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/amplified_nether/worldgen/density_function/climate/depth.json.patch"
+hash = "f7f260d181cd600f87bb8e6a8e11b1ddfbe54a7f63cee9e738e2f01e71dc22da"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/amplified_nether/worldgen/density_function/final_density.json.patch"
+hash = "fe940210d13a894a4c97c2ffba43732daeaf7c1e841df3c6bd22e7e77d100c35"
+
+[[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/create/worldgen/placed_feature/zinc_ore.json.patch"
 hash = "77b0e426bd4bb2f7ece13c4eb3fcb5fff1e7feeca5a514a988f42aab8897f52c"
 
@@ -59,6 +67,14 @@ hash = "58cef88b8caf6e7abac2f36546d25d780ab217159320fd076ccd0d6cdf53502a"
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/minecraft/dimension/the_end.json.patch"
 hash = "d7876beba2d82696dc4ff549c0d2137b6235d841682eb5c7b5d2fcac8bfcb0c3"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/minecraft/dimension_type/the_nether.json.patch"
+hash = "99cf0b5868ebd3597edbbd5bca2f4d50fe0802767b33eba643531bba7852c7eb"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/noise_settings/nether.json.patch"
+hash = "f2e8d4c3a468099153c5440d131ea866a4b0b6f249aaa6c5574872fc6255d7c0"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_copper.json.patch"
@@ -139,6 +155,10 @@ hash = "41b6e001e81772efe31230de23efd49eab368c886d4e32c33ef14fd374c9933c"
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/venusislands/worldgen/configured_feature/sky_island.json.patch"
 hash = "ec3c4d2a3facbab3412188c4b057fed9c8eb5b8fa6f5ac7bbeaff944f88df2fa"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/wover/worldgen/noise_settings/amplified_nether.json.patch"
+hash = "e2a924b2b1e302a9c249c4941ec8b95ef061c0d095dc86db4a7ea2d2fc602c56"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/pack.mcmeta"
@@ -1132,7 +1152,7 @@ hash = "fe6bc920e219de693e443b2e71bab9f92bb388cfcbdfa16f58d741679559cb73"
 
 [[files]]
 file = "mods/friends-ore-guide.pw.toml"
-hash = "bce907c001fea76a58ee35caed0915efd9a0e83ed952875416e1b3dc240d0986"
+hash = "8cef358f222e5c8853d2fe8ad21b05b0ca3ec36de6dfe8c91b3b367548bf4f92"
 metafile = true
 
 [[files]]
@@ -1183,11 +1203,6 @@ metafile = true
 [[files]]
 file = "mods/immediatelyfast.pw.toml"
 hash = "2b989eb122991caf32eebedcf525c9c7beec8f2f86a7dba10b9c92844eb02659"
-metafile = true
-
-[[files]]
-file = "mods/immersive-melodies.pw.toml"
-hash = "7efc6233fcb9b69af4e8bdc9e07f7aab3a4d278b49fe5030f54b1e8d38ff2af1"
 metafile = true
 
 [[files]]
