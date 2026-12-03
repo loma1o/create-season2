@@ -9,6 +9,10 @@ file = "config/paxi/datapacks/season2_probe/pack.mcmeta"
 hash = "f417003cfff162ec0eaa3615feb0e425d0f0a3f27784006df2e26914d6ed6130"
 
 [[files]]
+file = "config/reterraforged/presets/Create Friends 512.json"
+hash = "2100b88547e90408c9fb4f54af561b510678f69870a703fea0d888c6f65be069"
+
+[[files]]
 file = "configureddefaults/config/bhmenu-client.toml"
 hash = "255ebf6800a055fba11f8b0181c65a600ce3e47c7a9e5226aed9d9957477d940"
 
@@ -838,11 +842,6 @@ hash = "7edee08597756a19202186e6f60277d0e58eb61d6f0beb3a79189c364d4e1e79"
 metafile = true
 
 [[files]]
-file = "mods/deep-world.pw.toml"
-hash = "c912140969d3f5e156a2a77a85fc6c647833d5a74ca580cc0c13f1c707c990d9"
-metafile = true
-
-[[files]]
 file = "mods/delightful-creators.pw.toml"
 hash = "c18fc2f22157bc75dada92735551b3c15951548322fc660c9e80926bbde2b5db"
 metafile = true
@@ -1303,6 +1302,11 @@ metafile = true
 [[files]]
 file = "mods/resourceful-lib.pw.toml"
 hash = "9ab127bed2c391869530072c94948a9443c00e5628da33373b7657800c8044b5"
+metafile = true
+
+[[files]]
+file = "mods/reterraforged.pw.toml"
+hash = "21312891e2096573c6575bcc5c76780a6d420b87632566a54dee7cfd15682996"
 metafile = true
 
 [[files]]

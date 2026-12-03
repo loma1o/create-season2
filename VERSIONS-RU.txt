@@ -1,5 +1,9 @@
-ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.11
+ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.12
 Minecraft 1.21.1 · NeoForge 21.1.256
+
+Изменено в 0.2.12
+ReTerraForged 0.0.34 · генератор Верхнего мира с пресетом Create Friends 512, высокими хребтами и глубокими океанами · https://github.com/Vladeezyy/reterraforged/releases/tag/v0.0.34-1.21.1
+Deep World 0.8.4 снят на время сравнения. Biomes O’ Plenty 21.1.0.14 и SuperChunk 0.6.1 входят в этот выпуск.
 
 Изменено в 0.2.11
 SuperChunk 0.6.1 · ускорение генерации чанков на CPU, режим GPU по умолчанию выключен · https://www.curseforge.com/minecraft/mc-mods/superchunk-extreme-chunk-generation/files/9502699

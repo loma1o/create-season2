@@ -1,0 +1,8 @@
+name = "ReTerraForged"
+filename = "reterraforged-0.0.34-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://github.com/Vladeezyy/reterraforged/releases/download/v0.0.34-1.21.1/reterraforged-0.0.34-neoforge-1.21.1.jar"
+hash-format = "sha256"
+hash = "42be851bec91e448ac40728112f981c62d0c98e137255e61d9d5f6f434133066"
