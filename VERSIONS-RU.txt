@@ -1,5 +1,9 @@
-ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.10
+ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.11
 Minecraft 1.21.1 · NeoForge 21.1.256
+
+Изменено в 0.2.11
+SuperChunk 0.6.1 · ускорение генерации чанков на CPU, режим GPU по умолчанию выключен · https://www.curseforge.com/minecraft/mc-mods/superchunk-extreme-chunk-generation/files/9502699
+Отдельный NoisiumForked 2.7.0 удалён при переходе на SuperChunk. Используется установленный Lithium 0.15.4.
 
 Изменено в 0.2.10
 Deep World 0.8.4 · глубокие океанские желоба и высокие горы для нового мира · https://www.curseforge.com/minecraft/mc-mods/deep-world/files/9601951

@@ -1192,11 +1192,6 @@ hash = "6fc698f19c19003a7e7cb79187b8f09f97023dc9f2a9f5e711cce40840fcc19c"
 metafile = true
 
 [[files]]
-file = "mods/noisiumforked.pw.toml"
-hash = "5135baf1c100d5b0ab9a42212345e859f766887db4b2e80251c7ca64200b4d4b"
-metafile = true
-
-[[files]]
 file = "mods/northstar-redux.pw.toml"
 hash = "2440451eba4a93345c87e0e0c86286f5c0a4ed6d074daf8be9d179adc573d61b"
 metafile = true
@@ -1373,6 +1368,11 @@ metafile = true
 [[files]]
 file = "mods/strut-your-stuff.pw.toml"
 hash = "ef6e9434f05f7ad7e39099f9f7e557bf57edfd04050ea5faef31ba4b92278619"
+metafile = true
+
+[[files]]
+file = "mods/superchunk.pw.toml"
+hash = "0779d89d437c4ea00765b352d1790bef96349741e111a733d5c78683e69bce7c"
 metafile = true
 
 [[files]]

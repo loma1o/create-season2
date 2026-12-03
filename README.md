@@ -7,6 +7,10 @@
 
 3. Запустите **Create Friends - Season 2 Test**. Если Prism попросит выбрать Java, укажите Java 21. Перед каждым запуском игры packwiz проверит обновления.
 
+## Выпуск 0.2.11
+
+SuperChunk 0.6.1 обрабатывает генерацию чанков на процессоре. Отдельный NoisiumForked убран, поскольку SuperChunk включает его оптимизации. Установленный Lithium 0.15.4 поддерживается. Для сравнения в мире Deep World из выпуска 0.2.10 летите в ещё не открытые чанки. [SuperChunk для NeoForge 1.21.1](https://www.curseforge.com/minecraft/mc-mods/superchunk-extreme-chunk-generation/files/9502699)
+
 ## Выпуск 0.2.10
 
 Перезапустите профиль Test и создайте **новый мир** типа **«Обычный»**. Deep World 0.8.4 добавляет глубоководные равнины, океанские желоба и горные массивы. На суше появятся биомы Biomes O’ Plenty 21.1.0.14. Миры, созданные с JJThunder, открывайте в профиле с прежним генератором. [Описание Deep World](https://www.curseforge.com/minecraft/mc-mods/deep-world) · [Biomes O’ Plenty для 1.21.1](https://modrinth.com/mod/biomes-o-plenty/version/BtZKRp69)

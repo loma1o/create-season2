@@ -1,0 +1,12 @@
+name = "SuperChunk"
+filename = "superchunk-0.6.1.jar"
+side = "both"
+
+[download]
+url = "https://edge.forgecdn.net/files/9502/699/superchunk-0.6.1.jar"
+hash-format = "sha512"
+hash = "70bac76ebcbf295ff9370b6c94ccc37526f8b233645cb976592ee68534189a70a9b972c4fce928dd7f959cb6f1402cc276be00849e4ab264b0466a6d2782c774"
+
+[update.curseforge]
+project-id = 1614456
+file-id = 9502699
