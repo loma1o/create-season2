@@ -10,7 +10,7 @@ hash = "f417003cfff162ec0eaa3615feb0e425d0f0a3f27784006df2e26914d6ed6130"
 
 [[files]]
 file = "config/tectonic.json"
-hash = "7c80dd0f9d61715fb02e4ea87b6a946a7e134209396133300724e941973939c3"
+hash = "ddc33fb0c0ec3be95958a44fff358524814a66ee038bd5d625bd9cc2473f19a4"
 
 [[files]]
 file = "configureddefaults/config/bhmenu-client.toml"
