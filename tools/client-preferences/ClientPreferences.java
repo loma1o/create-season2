@@ -1,0 +1,120 @@
+package friends.client.preferences;
+
+import com.electronwill.nightconfig.toml.TomlParser;
+import com.electronwill.nightconfig.toml.TomlWriter;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.IOException;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.nio.file.StandardOpenOption;
+import java.util.function.UnaryOperator;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.loading.BuiltInLanguageLoader;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.neoforgespi.language.IModInfo;
+import net.neoforged.neoforgespi.language.ModFileScanData;
+
+/** Runs with FML language discovery, before the three mods read their client preferences. */
+public final class ClientPreferences extends BuiltInLanguageLoader {
+    public ClientPreferences() {
+        if (FMLEnvironment.dist.isClient()) {
+            Path game = FMLPaths.GAMEDIR.get();
+            migrate(game, "wover/client.json", "betterx", ClientPreferences::betterX);
+            migrate(game, "fancymenu/options.txt", "fancymenu", ClientPreferences::fancyMenu);
+            migrate(game, "coldsweat/client.toml", "coldsweat", ClientPreferences::coldSweat);
+        }
+    }
+
+    private static void migrate(Path game, String relative, String id, UnaryOperator<String> edit) {
+        Path target = game.resolve("config").resolve(relative);
+        Path marker = game.resolve("config/create_friends/client-preferences-v1").resolve(id);
+        if (Files.exists(marker)) return;
+        try {
+            boolean exists = Files.exists(target);
+            Path source = exists ? target : game.resolve("configureddefaults/config").resolve(relative);
+            String original = Files.readString(source);
+            String updated = edit.apply(original);
+            if (!exists || !original.equals(updated)) replace(target, updated);
+            Files.createDirectories(marker.getParent());
+            Files.writeString(marker, "applied\n", StandardOpenOption.CREATE, StandardOpenOption.WRITE);
+        } catch (IOException | RuntimeException error) {
+            System.getLogger("Create Friends").log(System.Logger.Level.WARNING,
+                    "Could not migrate " + relative + ". Will retry at the next launch.", error);
+        }
+    }
+
+    private static void replace(Path target, String content) throws IOException {
+        Files.createDirectories(target.getParent());
+        Path temporary = Files.createTempFile(target.getParent(), ".create-friends-", ".tmp");
+        try {
+            Files.writeString(temporary, content);
+            try {
+                Files.move(temporary, target, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            } catch (AtomicMoveNotSupportedException ignored) {
+                Files.move(temporary, target, StandardCopyOption.REPLACE_EXISTING);
+            }
+        } finally {
+            Files.deleteIfExists(temporary);
+        }
+    }
+
+    private static String betterX(String text) {
+        JsonObject config = JsonParser.parseString(text).getAsJsonObject();
+        JsonObject original = config.deepCopy();
+        group(config, "internal").addProperty("did_present_welcome_screen", true);
+        JsonObject general = group(config, "general");
+        general.addProperty("check_for_new_versions", false);
+        general.addProperty("force_betterx_world_type", false);
+        general.addProperty("prefere_modrinth", false);
+        group(config, "loading").addProperty("disable_experimental_warning", false);
+        return original.equals(config) ? text : new GsonBuilder().setPrettyPrinting().create().toJson(config) + "\n";
+    }
+
+    private static JsonObject group(JsonObject root, String name) {
+        if (!root.has(name)) root.add(name, new JsonObject());
+        return root.getAsJsonObject(name);
+    }
+
+    private static String fancyMenu(String text) {
+        return disableFancyOption(disableFancyOption(text, "tutorial", "show_welcome_screen"),
+                "customization", "show_customization_overlay");
+    }
+
+    private static String disableFancyOption(String text, String section, String key) {
+        String newline = text.contains("\r\n") ? "\r\n" : "\n";
+        Matcher setting = Pattern.compile("(?m)^([ \\t]*B:" + Pattern.quote(key)
+                + "[ \\t]*=[ \\t]*')(?i:true|false)('[ \\t]*;)").matcher(text);
+        if (setting.find()) return setting.replaceAll("$1false$2");
+        String header = "##[" + section + "]";
+        String line = "B:" + key + " = 'false';";
+        Matcher group = Pattern.compile("(?m)^" + Pattern.quote(header) + "[ \\t]*$").matcher(text);
+        if (group.find()) return group.replaceFirst(Matcher.quoteReplacement(header + newline + line));
+        return text + newline + header + newline + line + newline;
+    }
+
+    private static String coldSweat(String text) {
+        var config = new TomlParser().parse(text);
+        String key = "Preferences.Show Water Effect";
+        Number mode = config.getOrElse(key, 3);
+        // 0=off, 1=particles, 2=screen, 3=both. Keep the player's particle choice.
+        int water = mode.intValue() & 1;
+        if (Boolean.TRUE.equals(config.get("Preferences.Celsius"))
+                && config.contains(key) && mode.intValue() == water) return text;
+        config.set("Preferences.Celsius", true);
+        config.set(key, water);
+        return new TomlWriter().writeToString(config);
+    }
+
+    @Override public String name() { return "Create Friends client preferences"; }
+
+    @Override public ModContainer loadMod(IModInfo info, ModFileScanData scanData, ModuleLayer layer) {
+        return null; // No mods use this service as their language provider.
+    }
+}

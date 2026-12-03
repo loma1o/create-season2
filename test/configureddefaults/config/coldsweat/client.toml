@@ -1,2 +1,6 @@
+[Preferences]
+Celsius = true
+"Show Water Effect" = 1
+
 [HUD]
 "Show Food Effects" = false

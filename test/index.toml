@@ -14,7 +14,7 @@ hash = "255ebf6800a055fba11f8b0181c65a600ce3e47c7a9e5226aed9d9957477d940"
 
 [[files]]
 file = "configureddefaults/config/coldsweat/client.toml"
-hash = "92da1d695c3753285984b9170fda1e6b99c34a62163a5b1af665abbc11c01ae2"
+hash = "de03cf658a5609148b576b89e952e5c59589f7f747d941f0707ac29223039613"
 
 [[files]]
 file = "configureddefaults/config/DistantHorizons.toml"
@@ -26,7 +26,7 @@ hash = "f485259a8ea3ef0cfe4b34075a2bc4386650137ca8478df8ecabf1eb88de388a"
 
 [[files]]
 file = "configureddefaults/config/wover/client.json"
-hash = "3ad9b15f4b1bf5445b7a06c3df69ba6b39b9c148494f5ab94b9ae4041d2172d4"
+hash = "47a97f5da785dd4b41d3c520c7f0a5127bf5ce0931026ac7a5bebcc606dec9e5"
 
 [[files]]
 file = "configureddefaults/options.txt"
@@ -955,6 +955,11 @@ metafile = true
 [[files]]
 file = "mods/framedblocks.pw.toml"
 hash = "bd586a7c907196a05ccf7913ee27189001cfb306a2a334c113366490ddd08dea"
+metafile = true
+
+[[files]]
+file = "mods/friends-client-preferences.pw.toml"
+hash = "4d834c99baa78536a4cd08acc96abb10d94e305f053a96d6baf2c19c7ac3901f"
 metafile = true
 
 [[files]]

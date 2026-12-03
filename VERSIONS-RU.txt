@@ -1,5 +1,8 @@
-ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.2
+ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.3
 Minecraft 1.21.1 · NeoForge 21.1.256
+
+Добавлено в 0.2.3
+Create Friends Client Preferences 1.0.0 · однократное обновление настроек клиента BetterX, FancyMenu и Cold Sweat в существующих и новых профилях.
 
 Добавлено в 0.2.2
 Distant Horizons 3.3.3 · дальняя отрисовка на клиенте · https://modrinth.com/project/uCdwusMi/version/9w34y8ai
