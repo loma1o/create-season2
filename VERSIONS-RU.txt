@@ -1,5 +1,9 @@
-ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.5
+ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.6
 Minecraft 1.21.1 · NeoForge 21.1.256
+
+Изменено в 0.2.6
+Larion World Generation 4.3.0 · генератор Верхнего мира с материками, глубокими океанами и горными долинами · https://modrinth.com/mod/larion-worldgen/version/OlUcBPru
+Lithosphere 1.9 снят на время пробы.
 
 Изменено в 0.2.5
 Lithosphere 1.9 · новый вариант рельефа с глубокими океанами и горными хребтами · использует установленный Lithostitched 1.8.1 · https://modrinth.com/mod/lithosphere/version/U5WCfdKO

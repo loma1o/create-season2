@@ -1087,13 +1087,13 @@ hash = "b1c985a42d587deadb8c4b814095bbfe45c74c5a4894ac54dcae0837e79b05ad"
 metafile = true
 
 [[files]]
-file = "mods/lithium.pw.toml"
-hash = "81f045bb59e9e3e80c9c06832170aad0d4f3fbd580741c38b7bfaa2ace4e76f1"
+file = "mods/larion-worldgen.pw.toml"
+hash = "ee813f63f28e7f237b2f48d6a596e468a066c38381e35bf6de7a13773f569ebe"
 metafile = true
 
 [[files]]
-file = "mods/lithosphere.pw.toml"
-hash = "2d3b7874537657f387396fd2345eee98b4429d9d816febddedf61b2f026d9f1f"
+file = "mods/lithium.pw.toml"
+hash = "81f045bb59e9e3e80c9c06832170aad0d4f3fbd580741c38b7bfaa2ace4e76f1"
 metafile = true
 
 [[files]]
