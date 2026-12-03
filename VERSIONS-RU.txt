@@ -1,5 +1,11 @@
-ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.9
+ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.10
 Minecraft 1.21.1 · NeoForge 21.1.256
+
+Изменено в 0.2.10
+Deep World 0.8.4 · глубокие океанские желоба и высокие горы для нового мира · https://www.curseforge.com/minecraft/mc-mods/deep-world/files/9601951
+Biomes O’ Plenty 21.1.0.14 (beta) · дополнительные биомы · https://modrinth.com/mod/biomes-o-plenty/version/BtZKRp69
+GlitchCore 2.1.0.2 (beta) и TerraBlender 4.1.0.8 обеспечивают зависимости Biomes O’ Plenty. TerraBlender уже входил в сборку.
+JJThunder 0.6.0 и его датапак углубления океанов сняты на время сравнения генераторов.
 
 Изменено в 0.2.9
 NoisiumForked 2.7.0 · оптимизация генерации новых чанков · https://modrinth.com/mod/noisiumforked/version/VviuomrA

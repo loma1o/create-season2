@@ -7,6 +7,12 @@
 
 3. Запустите **Create Friends - Season 2 Test**. Если Prism попросит выбрать Java, укажите Java 21. Перед каждым запуском игры packwiz проверит обновления.
 
+## Выпуск 0.2.10
+
+Перезапустите профиль Test и создайте **новый мир** типа **«Обычный»**. Deep World 0.8.4 добавляет глубоководные равнины, океанские желоба и горные массивы. На суше появятся биомы Biomes O’ Plenty 21.1.0.14. Миры, созданные с JJThunder, открывайте в профиле с прежним генератором. [Описание Deep World](https://www.curseforge.com/minecraft/mc-mods/deep-world) · [Biomes O’ Plenty для 1.21.1](https://modrinth.com/mod/biomes-o-plenty/version/BtZKRp69)
+
+Включите команды при создании мира. Чтобы посмотреть глубокий океан, используйте `/locate biome deepworld:hadal_trench`. Для гор используйте `/locate biome deepworld:colossal_peaks`, для лавандового поля Biomes O’ Plenty — `/locate biome biomesoplenty:lavender_field`. В режиме наблюдателя можно осмотреть рельеф под водой.
+
 ## Выпуск 0.2.9
 
 NoisiumForked 2.7.0 ускоряет отдельные этапы генерации новых чанков. В одиночной игре мод работает во встроенном сервере. Прирост на этой сборке пока не измерен. [Версия для NeoForge 1.21.1](https://modrinth.com/mod/noisiumforked/version/VviuomrA)

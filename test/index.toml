@@ -1,23 +1,6 @@
 hash-format = "sha256"
 
 [[files]]
-file = "config/paxi/datapack_load_order.json"
-hash = "d569f471ebce2673adefe701f9d5716707b656faf10e179274b4eafdbb6dc1c1"
-
-[[files]]
-file = "config/paxi/datapacks/jjthunder-to-the-max.pw.toml"
-hash = "5cda459d32e98d9f957b3d9333ce7afccf9dd3075d3254f4113d3ed973ca88e1"
-metafile = true
-
-[[files]]
-file = "config/paxi/datapacks/season2_jjthunder_oceans/data/minecraft/worldgen/density_function/offset/ocean.json"
-hash = "70e6f66848eca1a39573de2aaab4c528dc87d3056a5854444893e2d640841a98"
-
-[[files]]
-file = "config/paxi/datapacks/season2_jjthunder_oceans/pack.mcmeta"
-hash = "6cf9360d9e2e27c8556485f77ab0ff60ec301dd69a1852c15af78a787d0b024d"
-
-[[files]]
 file = "config/paxi/datapacks/season2_probe/data/season2/recipe/pebble_sticks.json"
 hash = "f3ec7419458e9f22cee392bb491ef1350c518728f95dc5bba77c04a2d0028a13"
 
@@ -147,6 +130,11 @@ metafile = true
 [[files]]
 file = "mods/betterend-neoforge.pw.toml"
 hash = "83e66596d83256feffed73261e951d946a306645916e2dec59274b87f23c5107"
+metafile = true
+
+[[files]]
+file = "mods/biomes-o-plenty.pw.toml"
+hash = "fa5d87f50d3d74848923c6f9f9895d862e01d919a466b1e62de5192e74f27fce"
 metafile = true
 
 [[files]]
@@ -850,6 +838,11 @@ hash = "7edee08597756a19202186e6f60277d0e58eb61d6f0beb3a79189c364d4e1e79"
 metafile = true
 
 [[files]]
+file = "mods/deep-world.pw.toml"
+hash = "c912140969d3f5e156a2a77a85fc6c647833d5a74ca580cc0c13f1c707c990d9"
+metafile = true
+
+[[files]]
 file = "mods/delightful-creators.pw.toml"
 hash = "c18fc2f22157bc75dada92735551b3c15951548322fc660c9e80926bbde2b5db"
 metafile = true
@@ -1001,6 +994,11 @@ metafile = true
 [[files]]
 file = "mods/geckolib.pw.toml"
 hash = "763413e024cb5ea723b9b2649e81690a5cf81c76478d285aafc651ea0d057ff1"
+metafile = true
+
+[[files]]
+file = "mods/glitchcore.pw.toml"
+hash = "167366d66c040b31070ffeffeaad2c8f2604d039669c01569843e8f2be8eec15"
 metafile = true
 
 [[files]]
