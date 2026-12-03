@@ -1,5 +1,9 @@
-ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.17
+ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.18
 Minecraft 1.21.1 · NeoForge 21.1.256
+
+Изменено в 0.2.18
+Tectonic 3.0.28 · erosion_scale 0.105, elevation_boost 0.90, flat_terrain_skew 0.05.
+Load My F***ing Tags · отключено сообщение игрокам об ошибках загрузки тегов.
 
 Изменено в 0.2.17
 Tectonic 3.0.28 · erosion_scale 0.13 → 0.09 для более широких горных массивов и переходов между ними.

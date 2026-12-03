@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/lmft.json"
+hash = "adf033fbaab1635ff69880952817366a1abe84ff586504abc29ac96f13454f91"
+
+[[files]]
 file = "config/paxi/datapacks/season2_probe/data/season2/recipe/pebble_sticks.json"
 hash = "f3ec7419458e9f22cee392bb491ef1350c518728f95dc5bba77c04a2d0028a13"
 
@@ -10,7 +14,7 @@ hash = "f417003cfff162ec0eaa3615feb0e425d0f0a3f27784006df2e26914d6ed6130"
 
 [[files]]
 file = "config/tectonic.json"
-hash = "51a9f3547aad7c82caa7780f1403a5ca5095c56bb2b3a13ada4af76a9623055d"
+hash = "6ffb4ea99d2a589b9fbb1a882d6170f7c8294b347f2e1ef6ed022fa625291522"
 
 [[files]]
 file = "configureddefaults/config/bhmenu-client.toml"
