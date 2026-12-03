@@ -9,8 +9,8 @@ file = "config/paxi/datapacks/season2_probe/pack.mcmeta"
 hash = "f417003cfff162ec0eaa3615feb0e425d0f0a3f27784006df2e26914d6ed6130"
 
 [[files]]
-file = "config/reterraforged/presets/Create Friends 512.json"
-hash = "2100b88547e90408c9fb4f54af561b510678f69870a703fea0d888c6f65be069"
+file = "config/tectonic.json"
+hash = "7c80dd0f9d61715fb02e4ea87b6a946a7e134209396133300724e941973939c3"
 
 [[files]]
 file = "configureddefaults/config/bhmenu-client.toml"
@@ -134,11 +134,6 @@ metafile = true
 [[files]]
 file = "mods/betterend-neoforge.pw.toml"
 hash = "83e66596d83256feffed73261e951d946a306645916e2dec59274b87f23c5107"
-metafile = true
-
-[[files]]
-file = "mods/biomes-o-plenty.pw.toml"
-hash = "fa5d87f50d3d74848923c6f9f9895d862e01d919a466b1e62de5192e74f27fce"
 metafile = true
 
 [[files]]
@@ -1305,11 +1300,6 @@ hash = "9ab127bed2c391869530072c94948a9443c00e5628da33373b7657800c8044b5"
 metafile = true
 
 [[files]]
-file = "mods/reterraforged.pw.toml"
-hash = "21312891e2096573c6575bcc5c76780a6d420b87632566a54dee7cfd15682996"
-metafile = true
-
-[[files]]
 file = "mods/sable.pw.toml"
 hash = "a6a94b2936eb2ab021374654dfbf5f3b6bee52eb74416d9fe7a140469ea0ec14"
 metafile = true
@@ -1382,6 +1372,16 @@ metafile = true
 [[files]]
 file = "mods/supplementaries.pw.toml"
 hash = "9bbccdea3999e80195ade296a8228850f029aee3e1d78d888142398a53348753"
+metafile = true
+
+[[files]]
+file = "mods/tectonic.pw.toml"
+hash = "85a947323cd58738b6f1d5c565c442d077dba86ae389238e3f24328f78c81b2d"
+metafile = true
+
+[[files]]
+file = "mods/terralith.pw.toml"
+hash = "9498988b321febf23c8c3b250d0377031cf95bd46cf737d63f64c8a2fb2f1347"
 metafile = true
 
 [[files]]

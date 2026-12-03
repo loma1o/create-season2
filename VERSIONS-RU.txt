@@ -1,5 +1,9 @@
-ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.12
+ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.13
 Minecraft 1.21.1 · NeoForge 21.1.256
+
+Изменено в 0.2.13
+Tectonic 3.0.28 + Terralith 2.6.2 · Верхний мир от Y=−192 до Y=1023, высокий рельеф, глубокие океаны и широкие климатические зоны. Для просмотра создать новый обычный мир.
+ReTerraForged, его пресет Create Friends 512 и Biomes O’ Plenty сняты на время сравнения.
 
 Изменено в 0.2.12
 ReTerraForged 0.0.34 · генератор Верхнего мира с пресетом Create Friends 512, высокими хребтами и глубокими океанами · https://github.com/Vladeezyy/reterraforged/releases/tag/v0.0.34-1.21.1
