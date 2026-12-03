@@ -1,12 +1,12 @@
 name = "JJThunder To The Max"
-filename = "JJThunder_To_The_Max_1.21.0_1.21.1_v0.6.0.zip"
+filename = "JJThunder_To_The_Max_1.21.11_v0.9.0.zip"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/1NnAVIR5/versions/fQwTBBdJ/JJThunder_To_The_Max_1.21.0_1.21.1_v0.6.0.zip"
+url = "https://cdn.modrinth.com/data/1NnAVIR5/versions/K7JK2GIa/JJThunder_To_The_Max_1.21.11_v0.9.0.zip"
 hash-format = "sha512"
-hash = "4fc65fab1df943d06510866e85dac6879039b6f0fd262381720134d34273cd799345cb92bf568a856ce46e1642916716e7d5b6983d63ae52e409835aad60f36f"
+hash = "1a9824d513100e9d28879c550c244cbf909086ac78579c36b616268a6b3b585d24d6ac2168dbc293aaf9ad6a0a0801bdf1f18dc679037fa670b3c8be482769c9"
 
 [update.modrinth]
 mod-id = "1NnAVIR5"
-version = "fQwTBBdJ"
+version = "K7JK2GIa"

@@ -60,7 +60,7 @@ source_file("patched", "Patched", test / "mods", ".jar")
 source_file("nullscape-mod", "Nullscape", test / "mods", ".jar")
 if jjthunder_trial:
     jjthunder_file = tomllib.loads((datapacks / "jjthunder-to-the-max.pw.toml").read_text(encoding="utf-8"))["filename"]
-    order = [jjthunder_file, "season2_jjthunder_oceans", *order]
+    order = [jjthunder_file, "season2_jjthunder_1211.zip", *order]
 else:
     order.append("season2_rivers")
 write(test / "config/paxi/datapack_load_order.json", {"loadOrder": [*order, pack.name]})

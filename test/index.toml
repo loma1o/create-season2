@@ -10,7 +10,7 @@ hash = "adf033fbaab1635ff69880952817366a1abe84ff586504abc29ac96f13454f91"
 
 [[files]]
 file = "config/paxi/datapack_load_order.json"
-hash = "3b359c0ad9250cedaaca4fdc6aa6f855fedb2c3476a52c7045d321df28e91bc5"
+hash = "5af1a529c5f5abe5e10de5b4e30728ec63b2494cc980b3690a71ba46aa28e5ac"
 
 [[files]]
 file = "config/paxi/datapacks/amplified-nether-height.pw.toml"
@@ -24,7 +24,7 @@ metafile = true
 
 [[files]]
 file = "config/paxi/datapacks/jjthunder-to-the-max.pw.toml"
-hash = "5cda459d32e98d9f957b3d9333ce7afccf9dd3075d3254f4113d3ed973ca88e1"
+hash = "24828303f77444c063cc98b64c2d22100db5e92b10dc2e8c3965447a75638721"
 metafile = true
 
 [[files]]
@@ -102,12 +102,8 @@ file = "config/paxi/datapacks/season2_dimensions/pack.mcmeta"
 hash = "d7dde81016e8bbd39efc82e390c3f676f3f8efc8779b6860a89a76098bc36109"
 
 [[files]]
-file = "config/paxi/datapacks/season2_jjthunder_oceans/data/minecraft/worldgen/density_function/offset/ocean.json"
-hash = "70e6f66848eca1a39573de2aaab4c528dc87d3056a5854444893e2d640841a98"
-
-[[files]]
-file = "config/paxi/datapacks/season2_jjthunder_oceans/pack.mcmeta"
-hash = "6cf9360d9e2e27c8556485f77ab0ff60ec301dd69a1852c15af78a787d0b024d"
+file = "config/paxi/datapacks/season2_jjthunder_1211.zip"
+hash = "153bc46c547d87daf4d1e1aca7b474efd7e28279b15842a06929892f5f27911c"
 
 [[files]]
 file = "config/paxi/datapacks/season2_probe/data/season2/recipe/pebble_sticks.json"
