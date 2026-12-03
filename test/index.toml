@@ -2,12 +2,20 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/paxi/datapack_load_order.json"
-hash = "6d51b3b9d9490ef74e67f817ef7dbcd24429387b32409149d52573bc4a60b32f"
+hash = "d569f471ebce2673adefe701f9d5716707b656faf10e179274b4eafdbb6dc1c1"
 
 [[files]]
 file = "config/paxi/datapacks/jjthunder-to-the-max.pw.toml"
 hash = "5cda459d32e98d9f957b3d9333ce7afccf9dd3075d3254f4113d3ed973ca88e1"
 metafile = true
+
+[[files]]
+file = "config/paxi/datapacks/season2_jjthunder_oceans/data/minecraft/worldgen/density_function/offset/ocean.json"
+hash = "70e6f66848eca1a39573de2aaab4c528dc87d3056a5854444893e2d640841a98"
+
+[[files]]
+file = "config/paxi/datapacks/season2_jjthunder_oceans/pack.mcmeta"
+hash = "6cf9360d9e2e27c8556485f77ab0ff60ec301dd69a1852c15af78a787d0b024d"
 
 [[files]]
 file = "config/paxi/datapacks/season2_probe/data/season2/recipe/pebble_sticks.json"
@@ -1183,6 +1191,11 @@ metafile = true
 [[files]]
 file = "mods/no-chat-restrictions.pw.toml"
 hash = "6fc698f19c19003a7e7cb79187b8f09f97023dc9f2a9f5e711cce40840fcc19c"
+metafile = true
+
+[[files]]
+file = "mods/noisiumforked.pw.toml"
+hash = "5135baf1c100d5b0ab9a42212345e859f766887db4b2e80251c7ca64200b4d4b"
 metafile = true
 
 [[files]]

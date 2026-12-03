@@ -1,5 +1,9 @@
-ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.8
+ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.9
 Minecraft 1.21.1 · NeoForge 21.1.256
+
+Изменено в 0.2.9
+NoisiumForked 2.7.0 · оптимизация генерации новых чанков · https://modrinth.com/mod/noisiumforked/version/VviuomrA
+Океанское дно JJThunder 0.6.0 · отдельный датапак задаёт смещение −0.92 из версии 0.7.0, уровень моря Y=63.
 
 Изменено в 0.2.8
 JJThunder To The Max 0.6.0 · генератор Верхнего мира для сравнения с Larion · загружается через Paxi при создании нового мира · https://modrinth.com/datapack/jjthunder-to-the-max/version/fQwTBBdJ
