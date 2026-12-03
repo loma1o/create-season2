@@ -5,12 +5,28 @@ file = "config/lmft.json"
 hash = "adf033fbaab1635ff69880952817366a1abe84ff586504abc29ac96f13454f91"
 
 [[files]]
+file = "config/paxi/datapack_load_order.json"
+hash = "40f96ca96c4bf900f96f40af9f73135a96805c8a0ce61c8dc7aa7776ce5c7fca"
+
+[[files]]
 file = "config/paxi/datapacks/season2_probe/data/season2/recipe/pebble_sticks.json"
 hash = "f3ec7419458e9f22cee392bb491ef1350c518728f95dc5bba77c04a2d0028a13"
 
 [[files]]
 file = "config/paxi/datapacks/season2_probe/pack.mcmeta"
 hash = "f417003cfff162ec0eaa3615feb0e425d0f0a3f27784006df2e26914d6ed6130"
+
+[[files]]
+file = "config/paxi/datapacks/season2_rivers/data/season2/worldgen/density_function/riverbed_offset.json"
+hash = "088bd037a636be94a04c53f2440f204876e4454c0ee9205a47ed4f24bb3b8c73"
+
+[[files]]
+file = "config/paxi/datapacks/season2_rivers/data/tectonic/worldgen/density_function/depth.json"
+hash = "89b0cae06a02fa087d64dc534ad366f820f6b5c87f975a7aee2198e50bd233a3"
+
+[[files]]
+file = "config/paxi/datapacks/season2_rivers/pack.mcmeta"
+hash = "b687010cf0755ce1ccf2f6f3bdf7aadc482007e0aa4e0f383ff3d4ccadbb713c"
 
 [[files]]
 file = "config/tectonic.json"

@@ -1,5 +1,8 @@
-ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.18
+ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.19
 Minecraft 1.21.1 · NeoForge 21.1.256
+
+Изменено в 0.2.19
+Датапак season2_rivers для Tectonic 3.0.28 · чуть глубже середина речного русла в новых чанках.
 
 Изменено в 0.2.18
 Tectonic 3.0.28 · erosion_scale 0.105, elevation_boost 0.90, flat_terrain_skew 0.05.
