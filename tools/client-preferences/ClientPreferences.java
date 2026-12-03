@@ -21,7 +21,7 @@ import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforgespi.language.IModInfo;
 import net.neoforged.neoforgespi.language.ModFileScanData;
 
-/** Runs with FML language discovery, before the three mods read their client preferences. */
+/** Applies pack defaults during FML language discovery, before mod configuration is loaded. */
 public final class ClientPreferences extends BuiltInLanguageLoader {
     public ClientPreferences() {
         if (FMLEnvironment.dist.isClient()) {
@@ -29,6 +29,8 @@ public final class ClientPreferences extends BuiltInLanguageLoader {
             migrate(game, "wover/client.json", "betterx", ClientPreferences::betterX);
             migrate(game, "fancymenu/options.txt", "fancymenu", ClientPreferences::fancyMenu);
             migrate(game, "coldsweat/client.toml", "coldsweat", ClientPreferences::coldSweat);
+            migrate(game, "DistantHorizons.toml", "dh-chat-warnings", ClientPreferences::distantHorizons);
+            migrate(game, "terralith.json", "terralith-intro", ClientPreferences::terralith);
         }
     }
 
@@ -110,6 +112,33 @@ public final class ClientPreferences extends BuiltInLanguageLoader {
         config.set("Preferences.Celsius", true);
         config.set(key, water);
         return new TomlWriter().writeToString(config);
+    }
+
+    private static String distantHorizons(String text) {
+        var config = new TomlParser().parse(text);
+        boolean changed = false;
+        for (String warning : new String[] {
+                "showLowMemoryWarningOnStartup", "showPoolInsufficientMemoryWarning",
+                "showHighVanillaRenderDistanceWarning", "showReplayWarningOnStartup",
+                "showUpdateQueueOverloadedChatWarning", "showSlowWorldGenSettingWarnings",
+                "showModCompatibilityWarningsOnStartup", "showGarbageCollectorWarning",
+                "showExplicitGcDisabledWarning"
+        }) {
+            String key = "common.logging.warning." + warning;
+            if (!Boolean.FALSE.equals(config.get(key))) {
+                config.set(key, false);
+                changed = true;
+            }
+        }
+        return changed ? new TomlWriter().writeToString(config) : text;
+    }
+
+    private static String terralith(String text) {
+        JsonObject config = JsonParser.parseString(text).getAsJsonObject();
+        JsonObject modules = group(config, "modules");
+        if (modules.has("intro_message") && !modules.get("intro_message").getAsBoolean()) return text;
+        modules.addProperty("intro_message", false);
+        return new GsonBuilder().setPrettyPrinting().create().toJson(config) + "\n";
     }
 
     @Override public String name() { return "Create Friends client preferences"; }

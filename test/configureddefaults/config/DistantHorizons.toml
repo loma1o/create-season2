@@ -2,3 +2,14 @@ _version = 5
 
 [client.advanced.autoUpdater]
 enableAutoUpdater = false
+
+[common.logging.warning]
+showLowMemoryWarningOnStartup = false
+showPoolInsufficientMemoryWarning = false
+showHighVanillaRenderDistanceWarning = false
+showReplayWarningOnStartup = false
+showUpdateQueueOverloadedChatWarning = false
+showSlowWorldGenSettingWarnings = false
+showModCompatibilityWarningsOnStartup = false
+showGarbageCollectorWarning = false
+showExplicitGcDisabledWarning = false

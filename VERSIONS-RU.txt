@@ -1,5 +1,8 @@
-ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.15
+ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.16
 Minecraft 1.21.1 · NeoForge 21.1.256
+
+Изменено в 0.2.16
+Create Friends Client Preferences 1.1.0 · отключены предупреждения DH в чате и приветствие Terralith в одиночной игре. Новые значения применяются однократно при запуске Test.
 
 Изменено в 0.2.15
 Tectonic 3.0.28 · erosion_scale 0.14 → 0.13 для чуть более протяжённых подъёмов к высоким вершинам.

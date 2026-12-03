@@ -22,11 +22,15 @@ hash = "de03cf658a5609148b576b89e952e5c59589f7f747d941f0707ac29223039613"
 
 [[files]]
 file = "configureddefaults/config/DistantHorizons.toml"
-hash = "eb2307d15c4cff3c8778858b939db64bb6dc05dad7b922996b50259d34c882fc"
+hash = "46c88cf0df7a6162260e6688e05e2f2a7f5f2b94aedfcd0e8d8289000335c51d"
 
 [[files]]
 file = "configureddefaults/config/fancymenu/options.txt"
 hash = "f485259a8ea3ef0cfe4b34075a2bc4386650137ca8478df8ecabf1eb88de388a"
+
+[[files]]
+file = "configureddefaults/config/terralith.json"
+hash = "28494c48241e1cd083edc3b3a49fe1b160074942f0b92a86a22e59cf10c384b6"
 
 [[files]]
 file = "configureddefaults/config/wover/client.json"
@@ -963,7 +967,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-client-preferences.pw.toml"
-hash = "4d834c99baa78536a4cd08acc96abb10d94e305f053a96d6baf2c19c7ac3901f"
+hash = "9cd22b0f1704e01c1d07e8d5019de7c987258b3c4b0f9ac4fee294fa8096ca6c"
 metafile = true
 
 [[files]]
