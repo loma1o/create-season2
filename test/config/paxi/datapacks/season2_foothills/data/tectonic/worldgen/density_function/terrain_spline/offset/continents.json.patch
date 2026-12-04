@@ -1,0 +1,21 @@
+[
+  { "op": "move", "from": "/argument", "path": "/season2_original" },
+  {
+    "op": "add",
+    "path": "/argument",
+    "value": {
+      "type": "minecraft:add",
+      "argument1": {
+        "type": "minecraft:mul",
+        "argument1": {
+          "type": "minecraft:add",
+          "argument1": 1.0,
+          "argument2": { "type": "minecraft:mul", "argument1": -1.0, "argument2": "season2:foothill_weight" }
+        },
+        "argument2": 0.0
+      },
+      "argument2": { "type": "minecraft:mul", "argument1": "season2:foothill_weight", "argument2": "season2:foothill_offset" }
+    }
+  },
+  { "op": "move", "from": "/season2_original", "path": "/argument/argument1/argument2" }
+]

@@ -10,7 +10,7 @@ hash = "adf033fbaab1635ff69880952817366a1abe84ff586504abc29ac96f13454f91"
 
 [[files]]
 file = "config/paxi/datapack_load_order.json"
-hash = "6fc1616706a6db6ec50b223f3e448c366d612ca3f2a92e66e6c58c192f1da644"
+hash = "92a62b8aae79da526ef53faf27ac5ffda49d48ed0c99a9db10fc8861c7e343b9"
 
 [[files]]
 file = "config/paxi/datapacks/amplified-nether-height.pw.toml"
@@ -163,6 +163,38 @@ hash = "e2a924b2b1e302a9c249c4941ec8b95ef061c0d095dc86db4a7ea2d2fc602c56"
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/pack.mcmeta"
 hash = "86ed110991f615e5aa7e720be3ef7e4cff2c64072d6f1c21dbd178c50a33ca8a"
+
+[[files]]
+file = "config/paxi/datapacks/season2_foothills/data/season2/worldgen/density_function/foothill_district.json"
+hash = "3df93f7a5dc5be248afcd4e3ce17a3ea0888d015ee6387c9c116caed61c2b3c5"
+
+[[files]]
+file = "config/paxi/datapacks/season2_foothills/data/season2/worldgen/density_function/foothill_offset.json"
+hash = "b0ade559f81f81f545f393e4f177e1e720aa41cbfe9394ebd49020c301859052"
+
+[[files]]
+file = "config/paxi/datapacks/season2_foothills/data/season2/worldgen/density_function/foothill_weight.json"
+hash = "e9430a2ac0c9e0b0c38c377a05081d60ba69c733182a1c205f25819106110076"
+
+[[files]]
+file = "config/paxi/datapacks/season2_foothills/data/season2/worldgen/noise/foothill_districts.json"
+hash = "ce7377b31ff0a64da95db1e77ed46613f8b84293f4dd5458d8526680b9cf2193"
+
+[[files]]
+file = "config/paxi/datapacks/season2_foothills/data/season2/worldgen/noise/foothill_relief.json"
+hash = "a5db5077d1d418d59a7370978a348145063336a3d7af0d1a85fb25620445f47e"
+
+[[files]]
+file = "config/paxi/datapacks/season2_foothills/data/tectonic/worldgen/density_function/noise/continent/erosion_folded.json"
+hash = "71ff1e77791da186e8384de420bc626a04ad25ca4f0123465593692d905705a5"
+
+[[files]]
+file = "config/paxi/datapacks/season2_foothills/data/tectonic/worldgen/density_function/terrain_spline/offset/continents.json.patch"
+hash = "93092402ef86eb52a8538d77335c241e7a050e42bb1c219a822e71b698ffb9e3"
+
+[[files]]
+file = "config/paxi/datapacks/season2_foothills/pack.mcmeta"
+hash = "9fa01e6105725ef0f47f6a86bf48a3f3dbf522b26e89a6159b106c578d783e36"
 
 [[files]]
 file = "config/paxi/datapacks/season2_probe/data/season2/recipe/pebble_sticks.json"

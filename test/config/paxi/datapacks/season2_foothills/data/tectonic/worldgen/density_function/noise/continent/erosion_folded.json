@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:max",
+    "argument1": { "type": "minecraft:abs", "argument": "tectonic:noise/continent/erosion" },
+    "argument2": { "type": "minecraft:mul", "argument1": 0.55, "argument2": "season2:foothill_district" }
+  }
+}
