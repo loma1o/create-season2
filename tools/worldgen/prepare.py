@@ -34,7 +34,7 @@ def replace(path, value):
 
 
 def patch(name, edits):
-    # The season's ore bands and guide assume Tectonic's floor at -192.
+    # The season's ore bands and guide assume an Overworld floor at -192.
     if jjthunder_trial and "/worldgen/placed_feature/" in name:
         return
     if not edits:
@@ -64,7 +64,9 @@ if jjthunder_trial:
     order = [geophilic_file, jjthunder_file, "season2_jjthunder_1211.zip", "season2_plants", *order]
 else:
     geophilic_file = tomllib.loads((datapacks / "geophilic.pw.toml").read_text(encoding="utf-8"))["filename"]
-    order = [geophilic_file, "season2_plants", *order, "season2_mountains", "season2_rivers"]
+    order = [geophilic_file, "season2_plants", *order]
+    if (test / "mods/tectonic.pw.toml").is_file():
+        order.extend(["season2_mountains", "season2_rivers"])
 write(test / "config/paxi/datapack_load_order.json", {"loadOrder": [*order, pack.name]})
 description = "Create Friends: Nether, End islands and planetary relief" if jjthunder_trial else "Create Friends: ore bands, End islands and planetary relief"
 write(pack / "pack.mcmeta", {"pack": {"pack_format": 48, "description": description},

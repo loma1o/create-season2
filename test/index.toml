@@ -30,7 +30,7 @@ hash = "adf033fbaab1635ff69880952817366a1abe84ff586504abc29ac96f13454f91"
 
 [[files]]
 file = "config/paxi/datapack_load_order.json"
-hash = "64ba4d7a27916a2101f8ff6cf912d380f2a2a800126b5deb230a4c7f230a4c3c"
+hash = "aff87030b94a2ea60affeb821a6c5945cd37f97e563dc8e405cb2ee4d08bd73d"
 
 [[files]]
 file = "config/paxi/datapacks/amplified-nether-height.pw.toml"
@@ -190,26 +190,6 @@ file = "config/paxi/datapacks/season2_dimensions/pack.mcmeta"
 hash = "86ed110991f615e5aa7e720be3ef7e4cff2c64072d6f1c21dbd178c50a33ca8a"
 
 [[files]]
-file = "config/paxi/datapacks/season2_mountains/data/season2/worldgen/density_function/rounded_mountain_weight.json"
-hash = "4fb3a760787f7866e1578529928b323b7f42ebe587be1b33c7bf84ced7688e0b"
-
-[[files]]
-file = "config/paxi/datapacks/season2_mountains/data/season2/worldgen/noise/mountain_districts.json"
-hash = "53bf433c1939e4a6c121c4058fc2d07ecf55f9382034e7aac8f23dd46767122d"
-
-[[files]]
-file = "config/paxi/datapacks/season2_mountains/data/tectonic/worldgen/density_function/terrain_spline/jaggedness/continents.json.patch"
-hash = "d7a9cbc195f1520a3be067165930acc8694e593c864a545e32c204b263dbf992"
-
-[[files]]
-file = "config/paxi/datapacks/season2_mountains/data/tectonic/worldgen/density_function/terrain_spline/offset/continents.json.patch"
-hash = "9359745cf3feace229491483f6ce9d92470ad6efeec752722c13b2bf470981e5"
-
-[[files]]
-file = "config/paxi/datapacks/season2_mountains/pack.mcmeta"
-hash = "7fdf2564f903033fd6f59c1b1dedc3b537bd9902a2928ebc3f1d8fdd50e1f178"
-
-[[files]]
 file = "config/paxi/datapacks/season2_plants/data/minecraft/worldgen/biome/deep_cold_ocean.json.patch"
 hash = "fcae483cadf154a08a47252337b2805eec019e4f7e42da9b514caa5f09cb96a8"
 
@@ -302,20 +282,8 @@ file = "config/paxi/datapacks/season2_probe/pack.mcmeta"
 hash = "f417003cfff162ec0eaa3615feb0e425d0f0a3f27784006df2e26914d6ed6130"
 
 [[files]]
-file = "config/paxi/datapacks/season2_rivers/data/season2/worldgen/density_function/riverbed_offset.json"
-hash = "088bd037a636be94a04c53f2440f204876e4454c0ee9205a47ed4f24bb3b8c73"
-
-[[files]]
-file = "config/paxi/datapacks/season2_rivers/data/tectonic/worldgen/density_function/depth.json"
-hash = "89b0cae06a02fa087d64dc534ad366f820f6b5c87f975a7aee2198e50bd233a3"
-
-[[files]]
-file = "config/paxi/datapacks/season2_rivers/pack.mcmeta"
-hash = "b687010cf0755ce1ccf2f6f3bdf7aadc482007e0aa4e0f383ff3d4ccadbb713c"
-
-[[files]]
-file = "config/tectonic.json"
-hash = "c153ae3fcd0c78eae550539ab8141737ccd31ebac90ad1459604eacb4b373e9d"
+file = "config/reterraforged/presets/Create Friends 1024.json"
+hash = "1ea419877bbc5896836670bbfbfea832cfdb5ee7ba4b5660b59f3b6eed03dd41"
 
 [[files]]
 file = "configureddefaults/config/DistantHorizons.toml"
@@ -1634,6 +1602,11 @@ hash = "9ab127bed2c391869530072c94948a9443c00e5628da33373b7657800c8044b5"
 metafile = true
 
 [[files]]
+file = "mods/reterraforged.pw.toml"
+hash = "21312891e2096573c6575bcc5c76780a6d420b87632566a54dee7cfd15682996"
+metafile = true
+
+[[files]]
 file = "mods/sable.pw.toml"
 hash = "a6a94b2936eb2ab021374654dfbf5f3b6bee52eb74416d9fe7a140469ea0ec14"
 metafile = true
@@ -1701,11 +1674,6 @@ metafile = true
 [[files]]
 file = "mods/supplementaries.pw.toml"
 hash = "9bbccdea3999e80195ade296a8228850f029aee3e1d78d888142398a53348753"
-metafile = true
-
-[[files]]
-file = "mods/tectonic.pw.toml"
-hash = "85a947323cd58738b6f1d5c565c442d077dba86ae389238e3f24328f78c81b2d"
 metafile = true
 
 [[files]]
