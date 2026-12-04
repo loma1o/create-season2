@@ -21,6 +21,10 @@ file = "config/coldsweat/data/world/biome_temp/green_deserts.json"
 hash = "cba71cabd19e75e5ebdf720d267d89095eba53da9c2fe71ed9ff17932413af97"
 
 [[files]]
+file = "config/createfood-server.toml"
+hash = "76924e411af5bb9df705313d1fd18540e9e88f57f19ad94ac7c4c6007eca447b"
+
+[[files]]
 file = "config/lmft.json"
 hash = "adf033fbaab1635ff69880952817366a1abe84ff586504abc29ac96f13454f91"
 
