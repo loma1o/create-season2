@@ -11,9 +11,9 @@
   },
   "continents": {
     "continents_scale": 0.09,
-    "erosion_scale": 0.03,
+    "erosion_scale": 0.105,
     "ridge_scale": 0.16,
-    "flat_terrain_skew": 0.05
+    "flat_terrain_skew": 0.20
   },
   "oceans": {
     "ocean_depth": -0.5,

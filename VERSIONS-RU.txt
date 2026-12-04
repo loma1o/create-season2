@@ -1,5 +1,8 @@
-ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.25
+ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.2.26
 Minecraft 1.21.1 · NeoForge 21.1.256
+
+Изменено в 0.2.26
+Tectonic 3.0.28 · erosion_scale возвращён с 0.03 на 0.105, flat_terrain_skew увеличен с 0.05 до 0.20 для более ровной местности между горами.
 
 Изменено в 0.2.25
 Возвращён профиль Tectonic 3.0.28 + Terralith 2.6.2 из 0.2.22. Для сравнения ширины хребтов erosion_scale снижен с 0.105 до 0.03.

@@ -186,7 +186,7 @@ hash = "b687010cf0755ce1ccf2f6f3bdf7aadc482007e0aa4e0f383ff3d4ccadbb713c"
 
 [[files]]
 file = "config/tectonic.json"
-hash = "e14d14f4646aa1edc21600872d8eedafad362974bb2365d2b854b326828bb146"
+hash = "eb1c85ac9e81060dfe1e53df6f2e9fc0f1875298bd7e7dd2992b1a0087b97525"
 
 [[files]]
 file = "configureddefaults/config/DistantHorizons.toml"
