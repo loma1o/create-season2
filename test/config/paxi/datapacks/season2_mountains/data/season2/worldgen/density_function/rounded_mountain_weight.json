@@ -1,0 +1,50 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:mul",
+    "argument1": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": {
+          "type": "minecraft:noise",
+          "noise": "season2:mountain_districts",
+          "xz_scale": 1,
+          "y_scale": 0
+        },
+        "points": [
+          {
+            "location": 0.32,
+            "value": 1,
+            "derivative": 0
+          },
+          {
+            "location": 0.6,
+            "value": 0,
+            "derivative": 0
+          }
+        ]
+      }
+    },
+    "argument2": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": {
+          "type": "minecraft:abs",
+          "argument": "tectonic:biome_parameter/ridges"
+        },
+        "points": [
+          {
+            "location": 0.05,
+            "value": 0,
+            "derivative": 0
+          },
+          {
+            "location": 0.12,
+            "value": 1,
+            "derivative": 0
+          }
+        ]
+      }
+    }
+  }
+}

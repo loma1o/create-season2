@@ -64,7 +64,7 @@ if jjthunder_trial:
     order = [geophilic_file, jjthunder_file, "season2_jjthunder_1211.zip", "season2_plants", *order]
 else:
     geophilic_file = tomllib.loads((datapacks / "geophilic.pw.toml").read_text(encoding="utf-8"))["filename"]
-    order = [geophilic_file, "season2_plants", *order, "season2_rivers"]
+    order = [geophilic_file, "season2_plants", *order, "season2_mountains", "season2_rivers"]
 write(test / "config/paxi/datapack_load_order.json", {"loadOrder": [*order, pack.name]})
 description = "Create Friends: Nether, End islands and planetary relief" if jjthunder_trial else "Create Friends: ore bands, End islands and planetary relief"
 write(pack / "pack.mcmeta", {"pack": {"pack_format": 48, "description": description},

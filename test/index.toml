@@ -26,7 +26,7 @@ hash = "adf033fbaab1635ff69880952817366a1abe84ff586504abc29ac96f13454f91"
 
 [[files]]
 file = "config/paxi/datapack_load_order.json"
-hash = "a2723d6a6782e221183b1fa36182541d7890a872a76529b45cf42238ca416cd5"
+hash = "64ba4d7a27916a2101f8ff6cf912d380f2a2a800126b5deb230a4c7f230a4c3c"
 
 [[files]]
 file = "config/paxi/datapacks/amplified-nether-height.pw.toml"
@@ -184,6 +184,26 @@ hash = "e2a924b2b1e302a9c249c4941ec8b95ef061c0d095dc86db4a7ea2d2fc602c56"
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/pack.mcmeta"
 hash = "86ed110991f615e5aa7e720be3ef7e4cff2c64072d6f1c21dbd178c50a33ca8a"
+
+[[files]]
+file = "config/paxi/datapacks/season2_mountains/data/season2/worldgen/density_function/rounded_mountain_weight.json"
+hash = "4fb3a760787f7866e1578529928b323b7f42ebe587be1b33c7bf84ced7688e0b"
+
+[[files]]
+file = "config/paxi/datapacks/season2_mountains/data/season2/worldgen/noise/mountain_districts.json"
+hash = "53bf433c1939e4a6c121c4058fc2d07ecf55f9382034e7aac8f23dd46767122d"
+
+[[files]]
+file = "config/paxi/datapacks/season2_mountains/data/tectonic/worldgen/density_function/terrain_spline/jaggedness/continents.json.patch"
+hash = "d7a9cbc195f1520a3be067165930acc8694e593c864a545e32c204b263dbf992"
+
+[[files]]
+file = "config/paxi/datapacks/season2_mountains/data/tectonic/worldgen/density_function/terrain_spline/offset/continents.json.patch"
+hash = "9359745cf3feace229491483f6ce9d92470ad6efeec752722c13b2bf470981e5"
+
+[[files]]
+file = "config/paxi/datapacks/season2_mountains/pack.mcmeta"
+hash = "7fdf2564f903033fd6f59c1b1dedc3b537bd9902a2928ebc3f1d8fdd50e1f178"
 
 [[files]]
 file = "config/paxi/datapacks/season2_plants/data/minecraft/worldgen/biome/deep_cold_ocean.json.patch"

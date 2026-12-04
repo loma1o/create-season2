@@ -1,0 +1,116 @@
+[
+  {
+    "op": "replace",
+    "path": "/argument/argument/spline/points/5/value/points/0/value",
+    "value": {
+      "coordinate": "season2:rounded_mountain_weight",
+      "points": [
+        {
+          "location": 0,
+          "value": 0.95,
+          "derivative": 0
+        },
+        {
+          "location": 1,
+          "value": 0.84,
+          "derivative": 0
+        }
+      ]
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/argument/argument/spline/points/5/value/points/1/value",
+    "value": {
+      "coordinate": "season2:rounded_mountain_weight",
+      "points": [
+        {
+          "location": 0,
+          "value": 0.55,
+          "derivative": 0
+        },
+        {
+          "location": 1,
+          "value": 0.65,
+          "derivative": 0
+        }
+      ]
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/argument/argument/spline/points/5/value/points/2/value",
+    "value": {
+      "coordinate": "season2:rounded_mountain_weight",
+      "points": [
+        {
+          "location": 0,
+          "value": 0.36,
+          "derivative": 0
+        },
+        {
+          "location": 1,
+          "value": 0.4,
+          "derivative": 0
+        }
+      ]
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/argument/argument/spline/points/6/value/points/0/value",
+    "value": {
+      "coordinate": "season2:rounded_mountain_weight",
+      "points": [
+        {
+          "location": 0,
+          "value": 1.1,
+          "derivative": 0
+        },
+        {
+          "location": 1,
+          "value": 0.98,
+          "derivative": 0
+        }
+      ]
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/argument/argument/spline/points/6/value/points/1/value",
+    "value": {
+      "coordinate": "season2:rounded_mountain_weight",
+      "points": [
+        {
+          "location": 0,
+          "value": 0.65,
+          "derivative": 0
+        },
+        {
+          "location": 1,
+          "value": 0.76,
+          "derivative": 0
+        }
+      ]
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/argument/argument/spline/points/6/value/points/2/value",
+    "value": {
+      "coordinate": "season2:rounded_mountain_weight",
+      "points": [
+        {
+          "location": 0,
+          "value": 0.38,
+          "derivative": 0
+        },
+        {
+          "location": 1,
+          "value": 0.43,
+          "derivative": 0
+        }
+      ]
+    }
+  }
+]
