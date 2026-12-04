@@ -10,7 +10,7 @@ hash = "adf033fbaab1635ff69880952817366a1abe84ff586504abc29ac96f13454f91"
 
 [[files]]
 file = "config/paxi/datapack_load_order.json"
-hash = "5af1a529c5f5abe5e10de5b4e30728ec63b2494cc980b3690a71ba46aa28e5ac"
+hash = "6fc1616706a6db6ec50b223f3e448c366d612ca3f2a92e66e6c58c192f1da644"
 
 [[files]]
 file = "config/paxi/datapacks/amplified-nether-height.pw.toml"
@@ -20,11 +20,6 @@ metafile = true
 [[files]]
 file = "config/paxi/datapacks/amplified-nether.pw.toml"
 hash = "04f329f93e02f3ab119336f6efd0db92fbe9aa559178ef063e9275e50d00dfd5"
-metafile = true
-
-[[files]]
-file = "config/paxi/datapacks/jjthunder-to-the-max.pw.toml"
-hash = "24828303f77444c063cc98b64c2d22100db5e92b10dc2e8c3965447a75638721"
 metafile = true
 
 [[files]]
@@ -46,6 +41,30 @@ file = "config/paxi/datapacks/season2_dimensions/data/amplified_nether/worldgen/
 hash = "fe940210d13a894a4c97c2ffba43732daeaf7c1e841df3c6bd22e7e77d100c35"
 
 [[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/create/worldgen/placed_feature/zinc_ore.json.patch"
+hash = "77b0e426bd4bb2f7ece13c4eb3fcb5fff1e7feeca5a514a988f42aab8897f52c"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/create_new_age/worldgen/placed_feature/thorium_ore.json.patch"
+hash = "d4a4146cf40a3e46adb146276779fd3f59ff984de5ef7ebb53b6669dcdb91376"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/createpropulsion/worldgen/placed_feature/ore_platinum.json.patch"
+hash = "44ae01d81587b61056b5488223092b59af76b917dfe6a3e6e165131ad6c66b40"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/createpropulsion/worldgen/placed_feature/ore_platinum_buried.json.patch"
+hash = "f24d49a61ab4e1d49c7752e8dc8d21e8d9f7c310e6355e9834338ff5e5c2d48d"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/createpropulsion/worldgen/placed_feature/ore_platinum_large.json.patch"
+hash = "61f5f8f9f350e1f80a764bc07aebd0dcba9ff2d8f5170b1b4c01b85be093b723"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/createpropulsion/worldgen/placed_feature/ore_platinum_medium.json.patch"
+hash = "58cef88b8caf6e7abac2f36546d25d780ab217159320fd076ccd0d6cdf53502a"
+
+[[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/minecraft/dimension/the_end.json.patch"
 hash = "d7876beba2d82696dc4ff549c0d2137b6235d841682eb5c7b5d2fcac8bfcb0c3"
 
@@ -56,6 +75,50 @@ hash = "99cf0b5868ebd3597edbbd5bca2f4d50fe0802767b33eba643531bba7852c7eb"
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/noise_settings/nether.json.patch"
 hash = "f2e8d4c3a468099153c5440d131ea866a4b0b6f249aaa6c5574872fc6255d7c0"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_copper.json.patch"
+hash = "de579f88a8202c65413384d25338ba2ddb56f999d4a30a25bb13e42e07aac5f0"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_copper_large.json.patch"
+hash = "de579f88a8202c65413384d25338ba2ddb56f999d4a30a25bb13e42e07aac5f0"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_diamond.json.patch"
+hash = "44ae01d81587b61056b5488223092b59af76b917dfe6a3e6e165131ad6c66b40"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_diamond_buried.json.patch"
+hash = "f24d49a61ab4e1d49c7752e8dc8d21e8d9f7c310e6355e9834338ff5e5c2d48d"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_diamond_large.json.patch"
+hash = "61f5f8f9f350e1f80a764bc07aebd0dcba9ff2d8f5170b1b4c01b85be093b723"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_diamond_medium.json.patch"
+hash = "58cef88b8caf6e7abac2f36546d25d780ab217159320fd076ccd0d6cdf53502a"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_gold.json.patch"
+hash = "c69eec3cf946d57bbec69e8cd69e8c95a59382c670aed9382675896f71301d0c"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_iron_middle.json.patch"
+hash = "733f6c990d089b3801cf0c355b1fd19b2d51a6ff25c0a866eaf45ebca4f2b114"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_iron_upper.json.patch"
+hash = "027da1a949bcd8e76d8bb47b39e11ae588edf416a15cd4af0efeca93f92fd618"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_redstone.json.patch"
+hash = "c69eec3cf946d57bbec69e8cd69e8c95a59382c670aed9382675896f71301d0c"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_redstone_lower.json.patch"
+hash = "bdbc86aae988d61ca7ce3abdbf7f770be5315c90bd29774e2bc966f29d139ead"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/density_function/mars_canyon_carve.json.patch"
@@ -99,11 +162,7 @@ hash = "e2a924b2b1e302a9c249c4941ec8b95ef061c0d095dc86db4a7ea2d2fc602c56"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/pack.mcmeta"
-hash = "d7dde81016e8bbd39efc82e390c3f676f3f8efc8779b6860a89a76098bc36109"
-
-[[files]]
-file = "config/paxi/datapacks/season2_jjthunder_1211.zip"
-hash = "153bc46c547d87daf4d1e1aca7b474efd7e28279b15842a06929892f5f27911c"
+hash = "86ed110991f615e5aa7e720be3ef7e4cff2c64072d6f1c21dbd178c50a33ca8a"
 
 [[files]]
 file = "config/paxi/datapacks/season2_probe/data/season2/recipe/pebble_sticks.json"
@@ -114,8 +173,20 @@ file = "config/paxi/datapacks/season2_probe/pack.mcmeta"
 hash = "f417003cfff162ec0eaa3615feb0e425d0f0a3f27784006df2e26914d6ed6130"
 
 [[files]]
+file = "config/paxi/datapacks/season2_rivers/data/season2/worldgen/density_function/riverbed_offset.json"
+hash = "088bd037a636be94a04c53f2440f204876e4454c0ee9205a47ed4f24bb3b8c73"
+
+[[files]]
+file = "config/paxi/datapacks/season2_rivers/data/tectonic/worldgen/density_function/depth.json"
+hash = "89b0cae06a02fa087d64dc534ad366f820f6b5c87f975a7aee2198e50bd233a3"
+
+[[files]]
+file = "config/paxi/datapacks/season2_rivers/pack.mcmeta"
+hash = "b687010cf0755ce1ccf2f6f3bdf7aadc482007e0aa4e0f383ff3d4ccadbb713c"
+
+[[files]]
 file = "config/tectonic.json"
-hash = "6ffb4ea99d2a589b9fbb1a882d6170f7c8294b347f2e1ef6ed022fa625291522"
+hash = "e14d14f4646aa1edc21600872d8eedafad362974bb2365d2b854b326828bb146"
 
 [[files]]
 file = "configureddefaults/config/DistantHorizons.toml"
@@ -1080,6 +1151,11 @@ file = "mods/friends-corpse-coordinates-1.0.0.jar"
 hash = "fe6bc920e219de693e443b2e71bab9f92bb388cfcbdfa16f58d741679559cb73"
 
 [[files]]
+file = "mods/friends-ore-guide.pw.toml"
+hash = "8cef358f222e5c8853d2fe8ad21b05b0ca3ec36de6dfe8c91b3b367548bf4f92"
+metafile = true
+
+[[files]]
 file = "mods/fruits-delight.pw.toml"
 hash = "906717df86ed8c67d1c4b029f11165cbcca7d102fbcdf882f0b4b5f4ef9454ea"
 metafile = true
@@ -1486,6 +1562,16 @@ metafile = true
 [[files]]
 file = "mods/supplementaries.pw.toml"
 hash = "9bbccdea3999e80195ade296a8228850f029aee3e1d78d888142398a53348753"
+metafile = true
+
+[[files]]
+file = "mods/tectonic.pw.toml"
+hash = "85a947323cd58738b6f1d5c565c442d077dba86ae389238e3f24328f78c81b2d"
+metafile = true
+
+[[files]]
+file = "mods/terralith.pw.toml"
+hash = "9498988b321febf23c8c3b250d0377031cf95bd46cf737d63f64c8a2fb2f1347"
 metafile = true
 
 [[files]]

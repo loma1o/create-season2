@@ -11,7 +11,7 @@
   },
   "continents": {
     "continents_scale": 0.09,
-    "erosion_scale": 0.105,
+    "erosion_scale": 0.03,
     "ridge_scale": 0.16,
     "flat_terrain_skew": 0.05
   },
