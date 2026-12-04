@@ -62,6 +62,7 @@ if jjthunder_trial:
     jjthunder_file = tomllib.loads((datapacks / "jjthunder-to-the-max.pw.toml").read_text(encoding="utf-8"))["filename"]
     order = [jjthunder_file, "season2_jjthunder_1211.zip", *order]
 else:
+    # Keep the pack ID and neutral registry entries for saves created with Test 0.2.27.
     order.extend(["season2_rivers", "season2_foothills"])
 write(test / "config/paxi/datapack_load_order.json", {"loadOrder": [*order, pack.name]})
 description = "Create Friends: Nether, End islands and planetary relief" if jjthunder_trial else "Create Friends: ore bands, End islands and planetary relief"

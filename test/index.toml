@@ -166,15 +166,15 @@ hash = "86ed110991f615e5aa7e720be3ef7e4cff2c64072d6f1c21dbd178c50a33ca8a"
 
 [[files]]
 file = "config/paxi/datapacks/season2_foothills/data/season2/worldgen/density_function/foothill_district.json"
-hash = "3df93f7a5dc5be248afcd4e3ce17a3ea0888d015ee6387c9c116caed61c2b3c5"
+hash = "51ff0d2f0d3a5d61edec31785532ea0d570f8c348d58b15b94ff9c2ca6e926a4"
 
 [[files]]
 file = "config/paxi/datapacks/season2_foothills/data/season2/worldgen/density_function/foothill_offset.json"
-hash = "b0ade559f81f81f545f393e4f177e1e720aa41cbfe9394ebd49020c301859052"
+hash = "51ff0d2f0d3a5d61edec31785532ea0d570f8c348d58b15b94ff9c2ca6e926a4"
 
 [[files]]
 file = "config/paxi/datapacks/season2_foothills/data/season2/worldgen/density_function/foothill_weight.json"
-hash = "e9430a2ac0c9e0b0c38c377a05081d60ba69c733182a1c205f25819106110076"
+hash = "51ff0d2f0d3a5d61edec31785532ea0d570f8c348d58b15b94ff9c2ca6e926a4"
 
 [[files]]
 file = "config/paxi/datapacks/season2_foothills/data/season2/worldgen/noise/foothill_districts.json"
@@ -185,16 +185,8 @@ file = "config/paxi/datapacks/season2_foothills/data/season2/worldgen/noise/foot
 hash = "a5db5077d1d418d59a7370978a348145063336a3d7af0d1a85fb25620445f47e"
 
 [[files]]
-file = "config/paxi/datapacks/season2_foothills/data/tectonic/worldgen/density_function/noise/continent/erosion_folded.json"
-hash = "71ff1e77791da186e8384de420bc626a04ad25ca4f0123465593692d905705a5"
-
-[[files]]
-file = "config/paxi/datapacks/season2_foothills/data/tectonic/worldgen/density_function/terrain_spline/offset/continents.json.patch"
-hash = "93092402ef86eb52a8538d77335c241e7a050e42bb1c219a822e71b698ffb9e3"
-
-[[files]]
 file = "config/paxi/datapacks/season2_foothills/pack.mcmeta"
-hash = "9fa01e6105725ef0f47f6a86bf48a3f3dbf522b26e89a6159b106c578d783e36"
+hash = "4602c944aa4219e8658591d391730a6d73a4b100f9d8467565fd839e832a7ab5"
 
 [[files]]
 file = "config/paxi/datapacks/season2_probe/data/season2/recipe/pebble_sticks.json"
