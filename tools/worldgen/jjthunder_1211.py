@@ -196,6 +196,28 @@ def surface_edits(rule, path="/surface_rule"):
     return edits
 
 
+def deepen_oceans(jj, result):
+    root = ROOT + "worldgen/density_function/"
+    path = root + "new_surface/height/processed.json"
+    original = load(jj, path)
+    height = original["argument"]
+    assert original["type"] == "minecraft:flat_cache" and height == "minecraft:new_surface/height/unprocessed/hollowed"
+    gradient = load(jj, root + "baseline/overworld/horizontal.json")
+    assert (gradient["from_y"], gradient["to_y"], gradient["from_value"], gradient["to_value"]) == (-64, 2032, 1, -1)
+    # The zero-density reference surface is Y = 984 + 1048 * height.
+    # Identity tangents on the ends preserve the shelf and the old bottom seal.
+    def point(x, y, slope):
+        return {"location": x, "value": y, "derivative": slope}
+
+    profile = [(-55, -55, 1), (-32, -47, 0.25), (0, -40, 0.4), (25, -20, 1.4), (48, 48, 1)]
+    basin = {"coordinate": height, "points": [
+        point((x - 984) / 1048, (y - 984) / 1048, slope) for x, y, slope in profile]}
+    unchanged = {"coordinate": height, "points": [point(0, 0, 1)]}
+    coast = {"type": "minecraft:abs", "argument": "minecraft:determiner/overworld/smart"}
+    result[path] = [op("replace", "/argument", {"type": "minecraft:spline", "spline": {
+        "coordinate": coast, "points": [point(0.5, unchanged, 0), point(0.6, basin, 0)]}})]
+
+
 def build(jj, vanilla, mod_biomes):
     biome_data = biomes(jj)
     legacy = biomes(vanilla)
@@ -236,6 +258,7 @@ def build(jj, vanilla, mod_biomes):
     result[noise].extend(surface_edits(load(jj, noise)["surface_rule"]))
     dimension_path, edits = district_edits(jj)
     result[dimension_path] = edits
+    deepen_oceans(jj, result)
     for name in ("frozen_delta_deepslate", "frozen_delta_tuff"):
         path = ROOT + "worldgen/configured_feature/" + name + ".json"
         assert load(jj, path)["config"]["contents"] == {"Name": "minecraft:ice", "Properties": {"level": "0"}}
