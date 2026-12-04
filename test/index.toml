@@ -1306,6 +1306,11 @@ hash = "6fc698f19c19003a7e7cb79187b8f09f97023dc9f2a9f5e711cce40840fcc19c"
 metafile = true
 
 [[files]]
+file = "mods/noisiumforked.pw.toml"
+hash = "5135baf1c100d5b0ab9a42212345e859f766887db4b2e80251c7ca64200b4d4b"
+metafile = true
+
+[[files]]
 file = "mods/northstar-redux.pw.toml"
 hash = "2440451eba4a93345c87e0e0c86286f5c0a4ed6d074daf8be9d179adc573d61b"
 metafile = true
