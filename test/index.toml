@@ -1181,6 +1181,11 @@ hash = "bd586a7c907196a05ccf7913ee27189001cfb306a2a334c113366490ddd08dea"
 metafile = true
 
 [[files]]
+file = "mods/friends-chunky-startup.pw.toml"
+hash = "e50b142c983cf9d82ab7fde76756459d33cd14fa3579788844b792d04746bc24"
+metafile = true
+
+[[files]]
 file = "mods/friends-client-preferences.pw.toml"
 hash = "b39595741876ec31390564a8c59be83156b1dca6537144b8e0b9c40ab97bb901"
 metafile = true

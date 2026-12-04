@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="friends_chunky_startup"
+version="1.0.0"
+displayName="Create Friends Chunky Startup"
+description="Register the DH progress listener when the integrated server has initialized Chunky."
+
+[[mixins]]
+config="friends_chunky_startup.mixins.json"
+
+[[dependencies.friends_chunky_startup]]
+modId="distanthorizons"
+type="required"
+versionRange="[3.3.3]"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.friends_chunky_startup]]
+modId="chunky"
+type="required"
+versionRange="[1.4.23]"
+ordering="AFTER"
+side="CLIENT"
