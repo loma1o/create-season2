@@ -5,6 +5,22 @@ file = "config/betterend/generator.json"
 hash = "61a686d3d80495593641fd3e4534ccbc5c308715044d0f7a1b3f0d425dbf4a9e"
 
 [[files]]
+file = "config/coldsweat/data/world/biome_temp/aspen_parkland.json"
+hash = "c76b26e49c5ef5aa26d9377aba3fe5f65b53254367654850c79af5b9fe0eee58"
+
+[[files]]
+file = "config/coldsweat/data/world/biome_temp/dry_scrub.json"
+hash = "bc45a507238a0cfe675e31ce24feb40947359d243e8c8408471c210344643338"
+
+[[files]]
+file = "config/coldsweat/data/world/biome_temp/forested_highlands.json"
+hash = "68c8a0a759b0a5ba94e4781d01dcfe1d341dc5c7c767ce5c1e585ea6c083905d"
+
+[[files]]
+file = "config/coldsweat/data/world/biome_temp/green_deserts.json"
+hash = "cba71cabd19e75e5ebdf720d267d89095eba53da9c2fe71ed9ff17932413af97"
+
+[[files]]
 file = "config/lmft.json"
 hash = "adf033fbaab1635ff69880952817366a1abe84ff586504abc29ac96f13454f91"
 

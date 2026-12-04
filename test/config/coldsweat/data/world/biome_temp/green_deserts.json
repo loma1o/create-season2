@@ -1,0 +1,9 @@
+{
+  "biomes": [
+    "terralith:desert_oasis",
+    "terralith:lush_desert"
+  ],
+  "min_temp": 18,
+  "max_temp": 39,
+  "units": "c"
+}

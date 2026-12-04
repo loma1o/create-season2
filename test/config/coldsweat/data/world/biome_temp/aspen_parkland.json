@@ -1,0 +1,8 @@
+{
+  "biomes": [
+    "atmospheric:aspen_parkland"
+  ],
+  "min_temp": 8,
+  "max_temp": 24,
+  "units": "c"
+}

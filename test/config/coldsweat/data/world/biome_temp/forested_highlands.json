@@ -1,0 +1,8 @@
+{
+  "biomes": [
+    "terralith:forested_highlands"
+  ],
+  "min_temp": 6,
+  "max_temp": 21,
+  "units": "c"
+}

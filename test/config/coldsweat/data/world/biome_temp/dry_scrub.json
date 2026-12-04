@@ -1,0 +1,9 @@
+{
+  "biomes": [
+    "atmospheric:scrubland",
+    "atmospheric:spiny_thicket"
+  ],
+  "min_temp": 16,
+  "max_temp": 38,
+  "units": "c"
+}
