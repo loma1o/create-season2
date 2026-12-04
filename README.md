@@ -7,6 +7,10 @@
 
 3. Запустите **Create Friends - Season 2 Test**. Если Prism попросит выбрать Java, укажите Java 21. Перед каждым запуском игры packwiz проверит обновления.
 
+## Выпуск 0.2.32
+
+Для отдельного нового мира возвращён JJThunder 0.9.0 с адаптацией к Minecraft 1.21.1. В климатическую карту включены 16 биомов Atmospheric и 2 биома Autumnity. Попробуйте /locate biome atmospheric:aspen_parkland или /locate biome autumnity:maple_forest. Для обратного сравнения сохранена версия 0.2.31. Рудные полосы Tectonic и связанная подсказка JEI отключены для этого генератора.
+
 ## Выпуск 0.2.31
 
 Базовые температуры Cold Sweat в °C. Aspen Parkland 8–24, Forested Highlands 6–21, Scrubland и Spiny Thicket 16–38, Desert Oasis и Lush Desert 18–39. Применяется к существующим мирам после перезапуска.

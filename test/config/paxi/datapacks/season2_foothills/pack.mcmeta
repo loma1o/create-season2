@@ -1,9 +1,0 @@
-{
-  "pack": {
-    "pack_format": 48,
-    "description": "Create Friends: rolling plains and saved-world compatibility"
-  },
-  "patched": {
-    "format_version": 1
-  }
-}

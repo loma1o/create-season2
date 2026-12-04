@@ -1,6 +1,6 @@
 """Build a Patched overlay for the official JJThunder 0.9.0 ZIP and MC 1.21.1 data.
 
-Usage: python jjthunder_1211.py JJThunder_To_The_Max_1.21.11_v0.9.0.zip client-1.21.1-extra.jar
+Usage: python jjthunder_1211.py JJThunder.zip client-1.21.1-extra.jar atmospheric.jar autumnity.jar
 The Test channel downloads the author's archive separately from Modrinth.
 """
 import sys
@@ -137,16 +137,82 @@ def biome_edits(biome, layers, ranks, defaults):
     return edits
 
 
-def build(jj, vanilla):
+# Split a parent climate cell at an interior threshold. Both halves keep the
+# original height, river and cave constraints; neither competes with the other.
+DISTRICTS = {
+    "plains": ("humidity", -0.36, "atmospheric:aspen_parkland"),
+    "sunflower_plains": ("humidity", -0.43, "autumnity:pumpkin_fields"),
+    "old_growth_birch_forest": ("humidity", -0.48, "autumnity:maple_forest"),
+    "forest": ("temperature", 0.06, "atmospheric:laurel_forest"),
+    "dark_forest": ("humidity", 0.55, "atmospheric:grimwoods"),
+    "grove": ("temperature", -0.52, "atmospheric:kousa_jungle"),
+    "snowy_plains": ("humidity", 0.18, "atmospheric:snowy_scrubland"),
+    "jungle": ("humidity", 0.36, "atmospheric:rainforest"),
+    "bamboo_jungle": ("humidity", 0.44, "atmospheric:sparse_rainforest"),
+    "mangrove_swamp": ("humidity", 0.55, "atmospheric:rainforest_basin"),
+    "swamp": ("temperature", 0.09, "atmospheric:sparse_rainforest_basin"),
+    "savanna": ("humidity", -0.40, "atmospheric:scrubland"),
+    "savanna_plateau": ("humidity", -0.48, "atmospheric:spiny_thicket"),
+    "desert": ("humidity", 0.10, "atmospheric:flourishing_dunes"),
+    "badlands": ("humidity", -0.13, "atmospheric:dunes"),
+    "eroded_badlands": ("humidity", 0.24, "atmospheric:rocky_dunes"),
+    "wooded_badlands": ("humidity", 0.45, "atmospheric:petrified_dunes"),
+    "taiga": ("temperature", -0.30, "atmospheric:hot_springs"),
+}
+
+
+def district_edits(jj):
+    dimension = ROOT + "dimension/overworld.json"
+    entries = load(jj, dimension)["generator"]["biome_source"]["biomes"]
+    edits = []
+    for i, entry in enumerate(entries):
+        name = entry["biome"].removeprefix("minecraft:")
+        if name not in DISTRICTS:
+            continue
+        axis, split, biome = DISTRICTS[name]
+        params = entry["parameters"]
+        low, high = params[axis]
+        assert low < split < high
+        path = "/generator/biome_source/biomes"
+        edits.append(op("replace", f"{path}/{i}/parameters/{axis}", [low, split]))
+        edits.append(op("add", path + "/-", {"biome": biome, "parameters": {**params, axis: [split, high]}}))
+    assert len(edits) == 2 * len(DISTRICTS)
+    return dimension, edits
+
+
+def surface_edits(rule, path="/surface_rule"):
+    edits = []
+    if isinstance(rule, dict):
+        for parent, (_, _, biome) in DISTRICTS.items():
+            if "minecraft:" + parent in rule.get("biome_is", []):
+                edits.append(op("add", path + "/biome_is/-", biome))
+        children = rule.items()
+    elif isinstance(rule, list):
+        children = enumerate(rule)
+    else:
+        return []
+    for key, child in children:
+        edits.extend(surface_edits(child, f"{path}/{key}"))
+    return edits
+
+
+def build(jj, vanilla, mod_biomes):
     biome_data = biomes(jj)
     legacy = biomes(vanilla)
     available = {"minecraft:" + n[len(FEATURES):-5] for archive in (jj, vanilla)
                  for n in archive.namelist() if n.startswith(FEATURES) and n.endswith(".json")}
     layers = {path: compatible_layers(b["features"], available) for path, b in biome_data.items()}
-    ranks = placement_ranks((b["features"] for b in legacy.values()), layers.values())
+    ranks = placement_ranks((b["features"] for b in legacy.values()),
+                            [*(b["features"] for b in mod_biomes.values()), *layers.values()])
     defaults = {"pale_garden": "dark_forest", "underground": "dripstone_caves", "underground_deep": "deep_dark",
                 "molten_peaks": "stony_peaks", "molten_peaks_mild": "stony_peaks", "molten_peaks_frozen": "frozen_peaks"}
     result = {}
+    for path, biome in mod_biomes.items():
+        edits = []
+        for step, layer in enumerate(biome["features"]):
+            edits.extend(list_edits(f"/features/{step}", layer, sorted(layer, key=ranks[step].__getitem__)))
+        if edits:
+            result[path] = edits
     for path, biome in biome_data.items():
         name = Path(path).stem
         baseline = legacy[BIOMES + defaults.get(name, name) + ".json"]["effects"]
@@ -167,6 +233,9 @@ def build(jj, vanilla):
     density["argument1"] += 0.390625
     result[noise] = [op("add", "/noise_router/initial_density_without_jaggedness", density),
                      op("remove", "/noise_router/preliminary_surface_level")]
+    result[noise].extend(surface_edits(load(jj, noise)["surface_rule"]))
+    dimension_path, edits = district_edits(jj)
+    result[dimension_path] = edits
     for name in ("frozen_delta_deepslate", "frozen_delta_tuff"):
         path = ROOT + "worldgen/configured_feature/" + name + ".json"
         assert load(jj, path)["config"]["contents"] == {"Name": "minecraft:ice", "Properties": {"level": "0"}}
@@ -175,13 +244,21 @@ def build(jj, vanilla):
 
 
 if __name__ == "__main__":
-    source, vanilla_jar = map(Path, sys.argv[1:])
+    source, vanilla_jar, atmospheric, autumnity = map(Path, sys.argv[1:])
     if sha512(source.read_bytes()).hexdigest() != SOURCE_HASH:
         raise ValueError("Expected the official JJThunder 1.21.11 v0.9.0 archive")
     metadata = {"pack": {"pack_format": 48, "description": "Create Friends: JJThunder 0.9.0 compatibility for Minecraft 1.21.1"},
                 "patched": {"format_version": 1}}
+    mod_biomes = {}
+    for mod, jar in [("atmospheric", atmospheric), ("autumnity", autumnity)]:
+        with ZipFile(jar) as archive:
+            for _, _, biome in DISTRICTS.values():
+                namespace, name = biome.split(":")
+                if namespace == mod:
+                    path = f"data/{mod}/worldgen/biome/{name}.json"
+                    mod_biomes[path] = load(archive, path)
     with ZipFile(source) as jj, ZipFile(vanilla_jar) as vanilla:
-        patches = build(jj, vanilla)
+        patches = build(jj, vanilla, mod_biomes)
     entries = {"pack.mcmeta": metadata, **{name + ".patch": edits for name, edits in patches.items()}}
     with ZipFile(OVERLAY, "w") as archive:
         for name, item in sorted(entries.items()):
