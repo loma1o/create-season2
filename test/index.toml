@@ -177,6 +177,10 @@ file = "config/paxi/datapacks/season2_foothills/data/season2/worldgen/density_fu
 hash = "51ff0d2f0d3a5d61edec31785532ea0d570f8c348d58b15b94ff9c2ca6e926a4"
 
 [[files]]
+file = "config/paxi/datapacks/season2_foothills/data/season2/worldgen/density_function/rolling_inland.json"
+hash = "48db56a7a3f702de50f8215e4e57ef56438db6c9d999565a921f58e641bfb74e"
+
+[[files]]
 file = "config/paxi/datapacks/season2_foothills/data/season2/worldgen/noise/foothill_districts.json"
 hash = "ce7377b31ff0a64da95db1e77ed46613f8b84293f4dd5458d8526680b9cf2193"
 
@@ -191,6 +195,10 @@ hash = "48122f4173b75d41c5d8441589f12d1e2c30d46467da735e2edbb3ddd9391460"
 [[files]]
 file = "config/paxi/datapacks/season2_foothills/data/tectonic/worldgen/density_function/region/heart/rolling_hills.json.patch"
 hash = "823968d6522dbaf2bb07759e332e348e9151db7fe7047176567d5eb9a587bf27"
+
+[[files]]
+file = "config/paxi/datapacks/season2_foothills/data/tectonic/worldgen/density_function/terrain_spline/offset/continents.json.patch"
+hash = "41eb11ecf8a823ed204e2fbd22c87346a72cb4e688588a60422264a9a5f52bad"
 
 [[files]]
 file = "config/paxi/datapacks/season2_foothills/pack.mcmeta"
