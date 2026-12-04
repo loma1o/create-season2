@@ -1,0 +1,7 @@
+[
+  {
+    "op": "replace",
+    "path": "/argument2/argument/xz_scale",
+    "value": 0.16
+  }
+]

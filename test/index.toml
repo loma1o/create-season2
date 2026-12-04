@@ -185,8 +185,16 @@ file = "config/paxi/datapacks/season2_foothills/data/season2/worldgen/noise/foot
 hash = "a5db5077d1d418d59a7370978a348145063336a3d7af0d1a85fb25620445f47e"
 
 [[files]]
+file = "config/paxi/datapacks/season2_foothills/data/tectonic/worldgen/density_function/region/heart.json.patch"
+hash = "48122f4173b75d41c5d8441589f12d1e2c30d46467da735e2edbb3ddd9391460"
+
+[[files]]
+file = "config/paxi/datapacks/season2_foothills/data/tectonic/worldgen/density_function/region/heart/rolling_hills.json.patch"
+hash = "823968d6522dbaf2bb07759e332e348e9151db7fe7047176567d5eb9a587bf27"
+
+[[files]]
 file = "config/paxi/datapacks/season2_foothills/pack.mcmeta"
-hash = "4602c944aa4219e8658591d391730a6d73a4b100f9d8467565fd839e832a7ab5"
+hash = "8b8a58255059c698350b9950271c085aa04c35bc2f82e577c6fd64d885e235a6"
 
 [[files]]
 file = "config/paxi/datapacks/season2_probe/data/season2/recipe/pebble_sticks.json"
@@ -210,7 +218,7 @@ hash = "b687010cf0755ce1ccf2f6f3bdf7aadc482007e0aa4e0f383ff3d4ccadbb713c"
 
 [[files]]
 file = "config/tectonic.json"
-hash = "eb1c85ac9e81060dfe1e53df6f2e9fc0f1875298bd7e7dd2992b1a0087b97525"
+hash = "89a87a01c61839667abc9949997dde1a744e5c9084717b74a8bcf27e560a50f2"
 
 [[files]]
 file = "configureddefaults/config/DistantHorizons.toml"
@@ -1576,11 +1584,6 @@ metafile = true
 [[files]]
 file = "mods/strut-your-stuff.pw.toml"
 hash = "ef6e9434f05f7ad7e39099f9f7e557bf57edfd04050ea5faef31ba4b92278619"
-metafile = true
-
-[[files]]
-file = "mods/superchunk.pw.toml"
-hash = "0779d89d437c4ea00765b352d1790bef96349741e111a733d5c78683e69bce7c"
 metafile = true
 
 [[files]]
