@@ -1614,11 +1614,6 @@ hash = "834c3e6cf18de41c2860f163f86abcdae151a35aa70eab888722c9afd980618f"
 metafile = true
 
 [[files]]
-file = "mods/turbo-for-distant-horizons.pw.toml"
-hash = "db4b0ca1b14be40f301773f7eefd45c24eeeeffbb961a0670c273d2c6ffc01fc"
-metafile = true
-
-[[files]]
 file = "mods/txnilib.pw.toml"
 hash = "7a0236a356f417cfcafbb0835bb535e557f0bf2ffc2486684200d687343ec7c3"
 metafile = true
