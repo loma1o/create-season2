@@ -4,8 +4,8 @@
     "mod_enabled": true
   },
   "global_terrain": {
-    "vertical_scale": 2.5,
-    "elevation_boost": 0.90,
+    "vertical_scale": 2.2,
+    "elevation_boost": 0.9,
     "min_y": -192,
     "max_y": 1024
   },
@@ -13,7 +13,8 @@
     "continents_scale": 0.09,
     "erosion_scale": 0.105,
     "ridge_scale": 0.16,
-    "flat_terrain_skew": 0.05
+    "flat_terrain_skew": 0.2,
+    "rolling_hills": true
   },
   "oceans": {
     "ocean_depth": -0.5,

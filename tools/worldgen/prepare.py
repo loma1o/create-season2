@@ -63,7 +63,8 @@ if jjthunder_trial:
     geophilic_file = tomllib.loads((datapacks / "geophilic.pw.toml").read_text(encoding="utf-8"))["filename"]
     order = [geophilic_file, jjthunder_file, "season2_jjthunder_1211.zip", "season2_plants", *order]
 else:
-    order.append("season2_rivers")
+    geophilic_file = tomllib.loads((datapacks / "geophilic.pw.toml").read_text(encoding="utf-8"))["filename"]
+    order = [geophilic_file, "season2_plants", *order, "season2_rivers"]
 write(test / "config/paxi/datapack_load_order.json", {"loadOrder": [*order, pack.name]})
 description = "Create Friends: Nether, End islands and planetary relief" if jjthunder_trial else "Create Friends: ore bands, End islands and planetary relief"
 write(pack / "pack.mcmeta", {"pack": {"pack_format": 48, "description": description},
@@ -138,14 +139,14 @@ pages = []
 for ore, (namespace, ids) in items.items():
     low, high = ore_pages[ore][0]
     center = (low + high) // 2
-    lines = [f"Основной поисковый горизонт Y={center}. Базовое распределение {low}…{high}, пик в середине."]
+    lines = [f"РћСЃРЅРѕРІРЅРѕР№ РїРѕРёСЃРєРѕРІС‹Р№ РіРѕСЂРёР·РѕРЅС‚ Y={center}. Р‘Р°Р·РѕРІРѕРµ СЂР°СЃРїСЂРµРґРµР»РµРЅРёРµ {low}вЂ¦{high}, РїРёРє РІ СЃРµСЂРµРґРёРЅРµ."]
     if ore == "iron":
-        lines.append("Есть отдельные горные полосы Y=80…384 и 350…650. На самых высоких горах ориентир Y=500.")
+        lines.append("Р•СЃС‚СЊ РѕС‚РґРµР»СЊРЅС‹Рµ РіРѕСЂРЅС‹Рµ РїРѕР»РѕСЃС‹ Y=80вЂ¦384 Рё 350вЂ¦650. РќР° СЃР°РјС‹С… РІС‹СЃРѕРєРёС… РіРѕСЂР°С… РѕСЂРёРµРЅС‚РёСЂ Y=500.")
     if ore == "gold":
-        lines.append("Дополнительное золото в бесплодных землях сохраняется.")
+        lines.append("Р”РѕРїРѕР»РЅРёС‚РµР»СЊРЅРѕРµ Р·РѕР»РѕС‚Рѕ РІ Р±РµСЃРїР»РѕРґРЅС‹С… Р·РµРјР»СЏС… СЃРѕС…СЂР°РЅСЏРµС‚СЃСЏ.")
     if ore in ("redstone", "diamond", "platinum"):
         lo, hi = ore_pages[ore][-1]
-        lines.append(f"Дополнительная глубокая полоса Y={lo}…{hi}, максимум попыток около Y={(lo+hi)//2}.")
+        lines.append(f"Р”РѕРїРѕР»РЅРёС‚РµР»СЊРЅР°СЏ РіР»СѓР±РѕРєР°СЏ РїРѕР»РѕСЃР° Y={lo}вЂ¦{hi}, РјР°РєСЃРёРјСѓРј РїРѕРїС‹С‚РѕРє РѕРєРѕР»Рѕ Y={(lo+hi)//2}.")
     pages.append({"items": [namespace + ":" + i for i in ids], "text": " ".join(lines), "bands": graph_bands[ore]})
 write(guide / "resources/ore-guide.json", pages)
 
