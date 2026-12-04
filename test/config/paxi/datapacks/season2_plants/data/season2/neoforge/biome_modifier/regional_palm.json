@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "atmospheric:sparse_rainforest_basin",
+    "atmospheric:rainforest_basin",
+    "minecraft:mangrove_swamp"
+  ],
+  "features": "season2:regional_palm",
+  "step": "vegetal_decoration"
+}

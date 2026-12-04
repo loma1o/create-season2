@@ -26,7 +26,7 @@ hash = "adf033fbaab1635ff69880952817366a1abe84ff586504abc29ac96f13454f91"
 
 [[files]]
 file = "config/paxi/datapack_load_order.json"
-hash = "5af1a529c5f5abe5e10de5b4e30728ec63b2494cc980b3690a71ba46aa28e5ac"
+hash = "d77f6b04ecb0be15801768f9fea19eb5a172dffbc53331eb066346949ce24dcd"
 
 [[files]]
 file = "config/paxi/datapacks/amplified-nether-height.pw.toml"
@@ -36,6 +36,11 @@ metafile = true
 [[files]]
 file = "config/paxi/datapacks/amplified-nether.pw.toml"
 hash = "04f329f93e02f3ab119336f6efd0db92fbe9aa559178ef063e9275e50d00dfd5"
+metafile = true
+
+[[files]]
+file = "config/paxi/datapacks/geophilic.pw.toml"
+hash = "5b138bba01c1e64f6ec9653bf883d51b2be7f0eb6080f54a7d0a7dc557eac52e"
 metafile = true
 
 [[files]]
@@ -119,7 +124,91 @@ hash = "d7dde81016e8bbd39efc82e390c3f676f3f8efc8779b6860a89a76098bc36109"
 
 [[files]]
 file = "config/paxi/datapacks/season2_jjthunder_1211.zip"
-hash = "9909db1befce4acbf79adf795166a799c42cfe351349f70084aea122e11d8443"
+hash = "3ed93b9eaed3be6177e986bef47d36fb8cf78187acf8920511d66128110220e9"
+
+[[files]]
+file = "config/paxi/datapacks/season2_plants/data/minecraft/worldgen/biome/deep_cold_ocean.json.patch"
+hash = "fcae483cadf154a08a47252337b2805eec019e4f7e42da9b514caa5f09cb96a8"
+
+[[files]]
+file = "config/paxi/datapacks/season2_plants/data/minecraft/worldgen/biome/deep_frozen_ocean.json.patch"
+hash = "fcae483cadf154a08a47252337b2805eec019e4f7e42da9b514caa5f09cb96a8"
+
+[[files]]
+file = "config/paxi/datapacks/season2_plants/data/minecraft/worldgen/biome/deep_lukewarm_ocean.json.patch"
+hash = "fcae483cadf154a08a47252337b2805eec019e4f7e42da9b514caa5f09cb96a8"
+
+[[files]]
+file = "config/paxi/datapacks/season2_plants/data/minecraft/worldgen/biome/deep_ocean.json.patch"
+hash = "fcae483cadf154a08a47252337b2805eec019e4f7e42da9b514caa5f09cb96a8"
+
+[[files]]
+file = "config/paxi/datapacks/season2_plants/data/season2/neoforge/biome_modifier/regional_aloe.json"
+hash = "6222c96db7beec390e00178e5eb0183b4f1148ae871c859df0556d1be8919f3a"
+
+[[files]]
+file = "config/paxi/datapacks/season2_plants/data/season2/neoforge/biome_modifier/regional_onion.json"
+hash = "9cef54d52eee8fc4cf13f4b483fc688031f4a0301785d48cb9f6fcf29ad9090b"
+
+[[files]]
+file = "config/paxi/datapacks/season2_plants/data/season2/neoforge/biome_modifier/regional_palm.json"
+hash = "17ccc723cc9c274e801c50960ce31f6bfc9578d20241f1770ecf8e8516b2afac"
+
+[[files]]
+file = "config/paxi/datapacks/season2_plants/data/season2/neoforge/biome_modifier/regional_pear.json"
+hash = "20dc83a392a8e279a7ee7ccc9a42259d6c44ff2f00b13ffd218348607113a2fa"
+
+[[files]]
+file = "config/paxi/datapacks/season2_plants/data/season2/neoforge/biome_modifier/regional_rice.json"
+hash = "57d9c1862e85f33a73bcfba6268d229861f662252b49037ac1f2168e2a3a2dce"
+
+[[files]]
+file = "config/paxi/datapacks/season2_plants/data/season2/neoforge/biome_modifier/regional_yucca.json"
+hash = "06871c4ac98992dafad238711a3de7fa0af91b0aae998f97b2bd90e5205eff19"
+
+[[files]]
+file = "config/paxi/datapacks/season2_plants/data/season2/neoforge/biome_modifier/seafloor_coral.json"
+hash = "b224d792200b5636331df055bbb8de6e8cc036822b7605432ca2f85047bec016"
+
+[[files]]
+file = "config/paxi/datapacks/season2_plants/data/season2/worldgen/configured_carver/seafloor_canyon.json"
+hash = "686ad320805ca6c251544c7c8282c7c2e49618dd20153c0aad656ca88be58975"
+
+[[files]]
+file = "config/paxi/datapacks/season2_plants/data/season2/worldgen/configured_feature/seafloor_coral.json"
+hash = "40ea0cc5153248a2c0aa76c38a84af4bd473c7d802235ed271897413d85c52a7"
+
+[[files]]
+file = "config/paxi/datapacks/season2_plants/data/season2/worldgen/placed_feature/regional_aloe.json"
+hash = "b162df709a66d7049e0db596fdb84c18ae7d8826c9aeb898a6ca1355e7047a04"
+
+[[files]]
+file = "config/paxi/datapacks/season2_plants/data/season2/worldgen/placed_feature/regional_onion.json"
+hash = "2f1608e0f74a414df013830e6889021b3444eefd44d343d8def57b1ddcd32343"
+
+[[files]]
+file = "config/paxi/datapacks/season2_plants/data/season2/worldgen/placed_feature/regional_palm.json"
+hash = "8416365d5f855bfebc4a7782d18831e90f1c9b76fc27edb2bb08913f8eef9257"
+
+[[files]]
+file = "config/paxi/datapacks/season2_plants/data/season2/worldgen/placed_feature/regional_pear.json"
+hash = "17f8ca69d872265001507300f94c2f8969fb1c33baf6373f746571684a6615b0"
+
+[[files]]
+file = "config/paxi/datapacks/season2_plants/data/season2/worldgen/placed_feature/regional_rice.json"
+hash = "74acc2dae9d51a45761c15bd00359dd07ae816ee0a87184841ab4c4174ca3aae"
+
+[[files]]
+file = "config/paxi/datapacks/season2_plants/data/season2/worldgen/placed_feature/regional_yucca.json"
+hash = "bc1afebf540d8e21ba5fb81974748897652bbf5dc814cd05e30a243ce61f2a80"
+
+[[files]]
+file = "config/paxi/datapacks/season2_plants/data/season2/worldgen/placed_feature/seafloor_coral.json"
+hash = "1585644e815286c168d8c5c2889aa06ab9cac2471ba10834cd1f2b4673d46916"
+
+[[files]]
+file = "config/paxi/datapacks/season2_plants/pack.mcmeta"
+hash = "d8c66b943abb90dc70d148ac860e5b5b40167f9619867c800324a6f4e73c9c4c"
 
 [[files]]
 file = "config/paxi/datapacks/season2_probe/data/season2/recipe/pebble_sticks.json"
@@ -509,6 +598,11 @@ metafile = true
 [[files]]
 file = "mods/chunk-activity-tracker.pw.toml"
 hash = "64700b9d641e7bab1a18d23f7f576111b4fb9542da9f483a906911492ead2957"
+metafile = true
+
+[[files]]
+file = "mods/chunky.pw.toml"
+hash = "a8f576f5bdc4947751eca5934346347ecb3f6d17e82bd5ee95568b8ae534bf2c"
 metafile = true
 
 [[files]]
@@ -1515,8 +1609,18 @@ hash = "834c3e6cf18de41c2860f163f86abcdae151a35aa70eab888722c9afd980618f"
 metafile = true
 
 [[files]]
+file = "mods/turbo-for-distant-horizons.pw.toml"
+hash = "db4b0ca1b14be40f301773f7eefd45c24eeeeffbb961a0670c273d2c6ffc01fc"
+metafile = true
+
+[[files]]
 file = "mods/txnilib.pw.toml"
 hash = "7a0236a356f417cfcafbb0835bb535e557f0bf2ffc2486684200d687343ec7c3"
+metafile = true
+
+[[files]]
+file = "mods/upgrade-aquatic.pw.toml"
+hash = "48b8867ea5bbbe1cfde1db128e5a9f6f2b954b04c06403245112f2f64790279c"
 metafile = true
 
 [[files]]

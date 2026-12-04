@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "atmospheric:scrubland",
+    "atmospheric:spiny_thicket"
+  ],
+  "features": "season2:regional_pear",
+  "step": "vegetal_decoration"
+}

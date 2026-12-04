@@ -1,6 +1,6 @@
 """Build a Patched overlay for the official JJThunder 0.9.0 ZIP and MC 1.21.1 data.
 
-Usage: python jjthunder_1211.py JJThunder.zip client-1.21.1-extra.jar atmospheric.jar autumnity.jar
+Usage: python jjthunder_1211.py JJThunder.zip client-1.21.1-extra.jar atmospheric.jar autumnity.jar geophilic.zip
 The Test channel downloads the author's archive separately from Modrinth.
 """
 import sys
@@ -218,7 +218,30 @@ def deepen_oceans(jj, result):
         "coordinate": coast, "points": [point(0.5, unchanged, 0), point(0.6, basin, 0)]}})]
 
 
-def build(jj, vanilla, mod_biomes):
+def forest_details(jj, vanilla, geo, result):
+    # Geophilic loads before JJThunder as a source of registered forest features.
+    # Restore native 1.21.1 biomes where JJThunder supplies no replacement.
+    overlays = load(geo, "pack.mcmeta")["overlays"]["entries"]
+    roots = [""] + [entry["directory"] + "/" for entry in overlays
+                    if entry["formats"][0] <= 48 <= entry["formats"][1]]
+    resources = {name[len(root):]: name for root in roots for name in geo.namelist()
+                 if name.startswith(root + "data/") and name.endswith(".json")}
+    for path, external in resources.items():
+        if path.startswith(BIOMES) and path not in jj.namelist():
+            native = load(vanilla, path)
+            lower = load(geo, external)
+            assert native.keys() == lower.keys()
+            result[path] = [op("replace", "/" + key, value) for key, value in native.items()
+                            if value != lower[key]]
+    for biome, features in {"birch_forest": ["forest/birch/logs", "forest/rocks"],
+                            "taiga": ["taiga/logs", "taiga/rocks"]}.items():
+        path = BIOMES + biome + ".json"
+        for feature in features:
+            assert "data/geophilic/worldgen/placed_feature/" + feature + ".json" in resources
+            result[path].append(op("add", "/features/9/-", "geophilic:" + feature))
+
+
+def build(jj, vanilla, mod_biomes, geo):
     biome_data = biomes(jj)
     legacy = biomes(vanilla)
     available = {"minecraft:" + n[len(FEATURES):-5] for archive in (jj, vanilla)
@@ -259,6 +282,7 @@ def build(jj, vanilla, mod_biomes):
     dimension_path, edits = district_edits(jj)
     result[dimension_path] = edits
     deepen_oceans(jj, result)
+    forest_details(jj, vanilla, geo, result)
     for name in ("frozen_delta_deepslate", "frozen_delta_tuff"):
         path = ROOT + "worldgen/configured_feature/" + name + ".json"
         assert load(jj, path)["config"]["contents"] == {"Name": "minecraft:ice", "Properties": {"level": "0"}}
@@ -267,7 +291,7 @@ def build(jj, vanilla, mod_biomes):
 
 
 if __name__ == "__main__":
-    source, vanilla_jar, atmospheric, autumnity = map(Path, sys.argv[1:])
+    source, vanilla_jar, atmospheric, autumnity, geophilic = map(Path, sys.argv[1:])
     if sha512(source.read_bytes()).hexdigest() != SOURCE_HASH:
         raise ValueError("Expected the official JJThunder 1.21.11 v0.9.0 archive")
     metadata = {"pack": {"pack_format": 48, "description": "Create Friends: JJThunder 0.9.0 compatibility for Minecraft 1.21.1"},
@@ -280,8 +304,8 @@ if __name__ == "__main__":
                 if namespace == mod:
                     path = f"data/{mod}/worldgen/biome/{name}.json"
                     mod_biomes[path] = load(archive, path)
-    with ZipFile(source) as jj, ZipFile(vanilla_jar) as vanilla:
-        patches = build(jj, vanilla, mod_biomes)
+    with ZipFile(source) as jj, ZipFile(vanilla_jar) as vanilla, ZipFile(geophilic) as geo:
+        patches = build(jj, vanilla, mod_biomes, geo)
     entries = {"pack.mcmeta": metadata, **{name + ".patch": edits for name, edits in patches.items()}}
     with ZipFile(OVERLAY, "w") as archive:
         for name, item in sorted(entries.items()):

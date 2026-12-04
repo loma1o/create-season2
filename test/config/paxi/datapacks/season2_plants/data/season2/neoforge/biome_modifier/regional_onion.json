@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "atmospheric:aspen_parkland",
+    "autumnity:maple_forest"
+  ],
+  "features": "season2:regional_onion",
+  "step": "vegetal_decoration"
+}
