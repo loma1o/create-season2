@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "friends.monumentfloor",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["MonumentBuildingAccess", "MonumentFloorMixin"],
+  "injectors": {"defaultRequire": 1}
+}

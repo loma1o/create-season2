@@ -98,6 +98,10 @@ file = "config/paxi/datapacks/season2_dimensions/data/minecraft/dimension_type/t
 hash = "99cf0b5868ebd3597edbbd5bca2f4d50fe0802767b33eba643531bba7852c7eb"
 
 [[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/noise_settings/end.json.patch"
+hash = "39df23b88417716a2106854b0ec92310400db8365731ae7f988cec73d2c582ca"
+
+[[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/noise_settings/nether.json.patch"
 hash = "f2e8d4c3a468099153c5440d131ea866a4b0b6f249aaa6c5574872fc6255d7c0"
 
@@ -146,6 +150,34 @@ file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_
 hash = "bdbc86aae988d61ca7ce3abdbf7f770be5315c90bd29774e2bc966f29d139ead"
 
 [[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/lunar_asurine_caves.json.patch"
+hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/lunar_cooled_lava_cave.json.patch"
+hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/lunar_crater_fields.json.patch"
+hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/lunar_glowstone_cavern.json.patch"
+hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/lunar_hills.json.patch"
+hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/lunar_ice_caves.json.patch"
+hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/lunar_plains.json.patch"
+hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
+
+[[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/density_function/mars_canyon_carve.json.patch"
 hash = "b18c8d07a6cc6bcfe548513724a99ef0ac0133d7f4aa46f865f890c30664fbfd"
 
@@ -158,12 +190,108 @@ file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/noise_s
 hash = "bad8b9e92947cb0cc2050279ff41c88335c93b1435c0767bf129bae6c5891de8"
 
 [[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/noise_settings/moon.json.patch"
+hash = "4b84c94c9cfad8ff338da03723867ba861730634cd9481cd56f3744414aeebd5"
+
+[[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/noise_settings/venus.json.patch"
 hash = "af7a4ba6687a9a9aa448a2141ef4be48508f31db211c407758e484051db6809c"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/nullscape/worldgen/density_function/base/continents.json.patch"
 hash = "f8be78897e21b2f5e4396a3c21cbf0cf5775539768c0acfa9abc125941d6c3e1"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/nullscape/worldgen/density_function/base/depth.json.patch"
+hash = "caa96fe636a12ae07afd95a09157b2abe01c33d515db1f84db8aede426f126c5"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/nullscape/worldgen/density_function/base/factor.json.patch"
+hash = "9385f348e9246163cad644cba08eae4e9dfb72425a54c2db16ab8ffe8f374fb7"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/nullscape/worldgen/density_function/base/sloped_cheese.json.patch"
+hash = "1a92a4459a0dab753298b56b1a39dc5f4dbb6f3f6f62853fb601a8986e37fa49"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/nullscape/worldgen/density_function/depth.json.patch"
+hash = "f26d1ce7bae50aa0141efb69d6eb61b65a4c7f98fc6cb22b728b63fefd53b0d6"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/nullscape/worldgen/density_function/sloped_cheese.json.patch"
+hash = "cbbba0dad05ba24b42ececdf563f5b7ba4f16a38156c6a9810893acb17fa7203"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/season2/worldgen/configured_carver/isolated/cave.json"
+hash = "672aa24f9860717b4478dc3074cc1b771b4d33dcb255d04347dd28801164f36f"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/season2/worldgen/configured_carver/isolated/cave_extra_underground.json"
+hash = "c7d33fdf241d9c7de1255a97d9fcc6f8f3f9c71d9bc98124e62aeb05916ffa2f"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/season2/worldgen/density_function/isolated/base_3d_noise.json"
+hash = "9173a4930785b84722bfa602665102db634f220e9f32efe7f69bc32dd9624ffb"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/season2/worldgen/density_function/isolated/caves/entrances.json"
+hash = "91c4086ab83ee16daf31734279608b2f7c5be17372054f5053771b4f50640239"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/season2/worldgen/density_function/isolated/caves/noodle.json"
+hash = "a7bf735d6535f36db34bf3c9d7a4e5b1810c48f36d1bf42683e878512489a60d"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/season2/worldgen/density_function/isolated/caves/pillars.json"
+hash = "3ca5da37e337494e18ba3d922449e062998db52568284b29031aa507afa42517"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/season2/worldgen/density_function/isolated/caves/spaghetti_2d.json"
+hash = "8495e275097107874d68ff3b4bb71cf5b265ea3e5a54c003db955fc2e3e0d3d3"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/season2/worldgen/density_function/isolated/caves/spaghetti_2d_thickness_modulator.json"
+hash = "054c864d4a8785af17c4e10047c8512cc4a690cf553bb6001dee4d276dcfdd3a"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/season2/worldgen/density_function/isolated/caves/spaghetti_roughness_function.json"
+hash = "baf16d194b6d59010c2b268b8ad7a48e1250431bc1bbabc9c1b3be6c31b5dd57"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/season2/worldgen/density_function/isolated/continents.json"
+hash = "68e63b7d73e01e4c1bdfdfae3cf6ecf0815dde9c3302722da5c87b170bcedd29"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/season2/worldgen/density_function/isolated/depth.json"
+hash = "465dc30207ab044cfa5fc29c21199fb2e7f1d05ce2e16a3a54a04c533b6b4567"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/season2/worldgen/density_function/isolated/erosion.json"
+hash = "1aa770c6492b4d8e68296fa9092ddf78179391785752830ef8a407c589f20380"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/season2/worldgen/density_function/isolated/factor.json"
+hash = "5ae3a9d2106d1f68e1e2d001959ec7a8297d44e89f3d208602f23b930ac9da02"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/season2/worldgen/density_function/isolated/jaggedness.json"
+hash = "40784991ed975f967366cc10534fea1d79ce30d27e4156b97d146d555969649e"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/season2/worldgen/density_function/isolated/offset.json"
+hash = "eaf392f88d9ef8c1cb602b32a33f8677c54468cc9dbe769e62415ff2425b1cff"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/season2/worldgen/density_function/isolated/ridges.json"
+hash = "b560a91a30512ecd7233afbc9731f8e86e4ca34eecde1024d00be365752c76d6"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/season2/worldgen/density_function/isolated/ridges_folded.json"
+hash = "2fde6946ff30c0da853148d031fd8587632fb9c8e5f398ce82d122d6d8f83c51"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/season2/worldgen/density_function/isolated/sloped_cheese.json"
+hash = "a97fd053a222e33512a202aa8cd3dbbd57a7725d039f982bc60f8080f2b4ab43"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/season2/worldgen/density_function/planet_continents.json"
@@ -283,7 +411,7 @@ hash = "f417003cfff162ec0eaa3615feb0e425d0f0a3f27784006df2e26914d6ed6130"
 
 [[files]]
 file = "config/reterraforged/presets/Create Friends 1024.json"
-hash = "1ea419877bbc5896836670bbfbfea832cfdb5ee7ba4b5660b59f3b6eed03dd41"
+hash = "a3b314e114d8b08ad595108c7888c3a076ec342bc6a95d8aa54d79e9e600a3ce"
 
 [[files]]
 file = "configureddefaults/config/DistantHorizons.toml"
@@ -1256,6 +1384,11 @@ metafile = true
 [[files]]
 file = "mods/friends-corpse-coordinates-1.0.0.jar"
 hash = "fe6bc920e219de693e443b2e71bab9f92bb388cfcbdfa16f58d741679559cb73"
+
+[[files]]
+file = "mods/friends-monument-floor.pw.toml"
+hash = "c67b74ac87996ea265fce95feb32f7972defc3f4c822831f436cf782b4e003a4"
+metafile = true
 
 [[files]]
 file = "mods/friends-ore-guide.pw.toml"

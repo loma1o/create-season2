@@ -96,7 +96,7 @@
     "smoothLayerDecorator": true,
     "snowLine": {
       "enabled": false,
-      "height": 140,
+      "height": 220,
       "variation": 12
     },
     "strata": {
@@ -114,27 +114,27 @@
   },
   "rivers": {
     "branchRivers": {
-      "bankWidth": 14,
-      "bedDepth": 4,
-      "bedWidth": 5,
+      "bankWidth": 16,
+      "bedDepth": 5,
+      "bedWidth": 7,
       "fade": 0.975,
       "maxBankHeight": 4,
       "minBankHeight": 1
     },
     "lakes": {
-      "chance": 0.3,
+      "chance": 0.45,
       "depth": 10,
       "maxBankHeight": 10,
       "maxStartDistance": 0.0,
       "minBankHeight": 2,
       "minStartDistance": 0.0,
-      "sizeMax": 150,
-      "sizeMin": 75
+      "sizeMax": 190,
+      "sizeMin": 95
     },
     "mainRivers": {
-      "bankWidth": 20,
-      "bedDepth": 5,
-      "bedWidth": 8,
+      "bankWidth": 22,
+      "bedDepth": 7,
+      "bedWidth": 10,
       "fade": 0.75,
       "maxBankHeight": 6,
       "minBankHeight": 2
@@ -152,10 +152,10 @@
   },
   "surface": {
     "erosion": {
-      "dirtMin": 95,
+      "dirtMin": 176,
       "dirtSteepness": 0.475,
       "dirtVariance": 40,
-      "rockMin": 140,
+      "rockMin": 221,
       "rockSteepness": 0.65,
       "rockVariance": 30,
       "screeSteepness": 0.4
@@ -176,9 +176,10 @@
     },
     "general": {
       "fancyMountains": true,
-      "globalHorizontalScale": 1.0,
-      "globalVerticalScale": 0.98,
-      "terrainRegionSize": 1200,
+      "globalHorizontalScale": 1.8,
+      "globalVerticalScale": 0.9,
+      "legacyMountainScaling": false,
+      "terrainRegionSize": 2000,
       "terrainSeedOffset": 0
     },
     "hills": {
@@ -188,10 +189,10 @@
       "weight": 3.0
     },
     "mountains": {
-      "baseScale": 1.0,
-      "horizontalScale": 1.5,
-      "verticalScale": 1.65,
-      "weight": 2.5
+      "baseScale": 0.9,
+      "horizontalScale": 2.0,
+      "verticalScale": 1.55,
+      "weight": 1.3
     },
     "plains": {
       "baseScale": 1.0,
@@ -219,33 +220,34 @@
     },
     "volcano": {
       "baseScale": 1.0,
-      "horizontalScale": 1.0,
-      "verticalScale": 1.0,
-      "weight": 5.0
+      "horizontalScale": 2.0,
+      "verticalScale": 1.25,
+      "weight": 0.5
     }
   },
   "world": {
     "continent": {
       "continentJitter": 0.7,
-      "continentScale": 3000,
+      "continentScale": 4000,
       "continentType": "MULTI_IMPROVED"
     },
     "controlPoints": {
-      "beach": 0.327,
-      "coast": 0.448,
-      "deepOcean": 0.1,
-      "inland": 0.502,
-      "shallowOcean": 0.25
+      "beach": 0.415,
+      "coast": 0.46,
+      "deepOcean": 0.04,
+      "inland": 0.55,
+      "shallowOcean": 0.33
     },
     "properties": {
       "altitudeCoolingFollowsHeight": true,
       "generationFixes": true,
       "generationVersion": 1,
-      "seaLevel": 63,
+      "lavaLevel": -240,
+      "oceanDepth": 160,
+      "seaLevel": 144,
       "spawnType": "CONTINENT_CENTER",
-      "worldHeight": 1024,
-      "worldDepth": 192,
-      "oceanDepth": 160
+      "worldDepth": 256,
+      "worldHeight": 1024
     }
   }
 }

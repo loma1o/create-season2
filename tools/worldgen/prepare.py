@@ -34,7 +34,7 @@ def replace(path, value):
 
 
 def patch(name, edits):
-    # The season's ore bands and guide assume an Overworld floor at -192.
+    # The season's ore bands and guide need an Overworld floor of -192 or lower.
     if jjthunder_trial and "/worldgen/placed_feature/" in name:
         return
     if not edits:

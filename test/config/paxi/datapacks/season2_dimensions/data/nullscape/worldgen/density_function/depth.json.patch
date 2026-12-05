@@ -1,0 +1,42 @@
+[
+  {
+    "op": "replace",
+    "path": "/argument2/argument/argument/argument2/argument1/input/argument2/spline/points/0/value/coordinate",
+    "value": "season2:isolated/erosion"
+  },
+  {
+    "op": "replace",
+    "path": "/argument2/argument/argument/argument2/argument1/input/argument2/spline/points/0/value/points/0/value/coordinate",
+    "value": "season2:isolated/ridges"
+  },
+  {
+    "op": "replace",
+    "path": "/argument2/argument/argument/argument2/argument1/input/argument2/spline/points/4/value/coordinate",
+    "value": "season2:isolated/erosion"
+  },
+  {
+    "op": "replace",
+    "path": "/argument2/argument/argument/argument2/argument1/input/argument2/spline/points/4/value/points/0/value/coordinate",
+    "value": "season2:isolated/ridges"
+  },
+  {
+    "op": "replace",
+    "path": "/argument2/argument/argument/argument2/argument1/input/argument2/spline/points/4/value/points/1/value/coordinate",
+    "value": "season2:isolated/ridges"
+  },
+  {
+    "op": "replace",
+    "path": "/argument2/argument/argument/argument2/argument1/input/argument2/spline/points/4/value/points/2/value/coordinate",
+    "value": "season2:isolated/ridges"
+  },
+  {
+    "op": "replace",
+    "path": "/argument2/argument/argument/argument2/argument1/input/argument2/spline/points/4/value/points/2/value/points/1/value/coordinate",
+    "value": "season2:isolated/erosion"
+  },
+  {
+    "op": "replace",
+    "path": "/argument2/argument/argument/argument2/argument1/input/argument2/spline/points/4/value/points/2/value/points/2/value/coordinate",
+    "value": "season2:isolated/erosion"
+  }
+]

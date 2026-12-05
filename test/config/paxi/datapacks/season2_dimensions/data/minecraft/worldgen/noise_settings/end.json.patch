@@ -1,0 +1,12 @@
+[
+  {
+    "op": "replace",
+    "path": "/noise_router/erosion",
+    "value": "season2:isolated/erosion"
+  },
+  {
+    "op": "replace",
+    "path": "/noise_router/ridges",
+    "value": "season2:isolated/ridges"
+  }
+]

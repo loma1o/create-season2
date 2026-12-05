@@ -1,0 +1,8 @@
+name = "Create Friends Monument Floor"
+filename = "friends-monument-floor-1.0.0.jar"
+side = "both"
+
+[download]
+url = "https://loma1o.github.io/create-season2/artifacts/friends-monument-floor-1.0.0.jar"
+hash-format = "sha256"
+hash = "43682f837cc2e8a78789d4d935c1879adab5502b2505256f3e550598328a14de"
