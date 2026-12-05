@@ -1,0 +1,12 @@
+name = "Create: Alerted"
+filename = "CreateAlerted-0.2.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/55vbzcdN/versions/EqLJKVBE/CreateAlerted-0.2.2.jar"
+hash-format = "sha512"
+hash = "57c2c244084de1c6f4f43026f1b7f9e7e7af477c11b0b7611fea974d9fea2941c6724346f3e77058a7b592df945e48f1432e0c8dbc5f2a88fb1765dfb8128c19"
+
+[update.modrinth]
+mod-id = "55vbzcdN"
+version = "EqLJKVBE"

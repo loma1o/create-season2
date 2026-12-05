@@ -1318,6 +1318,11 @@ hash = "40d511ad49b65221bab3233c7973ccdd5275ee7298ac715201a5f6fe1ef1cadd"
 metafile = true
 
 [[files]]
+file = "mods/create-alerted.pw.toml"
+hash = "91a2e5ba5d61c752d853893705be4c4f6681f4c87bfc4de6fd2f140d54b28f8c"
+metafile = true
+
+[[files]]
 file = "mods/create-aquatic-ambitions.pw.toml"
 hash = "1ad97e7c700d5209116eb68541034408ddc6ec87b1112766b203e301dc6d70d8"
 metafile = true
