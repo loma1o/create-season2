@@ -1,0 +1,21 @@
+{
+  "windAffectsContraptions": true,
+  "coldSweatIntegration": true,
+  "coldSweatReplaceStormModifier": true,
+  "coldSweatWindChill": true,
+  "coldSweatWeatherStrength": 0.55,
+  "hailDamageCrops": false,
+  "hailBreakGlass": false,
+  "frostKillsCrops": false,
+  "windSpreadsFire": false,
+  "droughtDriesFarmland": false,
+  "denseFogSpawnsMonsters": false,
+  "enableNetherWeather": false,
+  "enableEndWeather": false,
+  "disabledDimensions": [
+    "northstar:*",
+    "create_abyss:*",
+    "minecraft:the_nether",
+    "minecraft:the_end"
+  ]
+}

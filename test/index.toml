@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/advancedweather-common.json"
+hash = "b3310596cbead7cddd6b9f7e63acc9cd72fb0b52896162a0aab327f82456f342"
+
+[[files]]
 file = "config/aeronautics_fly_by_instruments-server.toml"
 hash = "093bb03a9b7643b0c57e03158fbb19ef8828a5a915bcf2bcb11e010ac1fba871"
 
@@ -23,6 +27,10 @@ hash = "68c8a0a759b0a5ba94e4781d01dcfe1d341dc5c7c767ce5c1e585ea6c083905d"
 [[files]]
 file = "config/coldsweat/data/world/biome_temp/green_deserts.json"
 hash = "cba71cabd19e75e5ebdf720d267d89095eba53da9c2fe71ed9ff17932413af97"
+
+[[files]]
+file = "config/create_submarine-client.toml"
+hash = "33bf4c727e7afbd297432bdb06cd934b76c865d2c3bd5b729fe97d6b341507df"
 
 [[files]]
 file = "config/createdieselgenerators-server.toml"
@@ -726,6 +734,22 @@ file = "config/reterraforged/presets/Create Friends 1024.json"
 hash = "a3b314e114d8b08ad595108c7888c3a076ec342bc6a95d8aa54d79e9e600a3ce"
 
 [[files]]
+file = "config/sablewaves-maelstroms.properties"
+hash = "fb5ff1984232edecfce6fbfa6deb6374bcd7bf898f58d2c51b9e46cbbbbb78fe"
+
+[[files]]
+file = "config/sablewaves.json"
+hash = "f10f8165aca1a589a19862dfb4d7a2475013dce84c270354694ffc102c09217d"
+
+[[files]]
+file = "config/sereneseasons/fertility.toml"
+hash = "6b562c9a73e57af177e0f9f7f6eb8b4cb2ab05642125195b6b1f14bb17ae8bb2"
+
+[[files]]
+file = "config/sereneseasons/seasons.toml"
+hash = "c8cb93cde0a12daf33c3e6eb2b5350d2228ffea8cff6bd8fdc42622bfcca7d3f"
+
+[[files]]
 file = "config/simulated-server.toml"
 hash = "62e2023537579e8f403bf628542171d33b77430a62f8f7582ae90ae8c9ccb133"
 
@@ -772,6 +796,11 @@ hash = "005e77188a7843e80261fa364f3f284b82865957ed1edd2fc4cf7e8e202fe688"
 [[files]]
 file = "mods/3dskinlayers.pw.toml"
 hash = "20c342d39db14985b06a744393e80b844ebf6485407bdc21f2f15aeba051d5e0"
+metafile = true
+
+[[files]]
+file = "mods/advanced-weather.pw.toml"
+hash = "9f5309531fd6aadc30886789acab62b3d49d194583b5b59d43367c7867df2318"
 metafile = true
 
 [[files]]
@@ -1365,6 +1394,11 @@ hash = "8026e2f4227dbb6b3901a0c797a421194ef99173fb0450a9990ef01653056613"
 metafile = true
 
 [[files]]
+file = "mods/create-deep-seas.pw.toml"
+hash = "463815cae7f5fa2b2b3642fe4067768115b96544594bad09cfefbf3b0947b77d"
+metafile = true
+
+[[files]]
 file = "mods/create-deepfried.pw.toml"
 hash = "40beb691f2a6d66c0010f585aef86654da0672fd7a23f9981217038379154cb0"
 metafile = true
@@ -1427,6 +1461,11 @@ metafile = true
 [[files]]
 file = "mods/create-garnished-reworked.pw.toml"
 hash = "703ee56f5e1fe70714321aa77a5b673aa0dc802e74e28d135767f6419821031a"
+metafile = true
+
+[[files]]
+file = "mods/create-high-skies.pw.toml"
+hash = "bb0aae83d5ec9d0a72199603bada7c4d92d533d90ce25a9f0914c0dc8e5bae43"
 metafile = true
 
 [[files]]
@@ -1844,6 +1883,11 @@ hash = "583fb5ef46e34b8d068d27aca0cb66f804e7895122989c79e7ae9abf30711e3e"
 metafile = true
 
 [[files]]
+file = "mods/friends-maritime-weather.pw.toml"
+hash = "913323ec4fb07076d6063b409b00b3a3d39f5d00b2ebe72c3b98231c6fe20533"
+metafile = true
+
+[[files]]
 file = "mods/friends-monument-floor.pw.toml"
 hash = "ff0ae1343fc39687eaad33695656286d71db6f99b41ed3a90bb488d647bfd23a"
 metafile = true
@@ -2243,8 +2287,18 @@ hash = "a6a94b2936eb2ab021374654dfbf5f3b6bee52eb74416d9fe7a140469ea0ec14"
 metafile = true
 
 [[files]]
+file = "mods/sablewaves.pw.toml"
+hash = "0646b3ca374a704c3fe441aaf1acd70b9a492e59df7da40dfddf842db906e45c"
+metafile = true
+
+[[files]]
 file = "mods/searchables.pw.toml"
 hash = "8defc96e31608e3410459eb41fdd0abc0a07e9bc088555cee7ed3c5c473be0c4"
+metafile = true
+
+[[files]]
+file = "mods/serene-seasons.pw.toml"
+hash = "bbec8c61bc23bc04c7f6581542904ec5f18e29aba6c113a20467724cfc4688ac"
 metafile = true
 
 [[files]]

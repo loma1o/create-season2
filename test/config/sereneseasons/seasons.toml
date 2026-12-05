@@ -1,0 +1,10 @@
+[time_settings]
+day_duration = 24000
+sub_season_duration = 8
+
+[weather_settings]
+generate_snow_ice = true
+change_weather_frequency = false
+
+[dimension_settings]
+whitelisted_dimensions = ["minecraft:overworld"]

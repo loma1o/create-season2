@@ -1,5 +1,8 @@
-ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.3.6
+ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.3.7
 Minecraft 1.21.1 · NeoForge 21.1.256
+
+Изменено в 0.3.7
+Deep Seas 3.4.8 (High Seas и The Abyss входят в JAR), High Skies 0.4.3, Sablewaves 2.31.0, Advanced Weather 0.1.4, Serene Seasons 10.1.0.9 и Create Friends Maritime Weather 1.0.0. Общий ветер для техники и приборов, волнение и течение у судна, сезонная ферма и мягкое намокание Cold Sweat. Diet — перед релизом.
 
 Изменено в 0.3.6
 Предел радиовысотомера Fly by Instruments увеличен со 128 до 256 блоков над поверхностью. Параметр хоста мира — radarAltimeterMaxRange.

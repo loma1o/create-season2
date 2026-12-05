@@ -1,0 +1,5 @@
+[general]
+seasonal_crops = true
+crop_tooltips = true
+out_of_season_crop_behavior = 0
+underground_fertility_level = 129

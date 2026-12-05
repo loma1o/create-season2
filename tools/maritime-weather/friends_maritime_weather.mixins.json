@@ -1,0 +1,27 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "friends.maritime.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "SailWindMixin",
+    "SeaWeatherMixin",
+    "HullMixin",
+    "BoatMixin",
+    "AlmanacMixin",
+    "StationMixin",
+    "DisplayMixin",
+    "ReportMixin",
+    "SailCalmMixin",
+    "DryDimensionsMixin",
+    "WindDimensionMixin"
+  ],
+  "client": [
+    "StationScreenMixin",
+    "ClientCurrentMixin",
+    "CurrentArrowMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

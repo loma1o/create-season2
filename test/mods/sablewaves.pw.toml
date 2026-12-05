@@ -1,0 +1,12 @@
+name = "Sablewaves"
+filename = "sablewaves-2.31.0.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/9858/350/sablewaves-2.31.0.jar"
+hash-format = "sha256"
+hash = "f4627bf8e4a11b0a2132f3e97066fe82cf6aeeb73faaa4865f951317a644f95d"
+
+[update.curseforge]
+file-id = 9858350
+project-id = 1634962

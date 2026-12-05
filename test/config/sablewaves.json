@@ -1,0 +1,12 @@
+{
+  "settingsVersion": 4,
+  "wavesEnabled": true,
+  "currentsEnabled": true,
+  "ekmanCurrentEnabled": true,
+  "tidesEnabled": true,
+  "sailsEnabled": false,
+  "windAffectsAirborne": false,
+  "windForceCoefficient": 0.0,
+  "rogueSeasEnabled": false,
+  "freakWavesEnabled": false
+}
