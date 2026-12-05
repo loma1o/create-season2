@@ -9,7 +9,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 source = Path(__file__).resolve().parent
 repo = source.parents[1]
 classpath = Path(sys.argv[1]).read_text(encoding="utf-8").strip().replace("\\", "/")
-artifact = repo / "artifacts/friends-ore-guide-1.2.0.jar"
+artifact = repo / "artifacts/friends-ore-guide-1.2.1.jar"
 with tempfile.TemporaryDirectory() as temp:
     directory = Path(temp)
     args = directory / "javac.args"

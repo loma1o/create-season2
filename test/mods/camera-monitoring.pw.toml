@@ -1,0 +1,12 @@
+name = "Camera Monitoring"
+filename = "cameramonitoring-neoforge-1.21.1-1.6.8.jar"
+side = "both"
+
+[download]
+url = "https://edge.forgecdn.net/files/10056/338/cameramonitoring-neoforge-1.21.1-1.6.8.jar"
+hash-format = "sha512"
+hash = "53ec0fc7ef76325c4f1a1777d025a1b3f5c818b64190d96f15736a121515749d27fbfadf6a51014b13ce4036a2584d0705cf48d63eb0db4d609d0e61d67bec91"
+
+[update.curseforge]
+file-id = 10056338
+project-id = 1686878

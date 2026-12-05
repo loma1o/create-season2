@@ -9,6 +9,20 @@
 
 3. Запустите **Create Friends - Season 2 Test**. Если Prism попросит выбрать Java, укажите Java 21. Перед каждым запуском игры packwiz проверит обновления.
 
+## Обновление прежнего профиля Prism
+
+Если при запуске появляется HTTP 403 от api.github.com при проверке packwiz-installer, закрой игру. В Prism открой **Редактировать экземпляр → Настройки → Пользовательские команды** и замени команду перед запуском. Действующие настройки памяти и миры можно сохранить.
+
+```text
+"$INST_JAVA" -jar packwiz-installer-bootstrap.jar --bootstrap-no-update -g https://loma1o.github.io/create-season2/test/pack.toml
+```
+
+Команда использует локальный файл `packwiz-installer.jar` в папке Minecraft этого экземпляра. При его отсутствии положи туда [официальный packwiz-installer.jar версии 0.5.14](https://github.com/packwiz/packwiz-installer/releases/download/v0.5.14/packwiz-installer.jar). Новый стартовый профиль уже содержит файл и эту команду. При каждом запуске packwiz сверяет манифест сборки с Test.
+
+## Выпуск 0.2.46
+
+Камеры Camera Monitoring с выводом на экраны и поддержкой Sable, TONI’s Core Lib, клиентский свет Contraption Lights через LambDynamicLights. В графиках руд подсказка показывает Y и процент. Убран Crash Assistant. В стартовый профиль включён packwiz-installer 0.5.14, отключён только запрос обновления самого установщика.
+
 ## Выпуск 0.2.45
 
 Добавлены Northstar Structures, Gigeresque и Northstar Aeronautics Compat. Настроены давление для полётов в Верхнем мире, высоты руд, графики JEI и морская генерация для пресета Create Friends 1024. Сервер и клиент получают уровень моря Верхнего мира из его генератора. Изменения размещения руд, береговых объектов и структур применяются в новых чанках.

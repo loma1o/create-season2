@@ -82,6 +82,6 @@ public final class MiningChart implements IRecipeCategory<MiningChart.Profile> {
     public void getTooltip(ITooltipBuilder tip, Profile p, IRecipeSlotsView slots, double x, double y) {
         if (x < LEFT || x >= LEFT + WIDTH || y < TOP || y > BASE) return;
         int i = p.indexAt((int) x - LEFT);
-        tip.add(Component.literal("Y=" + (p.minY() + i) + " · " + Math.round(100 * p.chances()[i] / p.peak()) + "% от пика"));
+        tip.add(Component.literal("Y=" + (p.minY() + i) + " · " + Math.round(100 * p.chances()[i] / p.peak()) + "%"));
     }
 }

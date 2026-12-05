@@ -823,6 +823,11 @@ hash = "7b69130ffd5373a2e122b4f66a199d9cb63c1d9ff4238ebd2b6e21c8bb8b3d05"
 metafile = true
 
 [[files]]
+file = "mods/camera-monitoring.pw.toml"
+hash = "41c75be56dcb9015c039e975586efc4f9ffff3594c17224c7864242b116e399b"
+metafile = true
+
+[[files]]
 file = "mods/cf-1091339.pw.toml"
 hash = "5b80bcce5c15c236920ed497fb90ae3179af554c6c2d331a6a5d8a40b270728a"
 metafile = true
@@ -1088,6 +1093,11 @@ hash = "8ee72ae28f07de2e143105edaba14efe655893b2f9b243d7b4d626c147e37a28"
 metafile = true
 
 [[files]]
+file = "mods/contraption-lights.pw.toml"
+hash = "58ee581b6eb0944164c99068367af9753896aed0d51ebba289fa70d51bd4eef7"
+metafile = true
+
+[[files]]
 file = "mods/controlling.pw.toml"
 hash = "dba623e343319a1e38a2802af661d19446ab2bb74fbd05d18b92c66436d66549"
 metafile = true
@@ -1105,11 +1115,6 @@ metafile = true
 [[files]]
 file = "mods/copycats.pw.toml"
 hash = "4fb1b3c7cf88baf2625d9f0499be717eaf86fc8eb0e15b5958e5a3ca1b111108"
-metafile = true
-
-[[files]]
-file = "mods/crash-assistant.pw.toml"
-hash = "1e86407838a3b282874aa3e0cd9cace5e7caf7a092ff86f278a21fb409b9eac2"
 metafile = true
 
 [[files]]
@@ -1643,7 +1648,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-ore-guide.pw.toml"
-hash = "2a3d67723a05932f942952bdaab0784e199fd00ec7c89b20c39748ae562c21d1"
+hash = "82ddaa6397d404b3b53c847e06262a025cf7022bae4b4402ae5c2d92e7f172a4"
 metafile = true
 
 [[files]]
@@ -1769,6 +1774,11 @@ metafile = true
 [[files]]
 file = "mods/konkrete.pw.toml"
 hash = "b1c985a42d587deadb8c4b814095bbfe45c74c5a4894ac54dcae0837e79b05ad"
+metafile = true
+
+[[files]]
+file = "mods/lambdynamiclights.pw.toml"
+hash = "4f6f802a7bd3984f00e38e558667464b3b967a1c8b08607dd75192a3b23713e3"
 metafile = true
 
 [[files]]
@@ -2073,6 +2083,11 @@ metafile = true
 [[files]]
 file = "mods/terralith.pw.toml"
 hash = "9498988b321febf23c8c3b250d0377031cf95bd46cf737d63f64c8a2fb2f1347"
+metafile = true
+
+[[files]]
+file = "mods/tonis-core-lib.pw.toml"
+hash = "85542a80538a727f1e9ac3c769f0779e80fa4aa50a704083639a87bad195c1c9"
 metafile = true
 
 [[files]]

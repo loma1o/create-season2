@@ -1,0 +1,12 @@
+name = "TONI's Core Lib"
+filename = "tonicore-neoforge-1.21.1-1.0.3.jar"
+side = "both"
+
+[download]
+url = "https://edge.forgecdn.net/files/9558/284/tonicore-neoforge-1.21.1-1.0.3.jar"
+hash-format = "sha512"
+hash = "721665bc9732751a4f9f735eaf8f1853e53d11b68289d026b6d019b96c5f6c5b94ea05dda56e6c5b26764cda3c44f1df54e028d4bee9458c5b97a9c27dd6e19f"
+
+[update.curseforge]
+file-id = 9558284
+project-id = 1785763
