@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/aeronautics_fly_by_instruments-server.toml"
+hash = "093bb03a9b7643b0c57e03158fbb19ef8828a5a915bcf2bcb11e010ac1fba871"
+
+[[files]]
 file = "config/betterend/generator.json"
 hash = "61a686d3d80495593641fd3e4534ccbc5c308715044d0f7a1b3f0d425dbf4a9e"
 
