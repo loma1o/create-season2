@@ -30,7 +30,7 @@ hash = "ff1786eb629600acd6e2341aadfb79d3293d0142aa227db8626634989b735538"
 
 [[files]]
 file = "config/let_it_walk-server.toml"
-hash = "8198e335bdff4bf2b65ef8d0061849ce3fa767a70955a3252db95de9271ae646"
+hash = "6db7c0e29e521454e5aab4d26d7ca2f86d25da44c9ca41b235b40e5572d8da2d"
 
 [[files]]
 file = "config/lmft.json"
@@ -648,6 +648,10 @@ hash = "f417003cfff162ec0eaa3615feb0e425d0f0a3f27784006df2e26914d6ed6130"
 [[files]]
 file = "config/reterraforged/presets/Create Friends 1024.json"
 hash = "a3b314e114d8b08ad595108c7888c3a076ec342bc6a95d8aa54d79e9e600a3ce"
+
+[[files]]
+file = "config/simulated-server.toml"
+hash = "62e2023537579e8f403bf628542171d33b77430a62f8f7582ae90ae8c9ccb133"
 
 [[files]]
 file = "config/through_mud-common.toml"
