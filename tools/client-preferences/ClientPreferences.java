@@ -44,6 +44,10 @@ public final class ClientPreferences extends BuiltInLanguageLoader {
             migrate(game, "terralith.json", "terralith-intro", ClientPreferences::terralith);
             migrate(game, "iris.properties", "complementary-r5.10", ClientPreferences::selectTestShader);
             migrate(game, "vista-client.toml", "vista-optional-video", text -> vistaVideo(game, text));
+            migrate(game, "create_avionics-client.toml", "avionics-update-chat",
+                    text -> disableTomlSetting(text, "announceUpdates"));
+            migrate(game, "coedeposits-common.toml", "deposit-discovery-chat",
+                    text -> disableTomlSetting(text, "discovery_chat"));
         }
     }
 
@@ -130,6 +134,13 @@ public final class ClientPreferences extends BuiltInLanguageLoader {
             }
         }
         return false;
+    }
+
+    private static String disableTomlSetting(String text, String key) {
+        var config = new TomlParser().parse(text);
+        if (Boolean.FALSE.equals(config.get(key))) return text;
+        config.set(key, false);
+        return new TomlWriter().writeToString(config);
     }
 
     private static String betterX(String text) {

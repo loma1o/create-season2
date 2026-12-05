@@ -1,5 +1,8 @@
-ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.3.12
+ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.3.13
 Minecraft 1.21.1 · NeoForge 21.1.256
+
+Изменено в 0.3.13
+Friends Client Preferences 1.3.1 выставляет announceUpdates = false для Create: Avionics и discovery_chat = false для Create Ore Excavation Deposits на клиенте.
 
 Изменено в 0.3.12
 Для Test выбран Complementary Reimagined r5.10 с Iris. Два клиентских исправления Vista — Iris Bonk 0.1.5 и Veil Bonk 0.3.2. Friends Client Preferences 1.3.0 один раз выставляет шейдер и настраивает опциональное веб-видео по наличию ffmpeg и ffprobe. Euphoria Patcher перенесён в staged/shaders.

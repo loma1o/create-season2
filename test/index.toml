@@ -778,8 +778,16 @@ file = "configureddefaults/config/bhmenu-client.toml"
 hash = "255ebf6800a055fba11f8b0181c65a600ce3e47c7a9e5226aed9d9957477d940"
 
 [[files]]
+file = "configureddefaults/config/coedeposits-common.toml"
+hash = "0fc339481f99f77eb35a86d4f243d98e3ae5bb5fa0b2bb5d5501d401c1bb8221"
+
+[[files]]
 file = "configureddefaults/config/coldsweat/client.toml"
 hash = "f6da4610cfbc5da7f5830326c372ff0082885e8722713cba3050d86fb65cd765"
+
+[[files]]
+file = "configureddefaults/config/create_avionics-client.toml"
+hash = "a0a7e3a56a519f5bcab509ccc48bd4c5833ca6d2ae4b8a3d5a166b8394048208"
 
 [[files]]
 file = "configureddefaults/config/fancymenu/options.txt"
@@ -1927,7 +1935,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-client-preferences.pw.toml"
-hash = "b84ea674bfa7f68ad4e815ffbb3c72ca2778c040abc8fae71699b37cce6eb0c4"
+hash = "a7b1ebcd6906b1e133a908a39cba17440d1514da7778c5b14faa65818e53d928"
 metafile = true
 
 [[files]]
