@@ -21,6 +21,10 @@ file = "config/coldsweat/data/world/biome_temp/green_deserts.json"
 hash = "cba71cabd19e75e5ebdf720d267d89095eba53da9c2fe71ed9ff17932413af97"
 
 [[files]]
+file = "config/createdieselgenerators-server.toml"
+hash = "623dfbd800c903b3c1981aaef421e7fbcd620916db1b52b553a7609bcbf0e308"
+
+[[files]]
 file = "config/createfood-server.toml"
 hash = "76924e411af5bb9df705313d1fd18540e9e88f57f19ad94ac7c4c6007eca447b"
 
@@ -46,7 +50,7 @@ hash = "c8f7e755df1ee5a9cb19d846ae61baac0a17ec08eac77e8ca7ad8391e7bfe663"
 
 [[files]]
 file = "config/paxi/datapack_load_order.json"
-hash = "aff87030b94a2ea60affeb821a6c5945cd37f97e563dc8e405cb2ee4d08bd73d"
+hash = "ad14ab0bc914a92ddadd39ec62427dab3070696e39e7cc75ee83437d09255348"
 
 [[files]]
 file = "config/paxi/datapacks/amplified-nether-height.pw.toml"
@@ -72,6 +76,70 @@ metafile = true
 file = "config/paxi/datapacks/northstar-venus-expansion.pw.toml"
 hash = "f4c610a0625b1c09c9ffa4311c782a16e1d890e58ef5455934a2980c0adb6692"
 metafile = true
+
+[[files]]
+file = "config/paxi/datapacks/season2_deposits/data/coedeposits/recipe/ancient_debris_vein.json.patch"
+hash = "2fd92a4ecd3fd0e872b44d5e0184ce8742004bd187c8a8f9a7e7bdd46e4fe674"
+
+[[files]]
+file = "config/paxi/datapacks/season2_deposits/data/coedeposits/recipe/coal_vein.json.patch"
+hash = "2fd92a4ecd3fd0e872b44d5e0184ce8742004bd187c8a8f9a7e7bdd46e4fe674"
+
+[[files]]
+file = "config/paxi/datapacks/season2_deposits/data/coedeposits/recipe/copper_vein.json.patch"
+hash = "2fd92a4ecd3fd0e872b44d5e0184ce8742004bd187c8a8f9a7e7bdd46e4fe674"
+
+[[files]]
+file = "config/paxi/datapacks/season2_deposits/data/coedeposits/recipe/diamond_vein.json.patch"
+hash = "2fd92a4ecd3fd0e872b44d5e0184ce8742004bd187c8a8f9a7e7bdd46e4fe674"
+
+[[files]]
+file = "config/paxi/datapacks/season2_deposits/data/coedeposits/recipe/emerald_vein.json.patch"
+hash = "2fd92a4ecd3fd0e872b44d5e0184ce8742004bd187c8a8f9a7e7bdd46e4fe674"
+
+[[files]]
+file = "config/paxi/datapacks/season2_deposits/data/coedeposits/recipe/glowstone_vein.json.patch"
+hash = "2fd92a4ecd3fd0e872b44d5e0184ce8742004bd187c8a8f9a7e7bdd46e4fe674"
+
+[[files]]
+file = "config/paxi/datapacks/season2_deposits/data/coedeposits/recipe/gold_vein.json.patch"
+hash = "2fd92a4ecd3fd0e872b44d5e0184ce8742004bd187c8a8f9a7e7bdd46e4fe674"
+
+[[files]]
+file = "config/paxi/datapacks/season2_deposits/data/coedeposits/recipe/iron_vein.json.patch"
+hash = "2fd92a4ecd3fd0e872b44d5e0184ce8742004bd187c8a8f9a7e7bdd46e4fe674"
+
+[[files]]
+file = "config/paxi/datapacks/season2_deposits/data/coedeposits/recipe/lapis_vein.json.patch"
+hash = "2fd92a4ecd3fd0e872b44d5e0184ce8742004bd187c8a8f9a7e7bdd46e4fe674"
+
+[[files]]
+file = "config/paxi/datapacks/season2_deposits/data/coedeposits/recipe/nether_gold_vein.json.patch"
+hash = "2fd92a4ecd3fd0e872b44d5e0184ce8742004bd187c8a8f9a7e7bdd46e4fe674"
+
+[[files]]
+file = "config/paxi/datapacks/season2_deposits/data/coedeposits/recipe/nether_quartz_vein.json.patch"
+hash = "2fd92a4ecd3fd0e872b44d5e0184ce8742004bd187c8a8f9a7e7bdd46e4fe674"
+
+[[files]]
+file = "config/paxi/datapacks/season2_deposits/data/coedeposits/recipe/quartz_vein.json.patch"
+hash = "2fd92a4ecd3fd0e872b44d5e0184ce8742004bd187c8a8f9a7e7bdd46e4fe674"
+
+[[files]]
+file = "config/paxi/datapacks/season2_deposits/data/coedeposits/recipe/redstone_vein.json.patch"
+hash = "2fd92a4ecd3fd0e872b44d5e0184ce8742004bd187c8a8f9a7e7bdd46e4fe674"
+
+[[files]]
+file = "config/paxi/datapacks/season2_deposits/data/coedeposits/recipe/water_vein.json.patch"
+hash = "2fd92a4ecd3fd0e872b44d5e0184ce8742004bd187c8a8f9a7e7bdd46e4fe674"
+
+[[files]]
+file = "config/paxi/datapacks/season2_deposits/data/coedeposits/recipe/zinc_vein.json.patch"
+hash = "2fd92a4ecd3fd0e872b44d5e0184ce8742004bd187c8a8f9a7e7bdd46e4fe674"
+
+[[files]]
+file = "config/paxi/datapacks/season2_deposits/pack.mcmeta"
+hash = "7108329d2f07145fd2b7f4dd96b71b297fbee4b09f77925d32451ed396d9059f"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/amplified_nether/worldgen/density_function/climate/depth.json.patch"
@@ -666,6 +734,10 @@ file = "config/upgrade_aquatic-common.toml"
 hash = "2003c6426be299def62a19ad3addf43a536f6de01ce412d78daf9dc5510bf12f"
 
 [[files]]
+file = "config/weight-server.toml"
+hash = "701659e9675d1cc3e37a65b8ee5c74bb0c306dae47beae874e3815961f9244c0"
+
+[[files]]
 file = "configureddefaults/config/DistantHorizons.toml"
 hash = "46c88cf0df7a6162260e6688e05e2f2a7f5f2b94aedfcd0e8d8289000335c51d"
 
@@ -1164,6 +1236,11 @@ hash = "9df65a68aa1d82544a8df0a15cdc8481a3799ea478aa38bf5aa36d3d7af9c16f"
 metafile = true
 
 [[files]]
+file = "mods/create-aeronautics-couriers.pw.toml"
+hash = "41826116560baae047784d7be7ff07f0fb888e37c58d9a86b43c7b0adf9495b1"
+metafile = true
+
+[[files]]
 file = "mods/create-aeronautics-gadgets-and-gizmos.pw.toml"
 hash = "67b8d6e6887850061bf2da739cdc2ce6ab559c5eed4056e9a9b86f8820e14c2f"
 metafile = true
@@ -1181,6 +1258,11 @@ metafile = true
 [[files]]
 file = "mods/create-aeronautics-transmission-linkage.pw.toml"
 hash = "6007a8bba1a4f855d4e95e2947afc6eba4ed69c2aaf6608b2ac79cf796073627"
+metafile = true
+
+[[files]]
+file = "mods/create-aeronautics-weight.pw.toml"
+hash = "b3aa48f928a4c7eb36fc2bf57a1d06e1ffee663a630a0abecce748eafcdaf652"
 metafile = true
 
 [[files]]
@@ -1406,6 +1488,16 @@ metafile = true
 [[files]]
 file = "mods/create-optical.pw.toml"
 hash = "4b0c2e48793c88039a35f30fdf7b6ec209a50c2e176f33a9168a24350f7bd26f"
+metafile = true
+
+[[files]]
+file = "mods/create-ore-excavation-deposits.pw.toml"
+hash = "3850a194593f99fc87c025e16ca27261edc69ff107b66730092a2bb0121a380b"
+metafile = true
+
+[[files]]
+file = "mods/create-ore-excavation.pw.toml"
+hash = "5330d33fe15c2cb39940a76d449bae16a0e6e91ee434163f2aa4271d1babac0f"
 metafile = true
 
 [[files]]
@@ -2134,6 +2226,11 @@ metafile = true
 [[files]]
 file = "mods/rpl.pw.toml"
 hash = "4790f81fac1ae7694f916c1732ca81483c468e2e1f5d52ebb75c890baa874d7a"
+metafile = true
+
+[[files]]
+file = "mods/sable-mass-view.pw.toml"
+hash = "310bdf013725b03e424e16a67e88653949bd157552feb1d5f1e48fe1ecd964af"
 metafile = true
 
 [[files]]

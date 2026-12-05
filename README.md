@@ -19,6 +19,12 @@
 
 Команда использует локальный файл `packwiz-installer.jar` в папке Minecraft этого экземпляра. При его отсутствии положи туда [официальный packwiz-installer.jar версии 0.5.14](https://github.com/packwiz/packwiz-installer/releases/download/v0.5.14/packwiz-installer.jar). Новый стартовый профиль уже содержит файл и эту команду. При каждом запуске packwiz сверяет манифест сборки с Test.
 
+## Выпуск 0.3.5
+
+Добавлены Create Ore Excavation 1.6.8 и Deposits 0.2.0. Все 15 типов залежей Deposits дают постоянную добычу. Разведка и расположение жил сохраняются. У CDG все найденные нефтяные чанки с положительным запасом дают нефть бессрочно. Качалка Petrochem работает по собственным биомным рецептам. Обе ветки могут перерабатывать сырую нефть друг друга.
+
+Aeronautics: Weight 1.2.1 учитывает груз в обычных сундуках и жидкость в баках Create на технике Sable. Добавлены Create Aeronautics Couriers 0.3.3 для грузовых контрактов и клиентский Sable: Mass View 1.0.0 для подсказок о массе строительных блоков. Индивидуальные массы блоков подбираем перед релизом.
+
 ## Выпуск 0.3.4
 
 Vista 6.0.2 добавляет ретроэкраны рядом с современной системой Camera Monitoring 1.6.8. Для полёта добавлены Tilting Controls 0.9.0, Create: Propellers 0.4.0, Contraption Compat 1.1.3, Create: Avionics 0.7.0, CC: Tweaked 1.120.2, Create: Radars 5.1.3, Fly by Instruments 0.4.3 и VS / Sable Hose Connectors 0.2.2. В комплект вошли зависимости Create Big Cannons 5.11.7, Ritchie’s Projectile Library 2.1.2 и R-UI Lib 0.11.0.

@@ -1,0 +1,12 @@
+name = "Create Ore Excavation Deposits"
+filename = "coedeposits-0.2.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/XfN8l56o/versions/60WDjd3H/coedeposits-0.2.0.jar"
+hash-format = "sha1"
+hash = "264f97ef7dbf9750fbae0fe5c028ede8f14e3631"
+
+[update.modrinth]
+mod-id = "XfN8l56o"
+version = "60WDjd3H"

@@ -1,0 +1,12 @@
+name = "Create Aeronautics: Weight"
+filename = "weight-1.2.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/XVgQexgC/versions/A51l585y/weight-1.2.1.jar"
+hash-format = "sha1"
+hash = "7fd40325e85505672c37bd41d0d15cc91269abae"
+
+[update.modrinth]
+mod-id = "XVgQexgC"
+version = "A51l585y"
