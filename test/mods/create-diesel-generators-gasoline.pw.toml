@@ -1,0 +1,12 @@
+name = "Create: Diesel Generators: Gasoline+"
+filename = "gasoline_engine.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/eqORCKVl/versions/BDh6pzGe/gasoline_engine.jar"
+hash-format = "sha256"
+hash = "2c3ce35e7366e853410806258fcfd6d45d3ac0f7acac84d1c1635117c62c056d"
+
+[update.modrinth]
+mod-id = "eqORCKVl"
+version = "BDh6pzGe"

@@ -1,0 +1,12 @@
+name = "Create: Colored Packages"
+filename = "colored_packages-neoforge-1.1.1+1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/Xv1iRJI2/versions/jzKNpnf0/colored_packages-neoforge-1.1.1%2B1.21.1.jar"
+hash-format = "sha256"
+hash = "83f916b2f1fcf4b81107528177b8ac04c9fdadae2a22461f558984308e80757b"
+
+[update.modrinth]
+mod-id = "Xv1iRJI2"
+version = "jzKNpnf0"

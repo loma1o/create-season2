@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/advancedweather-common.json"
-hash = "b3310596cbead7cddd6b9f7e63acc9cd72fb0b52896162a0aab327f82456f342"
+hash = "43be74b1ad766e8918fd2a6151af22181cd0ac6990a8da8eb2c11dedc3bd47ec"
 
 [[files]]
 file = "config/aeronautics_fly_by_instruments-server.toml"
@@ -31,6 +31,10 @@ hash = "cba71cabd19e75e5ebdf720d267d89095eba53da9c2fe71ed9ff17932413af97"
 [[files]]
 file = "config/create_submarine-client.toml"
 hash = "33bf4c727e7afbd297432bdb06cd934b76c865d2c3bd5b729fe97d6b341507df"
+
+[[files]]
+file = "config/create_submarine-server.toml"
+hash = "609e70d12e0ec772c995b0dedb6e5bc1bdc0d443ba23176a7f4887e4182e83c1"
 
 [[files]]
 file = "config/createdieselgenerators-server.toml"
@@ -969,6 +973,11 @@ hash = "7799f6cf2c813bf3b2762d3ecfaafde030d6583b71febcda1d974bb182a67d7f"
 metafile = true
 
 [[files]]
+file = "mods/cdg-oil-info.pw.toml"
+hash = "944954b0e2155c3fb3ce06761616f0c17e20cffd661e53e6414d9eb67178b59a"
+metafile = true
+
+[[files]]
 file = "mods/cf-1091339.pw.toml"
 hash = "5b80bcce5c15c236920ed497fb90ae3179af554c6c2d331a6a5d8a40b270728a"
 metafile = true
@@ -1379,6 +1388,11 @@ hash = "e55774bd55df591e2be89464071ac3439b88c0c7a4cb8c2912f4f56130fc3bda"
 metafile = true
 
 [[files]]
+file = "mods/create-colored-packages.pw.toml"
+hash = "165ff5668d5aab467afb85400dc4fdbf092e3ee3d96e40147678adedafb357d5"
+metafile = true
+
+[[files]]
 file = "mods/create-confectionery.pw.toml"
 hash = "71cfeb1e1ba3501f629db0fe95aad2e4cb294af8b5ac7b6726c934b489942dd8"
 metafile = true
@@ -1409,6 +1423,11 @@ hash = "cd15f24e151f1d01f468efaa37dcbd2c2871c7f7413004d330b70c45fbfae5a7"
 metafile = true
 
 [[files]]
+file = "mods/create-diesel-generators-gasoline.pw.toml"
+hash = "88d6a037df84d34fe5805263b5fe4dab85bebda53a2ddd5376207241386bd87d"
+metafile = true
+
+[[files]]
 file = "mods/create-diesel-generators.pw.toml"
 hash = "bda08119c17e4c431fd82625b4d3b66a385f1fb78b18907d9c8eea8b9f48a1e3"
 metafile = true
@@ -1424,6 +1443,11 @@ hash = "ffb35cba847916c386f03121f4811134af08a7b174e51ec90e4e930e2a1e7891"
 metafile = true
 
 [[files]]
+file = "mods/create-echo-radars.pw.toml"
+hash = "110fc2c58923cf43e57e531d03fec371e40ee3be04b5b7621776924919111302"
+metafile = true
+
+[[files]]
 file = "mods/create-encased.pw.toml"
 hash = "961e50be5d046fc615dfc724850d1071514d2cb7b2528d30b6a5d13a72c159f1"
 metafile = true
@@ -1431,6 +1455,11 @@ metafile = true
 [[files]]
 file = "mods/create-enchantment-industry.pw.toml"
 hash = "95a1721295dcf133355d669f032757f94e68407bb689901a20dc3e1f2ba02e9b"
+metafile = true
+
+[[files]]
+file = "mods/create-engine-engineer.pw.toml"
+hash = "ff01fa2a2f589976a419aa0396dfe9742f6778afae5fcd6b154388bf34e52339"
 metafile = true
 
 [[files]]
@@ -1476,6 +1505,11 @@ metafile = true
 [[files]]
 file = "mods/create-integrated-farming.pw.toml"
 hash = "59f0001ea88131a9e39631e9f912ac3487ce619060c6d01f353012dcc53def2f"
+metafile = true
+
+[[files]]
+file = "mods/create-lightworks.pw.toml"
+hash = "d7dd50b9963c51167a5326c260c62193d6e6eeab17fc0d3eb7ad5a2d23e79862"
 metafile = true
 
 [[files]]
@@ -1606,6 +1640,16 @@ metafile = true
 [[files]]
 file = "mods/create-rubberworks.pw.toml"
 hash = "9e456eedc10ed2bc777ab7684e1a0952ed40475a3b55a547002508b0878c831d"
+metafile = true
+
+[[files]]
+file = "mods/create-simulated-additions.pw.toml"
+hash = "338842724114e86a70c0dc405da23840185fef741144e558701bd912c01fc4fd"
+metafile = true
+
+[[files]]
+file = "mods/create-smart-diesel-generator-addon.pw.toml"
+hash = "13aeb6b74d1caaf403d60f7eb4fe3f348e090aff8d47844b6b2eb6304f30ee4e"
 metafile = true
 
 [[files]]
@@ -2008,6 +2052,11 @@ hash = "01ed42f0c4fe18e7679155d51583c6ed2329b2ac736206197d221f6d31970d24"
 metafile = true
 
 [[files]]
+file = "mods/jet-chamber.pw.toml"
+hash = "39d2cf944ade298f74f65acfd16fe0e56e15e7265f8ffab6320dcfb1e9cbbfd8"
+metafile = true
+
+[[files]]
 file = "mods/jinxedlib.pw.toml"
 hash = "b898c4aa40f8c23b00fd21930bf77684599bbe40aed9bc036d7f98c9e073b084"
 metafile = true
@@ -2309,6 +2358,11 @@ metafile = true
 [[files]]
 file = "mods/simple-discord-rpc.pw.toml"
 hash = "8c0f6227af0d858f45ab483e903310c0df816c0d637be03bbba5880d7a04267e"
+metafile = true
+
+[[files]]
+file = "mods/simulated-jet-engines.pw.toml"
+hash = "f7301b4d402be487c914d5d42a7b05d8c1380688323c7ea4248243f08debc8a1"
 metafile = true
 
 [[files]]

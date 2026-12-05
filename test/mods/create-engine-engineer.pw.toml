@@ -1,0 +1,12 @@
+name = "Create: Engine Engineer"
+filename = "create_engines-2.4.0-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/9841/200/create_engines-2.4.0-1.21.1.jar"
+hash-format = "sha256"
+hash = "0223b6d63bf586569ef7b620d4c4a5d0f15631d6601df29652ac53e0ea5e3008"
+
+[update.curseforge]
+project-id = 1780905
+file-id = 9841200

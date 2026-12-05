@@ -17,5 +17,6 @@
     "create_abyss:*",
     "minecraft:the_nether",
     "minecraft:the_end"
-  ]
+  ],
+  "archiveForecastHorizonTicks": 3600
 }

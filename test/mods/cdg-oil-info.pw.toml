@@ -1,0 +1,12 @@
+name = "Diesel Generators: Oil Info"
+filename = "cdg-oil-info-1.0.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/TBRxeApD/versions/r0NklaSC/cdg-oil-info-1.0.0.jar"
+hash-format = "sha256"
+hash = "e000f3f5e95a0cfc1a0fa66e49313bb14050fdb0532df6cbe61b58a1803244df"
+
+[update.modrinth]
+mod-id = "TBRxeApD"
+version = "r0NklaSC"

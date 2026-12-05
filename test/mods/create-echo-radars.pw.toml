@@ -1,0 +1,12 @@
+name = "Create: Echo Radars"
+filename = "create_echo_radars-1.2.0.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/9335/975/create_echo_radars-1.2.0.jar"
+hash-format = "sha256"
+hash = "ad8994a4f9518a0eeebf6714e9a59b5659ed82256a66ad08ca6541b2ce148a61"
+
+[update.curseforge]
+project-id = 1640193
+file-id = 9335975

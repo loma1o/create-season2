@@ -1,0 +1,12 @@
+name = "Create: Smart Diesel Generator Addon"
+filename = "create_smart_diesel_generator-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/ktbI68Ct/versions/1HUGCkxD/create_smart_diesel_generator-1.21.1.jar"
+hash-format = "sha256"
+hash = "934eae67cf516b36965cc6a31da80cece9c88d252006eaf0443e08251d95e52c"
+
+[update.modrinth]
+mod-id = "ktbI68Ct"
+version = "1HUGCkxD"

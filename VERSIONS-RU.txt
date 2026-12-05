@@ -1,5 +1,9 @@
-ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.3.9
+ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.3.10
 Minecraft 1.21.1 · NeoForge 21.1.256
+
+Изменено в 0.3.10
+Engine Engineer 2.4.0, Simulated Additions 0.2.3, Simulated Jet Engines 1.8.3 и Jet Chamber 1.0.0. Для CDG добавлены Oil Info 1.0.0, Smart Diesel Generator Addon 1.21.1 и Gasoline+ 1.21.1-1.0.0 (alpha).
+Lightworks 1.2.0, Colored Packages 1.1.1 и Echo Radars 1.2.0. Прогноз метеоархива на 3600 тиков. В Deep Seas включено постепенное затопление.
 
 Изменено в 0.3.9
 Create Friends Maritime Weather обновлён до 1.0.1. Условие грозы в таблицах добычи и зачарованиях учитывает THUNDERSTORM из Advanced Weather в Верхнем мире.
