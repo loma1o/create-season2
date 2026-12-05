@@ -1,4 +1,4 @@
-"""Prepare the pinned Season 2 Test data files from verified upstream downloads."""
+"""Prepare the pinned Season 2 Test data files from verified upstream downloads. Then run isolate_terrain.py."""
 from hashlib import sha512
 import sys
 import json
@@ -155,7 +155,6 @@ write(guide / "resources/ore-guide.json", pages)
 big_islands = {"distance": 375.0, "scale": 250.0, "average_height": 0.546875, "height_variation": 0.078125,
                "coverage": 0.5, "contains_central_island": False}
 write(test / "config/betterend/generator.json", {"generator": {"layers": {"big_islands": big_islands}}})
-patch("data/nullscape/worldgen/density_function/base/continents.json", [replace("/argument/xz_scale", 0.2)])
 
 # The explicit multinoise list in Nullscape's dimension stem otherwise has no BetterEnd entries.
 # These outer climate slots have lower priority than the core Nullscape biomes.
@@ -203,30 +202,15 @@ density("planet_continents", unary("flat_cache", macro))
 stretch = (1 - 1 / 1.18) / 128
 gradient = {"type":"minecraft:y_clamped_gradient","from_y":-64,"to_y":320,
             "from_value":round(-128*stretch,9),"to_value":round(256*stretch,9)}
-density("planet_depth", binary("add","minecraft:overworld/depth",
+density("planet_depth", binary("add","season2:isolated/depth",
         binary("add",gradient,binary("mul",0.17,"season2:planet_continents"))))
-jagged = binary("mul","minecraft:overworld/jaggedness",unary("half_negative",noise("minecraft:jagged",1500,0)))
-surface = binary("mul","minecraft:overworld/factor",binary("add","season2:planet_depth",jagged))
-density("planet_sloped_cheese",unary("cache_once",binary("add","minecraft:overworld/base_3d_noise",
+jagged = binary("mul","season2:isolated/jaggedness",unary("half_negative",noise("minecraft:jagged",1500,0)))
+surface = binary("mul","season2:isolated/factor",binary("add","season2:planet_depth",jagged))
+density("planet_sloped_cheese",unary("cache_once",binary("add","season2:isolated/base_3d_noise",
         binary("mul",4,unary("quarter_negative",surface)))))
-remap = {"minecraft:overworld/depth":"season2:planet_depth","minecraft:overworld/sloped_cheese":"season2:planet_sloped_cheese",
-         "minecraft:overworld/continents":"season2:planet_continents"}
-for planet in ("mars","venus"):
-    z = ZipFile(work / f"northstar-{planet}-expansion.zip")
-    n = f"data/northstar/worldgen/noise_settings/{planet}.json"
-    router = json.loads(z.read(n))["noise_router"]
-    edits = [replace(key, remap[v]) for key, v in walk(router,"/noise_router") if isinstance(v,str) and v in remap]
-    for field in ("temperature","vegetation"):
-        if isinstance(router[field],dict) and router[field].get("xz_scale") == 0.25:
-            edits.append(replace("/noise_router/"+field+"/xz_scale",0.2))
-    patch(n, edits)
-    if planet == "mars":
-        for field in ("mars_canyon_carve","mars_volcano_spike"):
-            n = f"data/northstar/worldgen/density_function/{field}.json"
-            edits = [replace(k+"/xz_scale",round(v["xz_scale"]*.8,6)) for k,v in walk(json.loads(z.read(n)))
-                     if isinstance(v,dict) and v.get("noise") in ("northstar:mars_canyons","northstar:mars_volcano_spots")]
-            patch(n, edits)
-    if planet == "venus":
-        n = "data/venusislands/worldgen/configured_feature/sky_island.json"
-        layers = json.loads(z.read(n))["config"]["layers"]
-        patch(n, [replace("/config/layers/"+key, round(value*1.25,3)) for key,value in layers.items()])
+# Planet router and End density patches are generated from the same upstream inputs
+# by isolate_terrain.py, which also supplies private copies of shared Minecraft data.
+with ZipFile(work / "northstar-venus-expansion.zip") as venus:
+    n = "data/venusislands/worldgen/configured_feature/sky_island.json"
+    layers = json.loads(venus.read(n))["config"]["layers"]
+    patch(n, [replace("/config/layers/"+key, round(value*1.25,3)) for key,value in layers.items()])

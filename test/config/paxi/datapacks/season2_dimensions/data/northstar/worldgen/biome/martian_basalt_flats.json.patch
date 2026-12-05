@@ -1,0 +1,12 @@
+[
+  {
+    "op": "replace",
+    "path": "/carvers/air/0",
+    "value": "season2:isolated/cave_extra_underground"
+  },
+  {
+    "op": "replace",
+    "path": "/carvers/air/1",
+    "value": "season2:isolated/cave"
+  }
+]

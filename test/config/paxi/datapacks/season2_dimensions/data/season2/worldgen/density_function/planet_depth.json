@@ -1,6 +1,6 @@
 {
   "type": "minecraft:add",
-  "argument1": "minecraft:overworld/depth",
+  "argument1": "season2:isolated/depth",
   "argument2": {
     "type": "minecraft:add",
     "argument1": {

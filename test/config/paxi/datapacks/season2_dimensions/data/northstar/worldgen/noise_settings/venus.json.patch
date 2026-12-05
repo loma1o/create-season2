@@ -1,8 +1,48 @@
 [
   {
     "op": "replace",
+    "path": "/noise_router/fluid_level_floodedness/noise",
+    "value": "season2:isolated/aquifer_fluid_level_floodedness"
+  },
+  {
+    "op": "replace",
+    "path": "/noise_router/fluid_level_spread/noise",
+    "value": "season2:isolated/aquifer_fluid_level_spread"
+  },
+  {
+    "op": "replace",
+    "path": "/noise_router/lava/noise",
+    "value": "season2:isolated/aquifer_lava"
+  },
+  {
+    "op": "replace",
+    "path": "/noise_router/temperature/noise",
+    "value": "season2:isolated/temperature"
+  },
+  {
+    "op": "replace",
+    "path": "/noise_router/temperature/xz_scale",
+    "value": 0.2
+  },
+  {
+    "op": "replace",
+    "path": "/noise_router/vegetation/noise",
+    "value": "season2:isolated/vegetation"
+  },
+  {
+    "op": "replace",
+    "path": "/noise_router/vegetation/xz_scale",
+    "value": 0.2
+  },
+  {
+    "op": "replace",
     "path": "/noise_router/continents",
     "value": "season2:planet_continents"
+  },
+  {
+    "op": "replace",
+    "path": "/noise_router/erosion",
+    "value": "season2:isolated/erosion"
   },
   {
     "op": "replace",
@@ -11,8 +51,18 @@
   },
   {
     "op": "replace",
+    "path": "/noise_router/ridges",
+    "value": "season2:isolated/ridges"
+  },
+  {
+    "op": "replace",
     "path": "/noise_router/initial_density_without_jaggedness/argument2/argument2/argument2/argument2/argument2/argument2/input/argument2/argument2/argument/argument1",
     "value": "season2:planet_depth"
+  },
+  {
+    "op": "replace",
+    "path": "/noise_router/initial_density_without_jaggedness/argument2/argument2/argument2/argument2/argument2/argument2/input/argument2/argument2/argument/argument2/argument",
+    "value": "season2:isolated/factor"
   },
   {
     "op": "replace",
@@ -26,17 +76,47 @@
   },
   {
     "op": "replace",
+    "path": "/noise_router/final_density/argument1/argument/argument2/argument/argument/argument2/argument2/argument2/argument2/argument2/argument2/when_in_range/argument2/argument2",
+    "value": "season2:isolated/caves/entrances"
+  },
+  {
+    "op": "replace",
+    "path": "/noise_router/final_density/argument1/argument/argument2/argument/argument/argument2/argument2/argument2/argument2/argument2/argument2/when_out_of_range/argument1/argument1/argument1/argument2/argument1/input/argument2/noise",
+    "value": "season2:isolated/cave_cheese"
+  },
+  {
+    "op": "replace",
     "path": "/noise_router/final_density/argument1/argument/argument2/argument/argument/argument2/argument2/argument2/argument2/argument2/argument2/when_out_of_range/argument1/argument1/argument1/argument2/argument2/input/argument2/argument2",
     "value": "season2:planet_sloped_cheese"
   },
   {
     "op": "replace",
-    "path": "/noise_router/temperature/xz_scale",
-    "value": 0.2
+    "path": "/noise_router/final_density/argument1/argument/argument2/argument/argument/argument2/argument2/argument2/argument2/argument2/argument2/when_out_of_range/argument1/argument1/argument2",
+    "value": "season2:isolated/caves/entrances"
   },
   {
     "op": "replace",
-    "path": "/noise_router/vegetation/xz_scale",
-    "value": 0.2
+    "path": "/noise_router/final_density/argument1/argument/argument2/argument/argument/argument2/argument2/argument2/argument2/argument2/argument2/when_out_of_range/argument1/argument2/argument1",
+    "value": "season2:isolated/caves/spaghetti_2d"
+  },
+  {
+    "op": "replace",
+    "path": "/noise_router/final_density/argument1/argument/argument2/argument/argument/argument2/argument2/argument2/argument2/argument2/argument2/when_out_of_range/argument1/argument2/argument2",
+    "value": "season2:isolated/caves/spaghetti_roughness_function"
+  },
+  {
+    "op": "replace",
+    "path": "/noise_router/final_density/argument1/argument/argument2/argument/argument/argument2/argument2/argument2/argument2/argument2/argument2/when_out_of_range/argument2/input",
+    "value": "season2:isolated/caves/pillars"
+  },
+  {
+    "op": "replace",
+    "path": "/noise_router/final_density/argument1/argument/argument2/argument/argument/argument2/argument2/argument2/argument2/argument2/argument2/when_out_of_range/argument2/when_out_of_range",
+    "value": "season2:isolated/caves/pillars"
+  },
+  {
+    "op": "replace",
+    "path": "/noise_router/final_density/argument2",
+    "value": "season2:isolated/caves/noodle"
   }
 ]

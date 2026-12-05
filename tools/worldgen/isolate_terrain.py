@@ -1,8 +1,10 @@
-"""Isolate lunar and End terrain from global Overworld density overrides on 1.21.1.
+"""Generate independent End and Northstar terrain for the Season 2 Test pack.
 
-Usage: python tools/worldgen/isolate_terrain.py <vanilla data jar> <Northstar jar> <Nullscape jar>
+Run after prepare.py with the matching Minecraft data jar, Northstar jar, Nullscape
+jar, Terralith jar, ReTerraForged preset zip, Mars expansion zip and Venus expansion zip.
 """
 import argparse
+from contextlib import ExitStack
 import json
 from pathlib import Path
 from zipfile import ZipFile
@@ -10,7 +12,12 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[2] / "test/config/paxi/datapacks/season2_dimensions/data"
 PREFIX = "minecraft:overworld/"
-DENSITY = "worldgen/density_function"
+DENSITY = "density_function"
+TUNED = {
+    "minecraft:overworld/depth": "season2:planet_depth",
+    "minecraft:overworld/sloped_cheese": "season2:planet_sloped_cheese",
+    "minecraft:overworld/continents": "season2:planet_continents",
+}
 
 
 def write(path, data):
@@ -18,64 +25,103 @@ def write(path, data):
     path.write_bytes((json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode())
 
 
-def main(vanilla, northstar, nullscape):
-    aliases = {}
+def resource(kind, identifier):
+    ns, name = identifier.split(":", 1)
+    return f"data/{ns}/worldgen/{kind}/{name}.json"
 
-    def isolate(value):
-        if isinstance(value, dict):
-            return {k: isolate(v) for k, v in value.items()}
-        if isinstance(value, list):
-            return [isolate(v) for v in value]
-        if not isinstance(value, str) or not value.startswith(PREFIX):
-            return value
-        key = value[len(PREFIX):]
-        if key not in aliases:
-            alias = f"season2:isolated/{key}"
-            aliases[key] = alias
-            original = json.loads(vanilla.read(f"data/minecraft/{DENSITY}/overworld/{key}.json"))
-            write(ROOT / "season2" / DENSITY / f"isolated/{key}.json", isolate(original))
-        return aliases[key]
 
-    def patches(value, path=""):
-        if isinstance(value, (dict, list)):
-            children = value.items() if isinstance(value, dict) else enumerate(value)
-            for k, v in children:
-                yield from patches(v, f"{path}/{k}")
-        elif isinstance(value, str) and value.startswith(PREFIX):
-            yield {"op": "replace", "path": path, "value": isolate(value)}
+def leaves(value, path="", parent=None, key=None):
+    if isinstance(value, (dict, list)):
+        children = value.items() if isinstance(value, dict) else enumerate(value)
+        for k, v in children:
+            yield from leaves(v, f"{path}/{k}", value, k)
+    else:
+        yield path, parent, key, value
 
-    def patch(archive, file):
-        edits = list(patches(json.loads(archive.read("data/" + file))))
+
+def main(vanilla, northstar, nullscape, terralith, preset, mars, venus):
+    overridden = set(terralith.namelist()) | set(preset.namelist())
+    aliases = set()
+
+    def alias(kind, old_id, name):
+        new_id = "season2:isolated/" + name
+        file = resource(kind, new_id)
+        if file not in aliases:
+            aliases.add(file)
+            original = json.loads(vanilla.read(resource(kind, old_id)))
+            list(isolate(original))
+            write(ROOT / file.removeprefix("data/"), original)
+        return new_id
+
+    def isolate(obj, tuned_planet=False, martian_detail=False, nullscape_scale=False, carvers=False):
+        for path, parent, key, value in leaves(obj):
+            new = value
+            if carvers:
+                if isinstance(value, str) and path.startswith("/carvers/") and value.startswith("minecraft:"):
+                    if resource("configured_carver", value) in overridden:
+                        new = alias("configured_carver", value, value.split(":")[1])
+            elif isinstance(value, str):
+                if tuned_planet and path.startswith("/noise_router/") and value in TUNED:
+                    new = TUNED[value]
+                elif value.startswith(PREFIX):
+                    new = alias(DENSITY, value, value[len(PREFIX):])
+                elif key == "noise" and value.startswith("minecraft:") and resource("noise", value) in overridden:
+                    new = alias("noise", value, value.split(":")[1])
+            elif tuned_planet and path in ("/noise_router/temperature/xz_scale", "/noise_router/vegetation/xz_scale") and value == 0.25:
+                new = 0.2
+            elif martian_detail and key == "xz_scale" and parent.get("noise") in ("northstar:mars_canyons", "northstar:mars_volcano_spots"):
+                new = round(value * 0.8, 6)
+            elif nullscape_scale and path == "/argument/xz_scale":
+                new = 0.2
+            if new != value:
+                parent[key] = new
+                yield {"op": "replace", "path": path, "value": new}
+
+    def patch(file, data, **options):
+        edits = list(isolate(data, **options))
         if edits:
-            write(ROOT / (file + ".patch"), edits)
+            write(ROOT / (file.removeprefix("data/") + ".patch"), edits)
 
-    patch(northstar, "northstar/worldgen/noise_settings/moon.json")
-    # The preset also replaces the two configured carvers used by Northstar's lunar biomes.
-    for name in sorted(northstar.namelist()):
-        if not (name.startswith("data/northstar/worldgen/biome/lunar_") and name.endswith(".json")):
-            continue
-        air = json.loads(northstar.read(name))["carvers"]["air"]
-        edits = []
-        for i, carver in enumerate(air):
-            if carver in ("minecraft:cave", "minecraft:cave_extra_underground"):
-                key = carver.split(":")[1]
-                kind = "worldgen/configured_carver"
-                write(ROOT / "season2" / kind / f"isolated/{key}.json",
-                      json.loads(vanilla.read(f"data/minecraft/{kind}/{key}.json")))
-                edits.append({"op": "replace", "path": f"/carvers/air/{i}", "value": f"season2:isolated/{key}"})
-        if edits:
-            write(ROOT / (name.removeprefix("data/") + ".patch"), edits)
+    for planet, expansion in (("moon", northstar), ("mercury", northstar), ("mars", mars), ("venus", venus)):
+        def original(file):
+            archive = expansion if file in expansion.NameToInfo else northstar
+            return json.loads(archive.read(file))
 
-    patch(nullscape, "minecraft/worldgen/noise_settings/end.json")
-    for name in sorted(nullscape.namelist()):
-        if name.startswith(f"data/nullscape/{DENSITY}/") and name.endswith(".json"):
-            patch(nullscape, name.removeprefix("data/"))
+        generator = original(f"data/northstar/dimension/{planet}.json")["generator"]
+        settings = resource("noise_settings", generator["settings"])
+        pending = [settings]
+        seen = set()
+        while pending:
+            file = pending.pop()
+            if file in seen:
+                continue
+            seen.add(file)
+            data = original(file)
+            for _, _, _, value in leaves(data):
+                if isinstance(value, str) and ":" in value and not value.startswith("minecraft:"):
+                    child = resource(DENSITY, value)
+                    if child in expansion.NameToInfo or child in northstar.NameToInfo:
+                        pending.append(child)
+            patch(file, data, tuned_planet=(file == settings and planet in ("mars", "venus")),
+                  martian_detail=(planet == "mars" and file != settings))
+        for biome in sorted({b["biome"] for b in generator["biome_source"]["biomes"]}):
+            file = resource("biome", biome)
+            patch(file, original(file), carvers=True)
+
+    # These are also used by the local relief functions for Mars and Venus.
+    for name in ("depth", "jaggedness", "factor", "base_3d_noise"):
+        alias(DENSITY, PREFIX + name, name)
+
+    end = "data/minecraft/worldgen/noise_settings/end.json"
+    patch(end, json.loads(nullscape.read(end)))
+    for file in sorted(nullscape.namelist()):
+        if file.startswith(f"data/nullscape/worldgen/{DENSITY}/") and file.endswith(".json"):
+            patch(file, json.loads(nullscape.read(file)), nullscape_scale=file.endswith("/base/continents.json"))
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    for name in ("vanilla", "northstar", "nullscape"):
+    for name in ("vanilla", "northstar", "nullscape", "terralith", "preset", "mars", "venus"):
         cli.add_argument(name, type=Path)
-    args = cli.parse_args()
-    with ZipFile(args.vanilla) as vanilla, ZipFile(args.northstar) as northstar, ZipFile(args.nullscape) as nullscape:
-        main(vanilla, northstar, nullscape)
+    with ExitStack() as stack:
+        main(*(stack.enter_context(ZipFile(p)) for p in vars(cli.parse_args()).values()))

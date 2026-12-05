@@ -1,6 +1,16 @@
 [
   {
     "op": "replace",
+    "path": "/noise_router/lava/noise",
+    "value": "season2:isolated/aquifer_lava"
+  },
+  {
+    "op": "replace",
+    "path": "/noise_router/temperature/noise",
+    "value": "season2:isolated/temperature"
+  },
+  {
+    "op": "replace",
     "path": "/noise_router/continents",
     "value": "season2:isolated/continents"
   },
@@ -43,6 +53,11 @@
     "op": "replace",
     "path": "/noise_router/final_density/argument1/argument/argument2/argument/argument/argument2/argument2/argument2/argument2/argument2/argument2/when_in_range/argument2/argument2",
     "value": "season2:isolated/caves/entrances"
+  },
+  {
+    "op": "replace",
+    "path": "/noise_router/final_density/argument1/argument/argument2/argument/argument/argument2/argument2/argument2/argument2/argument2/argument2/when_out_of_range/argument1/argument1/argument1/argument2/argument1/input/argument2/noise",
+    "value": "season2:isolated/cave_cheese"
   },
   {
     "op": "replace",

@@ -1,6 +1,11 @@
 [
   {
     "op": "replace",
+    "path": "/argument1/input",
+    "value": "season2:isolated/continents"
+  },
+  {
+    "op": "replace",
     "path": "/argument2/argument2/input/argument2/argument/input/argument/xz_scale",
     "value": 0.68
   },
