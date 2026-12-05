@@ -704,6 +704,16 @@ hash = "db29679d94d9e5528feb935a31c50b54829c7488cdfd6c93871336fc7fd764c9"
 metafile = true
 
 [[files]]
+file = "mods/aeronautics-contraption-compat.pw.toml"
+hash = "ba3eb24fd51b3985e864f72b3fc2c0f358d0c571755c28191dfef4b0b932ad41"
+metafile = true
+
+[[files]]
+file = "mods/aeronautics-fly-by-instruments.pw.toml"
+hash = "ca809de016c555f875dbbdd570a157fc155746df473afaa0baa4159fa083778b"
+metafile = true
+
+[[files]]
 file = "mods/amendments.pw.toml"
 hash = "0a79af83a805fa431afe7070aa597e53bdad7dce6da315e79f1d0baf542a1cf1"
 metafile = true
@@ -846,6 +856,11 @@ metafile = true
 [[files]]
 file = "mods/camera-monitoring.pw.toml"
 hash = "41c75be56dcb9015c039e975586efc4f9ffff3594c17224c7864242b116e399b"
+metafile = true
+
+[[files]]
+file = "mods/cc-tweaked.pw.toml"
+hash = "7799f6cf2c813bf3b2762d3ecfaafde030d6583b71febcda1d974bb182a67d7f"
 metafile = true
 
 [[files]]
@@ -1184,6 +1199,16 @@ hash = "1ad97e7c700d5209116eb68541034408ddc6ec87b1112766b203e301dc6d70d8"
 metafile = true
 
 [[files]]
+file = "mods/create-avionics.pw.toml"
+hash = "8c71c763594840f3f2d022eeb06091f6c92353f5923dd4da054f3432aa346cc9"
+metafile = true
+
+[[files]]
+file = "mods/create-big-cannons.pw.toml"
+hash = "622b2f4d9d92d4a4ae1fcaf6511d77480060de7b9fc4ca2806eda99006b70bd2"
+metafile = true
+
+[[files]]
 file = "mods/create-bionics.pw.toml"
 hash = "ebe0492641378d6b391c5bfbfd310d4e25c55fcd81083044cb9f94cf80bfdbe2"
 metafile = true
@@ -1409,8 +1434,18 @@ hash = "e44f342f3de884cbf33fe5203bac830b9348ff8bbddc6f95cfb3b8e797545287"
 metafile = true
 
 [[files]]
+file = "mods/create-propellers.pw.toml"
+hash = "fdbe68c927ec48e8533e850c20ab38e6129a3d79e3efde552057d366bc94d73e"
+metafile = true
+
+[[files]]
 file = "mods/create-propulsion-simulated.pw.toml"
 hash = "29f6253b6a3c9b3cb98c5fe79e352db5f745bff01a92f0b96bd8cdbe6ca037cd"
+metafile = true
+
+[[files]]
+file = "mods/create-radars.pw.toml"
+hash = "d2a9b4460e352dbfeb6421893c9c96fb6053b64c4ce7c9dd2eafe89f112a79e5"
 metafile = true
 
 [[files]]
@@ -1461,6 +1496,11 @@ metafile = true
 [[files]]
 file = "mods/create-stuff-n-additions-x-sable-aeronautics-compat.pw.toml"
 hash = "4aeca6c2b98d3e6f6c3cab641c0ed2f93efb9d30be05f5d5fb036dc5a5051201"
+metafile = true
+
+[[files]]
+file = "mods/create-tilting-controls.pw.toml"
+hash = "85868147fb345858b517c495887d157a4a4b11cb7a667f1c72a11a160e2b783e"
 metafile = true
 
 [[files]]
@@ -2043,6 +2083,11 @@ hash = "6e64624fde6571084cc97120de47105cd1266b05aa2325754398ac9db5c84fb3"
 metafile = true
 
 [[files]]
+file = "mods/r-ui-lib.pw.toml"
+hash = "d26d6ed8f2406c76c6d39f18e2cf6a8689bcce2881ea1684dd6f15e656a38088"
+metafile = true
+
+[[files]]
 file = "mods/redirected.pw.toml"
 hash = "a6ed144460fb71d4231e594683b22ce0960d6e64d6b893403933969c21b6d555"
 metafile = true
@@ -2084,6 +2129,11 @@ metafile = true
 [[files]]
 file = "mods/reterraforged.pw.toml"
 hash = "21312891e2096573c6575bcc5c76780a6d420b87632566a54dee7cfd15682996"
+metafile = true
+
+[[files]]
+file = "mods/rpl.pw.toml"
+hash = "4790f81fac1ae7694f916c1732ca81483c468e2e1f5d52ebb75c890baa874d7a"
 metafile = true
 
 [[files]]
@@ -2192,8 +2242,18 @@ hash = "48b8867ea5bbbe1cfde1db128e5a9f6f2b954b04c06403245112f2f64790279c"
 metafile = true
 
 [[files]]
+file = "mods/vista.pw.toml"
+hash = "9772b9785c35961fe2ebca89e8eac11cf5f168ad7b60503915da87ed9efae405"
+metafile = true
+
+[[files]]
 file = "mods/visual-workbench.pw.toml"
 hash = "db564d8cd73ccf9daff9fae8ed4022cc1f8884746dbabbf99c1948b3d37e8668"
+metafile = true
+
+[[files]]
+file = "mods/vs-sable-hose-connectors.pw.toml"
+hash = "83e1fb9839a3f9d4e13928acf8cc102be92bfff63a281973cdd80551be20c5a6"
 metafile = true
 
 [[files]]

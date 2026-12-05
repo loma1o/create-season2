@@ -1,0 +1,12 @@
+name = "Create: High Skies"
+filename = "create-high-skies-0.4.3.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/9748/592/create-high-skies-0.4.3.jar"
+hash-format = "sha256"
+hash = "1cf47ada03b6ab6c955178ca4045ddfdbe54e4ddf54bdf853df65ad1260628bf"
+
+[update.curseforge]
+project-id = 1698943
+file-id = 9748592

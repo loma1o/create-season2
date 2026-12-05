@@ -1,0 +1,12 @@
+name = "R-UI Lib"
+filename = "r-ui-lib-neoforge-0.11.0.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/9853/483/r-ui-lib-neoforge-0.11.0.jar"
+hash-format = "sha256"
+hash = "24f8f9be3413ee457bf288413d74e3c964e5a3ae6b3375899f29bcbce60972c6"
+
+[update.curseforge]
+project-id = 1731287
+file-id = 9853483

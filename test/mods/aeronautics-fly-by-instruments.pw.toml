@@ -1,0 +1,12 @@
+name = "Aeronautics: Fly by Instruments"
+filename = "aeronautics_fly_by_instruments-0.4.3.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/9641/868/aeronautics_fly_by_instruments-0.4.3.jar"
+hash-format = "sha256"
+hash = "87831ead14f3b1f02bfe893061054ed288e44fae8f93cd72bfa3625298695b54"
+
+[update.curseforge]
+project-id = 1766429
+file-id = 9641868
