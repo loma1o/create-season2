@@ -25,6 +25,10 @@ file = "config/createfood-server.toml"
 hash = "76924e411af5bb9df705313d1fd18540e9e88f57f19ad94ac7c4c6007eca447b"
 
 [[files]]
+file = "config/exposure_create-common.toml"
+hash = "6ba3c47599bb26c87b3035983bac4e949c626afa8c7c1194d57b926d6255b978"
+
+[[files]]
 file = "config/jeresources-common.toml"
 hash = "ff1786eb629600acd6e2341aadfb79d3293d0142aa227db8626634989b735538"
 
@@ -1650,6 +1654,16 @@ hash = "745b74910695e2455ba870725de26fd95c101231d0751f82155ec453d35742c7"
 metafile = true
 
 [[files]]
+file = "mods/exposure-create-recipes.pw.toml"
+hash = "370908212d62c682e56e1410d7f21e2c466ee16ac8d2abbf5491bc4ec2a10ad8"
+metafile = true
+
+[[files]]
+file = "mods/exposure-polaroid.pw.toml"
+hash = "08274deeb1a8225fd0b052d8692536df1e2040ecb8e34e9d2746ce22299cbf3b"
+metafile = true
+
+[[files]]
 file = "mods/exposure.pw.toml"
 hash = "83fe4bbb875aa838dbd0b47a23c625ba93bafe4b45a6b7cb9ba74e712e80498f"
 metafile = true
@@ -2001,6 +2015,11 @@ metafile = true
 [[files]]
 file = "mods/playeranimator.pw.toml"
 hash = "710d1497e43514a791f2f714c68f5580a7a37f20fd25b8c02997137faaf457fd"
+metafile = true
+
+[[files]]
+file = "mods/postcard-camera.pw.toml"
+hash = "964f60d87a38b0878819ed3d50340d726ab4362ab67576e772c460ae8faf1a0b"
 metafile = true
 
 [[files]]

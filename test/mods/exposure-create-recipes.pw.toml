@@ -1,0 +1,12 @@
+name = "Exposure Create Recipes"
+filename = "exposure_create-neoforge-1.21.1-0.1.1.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/9392/341/exposure_create-neoforge-1.21.1-0.1.1.jar"
+hash-format = "sha256"
+hash = "44f1de3099d681865c15b8157a4e11b4b5d20108a2358509448c8704e0c77ddd"
+
+[update.curseforge]
+project-id = 1731721
+file-id = 9392341

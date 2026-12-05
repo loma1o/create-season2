@@ -1,7 +1,7 @@
 MINECRAFT FRIENDS · АУДИТ ДЛЯ ВТОРОГО СЕЗОНА
 30 ноября 2026 · Minecraft 1.21.1, NeoForge · решения команды в SEZON-2-RESHENIYA-RU.txt
 
-Порядок работ · актуально после Test 0.3.2, 5 декабря 2026
+Порядок работ · актуально после Test 0.3.3, 5 декабря 2026
 
 Уже в Test: выбранный ReTerraForged «Create Friends 1024» с морем Y=144, настроенные высоты руд, давление для полётов, расширенные измерения, дополнения Northstar, камеры и клиентский свет от кораблей. Проверены генерация двух планетных структур и загрузка клиента. В Test 0.2.47 добавлены строительные пчёлы и бионические помощники. Их проверка в игре запланирована на этапе 3.
 
@@ -30,6 +30,11 @@ MINECRAFT FRIENDS · АУДИТ ДЛЯ ВТОРОГО СЕЗОНА
 • Create: Diesel Generators 1.3.15, createdieselgenerators-server.toml. Если турбонаддув вытеснит остальные варианты двигателя, снизить «Turbocharged Diesel Engine Speed Multiplier» с 2.0 до 1.5. В JAR мод использует его для скорости и мощности (capacity) обычного и модульного двигателей с турбокомпрессором. Отдельный параметр «Turbocharged Diesel Engine Burn Rate Multiplier» объявлен, но в коде самого CDG 1.3.15 чтение этого поля не найдено.
 • Aeroworks 1.5.0, aeroworks-common.toml. У гироскопа authorityPerUnit = 5000 и referenceRpm = 256. Большому корпусу нужны дополнительные гироскопы, полные обороты и запас нагрузки. Эти значения стоит сохранить для первого корабля. Если стабилизация затем окажется чрезмерной, уменьшать feedForwardGain по результату рейса.
 • Create 6.0.10, create-server.toml. Базовые пределы скорости поездов 28 блоков/с и 40 с топливом уже поощряют снабжение. Для Northstar Aeronautics Compat 0.2.0 включены требования теплозащиты и межпланетного навигатора. При первом запуске сезона оба оставить.
+
+Фотография в экспедициях · в Test с 0.3.3
+
+Добавлены Exposure: Polaroid 1.1.6, Exposure Create Recipes 0.1.1 и Postcard Camera 0.1.1 для клиента и сервера. Полароид Exposure собирается на линии Create, а его слайды по-прежнему можно делать на верстаке. Обычная камера и рулонная плёнка Exposure теперь тоже производятся механизмами Create. У Postcard Camera своя камера и плёнка: готовую открытку можно подписать на обороте и передать другу.
+  https://modrinth.com/mod/exposure-polaroid · https://www.curseforge.com/minecraft/mc-mods/exposure-create-recipes · https://www.curseforge.com/minecraft/mc-mods/postcard-camera
 
 Дополнения для экспедиций · статус в Test 0.2.47
 
@@ -68,9 +73,6 @@ Luxium — https://www.curseforge.com/minecraft/mc-mods/luxium/files/9978520
 Свет и тени Sable — https://modrinth.com/mod/contraption-lights и https://github.com/leon-o/iris-veil-compat/releases
 
 Кандидаты к обсуждению · декабрь 2026
-
-• Моментальная фотография для экспедиций. В Test уже есть Exposure 1.9.21. Вариант для Create — Exposure: Polaroid 1.1.6 и Exposure Create Recipes 0.1.1. Камера собирается на линии, цветные и чёрно-белые слайды можно производить в смесителе. В exposure_create-common.toml у группы polaroid камеру и слайды можно включать отдельно. Альтернатива для подписанных открыток — Postcard Camera 0.1.1. Эти дополнения пока на обсуждении.
-  https://modrinth.com/mod/exposure-polaroid · https://www.curseforge.com/minecraft/mc-mods/exposure-create-recipes · https://www.curseforge.com/minecraft/mc-mods/postcard-camera
 
 • Магия. Hex Casting позволяет программировать собственные заклинания последовательностями глифов. Официальная ветка 1.21.1 экспериментальная, также есть отдельный неофициальный порт. Сверить точные версии книг и аддонов, оценить полёт, телепортацию и изменение блоков на заявленной территории. https://www.curseforge.com/minecraft/mc-mods/hexcasting
 • Водоёмы. Сначала проверить имеющиеся Upgrade Aquatic, Aquaculture и Ecologics в тёплом и холодном море, реке, озере и на пляже. Озеро ReTerraForged может наследовать сухопутный биом. Рассмотреть Hybrid Aquatic для морей и приливных луж, Fintastic для живой пресноводной рыбы. Проверить теги биомов, высоту воды Y=144, плотность и дубли видов. https://modrinth.com/mod/hybrid-aquatic и https://modrinth.com/mod/fintastic

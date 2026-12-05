@@ -1,0 +1,12 @@
+name = "Postcard Camera"
+filename = "postcard_camera-neoforge-0.1.1-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/9363/749/postcard_camera-neoforge-0.1.1-1.21.1.jar"
+hash-format = "sha256"
+hash = "df4e73b743971fd8c471fc1e9efb425ea80f44b7c99a7a570b12b50b66d044b2"
+
+[update.curseforge]
+project-id = 1770587
+file-id = 9363749
