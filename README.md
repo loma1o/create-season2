@@ -19,6 +19,10 @@
 
 Команда использует локальный файл `packwiz-installer.jar` в папке Minecraft этого экземпляра. При его отсутствии положи туда [официальный packwiz-installer.jar версии 0.5.14](https://github.com/packwiz/packwiz-installer/releases/download/v0.5.14/packwiz-installer.jar). Новый стартовый профиль уже содержит файл и эту команду. При каждом запуске packwiz сверяет манифест сборки с Test.
 
+## Выпуск 0.3.1
+
+Шагоходы с реактивными ступнями сохраняют усиленный прыжок. Свободный полёт выключен (Let it Walk!, jetFlight = false). В Through Mud включён режим выживания (terrain.survivalMode = true): ключ больше не повышает сцепление, тягу и предел усилия колеса. При образовании колеи сохраняется материал поверхности, добыча изменённого грунта даёт землю.
+
 ## Выпуск 0.2.48
 
 Наземный транспорт для клиента и сервера: Create: Mechanical Drive 1.1.0, Through Mud 0.11 beta с Friends Ice Studs 1.0.0, Create: Tow & Haul 1.1.1, Let it Walk! 1.0.0 с Dashpanels 2.1, Bits ’n’ Tracks CE 3.0.4 и Vehicle Surplus 0.8.0. Фикс зимних шин повышает сцепление накачанных шипованных покрышек Through Mud на льду на 30% относительно обычных при том же давлении.

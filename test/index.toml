@@ -29,6 +29,10 @@ file = "config/jeresources-common.toml"
 hash = "ff1786eb629600acd6e2341aadfb79d3293d0142aa227db8626634989b735538"
 
 [[files]]
+file = "config/let_it_walk-server.toml"
+hash = "8198e335bdff4bf2b65ef8d0061849ce3fa767a70955a3252db95de9271ae646"
+
+[[files]]
 file = "config/lmft.json"
 hash = "adf033fbaab1635ff69880952817366a1abe84ff586504abc29ac96f13454f91"
 
@@ -644,6 +648,10 @@ hash = "f417003cfff162ec0eaa3615feb0e425d0f0a3f27784006df2e26914d6ed6130"
 [[files]]
 file = "config/reterraforged/presets/Create Friends 1024.json"
 hash = "a3b314e114d8b08ad595108c7888c3a076ec342bc6a95d8aa54d79e9e600a3ce"
+
+[[files]]
+file = "config/through_mud-common.toml"
+hash = "88326e6e1f5c374f2ad9cfdb76956d07e161c78cfeb77b91d68fcbae912b8adc"
 
 [[files]]
 file = "config/upgrade_aquatic-common.toml"
