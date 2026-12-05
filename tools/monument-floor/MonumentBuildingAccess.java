@@ -1,4 +1,4 @@
-package friends.monumentfloor;
+package friends.monumentfloor.mixin;
 
 import java.util.List;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;

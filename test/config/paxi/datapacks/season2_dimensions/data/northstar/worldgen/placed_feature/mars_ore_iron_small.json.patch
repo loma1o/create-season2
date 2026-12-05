@@ -1,0 +1,9 @@
+[
+  {
+    "op": "replace",
+    "path": "/placement/2/height/max_inclusive",
+    "value": {
+      "absolute": 319
+    }
+  }
+]

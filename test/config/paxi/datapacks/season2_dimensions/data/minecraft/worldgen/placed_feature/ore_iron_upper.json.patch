@@ -10,10 +10,10 @@
           "data": {
             "type": "minecraft:trapezoid",
             "min_inclusive": {
-              "absolute": 80
+              "absolute": 128
             },
             "max_inclusive": {
-              "absolute": 384
+              "absolute": 520
             }
           }
         },
@@ -22,10 +22,10 @@
           "data": {
             "type": "minecraft:trapezoid",
             "min_inclusive": {
-              "absolute": 350
+              "absolute": 480
             },
             "max_inclusive": {
-              "absolute": 650
+              "absolute": 928
             }
           }
         }

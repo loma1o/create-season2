@@ -1,4 +1,4 @@
-package friends.monumentfloor;
+package friends.monumentfloor.mixin;
 
 import java.util.Arrays;
 import net.minecraft.core.BlockPos;

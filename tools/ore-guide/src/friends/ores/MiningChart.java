@@ -24,13 +24,9 @@ public final class MiningChart implements IRecipeCategory<MiningChart.Profile> {
 
     record Profile(List<ItemStack> items, int minY, double[] chances, double peak) {
         static Profile from(List<ItemStack> items, JsonArray bands) {
-            int minY = Integer.MAX_VALUE;
-            int maxY = Integer.MIN_VALUE;
-            for (var entry : bands) {
-                var band = entry.getAsJsonArray();
-                minY = Math.min(minY, band.get(0).getAsInt());
-                maxY = Math.max(maxY, band.get(1).getAsInt());
-            }
+            // Full build range of the distributed Create Friends 1024 Overworld.
+            int minY = -256;
+            int maxY = 1023;
             double[] chances = new double[maxY - minY + 1];
             for (var entry : bands) {
                 var b = entry.getAsJsonArray();
@@ -87,7 +83,5 @@ public final class MiningChart implements IRecipeCategory<MiningChart.Profile> {
         if (x < LEFT || x >= LEFT + WIDTH || y < TOP || y > BASE) return;
         int i = p.indexAt((int) x - LEFT);
         tip.add(Component.literal("Y=" + (p.minY() + i) + " · " + Math.round(100 * p.chances()[i] / p.peak()) + "% от пика"));
-        tip.add(Component.literal("Базовые попытки генерации жил."));
-        tip.add(Component.literal("Состав породы и биом влияют на добычу."));
     }
 }

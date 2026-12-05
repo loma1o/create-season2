@@ -1,0 +1,22 @@
+[moon.craters]
+huge = false
+old_huge = false
+south_pole_aitken_basin = false
+
+[moon]
+moon_canyon = false
+
+[mars.craters]
+small = false
+medium = false
+large = false
+huge = false
+old_small = false
+old_medium = false
+old_large = false
+old_huge = false
+
+[mars]
+mars_quarry = false
+volcano = false
+martian_chamber = false

@@ -1,8 +1,8 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "friends.monumentfloor",
+  "package": "friends.monumentfloor.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["MonumentBuildingAccess", "MonumentFloorMixin"],
+  "mixins": ["MonumentBuildingAccess", "MonumentFloorMixin", "OverworldSeaLevelMixin"],
   "injectors": {"defaultRequire": 1}
 }

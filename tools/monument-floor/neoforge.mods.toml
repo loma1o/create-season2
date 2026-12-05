@@ -1,12 +1,12 @@
-modLoader="lowcodefml"
-loaderVersion="[1,)"
+modLoader="javafml"
+loaderVersion="[4,)"
 license="MIT"
 
 [[mods]]
 modId="friends_monument_floor"
-version="1.0.0"
+version="1.1.0"
 displayName="Create Friends Monument Floor"
-description="Place new Overworld ocean monuments near their local seabed."
+description="Use the Overworld generator sea level and anchor ocean monuments to their seabed."
 
 [[mixins]]
 config="friends_monument_floor.mixins.json"

@@ -1,0 +1,12 @@
+name = "Northstar Aeronautics Compat"
+filename = "northstar_aeronautics_compat-0.2.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/mil9olYo/versions/5qIjxaDo/northstar_aeronautics_compat-0.2.0.jar"
+hash-format = "sha512"
+hash = "66cfed2e627387184f1906434403128385088d9c29a587b9427765d45b28384078c61c7d2e9b9af547734fae14926a7a8488de9f22f291625a839aa9216a101b"
+
+[update.modrinth]
+mod-id = "mil9olYo"
+version = "5qIjxaDo"

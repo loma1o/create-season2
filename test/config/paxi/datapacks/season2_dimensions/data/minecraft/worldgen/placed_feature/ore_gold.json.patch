@@ -5,10 +5,10 @@
     "value": {
       "type": "minecraft:trapezoid",
       "min_inclusive": {
-        "absolute": -112
+        "absolute": -152
       },
       "max_inclusive": {
-        "absolute": 16
+        "absolute": 48
       }
     }
   },

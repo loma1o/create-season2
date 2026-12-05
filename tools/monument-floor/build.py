@@ -10,7 +10,7 @@ import zipfile
 source = Path(__file__).resolve().parent
 repo = source.parents[1]
 classpath = Path(sys.argv[1]).read_text().strip()
-filename = "friends-monument-floor-1.0.0.jar"
+filename = "friends-monument-floor-1.1.0.jar"
 artifact = repo / "artifacts" / filename
 with tempfile.TemporaryDirectory() as output:
     subprocess.run(["javac", "--release", "21", "-proc:none", "-cp", classpath,

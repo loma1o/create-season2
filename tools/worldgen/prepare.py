@@ -11,7 +11,6 @@ repo = Path(__file__).resolve().parents[2]
 test = repo / "test"
 datapacks = test / "config/paxi/datapacks"
 pack = datapacks / "season2_dimensions"
-guide = repo / "tools/ore-guide"
 jjthunder_trial = (datapacks / "jjthunder-to-the-max.pw.toml").is_file()
 
 
@@ -90,67 +89,9 @@ patch("data/amplified_nether/worldgen/density_function/climate/depth.json", [
 patch("data/wover/worldgen/noise_settings/amplified_nether.json", [
     replace("/noise/height", 384), replace("/noise_router/final_density", "amplified_nether:final_density")])
 
-# Keep filters, vein sizes and replaceable-stone rules from each source mod.
-ore_pages = {}
-graph_bands = {}
-
-
-def band(ore, feature, low, high, attempts, shape="trapezoid", rare=False):
-    namespace, name = feature.split(":")
-    height = {"type": "minecraft:" + shape, "min_inclusive": {"absolute": low}, "max_inclusive": {"absolute": high}}
-    patch(f"data/{namespace}/worldgen/placed_feature/{name}.json", [
-        replace("/placement/2/height", height), replace("/placement/0/" + ("chance" if rare else "count"), attempts)])
-    ore_pages.setdefault(ore, []).append((low, high))
-    # Large copper replaces small copper in its own biomes. The height distribution is identical.
-    if feature != "minecraft:ore_copper_large":
-        graph_bands.setdefault(ore, []).append((low, high, 1 / attempts if rare else attempts, shape))
-
-
-band("iron", "minecraft:ore_iron_middle", -16, 80, 10)
-# Split the existing 90 upper attempts between the original band and true mountains.
-iron_upper = [(8, 80, 384), (1, 350, 650)]
-patch("data/minecraft/worldgen/placed_feature/ore_iron_upper.json", [
-    replace("/placement/2/height", {"type": "minecraft:weighted_list", "distribution": [
-        {"weight": weight, "data": {"type": "minecraft:trapezoid", "min_inclusive": {"absolute": low}, "max_inclusive": {"absolute": high}}}
-        for weight, low, high in iron_upper]})])
-graph_bands["iron"].extend((low, high, 10 * weight, "trapezoid") for weight, low, high in iron_upper)
-graph_bands["iron"].append((-192, 72, 10, "uniform"))
-band("copper", "minecraft:ore_copper", -32, 96, 16)
-band("copper", "minecraft:ore_copper_large", -32, 96, 16)
-band("zinc", "create:zinc_ore", -32, 96, 8)
-band("thorium", "create_new_age:thorium_ore", -16, 80, 2)
-band("gold", "minecraft:ore_gold", -112, 16, 4)
-graph_bands["gold"].append((-64, -48, 0.5, "uniform"))
-band("redstone", "minecraft:ore_redstone", -112, 16, 4)
-band("redstone", "minecraft:ore_redstone_lower", -191, -57, 4)
-for ore, ns in [("diamond", "minecraft"), ("platinum", "createpropulsion")]:
-    for suffix, low, high, attempts in [("_medium", -88, -8, 2), ("", -191, -45, 3),
-                                         ("_buried", -191, -109, 3), ("_large", -191, -109, 9)]:
-        band(ore, f"{ns}:ore_{ore}{suffix}", low, high, attempts, rare=suffix == "_large")
-
-items = {
-    "iron": ("minecraft", ["iron_ore", "deepslate_iron_ore", "raw_iron", "iron_ingot"]),
-    "copper": ("minecraft", ["copper_ore", "deepslate_copper_ore", "raw_copper", "copper_ingot"]),
-    "zinc": ("create", ["zinc_ore", "deepslate_zinc_ore", "raw_zinc", "zinc_ingot"]),
-    "thorium": ("create_new_age", ["thorium_ore", "thorium"]),
-    "gold": ("minecraft", ["gold_ore", "deepslate_gold_ore", "raw_gold", "gold_ingot"]),
-    "redstone": ("minecraft", ["redstone_ore", "deepslate_redstone_ore", "redstone"]),
-    "diamond": ("minecraft", ["diamond_ore", "deepslate_diamond_ore", "diamond"]),
-    "platinum": ("createpropulsion", ["platinum_ore", "deepslate_platinum_ore", "raw_platinum", "platinum_ingot"])}
-pages = []
-for ore, (namespace, ids) in items.items():
-    low, high = ore_pages[ore][0]
-    center = (low + high) // 2
-    lines = [f"РћСЃРЅРѕРІРЅРѕР№ РїРѕРёСЃРєРѕРІС‹Р№ РіРѕСЂРёР·РѕРЅС‚ Y={center}. Р‘Р°Р·РѕРІРѕРµ СЂР°СЃРїСЂРµРґРµР»РµРЅРёРµ {low}вЂ¦{high}, РїРёРє РІ СЃРµСЂРµРґРёРЅРµ."]
-    if ore == "iron":
-        lines.append("Р•СЃС‚СЊ РѕС‚РґРµР»СЊРЅС‹Рµ РіРѕСЂРЅС‹Рµ РїРѕР»РѕСЃС‹ Y=80вЂ¦384 Рё 350вЂ¦650. РќР° СЃР°РјС‹С… РІС‹СЃРѕРєРёС… РіРѕСЂР°С… РѕСЂРёРµРЅС‚РёСЂ Y=500.")
-    if ore == "gold":
-        lines.append("Р”РѕРїРѕР»РЅРёС‚РµР»СЊРЅРѕРµ Р·РѕР»РѕС‚Рѕ РІ Р±РµСЃРїР»РѕРґРЅС‹С… Р·РµРјР»СЏС… СЃРѕС…СЂР°РЅСЏРµС‚СЃСЏ.")
-    if ore in ("redstone", "diamond", "platinum"):
-        lo, hi = ore_pages[ore][-1]
-        lines.append(f"Р”РѕРїРѕР»РЅРёС‚РµР»СЊРЅР°СЏ РіР»СѓР±РѕРєР°СЏ РїРѕР»РѕСЃР° Y={lo}вЂ¦{hi}, РјР°РєСЃРёРјСѓРј РїРѕРїС‹С‚РѕРє РѕРєРѕР»Рѕ Y={(lo+hi)//2}.")
-    pages.append({"items": [namespace + ":" + i for i in ids], "text": " ".join(lines), "bands": graph_bands[ore]})
-write(guide / "resources/ore-guide.json", pages)
+if not jjthunder_trial:
+    from ore_heights import generate
+    generate()
 
 big_islands = {"distance": 375.0, "scale": 250.0, "average_height": 0.546875, "height_variation": 0.078125,
                "coverage": 0.5, "contains_central_island": False}

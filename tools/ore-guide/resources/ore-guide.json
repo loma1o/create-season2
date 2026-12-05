@@ -6,31 +6,31 @@
       "minecraft:raw_iron",
       "minecraft:iron_ingot"
     ],
-    "text": "Основной поисковый горизонт Y=32. Базовое распределение -16…80, пик в середине. Есть отдельные горные полосы Y=80…384 и 350…650. На самых высоких горах ориентир Y=500.",
+    "text": "Y -256…928 · пик 324",
     "bands": [
       [
-        -16,
-        80,
-        10,
-        "trapezoid"
-      ],
-      [
-        80,
-        384,
-        80,
-        "trapezoid"
-      ],
-      [
-        350,
-        650,
-        10,
-        "trapezoid"
-      ],
-      [
-        -192,
-        72,
+        -256,
+        160,
         10,
         "uniform"
+      ],
+      [
+        16,
+        176,
+        10,
+        "trapezoid"
+      ],
+      [
+        128,
+        520,
+        80,
+        "trapezoid"
+      ],
+      [
+        480,
+        928,
+        10,
+        "trapezoid"
       ]
     ]
   },
@@ -41,11 +41,11 @@
       "minecraft:raw_copper",
       "minecraft:copper_ingot"
     ],
-    "text": "Основной поисковый горизонт Y=32. Базовое распределение -32…96, пик в середине.",
+    "text": "Y 0…208 · пик 104",
     "bands": [
       [
-        -32,
-        96,
+        0,
+        208,
         16,
         "trapezoid"
       ]
@@ -53,16 +53,75 @@
   },
   {
     "items": [
-      "create:zinc_ore",
-      "create:deepslate_zinc_ore",
-      "create:raw_zinc",
-      "create:zinc_ingot"
+      "minecraft:coal_ore",
+      "minecraft:deepslate_coal_ore",
+      "minecraft:coal"
     ],
-    "text": "Основной поисковый горизонт Y=32. Базовое распределение -32…96, пик в середине.",
+    "text": "Y 48…800 · пик 192",
     "bands": [
       [
-        -32,
-        96,
+        48,
+        288,
+        20,
+        "trapezoid"
+      ],
+      [
+        192,
+        800,
+        30,
+        "uniform"
+      ]
+    ]
+  },
+  {
+    "items": [
+      "minecraft:emerald_ore",
+      "minecraft:deepslate_emerald_ore",
+      "minecraft:emerald"
+    ],
+    "text": "Y 112…912 · пик 512",
+    "bands": [
+      [
+        112,
+        912,
+        100,
+        "trapezoid"
+      ]
+    ]
+  },
+  {
+    "items": [
+      "minecraft:lapis_ore",
+      "minecraft:deepslate_lapis_ore",
+      "minecraft:lapis_lazuli"
+    ],
+    "text": "Y -248…80 · пик -48",
+    "bands": [
+      [
+        -112,
+        16,
+        2,
+        "trapezoid"
+      ],
+      [
+        -248,
+        80,
+        4,
+        "uniform"
+      ]
+    ]
+  },
+  {
+    "items": [
+      "create:zinc_ore",
+      "create:deepslate_zinc_ore",
+      "create:raw_zinc"
+    ],
+    "text": "Y 0…208 · пик 104",
+    "bands": [
+      [
+        0,
+        208,
         8,
         "trapezoid"
       ]
@@ -70,14 +129,13 @@
   },
   {
     "items": [
-      "create_new_age:thorium_ore",
-      "create_new_age:thorium"
+      "create_new_age:thorium_ore"
     ],
-    "text": "Основной поисковый горизонт Y=32. Базовое распределение -16…80, пик в середине.",
+    "text": "Y 16…176 · пик 96",
     "bands": [
       [
-        -16,
-        80,
+        16,
+        176,
         2,
         "trapezoid"
       ]
@@ -90,17 +148,17 @@
       "minecraft:raw_gold",
       "minecraft:gold_ingot"
     ],
-    "text": "Основной поисковый горизонт Y=-48. Базовое распределение -112…16, пик в середине. Дополнительное золото в бесплодных землях сохраняется.",
+    "text": "Y −248…−184, −152…48 · пик -52\nБесплодные земли · Y 112…416",
     "bands": [
       [
-        -112,
-        16,
+        -152,
+        48,
         4,
         "trapezoid"
       ],
       [
-        -64,
-        -48,
+        -248,
+        -184,
         0.5,
         "uniform"
       ]
@@ -112,17 +170,17 @@
       "minecraft:deepslate_redstone_ore",
       "minecraft:redstone"
     ],
-    "text": "Основной поисковый горизонт Y=-48. Базовое распределение -112…16, пик в середине. Дополнительная глубокая полоса Y=-191…-57, максимум попыток около Y=-124.",
+    "text": "Y -248…32 · пик -156",
     "bands": [
       [
-        -112,
-        16,
+        -152,
+        32,
         4,
         "trapezoid"
       ],
       [
-        -191,
-        -57,
+        -248,
+        -64,
         4,
         "trapezoid"
       ]
@@ -134,29 +192,29 @@
       "minecraft:deepslate_diamond_ore",
       "minecraft:diamond"
     ],
-    "text": "Основной поисковый горизонт Y=-48. Базовое распределение -88…-8, пик в середине. Дополнительная глубокая полоса Y=-191…-109, максимум попыток около Y=-150.",
+    "text": "Y -248…-16 · пик -192",
     "bands": [
       [
-        -88,
-        -8,
+        -144,
+        -16,
         2,
         "trapezoid"
       ],
       [
-        -191,
-        -45,
+        -248,
+        -64,
         3,
         "trapezoid"
       ],
       [
-        -191,
-        -109,
+        -248,
+        -136,
         3,
         "trapezoid"
       ],
       [
-        -191,
-        -109,
+        -248,
+        -136,
         0.1111111111111111,
         "trapezoid"
       ]
@@ -169,29 +227,29 @@
       "createpropulsion:raw_platinum",
       "createpropulsion:platinum_ingot"
     ],
-    "text": "Основной поисковый горизонт Y=-48. Базовое распределение -88…-8, пик в середине. Дополнительная глубокая полоса Y=-191…-109, максимум попыток около Y=-150.",
+    "text": "Y -248…-16 · пик -192",
     "bands": [
       [
-        -88,
-        -8,
+        -144,
+        -16,
         2,
         "trapezoid"
       ],
       [
-        -191,
-        -45,
+        -248,
+        -64,
         3,
         "trapezoid"
       ],
       [
-        -191,
-        -109,
+        -248,
+        -136,
         3,
         "trapezoid"
       ],
       [
-        -191,
-        -109,
+        -248,
+        -136,
         0.1111111111111111,
         "trapezoid"
       ]

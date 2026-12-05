@@ -1,0 +1,35 @@
+[
+  {
+    "op": "replace",
+    "path": "/placement/2/height",
+    "value": {
+      "type": "minecraft:weighted_list",
+      "distribution": [
+        {
+          "weight": 3,
+          "data": {
+            "type": "minecraft:uniform",
+            "min_inclusive": {
+              "absolute": 40
+            },
+            "max_inclusive": {
+              "absolute": 90
+            }
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "type": "minecraft:uniform",
+            "min_inclusive": {
+              "absolute": 128
+            },
+            "max_inclusive": {
+              "absolute": 304
+            }
+          }
+        }
+      ]
+    }
+  }
+]
