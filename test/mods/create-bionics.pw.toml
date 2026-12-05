@@ -1,0 +1,12 @@
+name = "Create: Bionics"
+filename = "createbionics-2.5.3.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/lCwu0vBo/versions/wYmKaaKa/createbionics-2.5.3.jar"
+hash-format = "sha512"
+hash = "a8b78744cfc47f326be144f7a523f0aed627c43aafea7f110e5e62f1f48c81f8a88b759e7c927ba52bf561641afe443755bbafcb5eda7779ac77601473c9f0c1"
+
+[update.modrinth]
+mod-id = "lCwu0vBo"
+version = "wYmKaaKa"

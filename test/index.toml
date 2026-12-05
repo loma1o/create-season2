@@ -1163,6 +1163,11 @@ hash = "1ad97e7c700d5209116eb68541034408ddc6ec87b1112766b203e301dc6d70d8"
 metafile = true
 
 [[files]]
+file = "mods/create-bionics.pw.toml"
+hash = "ebe0492641378d6b391c5bfbfd310d4e25c55fcd81083044cb9f94cf80bfdbe2"
+metafile = true
+
+[[files]]
 file = "mods/create-bits-n-bobs.pw.toml"
 hash = "71d1d40f224a9ba5a80cb67313f18d7c14aaf08ea00ac5c8a4f6eae6b4a7c887"
 metafile = true
@@ -1175,6 +1180,11 @@ metafile = true
 [[files]]
 file = "mods/create-blaze-burner-fuels.pw.toml"
 hash = "eb889a401b27e7ca8a5c7025a6e172934030cc5948e1dcbd6a8ff07d1748ea36"
+metafile = true
+
+[[files]]
+file = "mods/create-buzzy-bees.pw.toml"
+hash = "86513126e0c3073c631dc1587fa913019442c385f2c4de1ac06d0e470c824287"
 metafile = true
 
 [[files]]
