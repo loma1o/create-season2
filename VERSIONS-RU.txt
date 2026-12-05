@@ -1,5 +1,8 @@
-ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.3.8
+ВЕРСИИ МОДОВ · CREATE FRIENDS TEST 0.3.9
 Minecraft 1.21.1 · NeoForge 21.1.256
+
+Изменено в 0.3.9
+Create Friends Maritime Weather обновлён до 1.0.1. Условие грозы в таблицах добычи и зачарованиях учитывает THUNDERSTORM из Advanced Weather в Верхнем мире.
 
 Изменено в 0.3.8
 Добавлен Create: Guidance Compass 1.0.0 для навигационного стола Simulated и карты Xaero.

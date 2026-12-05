@@ -14,7 +14,8 @@
     "ReportMixin",
     "SailCalmMixin",
     "DryDimensionsMixin",
-    "WindDimensionMixin"
+    "WindDimensionMixin",
+    "WeatherCheckMixin"
   ],
   "client": [
     "StationScreenMixin",
