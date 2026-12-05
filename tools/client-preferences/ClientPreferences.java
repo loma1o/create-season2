@@ -5,12 +5,22 @@ import com.electronwill.nightconfig.toml.TomlWriter;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
 import java.io.IOException;
+import java.io.StringReader;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
+import java.util.Properties;
 import java.util.function.UnaryOperator;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -32,6 +42,8 @@ public final class ClientPreferences extends BuiltInLanguageLoader {
             migrate(game, "coldsweat/client.toml", "coldsweat-water-particles", ClientPreferences::disableWaterParticles);
             migrate(game, "DistantHorizons.toml", "dh-chat-warnings", ClientPreferences::distantHorizons);
             migrate(game, "terralith.json", "terralith-intro", ClientPreferences::terralith);
+            migrate(game, "iris.properties", "complementary-r5.10", ClientPreferences::selectTestShader);
+            migrate(game, "vista-client.toml", "vista-optional-video", text -> vistaVideo(game, text));
         }
     }
 
@@ -66,6 +78,58 @@ public final class ClientPreferences extends BuiltInLanguageLoader {
         } finally {
             Files.deleteIfExists(temporary);
         }
+    }
+
+    private static String selectTestShader(String text) {
+        String pack = "ComplementaryReimagined_r5.10.zip";
+        Properties settings = new Properties();
+        try {
+            settings.load(new StringReader(text));
+            if (pack.equals(settings.getProperty("shaderPack")) && "true".equals(settings.getProperty("enableShaders"))) {
+                return text;
+            }
+            settings.setProperty("shaderPack", pack);
+            settings.setProperty("enableShaders", "true");
+            var output = new ByteArrayOutputStream();
+            settings.store(output, null);
+            return output.toString(StandardCharsets.ISO_8859_1);
+        } catch (IOException error) {
+            throw new UncheckedIOException(error);
+        }
+    }
+
+    private static String vistaVideo(Path game, String text) {
+        var config = new TomlParser().parse(text);
+        String key = "wave_gate.ffmpeg_enabled";
+        if (Boolean.FALSE.equals(config.get(key))) return text;
+
+        String os = System.getProperty("os.name").toLowerCase(Locale.ROOT);
+        String suffix = os.startsWith("windows") ? ".exe" : "";
+        Path managed = game.resolve("vista_ffmpeg_bin");
+        if (Files.isRegularFile(managed.resolve("ffmpeg" + suffix))
+                && Files.isRegularFile(managed.resolve("ffprobe" + suffix))) return text;
+
+        List<String> dirs = new ArrayList<>();
+        String path = System.getenv("PATH");
+        if (path != null) dirs.addAll(Arrays.asList(path.split(Pattern.quote(File.pathSeparator))));
+        if (os.startsWith("mac") || os.startsWith("darwin")) dirs.addAll(List.of("/opt/homebrew/bin", "/usr/local/bin"));
+        if (hasExecutable(dirs, "ffmpeg" + suffix) && hasExecutable(dirs, "ffprobe" + suffix)) return text;
+
+        config.set(key, false);
+        return new TomlWriter().writeToString(config);
+    }
+
+    private static boolean hasExecutable(List<String> directories, String executable) {
+        for (String directory : directories) {
+            if (directory.isBlank()) continue;
+            try {
+                Path candidate = Path.of(directory).resolve(executable);
+                if (Files.isRegularFile(candidate) && Files.isExecutable(candidate)) return true;
+            } catch (java.nio.file.InvalidPathException ignored) {
+                // Vista skips malformed PATH entries when looking for its external video tools.
+            }
+        }
+        return false;
     }
 
     private static String betterX(String text) {

@@ -786,8 +786,16 @@ file = "configureddefaults/config/fancymenu/options.txt"
 hash = "f485259a8ea3ef0cfe4b34075a2bc4386650137ca8478df8ecabf1eb88de388a"
 
 [[files]]
+file = "configureddefaults/config/iris.properties"
+hash = "24415c8c082291e796b4ddd4f904f49222e8cb5e038c40ce1e2f5eadb33797c5"
+
+[[files]]
 file = "configureddefaults/config/terralith.json"
 hash = "28494c48241e1cd083edc3b3a49fe1b160074942f0b92a86a22e59cf10c384b6"
+
+[[files]]
+file = "configureddefaults/config/vista-client.toml"
+hash = "67119999be886836c2fc7b3b802c380a786da00a34382506301408b91655ed51"
 
 [[files]]
 file = "configureddefaults/config/wover/client.json"
@@ -1873,11 +1881,6 @@ hash = "259ffe98c86dd11b67d4718cfd1aaa57a49b4bd15a95dd87e760568c89725579"
 metafile = true
 
 [[files]]
-file = "mods/euphoria-patches.pw.toml"
-hash = "2be4ccdefc1a1f982c964b632f264c23d92062eab4fadde8feebdf3d95359c79"
-metafile = true
-
-[[files]]
 file = "mods/every-compat.pw.toml"
 hash = "745b74910695e2455ba870725de26fd95c101231d0751f82155ec453d35742c7"
 metafile = true
@@ -1924,7 +1927,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-client-preferences.pw.toml"
-hash = "b39595741876ec31390564a8c59be83156b1dca6537144b8e0b9c40ab97bb901"
+hash = "b84ea674bfa7f68ad4e815ffbb3c72ca2778c040abc8fae71699b37cce6eb0c4"
 metafile = true
 
 [[files]]
@@ -2019,6 +2022,11 @@ metafile = true
 [[files]]
 file = "mods/integrated-villages.pw.toml"
 hash = "9f07b980f8bc0ff025ada25ea68acf26cbd479ffb21821a263a2e74064373da2"
+metafile = true
+
+[[files]]
+file = "mods/iris-bonk.pw.toml"
+hash = "13711993b8d25e5a118e5ec3e69d866afd7b956f5997cc96ba2ba390af4b248d"
 metafile = true
 
 [[files]]
@@ -2458,6 +2466,11 @@ metafile = true
 [[files]]
 file = "mods/upgrade-aquatic.pw.toml"
 hash = "48b8867ea5bbbe1cfde1db128e5a9f6f2b954b04c06403245112f2f64790279c"
+metafile = true
+
+[[files]]
+file = "mods/veil-bonk.pw.toml"
+hash = "b1877af085960d70f45cdceec032549460a24978a6ddb27d04aea6a46fe80d39"
 metafile = true
 
 [[files]]

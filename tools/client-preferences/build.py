@@ -18,7 +18,7 @@ dependencies = [
     "com/electronwill/night-config/toml/3.8.3/toml-3.8.3.jar",
 ]
 classpath = os.pathsep.join(str(libraries / name) for name in dependencies)
-version = "1.2.0"
+version = "1.3.0"
 filename = f"friends-client-preferences-{version}.jar"
 artifact = repo / "artifacts" / filename
 artifact.parent.mkdir(exist_ok=True)
