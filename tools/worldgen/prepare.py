@@ -202,12 +202,15 @@ density("planet_continents", unary("flat_cache", macro))
 stretch = (1 - 1 / 1.18) / 128
 gradient = {"type":"minecraft:y_clamped_gradient","from_y":-64,"to_y":320,
             "from_value":round(-128*stretch,9),"to_value":round(256*stretch,9)}
-density("planet_depth", binary("add","season2:isolated/depth",
-        binary("add",gradient,binary("mul",0.17,"season2:planet_continents"))))
-jagged = binary("mul","season2:isolated/jaggedness",unary("half_negative",noise("minecraft:jagged",1500,0)))
-surface = binary("mul","season2:isolated/factor",binary("add","season2:planet_depth",jagged))
-density("planet_sloped_cheese",unary("cache_once",binary("add","season2:isolated/base_3d_noise",
-        binary("mul",4,unary("quarter_negative",surface)))))
+# Venus uses the isolated terrain. Mars retains the active Overworld functions it used in 0.2.42.
+for profile, terrain in (("planet", "season2:isolated/"), ("mars", "minecraft:overworld/")):
+    depth_name = profile + "_depth"
+    density(depth_name, binary("add", terrain + "depth",
+            binary("add", gradient, binary("mul", 0.17, "season2:planet_continents"))))
+    jagged = binary("mul", terrain + "jaggedness", unary("half_negative", noise("minecraft:jagged", 1500, 0)))
+    surface = binary("mul", terrain + "factor", binary("add", "season2:" + depth_name, jagged))
+    density(profile + "_sloped_cheese", unary("cache_once", binary("add", terrain + "base_3d_noise",
+            binary("mul", 4, unary("quarter_negative", surface)))))
 # Planet router and End density patches are generated from the same upstream inputs
 # by isolate_terrain.py, which also supplies private copies of shared Minecraft data.
 with ZipFile(work / "northstar-venus-expansion.zip") as venus:

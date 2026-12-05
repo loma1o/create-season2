@@ -178,58 +178,6 @@ file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/l
 hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
 
 [[files]]
-file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/martian_aeolian_dunes.json.patch"
-hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
-
-[[files]]
-file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/martian_basalt_flats.json.patch"
-hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
-
-[[files]]
-file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/martian_canyons.json.patch"
-hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
-
-[[files]]
-file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/martian_crimsite_caverns.json.patch"
-hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
-
-[[files]]
-file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/martian_dunes.json.patch"
-hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
-
-[[files]]
-file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/martian_garden.json.patch"
-hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
-
-[[files]]
-file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/martian_highlands.json.patch"
-hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
-
-[[files]]
-file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/martian_ice_caps.json.patch"
-hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
-
-[[files]]
-file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/martian_magmatic_caves.json.patch"
-hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
-
-[[files]]
-file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/martian_overgrown_caverns.json.patch"
-hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
-
-[[files]]
-file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/martian_peaks.json.patch"
-hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
-
-[[files]]
-file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/martian_riverbeds.json.patch"
-hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
-
-[[files]]
-file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/martian_volcanoes.json.patch"
-hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
-
-[[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/mercury_basins.json.patch"
 hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
 
@@ -267,15 +215,15 @@ hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/density_function/mars_canyon_carve.json.patch"
-hash = "551638c8afbdf625dfa1b301895f2a1cc23b7729378efcdfdd53962634db00be"
+hash = "b18c8d07a6cc6bcfe548513724a99ef0ac0133d7f4aa46f865f890c30664fbfd"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/density_function/mars_volcano_spike.json.patch"
-hash = "86abd0675b58b48b0bfcdaaef49af206d783ab6f4efc3245a4f8daff4aff99af"
+hash = "a625021c0e5e51a9b9f182cc2005d94e2a635fce14704047b1711214f9ec6d1e"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/noise_settings/mars.json.patch"
-hash = "c19d749d9270257d40a8bd6596ccef5217f27df05b3f129330b83d23993b29d9"
+hash = "e519544340efb166bcc7e28018542312045458011683f0eb3144f0a110ba6b1a"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/noise_settings/mercury.json.patch"
@@ -384,6 +332,14 @@ hash = "2fde6946ff30c0da853148d031fd8587632fb9c8e5f398ce82d122d6d8f83c51"
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/season2/worldgen/density_function/isolated/sloped_cheese.json"
 hash = "a97fd053a222e33512a202aa8cd3dbbd57a7725d039f982bc60f8080f2b4ab43"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/season2/worldgen/density_function/mars_depth.json"
+hash = "79cf9bcd5667c6ab9abd2a122436fb146b620f102bcf543d46425bdc97faec3d"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/season2/worldgen/density_function/mars_sloped_cheese.json"
+hash = "e3281eddf07c47db5adf34d340fca3068aab8e7e7ebcb6abb457696f3dfc55e2"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/season2/worldgen/density_function/planet_continents.json"

@@ -1,4 +1,4 @@
-"""Generate independent End and Northstar terrain for the Season 2 Test pack.
+"""Generate dimension-specific End and Northstar terrain for the Season 2 Test pack.
 
 Run after prepare.py with the matching Minecraft data jar, Northstar jar, Nullscape
 jar, Terralith jar, ReTerraForged preset zip, Mars expansion zip and Venus expansion zip.
@@ -17,6 +17,11 @@ TUNED = {
     "minecraft:overworld/depth": "season2:planet_depth",
     "minecraft:overworld/sloped_cheese": "season2:planet_sloped_cheese",
     "minecraft:overworld/continents": "season2:planet_continents",
+}
+MARS_TUNED = {
+    **TUNED,
+    "minecraft:overworld/depth": "season2:mars_depth",
+    "minecraft:overworld/sloped_cheese": "season2:mars_sloped_cheese",
 }
 
 
@@ -53,7 +58,7 @@ def main(vanilla, northstar, nullscape, terralith, preset, mars, venus):
             write(ROOT / file.removeprefix("data/"), original)
         return new_id
 
-    def isolate(obj, tuned_planet=False, martian_detail=False, nullscape_scale=False, carvers=False):
+    def isolate(obj, terrain_map=None, mars_profile=False, nullscape_scale=False, carvers=False):
         for path, parent, key, value in leaves(obj):
             new = value
             if carvers:
@@ -61,15 +66,18 @@ def main(vanilla, northstar, nullscape, terralith, preset, mars, venus):
                     if resource("configured_carver", value) in overridden:
                         new = alias("configured_carver", value, value.split(":")[1])
             elif isinstance(value, str):
-                if tuned_planet and path.startswith("/noise_router/") and value in TUNED:
-                    new = TUNED[value]
+                if terrain_map and path.startswith("/noise_router/") and value in terrain_map:
+                    new = terrain_map[value]
+                elif mars_profile:
+                    # Keep the original climate noises and current ReTerraForged terrain inputs.
+                    continue
                 elif value.startswith(PREFIX):
                     new = alias(DENSITY, value, value[len(PREFIX):])
                 elif key == "noise" and value.startswith("minecraft:") and resource("noise", value) in overridden:
                     new = alias("noise", value, value.split(":")[1])
-            elif tuned_planet and path in ("/noise_router/temperature/xz_scale", "/noise_router/vegetation/xz_scale") and value == 0.25:
+            elif terrain_map and path in ("/noise_router/temperature/xz_scale", "/noise_router/vegetation/xz_scale") and value == 0.25:
                 new = 0.2
-            elif martian_detail and key == "xz_scale" and parent.get("noise") in ("northstar:mars_canyons", "northstar:mars_volcano_spots"):
+            elif mars_profile and key == "xz_scale" and parent.get("noise") in ("northstar:mars_canyons", "northstar:mars_volcano_spots"):
                 new = round(value * 0.8, 6)
             elif nullscape_scale and path == "/argument/xz_scale":
                 new = 0.2
@@ -82,6 +90,7 @@ def main(vanilla, northstar, nullscape, terralith, preset, mars, venus):
         if edits:
             write(ROOT / (file.removeprefix("data/") + ".patch"), edits)
 
+    profiles = {"venus": TUNED, "mars": MARS_TUNED}
     for planet, expansion in (("moon", northstar), ("mercury", northstar), ("mars", mars), ("venus", venus)):
         def original(file):
             archive = expansion if file in expansion.NameToInfo else northstar
@@ -102,13 +111,15 @@ def main(vanilla, northstar, nullscape, terralith, preset, mars, venus):
                     child = resource(DENSITY, value)
                     if child in expansion.NameToInfo or child in northstar.NameToInfo:
                         pending.append(child)
-            patch(file, data, tuned_planet=(file == settings and planet in ("mars", "venus")),
-                  martian_detail=(planet == "mars" and file != settings))
+            patch(file, data, terrain_map=profiles.get(planet) if file == settings else None,
+                  mars_profile=(planet == "mars"))
+        if planet == "mars":
+            continue  # Keep the expansion's original biome carvers for the 0.2.42 profile.
         for biome in sorted({b["biome"] for b in generator["biome_source"]["biomes"]}):
             file = resource("biome", biome)
             patch(file, original(file), carvers=True)
 
-    # These are also used by the local relief functions for Mars and Venus.
+    # These are also used by the local relief functions for Venus.
     for name in ("depth", "jaggedness", "factor", "base_3d_noise"):
         alias(DENSITY, PREFIX + name, name)
 
