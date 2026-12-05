@@ -1,0 +1,8 @@
+name = "Friends Ice Studs"
+filename = "friends-ice-studs-1.0.0.jar"
+side = "both"
+
+[download]
+url = "https://loma1o.github.io/create-season2/artifacts/friends-ice-studs-1.0.0.jar"
+hash-format = "sha256"
+hash = "0d7443434c4f54da9a8a8ef9f6eba534aa0c15b8c24561992816983c28304cb6"

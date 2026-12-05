@@ -1,0 +1,12 @@
+name = "Let it Walk!"
+filename = "let_it_walk-1.0.0.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/9867/986/let_it_walk-1.0.0.jar"
+hash-format = "sha256"
+hash = "37c83fa3f8b31148f5822a6719e25e92d27e755ad92aac8866d65b26e3009c61"
+
+[update.curseforge]
+project-id = 1780503
+file-id = 9867986

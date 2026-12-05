@@ -788,6 +788,11 @@ hash = "f53a35b811c6815799aa0055faa8f98577488d3777fa8b5761b4dd8f3f4d97d0"
 metafile = true
 
 [[files]]
+file = "mods/bits-n-tracks-ce.pw.toml"
+hash = "7655e326f0363d3bd1be53d5b7a477d4f5d186d4d1d3d0f4f57059cf1108726d"
+metafile = true
+
+[[files]]
 file = "mods/blocks-bogies.pw.toml"
 hash = "eeec6e5eebeef726dd50b4c91e073e27cc009493615c9b41062ba422bba0b9df"
 metafile = true
@@ -1308,6 +1313,11 @@ hash = "615cdad1e0b6a5b18ad3a8f87cf452db59ceb1c14d63955a292aebfd9344e5a8"
 metafile = true
 
 [[files]]
+file = "mods/create-mechanical-drive.pw.toml"
+hash = "09a5c689202e31e5ef596a574f8758d343d1fdba45d61e8d46f0c93c6031ebf2"
+metafile = true
+
+[[files]]
 file = "mods/create-mechanical-extruder.pw.toml"
 hash = "f542adde28648d1f471e03ab59cd03713f5fc3a688e2bb84bfb0480639d4ea2c"
 metafile = true
@@ -1438,6 +1448,11 @@ hash = "4aeca6c2b98d3e6f6c3cab641c0ed2f93efb9d30be05f5d5fb036dc5a5051201"
 metafile = true
 
 [[files]]
+file = "mods/create-tow-haul.pw.toml"
+hash = "1eca0587ecc5d9e735be9fcf2c47f729058837a308052da67b861f2b4a7477e7"
+metafile = true
+
+[[files]]
 file = "mods/create-trading-floor.pw.toml"
 hash = "2378d1d2c36d01df398699fa246fc4c1e12d456c431d7ec80f4871780a642c7b"
 metafile = true
@@ -1455,6 +1470,11 @@ metafile = true
 [[files]]
 file = "mods/create-tweaked-controllers.pw.toml"
 hash = "b79bb557a0082fd5fd7451d6dff7e1b65b87374633593aed42352272e6ad66bc"
+metafile = true
+
+[[files]]
+file = "mods/create-vehicle-surplus.pw.toml"
+hash = "2943a048ed2c6362e0065eec8f2f8db7482c91bdb5fb41a2ef26bf690b218c5f"
 metafile = true
 
 [[files]]
@@ -1505,6 +1525,11 @@ metafile = true
 [[files]]
 file = "mods/cut-through.pw.toml"
 hash = "7edee08597756a19202186e6f60277d0e58eb61d6f0beb3a79189c364d4e1e79"
+metafile = true
+
+[[files]]
+file = "mods/dashpanels.pw.toml"
+hash = "f8a8e782b81fa03c77a5904e522e5b4af0cd60064d0dace784f62a2c26f8ac7a"
 metafile = true
 
 [[files]]
@@ -1652,6 +1677,11 @@ file = "mods/friends-corpse-coordinates-1.0.0.jar"
 hash = "fe6bc920e219de693e443b2e71bab9f92bb388cfcbdfa16f58d741679559cb73"
 
 [[files]]
+file = "mods/friends-ice-studs.pw.toml"
+hash = "583fb5ef46e34b8d068d27aca0cb66f804e7895122989c79e7ae9abf30711e3e"
+metafile = true
+
+[[files]]
 file = "mods/friends-monument-floor.pw.toml"
 hash = "ff0ae1343fc39687eaad33695656286d71db6f99b41ed3a90bb488d647bfd23a"
 metafile = true
@@ -1789,6 +1819,11 @@ metafile = true
 [[files]]
 file = "mods/lambdynamiclights.pw.toml"
 hash = "4f6f802a7bd3984f00e38e558667464b3b967a1c8b08607dd75192a3b23713e3"
+metafile = true
+
+[[files]]
+file = "mods/let-it-walk.pw.toml"
+hash = "2eeab0307dbfb6fceec926b7ce7429ba3f6e3c0ff9b3ddef2cccac8119b0e13b"
 metafile = true
 
 [[files]]
@@ -2093,6 +2128,11 @@ metafile = true
 [[files]]
 file = "mods/terralith.pw.toml"
 hash = "9498988b321febf23c8c3b250d0377031cf95bd46cf737d63f64c8a2fb2f1347"
+metafile = true
+
+[[files]]
+file = "mods/through-mud.pw.toml"
+hash = "6bb0f607bbabff373c37457cc767a33163bc397bbab1c1d7ebbb93e536305eb1"
 metafile = true
 
 [[files]]

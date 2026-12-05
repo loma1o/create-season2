@@ -1,0 +1,12 @@
+name = "Create: Vehicle Surplus"
+filename = "createvehiclesurplus-0.8.0.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/8898/989/createvehiclesurplus-0.8.0.jar"
+hash-format = "sha256"
+hash = "bd369a5e2c94b77b2087f6dc72e7c6c6da22a99fb3c2c84c91c5fc5a6598d317"
+
+[update.curseforge]
+project-id = 1694402
+file-id = 8898989

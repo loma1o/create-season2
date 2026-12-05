@@ -1,0 +1,12 @@
+name = "Create: Tow & Haul"
+filename = "carwinch-1.1.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/aftdeuqk/versions/HPrwGQUm/carwinch-1.1.1.jar"
+hash-format = "sha512"
+hash = "bcfb343eea402f63b0566b6ca8fdc92e5d6fc77ad28a13de445e87da8b9f670bda990e6ab693a2320a61d908acdb5efed861f2f03058882e2aa49f47755d4b38"
+
+[update.modrinth]
+mod-id = "aftdeuqk"
+version = "HPrwGQUm"

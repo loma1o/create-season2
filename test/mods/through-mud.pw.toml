@@ -1,0 +1,12 @@
+name = "Through Mud"
+filename = "through-mud-beta-0.11.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/9828/764/through-mud-beta-0.11.jar"
+hash-format = "sha256"
+hash = "7308535df262e41ec9c7d1a52459143b175b7d866f8a125249ef0fdd70bc5bc0"
+
+[update.curseforge]
+project-id = 1826656
+file-id = 9828764

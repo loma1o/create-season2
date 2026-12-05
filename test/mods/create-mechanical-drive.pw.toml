@@ -1,0 +1,12 @@
+name = "Create: Mechanical Drive"
+filename = "Create-Mechanical-Drive-1.1.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/xSgBWYL8/versions/Of7Oeqd4/Create-Mechanical-Drive-1.1.0.jar"
+hash-format = "sha512"
+hash = "abfc1b1b7e164a094c33eb169b0935d6e4fde9645bc4db387811cd2ecf91054c7fdeaf68cc9f11d8e3ebb0f6078c34834e2c8969bdd077a8f55a4e1e03196041"
+
+[update.modrinth]
+mod-id = "xSgBWYL8"
+version = "Of7Oeqd4"
