@@ -13,6 +13,12 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 public final class LocalSea {
+    public static boolean thunderstorm(Level level) {
+        var weather = level instanceof ServerLevel server ? AdvancedWeatherAPI.getCurrentWeather(server)
+                                                          : AdvancedWeatherClientAPI.getCurrentWeather();
+        return weather == net.antopfr.advancedweather.weather.WeatherTypes.THUNDERSTORM;
+    }
+
     // Separate maps per physics/render thread. Values never hold the weak keys.
     private static final ThreadLocal<Map<Object, OceanConditions>> OCEANS =
             ThreadLocal.withInitial(WeakHashMap::new);

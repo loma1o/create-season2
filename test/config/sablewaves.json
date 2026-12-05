@@ -1,6 +1,7 @@
 {
   "settingsVersion": 4,
   "wavesEnabled": true,
+  "waveOverlayBeachFoam": true,
   "currentsEnabled": true,
   "ekmanCurrentEnabled": true,
   "tidesEnabled": true,

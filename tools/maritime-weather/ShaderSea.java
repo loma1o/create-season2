@@ -1,0 +1,92 @@
+package friends.maritime;
+
+import dev.ashok.sablewaves.SableWavesMod;
+import dev.ashok.sablewaves.WavesConfig;
+import dev.ashok.sablewaves.net.SeaSync;
+import dev.ashok.sablewaves.ocean.OceanConditions;
+import net.irisshaders.iris.Iris;
+import net.irisshaders.iris.api.v0.IrisApi;
+import net.irisshaders.iris.gl.uniform.UniformHolder;
+import net.irisshaders.iris.gl.uniform.UniformUpdateFrequency;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.util.Mth;
+import org.joml.Vector4f;
+
+public final class ShaderSea {
+    private static final ShoreMap shore = new ShoreMap();
+    private static final Vector4f[] waves = new Vector4f[8];
+    private static final Vector4f frame = new Vector4f();
+    private static OceanConditions ocean;
+    private static ClientLevel lastLevel;
+    private static int localRevision, remoteRevision;
+    private static boolean replacing;
+
+    static {
+        for (int i = 0; i < waves.length; i++) waves[i] = new Vector4f();
+    }
+
+    public static boolean replacesOverlay() { return replacing; }
+    public static OceanConditions activeOcean() { return ocean; }
+    public static int textureId() { return shore.textureId(); }
+
+    public static void clear() {
+        replacing = false;
+        frame.set(0, -1.0e9f, 0, 0);
+        shore.reset();
+        ocean = null;
+        lastLevel = null;
+    }
+
+    public static void register(UniformHolder holder) {
+        var perFrame = UniformUpdateFrequency.PER_FRAME;
+        holder.uniform4f(perFrame, "friendsSeaFrame", () -> frame);
+        for (int i = 0; i < waves.length; i++) {
+            final int index = i;
+            holder.uniform4f(perFrame, "friendsWave" + i, () -> waves[index]);
+        }
+    }
+
+    public static void update(DeltaTracker tracker) {
+        var mc = Minecraft.getInstance();
+        var level = mc.level;
+        replacing = Wind.active(level) && SeaShaderSource.supported && SableWavesMod.config().waveOverlayEnabled
+                && SeaShaderSource.PACK.equals(Iris.getCurrentPackName()) && IrisApi.getInstance().isShaderPackInUse();
+        if (!replacing) {
+            if (ocean != null) clear();
+            return;
+        }
+        if (level != lastLevel || localRevision != WavesConfig.revision() || remoteRevision != SeaSync.revision() || ocean == null) {
+            var config = SableWavesMod.config();
+            if (!mc.hasSingleplayerServer() && SeaSync.shape() != null) {
+                config = new WavesConfig();
+                SeaSync.shape().applyTo(config);
+            }
+            ocean = new OceanConditions(config);
+            lastLevel = level;
+            localRevision = WavesConfig.revision();
+            remoteRevision = SeaSync.revision();
+        }
+        if (!ocean.config().wavesEnabled) {
+            frame.set(0, -1.0e9f, 0, 0);
+            return;
+        }
+        var camera = mc.gameRenderer.getMainCamera().getPosition();
+        int bx = Mth.floor(camera.x), bz = Mth.floor(camera.z);
+        shore.update(level, bx >> 4, bz >> 4, ocean.config().wavesOnlyInOceans);
+        double time = (level.getGameTime() + tracker.getGameTimeDeltaPartialTick(false)) * 0.05;
+        LocalSea.weather(level, ocean, camera.x, camera.z);
+        ocean.updateAt(level, time);
+        // Keep coordinates and phases small even far from spawn. Shader vertices are camera-relative.
+        frame.set((float)((bx & 127) + camera.x - bx), (float)(level.getSeaLevel() - camera.y),
+                  (float)((bz & 127) + camera.z - bz), (float)ocean.tideOffset());
+        var components = ocean.components();
+        for (int i = 0; i < waves.length; i++) {
+            var w = components[i];
+            double kx = w.dirX * w.k, kz = w.dirZ * w.k;
+            double phase = Math.IEEEremainder(kx * camera.x + kz * camera.z - w.omega * time + w.seed, 2 * Math.PI);
+            waves[i].set((float)kx, (float)kz, (float)phase, (float)w.amplitude);
+        }
+    }
+}

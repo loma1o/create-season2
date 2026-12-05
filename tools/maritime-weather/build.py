@@ -8,7 +8,7 @@ import zipfile
 
 src = Path(__file__).resolve().parent
 repo = src.parents[1]
-jar = repo / "artifacts/friends-maritime-weather-1.0.1.jar"
+jar = repo / "artifacts/friends-maritime-weather-1.1.0.jar"
 classpath = Path(sys.argv[1]).read_text().strip().replace("\\", "/")
 with tempfile.TemporaryDirectory() as temp:
     classes = Path(temp) / "classes"
@@ -21,6 +21,7 @@ with tempfile.TemporaryDirectory() as temp:
     entries["META-INF/neoforge.mods.toml"] = (src / "neoforge.mods.toml").read_bytes()
     mixins = "friends_maritime_weather.mixins.json"
     entries[mixins] = (src / mixins).read_bytes()
+    entries["friends-sea.glsl"] = (src / "friends-sea.glsl").read_bytes()
     with zipfile.ZipFile(jar, "w") as archive:
         for name, data in sorted(entries.items()):
             archive.writestr(zipfile.ZipInfo(name), data, zipfile.ZIP_DEFLATED)

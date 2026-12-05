@@ -15,12 +15,18 @@
     "SailCalmMixin",
     "DryDimensionsMixin",
     "WindDimensionMixin",
-    "WeatherCheckMixin"
+    "WeatherCheckMixin",
+    "StormSwellMixin"
   ],
   "client": [
     "StationScreenMixin",
     "ClientCurrentMixin",
-    "CurrentArrowMixin"
+    "CurrentArrowMixin",
+    "SeaShaderReadMixin",
+    "SeaUniformsMixin",
+    "SeaSamplerMixin",
+    "SeaRenderMixin",
+    "SeaOverlayMixin"
   ],
   "injectors": {
     "defaultRequire": 1
