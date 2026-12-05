@@ -1,0 +1,12 @@
+name = "Jet Chamber"
+filename = "jetchamber-1.0.0-mc1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/9664/176/jetchamber-1.0.0-mc1.21.1-neoforge.jar"
+hash-format = "sha256"
+hash = "cf86ecedaf45a0d75ccebe9b2f0f708429922c51e2537ce717c271b22fbba1bb"
+
+[update.curseforge]
+project-id = 1812061
+file-id = 9664176

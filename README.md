@@ -23,7 +23,7 @@
 
 Vista 6.0.2 добавляет ретроэкраны рядом с современной системой Camera Monitoring 1.6.8. Для полёта добавлены Tilting Controls 0.9.0, Create: Propellers 0.4.0, Contraption Compat 1.1.3, Create: Avionics 0.7.0, CC: Tweaked 1.120.2, Create: Radars 5.1.3, Fly by Instruments 0.4.3 и VS / Sable Hose Connectors 0.2.2. В комплект вошли зависимости Create Big Cannons 5.11.7, Ritchie’s Projectile Library 2.1.2 и R-UI Lib 0.11.0.
 
-High Skies 0.4.3 подготовлен для включения вместе с Deep Seas в пункте 3. Общая игровая проверка техники — после сборки пунктов 1–3.
+По уточнённому плану Simulated Jet Engines и Jet Chamber подготовлены для пункта 3, а High Skies 0.4.3 и Deep Seas включаются вместе в пункте 4. Общая игровая проверка техники из пунктов 1–3 состоится после их сборки.
 
 ## Выпуск 0.3.3
 
