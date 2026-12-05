@@ -1464,6 +1464,11 @@ hash = "703ee56f5e1fe70714321aa77a5b673aa0dc802e74e28d135767f6419821031a"
 metafile = true
 
 [[files]]
+file = "mods/create-guidance-compass.pw.toml"
+hash = "5982de7d0057a1952e820f8214cfb23f6079e5b8bd5badf659fdf409f7c33376"
+metafile = true
+
+[[files]]
 file = "mods/create-high-skies.pw.toml"
 hash = "bb0aae83d5ec9d0a72199603bada7c4d92d533d90ce25a9f0914c0dc8e5bae43"
 metafile = true
