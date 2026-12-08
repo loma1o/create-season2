@@ -326,7 +326,8 @@ public final class GlassSnow {
                             && !glassPathBlocked(level, ship, probe, transform.transformPositionInverse(end));
                 }
             }
-            density = ShipSnowHistory.accumulate(ship, faceCenter, canDeposit ? density : 0, limit, level.getGameTime());
+            density = ShipSnowHistory.accumulate(ship, faceCenter, canDeposit ? density : 0, limit, level.getGameTime(),
+                    SnowAccumulation.falling(net.antopfr.advancedweather.api.AdvancedWeatherClientAPI.getCurrentWeather()));
             if (density == 0) continue;
             double u = top ? box.minX : right.x + right.z > 0 ? (zFace ? box.minX : box.minZ) : 1 - (zFace ? box.maxX : box.maxZ);
             building.add(new Face(ship, faceCenter, right.scale(width/2), vertical.scale(height/2), normal,

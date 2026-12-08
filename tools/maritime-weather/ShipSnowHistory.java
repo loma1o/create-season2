@@ -11,14 +11,13 @@ final class ShipSnowHistory {
     private static final Map<ClientSubLevel, Map<Vec3, Cover>> ships = new WeakHashMap<>();
 
     // Wind adds fresh snow. Only thaw or immersion takes existing grains away.
-    static int accumulate(ClientSubLevel ship, Vec3 face, int fresh, int seasonalLimit, long tick) {
+    static int accumulate(ClientSubLevel ship, Vec3 face, int fresh, int seasonalLimit, long tick, boolean falling) {
         if (ship == null) return fresh;
         var patches = ships.computeIfAbsent(ship, ignored -> new HashMap<>());
         var old = patches.get(face);
         double previous = old == null ? 0 : old.density;
         long elapsed = old == null ? 1 : Math.clamp(tick - old.seen, 0, 40);
-        double density = Math.min(seasonalLimit,
-                Math.max(previous, Math.min(fresh, previous + elapsed / 10.0)));
+        double density = SnowAccumulation.next(previous, fresh, seasonalLimit, elapsed, falling);
         if (density > 0) patches.put(face, new Cover(density, tick));
         else patches.remove(face);
         return (int)Math.round(density);

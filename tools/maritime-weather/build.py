@@ -10,7 +10,7 @@ from snow_atlas import snow_atlas
 
 src = Path(__file__).resolve().parent
 repo = src.parents[1]
-jar = repo / "artifacts/friends-maritime-weather-1.1.12.jar"
+jar = repo / "artifacts/friends-maritime-weather-1.1.13.jar"
 classpath = Path(sys.argv[1]).read_text().strip().replace("\\", "/")
 with tempfile.TemporaryDirectory() as temp:
     classes = Path(temp) / "classes"
@@ -33,6 +33,16 @@ with tempfile.TemporaryDirectory() as temp:
         for renderer in ("sodium", "vanilla"):
             path = f"assets/advancedweather/pinwheel/shader_injection/frozen_ground_{renderer}_fragment.glsl"
             source = upstream.read(path).decode()
+            # float32 hash can be exactly zero. GLSL step(0,0)=1 otherwise creates
+            # isolated white grains even when roof/heat/accumulation made coverage zero.
+            marker = "float awFrostHash(vec3 p)"
+            assert source.count(marker) == 1
+            source = source.replace(marker, "float friendsCoverMask(float grain, float amount) {\n"
+                "    return amount > 0.0 ? step(grain, amount) : 0.0;\n}\n\n" + marker)
+            assert source.count("step(awFrostHash(") == 12
+            assert source.count("step(awGrain, awCover)") == 1
+            source = source.replace("step(awFrostHash(", "friendsCoverMask(awFrostHash(")
+            source = source.replace("step(awGrain, awCover)", "friendsCoverMask(awGrain, awCover)")
             # At the middle of a vertical slab, a half-block probe lands exactly
             # on a column boundary. Keep the outside and owner probes inside their columns.
             for sign, distance, count in (("+", "0.508", 2), ("-", "0.492", 1)):
