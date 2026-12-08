@@ -25,7 +25,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
@@ -45,7 +44,7 @@ public final class GlassSnow {
     private static final int RADIUS = 20;
     private static final Direction[] SIDES = {Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST};
     private static final Direction[] HULL_SIDES = {Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST, Direction.UP};
-    private static final RenderType LAYER = RenderType.entityCutoutNoCull(
+    private static final RenderType LAYER = RenderType.entityCutout(
             ResourceLocation.fromNamespaceAndPath("friends_maritime_weather", "textures/misc/glass_snow.png"));
     private static List<Face> faces = new ArrayList<>();
     private static List<Face> building = new ArrayList<>();
@@ -56,7 +55,7 @@ public final class GlassSnow {
     private static long refreshed;
     private static Vec3 lastCenter = Vec3.ZERO;
 
-    private record Face(ClientSubLevel ship, Vec3 anchor, Vec3 center, Vec3 across, Vec3 up, Vec3 normal,
+    private record Face(ClientSubLevel ship, Vec3 center, Vec3 across, Vec3 up, Vec3 normal,
                         int amount, int pattern, int light, float width, float height, float u, float v) {}
 
     @SubscribeEvent
@@ -112,7 +111,13 @@ public final class GlassSnow {
         long tick = level.getGameTime();
         boolean reset = cachedLevel != level || tick < refreshed || camera.distanceToSqr(lastCenter) > RADIUS * RADIUS;
         if (cachedLevel != level || tick < refreshed) ShipSnowHistory.clear();
-        if (reset) clear();
+        if (reset) {
+            // Keep the last complete mesh during a fast camera move on the same level.
+            if (cachedLevel != level || tick < refreshed) faces.clear();
+            pending.clear();
+            building.clear();
+            advanced = Long.MIN_VALUE;
+        }
         if (reset || (pending.isEmpty() && (tick - refreshed >= 12 || camera.distanceToSqr(lastCenter) > 16))) {
             ShipSnowHistory.prune(tick);
             enqueue(null, camera);
@@ -154,10 +159,10 @@ public final class GlassSnow {
             Vec3 relative = center.subtract(camera);
             if (relative.lengthSqr() > RADIUS * RADIUS) continue;
             if (face.ship != null && OutsideWater.at(level, center.add(rotate(transform, face.normal).scale(0.025)))) {
-                ShipSnowHistory.wash(face.ship, face.anchor);
+                ShipSnowHistory.wash(face.ship, face.center);
                 continue;
             }
-            if (face.ship != null && !ShipSnowHistory.present(face.ship, face.anchor, !face.anchor.equals(face.center))) continue;
+            if (face.ship != null && !ShipSnowHistory.present(face.ship, face.center)) continue;
             Vec3 right = rotate(transform, face.across);
             Vec3 up = rotate(transform, face.up);
             Vec3 normal = rotate(transform, face.normal);
@@ -267,9 +272,10 @@ public final class GlassSnow {
                 if (ship != null) ShipSnowHistory.wash(ship, faceCenter);
                 continue;
             }
-            if (level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, sample.getX(), sample.getZ()) > sample.getY()+1) continue;
-            if (level.getBrightness(LightLayer.BLOCK, sample) >= 13) continue;
-            if (ship != null && (CompartmentTracker.isInSealedExact(level, outside) || roofAbove(level, ship, world(transform, probe), probe))) continue;
+            boolean canDeposit = !SnowShelter.covered(level, outside);
+            if (ship == null && !canDeposit) continue;
+            if (level.getBrightness(LightLayer.BLOCK, sample) >= 13) canDeposit = false;
+            if (ship != null && (CompartmentTracker.isInSealedExact(level, outside) || roofAbove(level, ship, probe))) continue;
             float lying = GroundCover.snow(partial);
             if (GroundCover.columnsKnown()) {
                 var glide = GroundCover.glideOf(level.getBiome(sample));
@@ -284,29 +290,26 @@ public final class GlassSnow {
             double plaster = 0.25 * wind * (0.4 + 1.2 * blotch) * Mth.clamp(lying / Math.max(snow, 0.001f), 0, 1);
             int density = Mth.clamp((int)Math.round(64 * Math.max(sideDust, plaster)), 0, 31);
             if (top) density = Mth.clamp(Math.round(31 * lying * (float)Math.max(0, n.y)), 0, 31);
-            density = ShipSnowHistory.approach(ship, faceCenter, false, density, level.getGameTime());
-            boolean rim = !top && box.maxY >= 0.999 && level.getBlockState(pos.above()).isAir() && lying > 0.12;
-            int edge = ShipSnowHistory.approach(ship, faceCenter, true,
-                    rim ? Mth.clamp(Math.round(54*lying), 1, 31) : 0, level.getGameTime());
-            if (density == 0 && edge == 0) continue;
+            // A single, outward-facing layer. A yaw change only changes new deposition.
+            int limit = Mth.clamp(Math.round(31 * lying), 0, 31);
+            if (!top && box.maxY >= 0.999 && level.getBlockState(pos.above()).isAir()) {
+                density = Math.max(density, Math.round(5 * lying));
+            }
+            density = ShipSnowHistory.accumulate(ship, faceCenter, canDeposit ? density : 0, limit, level.getGameTime());
+            if (density == 0) continue;
             double u = top ? box.minX : right.x + right.z > 0 ? (zFace ? box.minX : box.minZ) : 1 - (zFace ? box.maxX : box.maxZ);
-            if (density > 0) building.add(new Face(ship, faceCenter, faceCenter, right.scale(width/2), vertical.scale(height/2), normal,
+            building.add(new Face(ship, faceCenter, right.scale(width/2), vertical.scale(height/2), normal,
                     density, (int)seed & 15, LevelRenderer.getLightColor(level, sample), (float)width,
                     (float)height, (float)u, top ? (float)box.minZ : (float)(1-box.maxY)));
-            if (edge > 0) {
-                double strip = Math.min(box.getYsize(), 1.0 / 16);
-                Vec3 rimCenter = faceCenter.add(0, (box.getYsize()-strip)/2, 0).add(normal.scale(0.0005));
-                building.add(new Face(ship, faceCenter, rimCenter, right.scale(width/2), new Vec3(0,strip/2,0), normal,
-                        edge, (int)seed & 15, LevelRenderer.getLightColor(level, sample),
-                        (float)width, (float)strip, (float)u, 0));
-            }
+
         }
     }
 
-    private static boolean roofAbove(ClientLevel level, ClientSubLevel ship, Vec3 outside, Vec3 localStart) {
-        double top = ship.boundingBox().maxY() + 1;
-        if (outside.y >= top) return false;
-        Vec3 end = ship.renderPose().transformPositionInverse(new Vec3(outside.x, top, outside.z));
+    private static boolean roofAbove(ClientLevel level, ClientSubLevel ship, Vec3 localStart) {
+        // A rigid roof stays above its cabin in plot space through a turn.
+        double top = ship.getPlot().getBoundingBox().maxY() + 2.0;
+        if (localStart.y >= top) return false;
+        Vec3 end = new Vec3(localStart.x, top, localStart.z);
         return BlockGetter.traverseBlocks(localStart, end, ship, (s, pos) -> {
             var c = chunk(level, s, pos.getX()>>4, pos.getZ()>>4);
             if (c == null) return null;

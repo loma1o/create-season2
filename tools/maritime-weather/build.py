@@ -9,7 +9,7 @@ from snow_atlas import snow_atlas
 
 src = Path(__file__).resolve().parent
 repo = src.parents[1]
-jar = repo / "artifacts/friends-maritime-weather-1.1.6.jar"
+jar = repo / "artifacts/friends-maritime-weather-1.1.7.jar"
 classpath = Path(sys.argv[1]).read_text().strip().replace("\\", "/")
 with tempfile.TemporaryDirectory() as temp:
     classes = Path(temp) / "classes"
@@ -24,6 +24,27 @@ with tempfile.TemporaryDirectory() as temp:
     entries[mixins] = (src / mixins).read_bytes()
     entries["friends-sea.glsl"] = (src / "friends-sea.glsl").read_bytes()
     entries["assets/advancedweather/sounds.json"] = (src / "wind-sounds.json").read_bytes()
+    # Keep both Veil injections in sync with the pinned Advanced Weather resources.
+    weather = next(Path(p) for p in classpath.split(";") if Path(p).name == "advancedweather-0.1.4.jar")
+    with zipfile.ZipFile(weather) as upstream:
+        entries["licenses/advancedweather.txt"] = upstream.read("LICENSE.txt")
+        for renderer in ("sodium", "vanilla"):
+            path = f"assets/advancedweather/pinwheel/shader_injection/frozen_ground_{renderer}_fragment.glsl"
+            source = upstream.read(path).decode()
+            insertions = {
+                "float awDrift =": "bool friendsUnderRoof = false;\n        ",
+                "awSky = step(awRoof.r,": "friendsUnderRoof = awRoof.r > awHeight + 0.6;\n                ",
+                "float awWarmth =": ("if (friendsUnderRoof && AwSnowMost.y > 0.0) {\n"
+                                     "            awDrift = 0.0;\n"
+                                     "            awLying = 0.0;\n"
+                                     "            awTopOpen = 0.0;\n"
+                                     "        }\n        "),
+            }
+            for marker, prefix in insertions.items():
+                if source.count(marker) != 1:
+                    raise ValueError(f"Unexpected shader contents in {path}: {marker}")
+                source = source.replace(marker, prefix + marker)
+            entries[path] = source.encode()
     entries["assets/friends_maritime_weather/textures/misc/glass_snow.png"] = snow_atlas()
     with zipfile.ZipFile(jar, "w") as archive:
         for name, data in sorted(entries.items()):

@@ -26,8 +26,16 @@
     "SeaUniformsMixin",
     "SeaSamplerMixin",
     "SeaRenderMixin",
-    "SeaOverlayMixin", "DryPocketFogMixin", "DryCameraMixin", "HullFogAccessor", "ExteriorWaterMixin", "ShipRoofMixin", "SnowWindAccessor",
-    "TerrainCoverAccessor", "WeatherUniformMixin", "ShipWeatherPassMixin", "FancyShipWeatherMixin", "ExteriorLightingMixin"
+    "SeaOverlayMixin",
+    "ShipRoofMixin",
+    "SnowWindAccessor",
+    "TerrainCoverAccessor",
+    "WeatherUniformMixin",
+    "ShipWeatherPassMixin",
+    "FancyShipWeatherMixin",
+    "BlizzardShelterMixin",
+    "BlizzardSpawnMixin",
+    "BlizzardOverlayShelterMixin"
   ],
   "injectors": {
     "defaultRequire": 1
