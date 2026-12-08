@@ -9,7 +9,7 @@ from snow_atlas import snow_atlas
 
 src = Path(__file__).resolve().parent
 repo = src.parents[1]
-jar = repo / "artifacts/friends-maritime-weather-1.1.7.jar"
+jar = repo / "artifacts/friends-maritime-weather-1.1.8.jar"
 classpath = Path(sys.argv[1]).read_text().strip().replace("\\", "/")
 with tempfile.TemporaryDirectory() as temp:
     classes = Path(temp) / "classes"
@@ -24,6 +24,7 @@ with tempfile.TemporaryDirectory() as temp:
     entries[mixins] = (src / mixins).read_bytes()
     entries["friends-sea.glsl"] = (src / "friends-sea.glsl").read_bytes()
     entries["assets/advancedweather/sounds.json"] = (src / "wind-sounds.json").read_bytes()
+    entries["assets/advancedweather/pinwheel/shaders/program/blizzard_overlay.fsh"] = (src / "blizzard_overlay.fsh").read_bytes()
     # Keep both Veil injections in sync with the pinned Advanced Weather resources.
     weather = next(Path(p) for p in classpath.split(";") if Path(p).name == "advancedweather-0.1.4.jar")
     with zipfile.ZipFile(weather) as upstream:
@@ -31,6 +32,13 @@ with tempfile.TemporaryDirectory() as temp:
         for renderer in ("sodium", "vanilla"):
             path = f"assets/advancedweather/pinwheel/shader_injection/frozen_ground_{renderer}_fragment.glsl"
             source = upstream.read(path).decode()
+            # At the middle of a vertical slab, a half-block probe lands exactly
+            # on a column boundary. Keep the outside and owner probes inside their columns.
+            for sign, distance, count in (("+", "0.508", 2), ("-", "0.492", 1)):
+                marker = f"awGrid.xz {sign} awNormal.xz * 0.5"
+                if source.count(marker) != count:
+                    raise ValueError(f"Unexpected roof probes in {path}")
+                source = source.replace(marker, f"awGrid.xz {sign} awNormal.xz * {distance}")
             insertions = {
                 "float awDrift =": "bool friendsUnderRoof = false;\n        ",
                 "awSky = step(awRoof.r,": "friendsUnderRoof = awRoof.r > awHeight + 0.6;\n                ",

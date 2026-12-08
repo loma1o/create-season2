@@ -35,7 +35,9 @@
     "FancyShipWeatherMixin",
     "BlizzardShelterMixin",
     "BlizzardSpawnMixin",
-    "BlizzardOverlayShelterMixin"
+    "BlizzardOverlayShelterMixin",
+    "BlizzardEmissionMixin",
+    "SnowfallRangeMixin"
   ],
   "injectors": {
     "defaultRequire": 1
