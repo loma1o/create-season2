@@ -9,7 +9,7 @@ from snow_atlas import snow_atlas
 
 src = Path(__file__).resolve().parent
 repo = src.parents[1]
-jar = repo / "artifacts/friends-maritime-weather-1.1.9.jar"
+jar = repo / "artifacts/friends-maritime-weather-1.1.10.jar"
 classpath = Path(sys.argv[1]).read_text().strip().replace("\\", "/")
 with tempfile.TemporaryDirectory() as temp:
     classes = Path(temp) / "classes"
@@ -42,7 +42,10 @@ with tempfile.TemporaryDirectory() as temp:
             insertions = {
                 "float awDrift =": "bool friendsUnderRoof = false;\n        ",
                 "awSky = step(awRoof.r,": "friendsUnderRoof = awRoof.r > awHeight + 0.6;\n                ",
-                "float awWarmth =": ("if (friendsUnderRoof && AwSnowMost.y > 0.0) {\n"
+                # Preserve AW's wind drift only when its upwind roof/gap trace found
+                # an outdoor opening. Direct snowfall remains blocked by awSky.
+                # Particle shelter and the ship-local cabin overlay are independent.
+                "float awWarmth =": ("if (friendsUnderRoof && awDrift <= 0.0 && AwSnowMost.y > 0.0) {\n"
                                      "            awDrift = 0.0;\n"
                                      "            awLying = 0.0;\n"
                                      "            awTopOpen = 0.0;\n"
