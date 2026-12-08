@@ -10,7 +10,7 @@ from snow_atlas import snow_atlas
 
 src = Path(__file__).resolve().parent
 repo = src.parents[1]
-jar = repo / "artifacts/friends-maritime-weather-1.1.14.jar"
+jar = repo / "artifacts/friends-maritime-weather-1.1.15.jar"
 classpath = Path(sys.argv[1]).read_text().strip().replace("\\", "/")
 with tempfile.TemporaryDirectory() as temp:
     classes = Path(temp) / "classes"
@@ -49,7 +49,9 @@ with tempfile.TemporaryDirectory() as temp:
             assert source.count(start) == 1 and source.count(barrier) == 1
             source = source.replace(start,
                 "vec4 friendsStartGap = texelFetch(AwRoofMap, ivec2(mod(floor(awStart), 256.0)) + ivec2(256, 0), 0);\n"
-                "                    for (int awStep = 1; awStep <= 3 && friendsDriftGap(friendsStartGap, awHeight, awLevel); awStep++)")
+                "                    bool friendsStartOpen = friendsDriftGap(friendsStartGap, awHeight, awLevel)\n"
+                "                        || friendsPaneOpening(awStart, awHeight, awUpwind);\n"
+                "                    for (int awStep = 1; awStep <= 3 && friendsStartOpen; awStep++)")
             source = source.replace(barrier, "if (!friendsDriftGap(awAheadGap, awHeight, awLevel)) break;")
             # At the middle of a vertical slab, a half-block probe lands exactly
             # on a column boundary. Keep the outside and owner probes inside their columns.

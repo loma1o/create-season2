@@ -21,5 +21,8 @@ abstract class SeaSamplerMixin {
         if (holder.hasSampler("friendsAwRoofMap")) {
             holder.addDynamicSampler(RoofTextureAccessor::friends$texture, "friendsAwRoofMap");
         }
+        if (holder.hasSampler("friendsAwPaneMap")) {
+            holder.addDynamicSampler(friends.maritime.PaneRoofMap::textureId, "friendsAwPaneMap");
+        }
     }
 }

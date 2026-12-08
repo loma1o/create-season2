@@ -12,7 +12,9 @@ with zipfile.ZipFile(sys.argv[1]) as archive:
     for name in names:
         source = archive.read(name).decode()
         expression = re.search(r'bool friendsDriftGap\([^)]*\)\s*\{\s*return ([^;]+);',source)[1]
-        assert 'awStep <= 3 && friendsDriftGap(friendsStartGap, awHeight, awLevel)' in source, name
+        assert 'awStep <= 3 && friendsStartOpen' in source, name
+        assert 'bool friendsStartOpen = friendsDriftGap(friendsStartGap, awHeight, awLevel)' in source, name
+        assert '|| friendsPaneOpening(awStart, awHeight, awUpwind)' in source, name
         assert 'if (!friendsDriftGap(awAheadGap, awHeight, awLevel)) break;' in source, name
         assert 'ivec2(mod(floor(awStart), 256.0)) + ivec2(256, 0)' in source, name
         expressions.append(expression)

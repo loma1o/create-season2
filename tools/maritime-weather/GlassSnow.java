@@ -77,7 +77,7 @@ public final class GlassSnow {
 
     private static final IdentityHashMap<Block, Boolean> glassBlocks = new IdentityHashMap<>();
 
-    private static boolean glass(BlockState state) {
+    static boolean glass(BlockState state) {
         Boolean result = glassBlocks.get(state.getBlock());
         if (result != null) return result;
         boolean matches = matchesGlass(state);

@@ -15,9 +15,11 @@ abstract class FancyShipWeatherMixin {
         var program = ci.getReturnValue();
         if (program == null || !program.isValid()) return;
         // These programs belong exclusively to Sable and are never used to draw terrain.
-        var snow = program.getUniform("AwSnow");
-        var frost = program.getUniform("AwFrost");
-        if (snow != null && !friends.maritime.ShipCover.sand) snow.setVector(0f,0f,0f,0f);
-        if (frost != null) frost.setVector(0f,0f,0f,0f);
+        for (String prefix : friends.maritime.ShipCover.PREFIXES) {
+            var snow = program.getUniform(prefix+"AwSnow");
+            var frost = program.getUniform(prefix+"AwFrost");
+            if (snow != null && !friends.maritime.ShipCover.sand) snow.setVector(0f,0f,0f,0f);
+            if (frost != null) frost.setVector(0f,0f,0f,0f);
+        }
     }
 }
