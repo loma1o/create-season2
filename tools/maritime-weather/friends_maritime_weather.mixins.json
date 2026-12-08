@@ -26,7 +26,7 @@
     "SeaUniformsMixin",
     "SeaSamplerMixin",
     "SeaRenderMixin",
-    "SeaOverlayMixin", "DryPocketFogMixin", "DryCameraMixin", "HullFogAccessor", "ExteriorWaterMixin", "ShipRoofMixin"
+    "SeaOverlayMixin", "DryPocketFogMixin", "DryCameraMixin", "HullFogAccessor", "ExteriorWaterMixin", "ShipRoofMixin", "SnowWindAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
