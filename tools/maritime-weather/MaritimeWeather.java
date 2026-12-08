@@ -11,7 +11,9 @@ import java.util.List;
 
 @Mod("friends_maritime_weather")
 public final class MaritimeWeather {
-    public MaritimeWeather() {
+    public MaritimeWeather(net.neoforged.fml.ModContainer container) {
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.CLIENT, SeaVisualConfig.SPEC,
+                "friends-maritime-weather-client.toml");
         // COMMON configs load after mod construction. Preserve local tuning in existing profiles.
         Path folder = FMLPaths.CONFIGDIR.get().resolve("coldsweat");
         Path marker = folder.resolve(".friends-season2-rain-v1");

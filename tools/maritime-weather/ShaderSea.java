@@ -18,6 +18,8 @@ public final class ShaderSea {
     private static final ShoreMap shore = new ShoreMap();
     private static final Vector4f[] waves = new Vector4f[8];
     private static final Vector4f frame = new Vector4f();
+    private static final Vector4f appearance = new Vector4f();
+    private static String lastStatus;
     private static OceanConditions ocean;
     private static ClientLevel lastLevel;
     private static int localRevision, remoteRevision;
@@ -42,6 +44,7 @@ public final class ShaderSea {
     public static void register(UniformHolder holder) {
         var perFrame = UniformUpdateFrequency.PER_FRAME;
         holder.uniform4f(perFrame, "friendsSeaFrame", () -> frame);
+        holder.uniform4f(perFrame, "friendsSeaAppearance", () -> appearance);
         for (int i = 0; i < waves.length; i++) {
             final int index = i;
             holder.uniform4f(perFrame, "friendsWave" + i, () -> waves[index]);
@@ -51,8 +54,18 @@ public final class ShaderSea {
     public static void update(DeltaTracker tracker) {
         var mc = Minecraft.getInstance();
         var level = mc.level;
-        replacing = Wind.active(level) && SeaShaderSource.supported && SableWavesMod.config().waveOverlayEnabled
+        replacing = Wind.active(level) && SeaShaderSource.supported && SeaVisualConfig.SHADER_WAVES.get()
                 && SeaShaderSource.PACK.equals(Iris.getCurrentPackName()) && IrisApi.getInstance().isShaderPackInUse();
+        if (level != null) {
+            String status = "active=" + replacing + ", shader=" + Iris.getCurrentPackName()
+                    + ", supportedSource=" + SeaShaderSource.supported
+                    + ", enabled=" + SeaVisualConfig.SHADER_WAVES.get()
+                    + ", nativeOverlay=" + SableWavesMod.config().waveOverlayEnabled;
+            if (!status.equals(lastStatus)) {
+                com.mojang.logging.LogUtils.getLogger().info("Friends shader sea: {}", status);
+                lastStatus = status;
+            }
+        }
         if (!replacing) {
             if (ocean != null) clear();
             return;
@@ -78,6 +91,7 @@ public final class ShaderSea {
         double time = (level.getGameTime() + tracker.getGameTimeDeltaPartialTick(false)) * 0.05;
         LocalSea.weather(level, ocean, camera.x, camera.z);
         ocean.updateAt(level, time);
+        appearance.set(SeaVisualConfig.CREST_FOAM.get().floatValue(), 0, 0, 0);
         // Keep coordinates and phases small even far from spawn. Shader vertices are camera-relative.
         frame.set((float)((bx & 127) + camera.x - bx), (float)(level.getSeaLevel() - camera.y),
                   (float)((bz & 127) + camera.z - bz), (float)ocean.tideOffset());
