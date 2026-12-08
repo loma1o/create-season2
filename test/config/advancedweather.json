@@ -1,7 +1,7 @@
 {
   "enableWeatherHud": false,
   "weatherHudShowTime": false,
-  "cloudHeightOffset": 116,
+  "cloudHeightOffset": 288,
   "blizzardCount": 96,
   "blizzardTickInterval": 2,
   "blizzardSpread": 16,
