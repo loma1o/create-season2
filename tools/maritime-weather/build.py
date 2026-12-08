@@ -8,7 +8,7 @@ import zipfile
 
 src = Path(__file__).resolve().parent
 repo = src.parents[1]
-jar = repo / "artifacts/friends-maritime-weather-1.1.3.jar"
+jar = repo / "artifacts/friends-maritime-weather-1.1.4.jar"
 classpath = Path(sys.argv[1]).read_text().strip().replace("\\", "/")
 with tempfile.TemporaryDirectory() as temp:
     classes = Path(temp) / "classes"

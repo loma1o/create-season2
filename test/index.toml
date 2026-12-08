@@ -45,6 +45,10 @@ file = "config/createfood-server.toml"
 hash = "76924e411af5bb9df705313d1fd18540e9e88f57f19ad94ac7c4c6007eca447b"
 
 [[files]]
+file = "config/everycomp-common.toml"
+hash = "a27ed2b7f31dd5e71758ed56b0abb5efa8ecc2b3850d46ff478d7b523da4a450"
+
+[[files]]
 file = "config/exposure_create-common.toml"
 hash = "6ba3c47599bb26c87b3035983bac4e949c626afa8c7c1194d57b926d6255b978"
 
@@ -1949,7 +1953,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-maritime-weather.pw.toml"
-hash = "3b0c486d6ecd8bab98db861d26db19a0d355ce117058ed7dfe768152e4b2986f"
+hash = "0b10937a4c3e65d1c13f185805409d1ffdb9a099ac85888a1bfd4406e586c630"
 metafile = true
 
 [[files]]
