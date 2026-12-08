@@ -44,6 +44,7 @@ import java.util.List;
 public final class GlassSnow {
     private static final int RADIUS = 20;
     private static final Direction[] SIDES = {Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST};
+    private static final Direction[] HULL_SIDES = {Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST, Direction.UP};
     private static final RenderType LAYER = RenderType.entityCutoutNoCull(
             ResourceLocation.fromNamespaceAndPath("friends_maritime_weather", "textures/misc/glass_snow.png"));
     private static List<Face> faces = new ArrayList<>();
@@ -55,7 +56,7 @@ public final class GlassSnow {
     private static long refreshed;
     private static Vec3 lastCenter = Vec3.ZERO;
 
-    private record Face(ClientSubLevel ship, Vec3 center, Vec3 across, Vec3 up, Vec3 normal,
+    private record Face(ClientSubLevel ship, Vec3 anchor, Vec3 center, Vec3 across, Vec3 up, Vec3 normal,
                         int amount, int pattern, int light, float width, float height, float u, float v) {}
 
     @SubscribeEvent
@@ -63,6 +64,7 @@ public final class GlassSnow {
         cachedLevel = null;
         clear();
         glassBlocks.clear();
+        ShipSnowHistory.clear();
     }
 
     private static void clear() {
@@ -101,6 +103,7 @@ public final class GlassSnow {
         float partial = event.getPartialTick().getGameTimeDeltaPartialTick(true);
         float snow = GroundCover.snowNearby(partial);
         if (snow <= 0 || GroundCover.sand(partial) > GroundCover.snow(partial)) {
+            if (cachedLevel != null) ShipSnowHistory.clear();
             clear();
             cachedLevel = null;
             return;
@@ -108,8 +111,10 @@ public final class GlassSnow {
         Vec3 camera = event.getCamera().getPosition();
         long tick = level.getGameTime();
         boolean reset = cachedLevel != level || tick < refreshed || camera.distanceToSqr(lastCenter) > RADIUS * RADIUS;
+        if (cachedLevel != level || tick < refreshed) ShipSnowHistory.clear();
         if (reset) clear();
         if (reset || (pending.isEmpty() && (tick - refreshed >= 12 || camera.distanceToSqr(lastCenter) > 16))) {
+            ShipSnowHistory.prune(tick);
             enqueue(null, camera);
             var container = SubLevelContainer.getContainer(level);
             if (container != null) for (var entry : container.getAllSubLevels()) {
@@ -148,6 +153,11 @@ public final class GlassSnow {
             if (!event.getFrustum().isVisible(AABB.ofSize(center, 2, 2, 2))) continue;
             Vec3 relative = center.subtract(camera);
             if (relative.lengthSqr() > RADIUS * RADIUS) continue;
+            if (face.ship != null && OutsideWater.at(level, center.add(rotate(transform, face.normal).scale(0.025)))) {
+                ShipSnowHistory.wash(face.ship, face.anchor);
+                continue;
+            }
+            if (face.ship != null && !ShipSnowHistory.present(face.ship, face.anchor, !face.anchor.equals(face.center))) continue;
             Vec3 right = rotate(transform, face.across);
             Vec3 up = rotate(transform, face.up);
             Vec3 normal = rotate(transform, face.normal);
@@ -204,12 +214,12 @@ public final class GlassSnow {
         int maxY = Math.min(eye.getY()+RADIUS, level.getMaxBuildHeight()-1);
         for (int sy = minY>>4; sy <= maxY>>4; sy++) {
             var section = chunk.getSection(level.getSectionIndexFromSectionY(sy));
-            if (section.hasOnlyAir() || !section.maybeHas(GlassSnow::glass)) continue;
+            if (section.hasOnlyAir() || ship == null && !section.maybeHas(GlassSnow::glass)) continue;
             for (int y = Math.max(sy<<4, minY); y <= Math.min((sy<<4)+15, maxY); y++) {
                 for (int z = Math.max(z0,eye.getZ()-RADIUS); z <= Math.min(z0+15,eye.getZ()+RADIUS); z++) {
                     for (int x = Math.max(x0,eye.getX()-RADIUS); x <= Math.min(x0+15,eye.getX()+RADIUS); x++) {
                         var state = section.getBlockState(x&15, y&15, z&15);
-                        if (!glass(state)) continue;
+                        if (state.isAir() || !glass(state) && (ship == null || !state.canOcclude())) continue;
                         pos.set(x,y,z);
                         if (pos.distToCenterSqr(center) > RADIUS*RADIUS) continue;
                         collect(level, ship, pos, state, snow, partial);
@@ -224,12 +234,15 @@ public final class GlassSnow {
         Pose3dc transform = ship == null ? null : ship.renderPose();
         Vec3 origin = Vec3.atLowerCornerOf(pos);
         var boxes = shape.toAabbs();
-        for (AABB box : boxes) for (Direction side : SIDES) {
+        for (AABB box : boxes) for (Direction side : ship == null ? SIDES : HULL_SIDES) {
             Vec3 normal = Vec3.atLowerCornerOf(side.getNormal());
-            Vec3 right = new Vec3(normal.z, 0, -normal.x);
+            boolean top = side == Direction.UP;
+            Vec3 right = top ? new Vec3(1,0,0) : new Vec3(normal.z, 0, -normal.x);
+            Vec3 vertical = top ? new Vec3(0,0,-1) : new Vec3(0,1,0);
             boolean zFace = side.getAxis() == Direction.Axis.Z;
-            double width = zFace ? box.getXsize() : box.getZsize();
-            double extent = zFace ? box.getZsize() : box.getXsize();
+            double height = top ? box.getZsize() : box.getYsize();
+            double width = top || zFace ? box.getXsize() : box.getZsize();
+            double extent = top ? box.getYsize() : zFace ? box.getZsize() : box.getXsize();
             Vec3 mid = box.getCenter().add(normal.scale(extent/2));
             Vec3 faceCenter = origin.add(mid).add(normal.scale(0.002));
             Vec3 probe = faceCenter.add(normal.scale(0.025));
@@ -243,16 +256,20 @@ public final class GlassSnow {
             }
             // A pane may end inside its own block column. Sample the air on that side.
             Vec3 airProbe = probe;
-            if (neighbor.equals(pos)) {
+            if (!top && neighbor.equals(pos)) {
                 double offset = 0.53 - mid.subtract(new Vec3(0.5, 0.5, 0.5)).dot(normal);
                 airProbe = origin.add(mid).add(normal.scale(offset));
             }
             Vec3 outside = world(transform, airProbe);
             BlockPos sample = BlockPos.containing(outside);
-            if (!level.hasChunkAt(sample) || !level.getFluidState(sample).isEmpty()) continue;
+            if (!level.hasChunkAt(sample)) continue;
+            if (OutsideWater.at(level, outside)) {
+                if (ship != null) ShipSnowHistory.wash(ship, faceCenter);
+                continue;
+            }
             if (level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, sample.getX(), sample.getZ()) > sample.getY()+1) continue;
             if (level.getBrightness(LightLayer.BLOCK, sample) >= 13) continue;
-            if (ship != null && (CompartmentTracker.isInSealedExact(level, outside) || roofAbove(level, ship, outside, airProbe))) continue;
+            if (ship != null && (CompartmentTracker.isInSealedExact(level, outside) || roofAbove(level, ship, world(transform, probe), probe))) continue;
             float lying = GroundCover.snow(partial);
             if (GroundCover.columnsKnown()) {
                 var glide = GroundCover.glideOf(level.getBiome(sample));
@@ -266,17 +283,21 @@ public final class GlassSnow {
             double sideDust = Math.max(0, lying * 0.06 * 2.2 - blotch * 1.2);
             double plaster = 0.25 * wind * (0.4 + 1.2 * blotch) * Mth.clamp(lying / Math.max(snow, 0.001f), 0, 1);
             int density = Mth.clamp((int)Math.round(64 * Math.max(sideDust, plaster)), 0, 31);
-            boolean rim = box.maxY >= 0.999 && level.getBlockState(pos.above()).isAir() && lying > 0.12;
-            if (density == 0 && !rim) continue;
-            double u = right.x + right.z > 0 ? (zFace ? box.minX : box.minZ) : 1 - (zFace ? box.maxX : box.maxZ);
-            if (density > 0) building.add(new Face(ship, faceCenter, right.scale(width/2), new Vec3(0,box.getYsize()/2,0), normal,
+            if (top) density = Mth.clamp(Math.round(31 * lying * (float)Math.max(0, n.y)), 0, 31);
+            density = ShipSnowHistory.approach(ship, faceCenter, false, density, level.getGameTime());
+            boolean rim = !top && box.maxY >= 0.999 && level.getBlockState(pos.above()).isAir() && lying > 0.12;
+            int edge = ShipSnowHistory.approach(ship, faceCenter, true,
+                    rim ? Mth.clamp(Math.round(54*lying), 1, 31) : 0, level.getGameTime());
+            if (density == 0 && edge == 0) continue;
+            double u = top ? box.minX : right.x + right.z > 0 ? (zFace ? box.minX : box.minZ) : 1 - (zFace ? box.maxX : box.maxZ);
+            if (density > 0) building.add(new Face(ship, faceCenter, faceCenter, right.scale(width/2), vertical.scale(height/2), normal,
                     density, (int)seed & 15, LevelRenderer.getLightColor(level, sample), (float)width,
-                    (float)box.getYsize(), (float)u, (float)(1-box.maxY)));
-            if (rim) {
+                    (float)height, (float)u, top ? (float)box.minZ : (float)(1-box.maxY)));
+            if (edge > 0) {
                 double strip = Math.min(box.getYsize(), 1.0 / 16);
                 Vec3 rimCenter = faceCenter.add(0, (box.getYsize()-strip)/2, 0).add(normal.scale(0.0005));
-                building.add(new Face(ship, rimCenter, right.scale(width/2), new Vec3(0,strip/2,0), normal,
-                        Mth.clamp(Math.round(54*lying), 1, 31), (int)seed & 15, LevelRenderer.getLightColor(level, sample),
+                building.add(new Face(ship, faceCenter, rimCenter, right.scale(width/2), new Vec3(0,strip/2,0), normal,
+                        edge, (int)seed & 15, LevelRenderer.getLightColor(level, sample),
                         (float)width, (float)strip, (float)u, 0));
             }
         }

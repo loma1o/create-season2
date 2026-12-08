@@ -1,6 +1,7 @@
 package friends.maritime.mixin;
 
 import com.maxenonyme.createsubmarine.submarine.compartment.CompartmentTracker;
+import friends.maritime.OutsideWater;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.level.material.FogType;
@@ -13,8 +14,13 @@ abstract class DryCameraMixin {
     @Inject(method = "getFluidInCamera", at = @At("RETURN"), cancellable = true)
     private void friends$dryCamera(CallbackInfoReturnable<FogType> result) {
         var level = Minecraft.getInstance().level;
-        if (level != null && result.getReturnValue() == FogType.WATER &&
-            CompartmentTracker.isInSealedExact(level, ((Camera)(Object)this).getPosition()))
-            result.setReturnValue(FogType.NONE);
+        var original = result.getReturnValue();
+        if (level == null || (original != FogType.NONE && original != FogType.WATER)) return;
+        var eyes = ((Camera)(Object)this).getPosition();
+        if (CompartmentTracker.isInSealedExact(level, eyes)) {
+            if (original == FogType.WATER) result.setReturnValue(FogType.NONE);
+        } else if (original == FogType.NONE && OutsideWater.at(level, eyes)) {
+            result.setReturnValue(FogType.WATER);
+        }
     }
 }
