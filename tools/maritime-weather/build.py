@@ -1,4 +1,4 @@
-"""Build with JDK 21. Pass a file containing the mapped NeoForge + pinned mod classpath."""
+"""Build with JDK 21. Pass the pinned classpath file and optionally the DH 3.3.3 JAR."""
 import hashlib
 import re
 from pathlib import Path
@@ -10,8 +10,10 @@ from snow_atlas import snow_atlas
 
 src = Path(__file__).resolve().parent
 repo = src.parents[1]
-jar = repo / "artifacts/friends-maritime-weather-1.1.15.jar"
+jar = repo / "artifacts/friends-maritime-weather-1.1.16.jar"
 classpath = Path(sys.argv[1]).read_text().strip().replace("\\", "/")
+if len(sys.argv) > 2:
+    classpath += ";" + Path(sys.argv[2]).resolve().as_posix()
 with tempfile.TemporaryDirectory() as temp:
     classes = Path(temp) / "classes"
     classes.mkdir()
@@ -24,6 +26,7 @@ with tempfile.TemporaryDirectory() as temp:
     mixins = "friends_maritime_weather.mixins.json"
     entries[mixins] = (src / mixins).read_bytes()
     entries["friends-sea.glsl"] = (src / "friends-sea.glsl").read_bytes()
+    entries["friends-distant-snow.glsl"] = (src / "friends-distant-snow.glsl").read_bytes()
     entries["assets/advancedweather/sounds.json"] = (src / "wind-sounds.json").read_bytes()
     entries["assets/advancedweather/pinwheel/shaders/program/blizzard_overlay.fsh"] = (src / "blizzard_overlay.fsh").read_bytes()
     # Keep both Veil injections in sync with the pinned Advanced Weather resources.

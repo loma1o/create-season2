@@ -11,6 +11,20 @@ public final class SeaShaderSource {
     private static final String FINGERPRINT = "751eae6edaab0cc0f843ef74f33561ba11d6118b5d987fc58fcd8c85fdb49879";
     public static boolean supported;
     public static boolean distantSupported, terrainSupported;
+    public static boolean distantTerrainSupported;
+
+    public static String patchDistantTerrain(String text) {
+        try {
+            distantTerrainSupported = matches(text, "a9aa5d362e702353939b9b33a8f1a83aa7a5bdea52acdc4dc42ea544fcc6c941");
+            if (!distantTerrainSupported) return text;
+            return text.replace("//Program//", resource("friends-distant-snow.glsl") + "\n//Program//")
+                .replace("DoLighting(color, shadowMult, playerPos", """
+                    #ifdef OVERWORLD
+                    friendsApplyDistantSnow(color,playerPos+cameraPosition,worldGeoNormal,lmCoord.y,mat);
+                    #endif
+                    DoLighting(color, shadowMult, playerPos""");
+        } catch (IOException | NoSuchAlgorithmException e) { throw new IllegalStateException(e); }
+    }
 
     private static boolean matches(String text, String fingerprint) throws NoSuchAlgorithmException {
         return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(text.getBytes(StandardCharsets.UTF_8))).equals(fingerprint);

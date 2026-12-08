@@ -13,6 +13,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class SeaRenderMixin {
     @Inject(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera;setup(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/world/entity/Entity;ZZF)V", shift = At.Shift.AFTER))
     private void friends$sampleSea(DeltaTracker tracker, CallbackInfo ci) {
-        if (ModList.get().isLoaded("iris")) ShaderSea.update(tracker);
+        if (ModList.get().isLoaded("iris")) {
+            ShaderSea.update(tracker);
+            if(ModList.get().isLoaded("distanthorizons")) friends.maritime.DhSnowBridge.update(tracker);
+        }
     }
 }

@@ -11,7 +11,8 @@ import java.util.List;
 
 @Mod("friends_maritime_weather")
 public final class MaritimeWeather {
-    public MaritimeWeather(net.neoforged.fml.ModContainer container) {
+    public MaritimeWeather(net.neoforged.fml.ModContainer container, net.neoforged.bus.api.IEventBus modBus) {
+        SnowAttachments.TYPES.register(modBus);
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.CLIENT, SeaVisualConfig.SPEC,
                 "friends-maritime-weather-client.toml");
         // COMMON configs load after mod construction. Preserve local tuning in existing profiles.

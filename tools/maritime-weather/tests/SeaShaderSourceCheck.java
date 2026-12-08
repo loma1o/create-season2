@@ -23,11 +23,12 @@ public class SeaShaderSourceCheck {
             if (!SeaShaderSource.patch(original).equals(patched) || !SeaShaderSource.supported)
                 throw new AssertionError("Reload did not restore supported source");
             if (args.length > 1) Files.writeString(Path.of(args[1]), patched);
-            for (String name : new String[]{"dh_water", "gbuffers_terrain"}) {
+            for (String name : new String[]{"dh_water", "gbuffers_terrain", "dh_terrain"}) {
                 String input = new String(zip.getInputStream(zip.getEntry("shaders/program/"+name+".glsl"))
                         .readAllBytes(), StandardCharsets.UTF_8);
                 java.util.function.UnaryOperator<String> patcher = name.equals("dh_water")
-                        ? SeaShaderSource::patchDistant : SeaShaderSource::patchTerrain;
+                        ? SeaShaderSource::patchDistant : name.equals("dh_terrain")
+                            ? SeaShaderSource::patchDistantTerrain : SeaShaderSource::patchTerrain;
                 String result = patcher.apply(input);
                 if (result.equals(input)) throw new AssertionError("Missing " + name);
                 String unknown = input+"\n// changed\n";
