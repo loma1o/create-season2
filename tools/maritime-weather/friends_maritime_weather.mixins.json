@@ -26,7 +26,7 @@
     "SeaUniformsMixin",
     "SeaSamplerMixin",
     "SeaRenderMixin",
-    "SeaOverlayMixin"
+    "SeaOverlayMixin", "DryPocketFogMixin", "DryCameraMixin"
   ],
   "injectors": {
     "defaultRequire": 1

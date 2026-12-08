@@ -1949,7 +1949,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-maritime-weather.pw.toml"
-hash = "69a38311f5ef82f753a6aa7eb310b89cbb36615666af8e390d2a81a3b26a913c"
+hash = "d06dc5811d30085e76a72850d0754245d764d1bcef301b1066d1b736ec1d12bb"
 metafile = true
 
 [[files]]
@@ -2550,3 +2550,11 @@ metafile = true
 file = "shaderpacks/complementary-reimagined.pw.toml"
 hash = "2840dff2a38133f58c3a860cc6b606917e695c350bbe54f41e612c1141eb95e2"
 metafile = true
+
+[[files]]
+file = "config/advancedweather.json"
+hash = "fca59132c5acf3c8d28e8e2bd208b0949bc61a497574525724319eb50494137d"
+
+[[files]]
+file = "config/ars_nouveau-client.toml"
+hash = "601b416b892de06e50e1e2eb8188bbcda2eb70b3ff4f04e24b3a1b55139a65c9"

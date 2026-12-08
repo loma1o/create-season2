@@ -371,3 +371,5 @@ Productive Bees — https://github.com/JDKDigital/productive-bees
 Integrated Farming, сети на подвижных конструкциях — https://modrinth.com/mod/create-integrated-farming/version/oVQYb02P
 Create: Wrapped, подарочная станция — https://modrinth.com/mod/create-wrapped/
 Crafts & Additions — https://www.curseforge.com/minecraft/mc-mods/createaddition
+
+Шейдеры и погода. Проверить настройку высоты и плотности облаков Complementary для дождя и грозы, ориентир Y=244. Advanced Weather отключает свой рендер облаков при активном шейдере. Проверить вид через стекло из сухого отсека выше и ниже ватерлинии. Замерить первое открытие инвентаря отдельно от последующих.

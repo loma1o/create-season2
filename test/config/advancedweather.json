@@ -1,0 +1,6 @@
+{
+  "enableWeatherHud": false,
+  "weatherHudShowTime": false,
+  "cloudHeightOffset": 116,
+  "blizzardCount": 120
+}

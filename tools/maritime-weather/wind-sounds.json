@@ -1,0 +1,4 @@
+{
+  "wind_light": {"replace":true,"subtitle":"subtitles.advancedweather.wind.light","sounds":[{"name":"advancedweather:wind_light","volume":0.4,"stream":true}]},
+  "wind_heavy": {"replace":true,"subtitle":"subtitles.advancedweather.wind.heavy","sounds":[{"name":"advancedweather:wind_heavy","volume":0.4,"stream":true}]}
+}
