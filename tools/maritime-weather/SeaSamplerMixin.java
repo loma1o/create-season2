@@ -18,5 +18,8 @@ abstract class SeaSamplerMixin {
         if (holder.hasSampler("friendsShoreMap")) {
             holder.addDynamicSampler(ShaderSea::textureId, "friendsShoreMap");
         }
+        if (holder.hasSampler("friendsAwRoofMap")) {
+            holder.addDynamicSampler(RoofTextureAccessor::friends$texture, "friendsAwRoofMap");
+        }
     }
 }

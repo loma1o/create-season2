@@ -16,6 +16,10 @@ abstract class SeaShaderReadMixin {
     private static void friends$waterSource(Path path, CallbackInfoReturnable<String> ci) {
         if (path.endsWith("shaders/program/gbuffers_water.glsl")) {
             ci.setReturnValue(SeaShaderSource.patch(ci.getReturnValue()));
+        } else if (path.endsWith("shaders/program/dh_water.glsl")) {
+            ci.setReturnValue(SeaShaderSource.patchDistant(ci.getReturnValue()));
+        } else if (path.endsWith("shaders/program/gbuffers_terrain.glsl")) {
+            ci.setReturnValue(SeaShaderSource.patchTerrain(ci.getReturnValue()));
         }
     }
 }

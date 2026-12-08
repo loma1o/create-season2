@@ -1,7 +1,45 @@
 #if defined OVERWORLD && !defined GBUFFERS_COLORWHEEL_TRANSLUCENT
 // Height, slope and crest strength come from the same weather-driven spectrum.
+uniform vec4 friendsSeaFrame;
+uniform vec4 friendsSeaAppearance;
+uniform vec4 friendsWave0, friendsWave1, friendsWave2, friendsWave3;
+uniform vec4 friendsWave4, friendsWave5, friendsWave6, friendsWave7;
+
+vec4 friendsWaveShape(vec4 component, vec2 pos, float footprint) {
+    // Drop waves smaller than the geometry/pixel footprint instead of aliasing them.
+    float retained = 1.0 - smoothstep(1.0, 3.0, length(component.xy) * footprint);
+    if (retained <= 0.0) return vec4(0.0);
+    float phase = dot(component.xy, pos) + component.z;
+    float height = component.w * cos(phase) * retained;
+    vec2 slope = -component.w * sin(phase) * component.xy * retained;
+    return vec4(height, slope, height * dot(component.xy, component.xy));
+}
+vec4 friendsSpectrum(vec2 pos, float footprint) {
+    vec4 shape = friendsWaveShape(friendsWave0,pos,footprint) + friendsWaveShape(friendsWave1,pos,footprint)
+               + friendsWaveShape(friendsWave2,pos,footprint) + friendsWaveShape(friendsWave3,pos,footprint);
+    float detail = 1.0 - smoothstep(64.0,128.0,length(pos));
+    if (detail > 0.0) shape += detail * (friendsWaveShape(friendsWave4,pos,footprint)
+        + friendsWaveShape(friendsWave5,pos,footprint) + friendsWaveShape(friendsWave6,pos,footprint)
+        + friendsWaveShape(friendsWave7,pos,footprint));
+    return shape;
+}
+float friendsCrest(vec4 shape) {
+    return smoothstep(0.15,0.8,shape.x) * smoothstep(0.015,0.10,shape.w) * friendsSeaAppearance.x;
+}
 #ifdef FRAGMENT_SHADER
 in vec4 friendsSeaSurface;
+in vec3 friendsSeaBase;
+vec4 friendsSurfaceDetail() {
+    vec4 result = friendsSeaSurface;
+    float distant = smoothstep(64.0,128.0,length(friendsSeaBase.xy));
+    // Per-pixel slopes keep coarse DH quads visibly moving even when geometry is sparse.
+    float footprint = max(length(dFdx(friendsSeaBase.xy)), length(dFdy(friendsSeaBase.xy)));
+    if (distant > 0.0 && friendsSeaBase.z > 0.5) {
+        vec4 shape = friendsSpectrum(friendsSeaBase.xy, footprint);
+        result.xyz = mix(result.xyz, vec3(shape.yz, friendsCrest(shape)), distant);
+    }
+    return result;
+}
 vec3 friendsTiltNormal(vec3 value, vec3 up, vec3 tiltedUp) {
     vec3 axis = cross(up, tiltedUp);
     return normalize(value + cross(axis, value)
@@ -10,49 +48,42 @@ vec3 friendsTiltNormal(vec3 value, vec3 up, vec3 tiltedUp) {
 #endif
 #ifdef VERTEX_SHADER
 out vec4 friendsSeaSurface;
+out vec3 friendsSeaBase;
 uniform sampler2D friendsShoreMap;
-uniform vec4 friendsSeaFrame;
-uniform vec4 friendsSeaAppearance;
-uniform vec4 friendsWave0, friendsWave1, friendsWave2, friendsWave3;
-uniform vec4 friendsWave4, friendsWave5, friendsWave6, friendsWave7;
 
 vec2 friendsColumn(ivec2 cell) {
     return texelFetch(friendsShoreMap, cell & ivec2(127), 0).rg;
 }
-vec4 friendsWaveShape(vec4 component, vec2 pos) {
-    float phase = dot(component.xy, pos) + component.z;
-    float height = component.w * cos(phase);
-    vec2 slope = -component.w * sin(phase) * component.xy;
-    return vec4(height, slope, height * dot(component.xy, component.xy));
-}
-bool friendsMoveSea(inout vec3 pos) {
+bool friendsMoveSea(inout vec3 pos, float skyLight) {
     float distanceXZ = max(abs(pos.x), abs(pos.z));
-    if (distanceXZ >= 46.0 || abs(pos.y - friendsSeaFrame.y + 0.11) > 0.30) return false;
+    #ifdef DH_WATER
+        float tolerance = 1.15; // DH quantizes the fluid surface to block heights.
+    #else
+        float tolerance = 0.30;
+    #endif
+    if (abs(pos.y - friendsSeaFrame.y + 0.11) > tolerance || skyLight < 0.9) return false;
     vec2 grid = pos.xz + friendsSeaFrame.xz;
     ivec2 vertex = ivec2(floor(grid + 0.5));
-    vec2 a = friendsColumn(vertex - ivec2(1,1));
-    vec2 b = friendsColumn(vertex - ivec2(0,1));
-    vec2 c = friendsColumn(vertex - ivec2(1,0));
-    vec2 d = friendsColumn(vertex);
-    if (max(max(a.r,b.r),max(c.r,d.r)) < 0.5) return false;
-    float fade = 1.0 - smoothstep(32.0,46.0,distanceXZ);
-    vec4 shape =
-        friendsWaveShape(friendsWave0,pos.xz) + friendsWaveShape(friendsWave1,pos.xz) +
-        friendsWaveShape(friendsWave2,pos.xz) + friendsWaveShape(friendsWave3,pos.xz) +
-        friendsWaveShape(friendsWave4,pos.xz) + friendsWaveShape(friendsWave5,pos.xz) +
-        friendsWaveShape(friendsWave6,pos.xz) + friendsWaveShape(friendsWave7,pos.xz);
+    vec2 a=vec2(1.0,0.0), b=a, c=a, d=a;
+    float nearMask = 1.0;
+    if (distanceXZ < 46.0) {
+        a = friendsColumn(vertex - ivec2(1,1));
+        b = friendsColumn(vertex - ivec2(0,1));
+        c = friendsColumn(vertex - ivec2(1,0));
+        d = friendsColumn(vertex);
+        nearMask = mix(max(max(a.r,b.r),max(c.r,d.r)), 1.0, smoothstep(32.0,46.0,distanceXZ));
+    }
+    if (nearMask <= 0.0) return false;
+    // Same geometry filter in vanilla and DH: no jump at the renderer boundary.
+    vec4 shape = friendsSpectrum(pos.xz, max(1.0,length(pos.xz)/64.0));
     float h = friendsSeaFrame.w + shape.x;
-    float t = clamp((distanceXZ - 32.0) / 14.0, 0.0, 1.0);
-    float fadeDerivative = -6.0 * t * (1.0 - t) / 14.0;
-    vec2 distanceGradient = abs(pos.x) > abs(pos.z) ? vec2(sign(pos.x),0.0) : vec2(0.0,sign(pos.z));
-    vec2 slope = shape.yz * fade + h * fadeDerivative * distanceGradient;
-    float crest = smoothstep(0.15,0.8,shape.x) * smoothstep(0.015,0.10,shape.w);
-    friendsSeaSurface = vec4(slope, crest * fade * friendsSeaAppearance.x, 1.0);
-    pos.y += h * fade;
+    friendsSeaBase = vec3(pos.xz,1.0);
+    friendsSeaSurface = vec4(shape.yz * nearMask, friendsCrest(shape) * nearMask, 1.0);
+    pos.y += h * nearMask;
     vec2 inland = vec2(b.g + d.g - a.g - c.g, c.g + d.g - a.g - b.g);
     if (h > 0.0 && dot(inland,inland) > 0.1) {
         inland = normalize(inland);
-        float reach = min(2.5, 2.0 * h) * fade;
+        float reach = min(2.5, 2.0 * h) * nearMask * (1.0-smoothstep(32.0,46.0,distanceXZ));
         float allowed = 0.0;
         for (int stepIndex = 1; stepIndex <= 6; ++stepIndex) {
             float stepLength = reach * float(stepIndex) / 6.0;

@@ -1,5 +1,6 @@
 """Build with JDK 21. Pass a file containing the mapped NeoForge + pinned mod classpath."""
 import hashlib
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -9,7 +10,7 @@ from snow_atlas import snow_atlas
 
 src = Path(__file__).resolve().parent
 repo = src.parents[1]
-jar = repo / "artifacts/friends-maritime-weather-1.1.11.jar"
+jar = repo / "artifacts/friends-maritime-weather-1.1.12.jar"
 classpath = Path(sys.argv[1]).read_text().strip().replace("\\", "/")
 with tempfile.TemporaryDirectory() as temp:
     classes = Path(temp) / "classes"
@@ -56,6 +57,23 @@ with tempfile.TemporaryDirectory() as temp:
                     raise ValueError(f"Unexpected shader contents in {path}: {marker}")
                 source = source.replace(marker, prefix + marker)
             entries[path] = source.encode()
+            if renderer == "sodium":
+                # Reuse AW's accumulation/roof/drift logic in the shader pack's albedo pass.
+                ground = source.replace("\r\n", "\n").replace("\r", "\n")
+                ground = re.sub(r"\bin (?:vec3|vec4|float) Aw\w+;", "", ground)
+                signature = "void friendsApplyGroundCover(inout vec4 color, vec3 AwFrostPos, vec4 AwFrostOpen, float AwFrostWarm, vec2 v_TexCoord)"
+                assert ground.count("void tail()") == 1
+                ground = ground.replace("void tail()", signature)
+                ground = ground.replace("u_BlockTex", "tex")
+                ground = ground.replace("max(step(0.99, color.a), step(0.05, _material_alpha_cutoff(v_Material)))", "step(0.1, color.a)")
+                ground = ground.replace("max(v_Color.r, max(v_Color.g, v_Color.b))", "1.0")
+                ground = ground.replace("AwFrostLight * awShade", "vec3(1.0)")
+                ground = ground.replace("fragColor = _linearFog(color, v_FragDistance, u_FogColor, u_FogStart, u_FogEnd);", "")
+                # Prefix uniforms so AW's raw GL uploads cannot overwrite Iris-managed sampler units.
+                for name in re.findall(r"uniform \w+ (Aw\w+);", ground):
+                    ground = re.sub(r"\b" + name + r"\b", "friends" + name, ground)
+                assert not any(token in ground for token in ("v_Material", "v_Color", "fragColor", "_linearFog", "AwFrostLight"))
+                entries["friends-ground.glsl"] = ("#if defined FRAGMENT_SHADER && defined OVERWORLD && !defined GBUFFERS_COLORWHEEL\n" + ground + "\n#endif\n").encode()
     entries["assets/friends_maritime_weather/textures/misc/glass_snow.png"] = snow_atlas()
     with zipfile.ZipFile(jar, "w") as archive:
         for name, data in sorted(entries.items()):

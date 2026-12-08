@@ -59,6 +59,8 @@ public final class ShaderSea {
         if (level != null) {
             String status = "active=" + replacing + ", shader=" + Iris.getCurrentPackName()
                     + ", supportedSource=" + SeaShaderSource.supported
+                    + ", distantSource=" + SeaShaderSource.distantSupported
+                    + ", groundSource=" + SeaShaderSource.terrainSupported
                     + ", enabled=" + SeaVisualConfig.SHADER_WAVES.get()
                     + ", nativeOverlay=" + SableWavesMod.config().waveOverlayEnabled;
             if (!status.equals(lastStatus)) {

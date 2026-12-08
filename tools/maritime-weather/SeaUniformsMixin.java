@@ -18,4 +18,12 @@ abstract class SeaUniformsMixin {
     private static void friends$uniforms(UniformHolder holder, FrameUpdateNotifier frames, PackDirectives pack, CallbackInfo ci) {
         ShaderSea.register(holder);
     }
+
+    // AW publishes cover after the sky pass. Iris' shared custom-uniform cache updates
+    // earlier, so cover must be sampled by each actual program when terrain is drawn.
+    @Inject(method = "addDynamicUniforms", at = @At("TAIL"))
+    private static void friends$ground(net.irisshaders.iris.gl.uniform.DynamicUniformHolder holder,
+            net.irisshaders.iris.gl.state.FogMode fog, CallbackInfo ci) {
+        friends.maritime.IrisGroundCover.register(holder);
+    }
 }
