@@ -44,7 +44,7 @@ import java.util.List;
 public final class GlassSnow {
     private static final int RADIUS = 20;
     private static final Direction[] SIDES = {Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST};
-    private static final Direction[] HULL_SIDES = {Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST, Direction.UP};
+    private static final Direction[] HULL_SIDES = {Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST, Direction.UP, Direction.DOWN};
     private static final RenderType LAYER = RenderType.entityCutout(
             ResourceLocation.fromNamespaceAndPath("friends_maritime_weather", "textures/misc/glass_snow.png"));
     private static List<Face> faces = new ArrayList<>();
@@ -251,15 +251,13 @@ public final class GlassSnow {
         Vec3 origin = Vec3.atLowerCornerOf(pos);
         var boxes = shape.toAabbs();
         for (AABB box : boxes) for (Direction side : ship == null ? SIDES : HULL_SIDES) {
-            Vec3 normal = Vec3.atLowerCornerOf(side.getNormal());
+            var geometry = HullSnowFace.of(box, side);
+            Vec3 normal = geometry.normal();
             boolean top = side == Direction.UP;
-            Vec3 right = top ? new Vec3(1,0,0) : new Vec3(normal.z, 0, -normal.x);
-            Vec3 vertical = top ? new Vec3(0,0,-1) : new Vec3(0,1,0);
-            boolean zFace = side.getAxis() == Direction.Axis.Z;
-            double height = top ? box.getZsize() : box.getYsize();
-            double width = top || zFace ? box.getXsize() : box.getZsize();
-            double extent = top ? box.getYsize() : zFace ? box.getZsize() : box.getXsize();
-            Vec3 mid = box.getCenter().add(normal.scale(extent/2));
+            boolean bottom = side == Direction.DOWN;
+            Vec3 right = geometry.right(), vertical = geometry.up();
+            double height = geometry.height(), width = geometry.width();
+            Vec3 mid = geometry.center();
             Vec3 faceCenter = origin.add(mid).add(normal.scale(0.002));
             Vec3 probe = faceCenter.add(normal.scale(0.025));
             BlockPos neighbor = BlockPos.containing(probe);
@@ -272,7 +270,7 @@ public final class GlassSnow {
             }
             // A pane may end inside its own block column. Sample the air on that side.
             Vec3 airProbe = probe;
-            if (!top && neighbor.equals(pos)) {
+            if (!top && !bottom && neighbor.equals(pos)) {
                 double offset = 0.53 - mid.subtract(new Vec3(0.5, 0.5, 0.5)).dot(normal);
                 airProbe = origin.add(mid).add(normal.scale(offset));
             }
@@ -286,7 +284,8 @@ public final class GlassSnow {
             boolean canDeposit = !SnowShelter.covered(level, outside);
             if (ship == null && !canDeposit) continue;
             if (level.getBrightness(LightLayer.BLOCK, sample) >= 13) canDeposit = false;
-            if (ship != null && (CompartmentTracker.isInSealedExact(level, outside) || roofAbove(level, ship, probe))) continue;
+            if (ship != null && (CompartmentTracker.isInSealedExact(level, outside)
+                    || !bottom && roofAbove(level, ship, probe))) continue;
             float lying = GroundCover.snow(partial);
             if (GroundCover.columnsKnown()) {
                 var glide = GroundCover.glideOf(level.getBiome(sample));
@@ -294,7 +293,17 @@ public final class GlassSnow {
             }
             Vec3 n = rotate(transform, normal);
             float windX = SnowWindAccessor.windX(), windZ = SnowWindAccessor.windZ();
-            double wind = Math.max(0, n.x * windX + n.z * windZ);
+            double wind = bottom ? UndersideSnow.wind(n, windX, windZ) : Math.max(0, n.x * windX + n.z * windZ);
+            if (bottom) {
+                // DOWN is only collected for ships. Keep old grains when the wind stops,
+                // but never render them on an interior ceiling after the hull changes.
+                if (!UndersideSnow.exterior(probe, ship.getPlot().getBoundingBox().minY(),
+                        (start, end) -> glassPathBlocked(level, ship, start, end))) continue;
+                if (canDeposit) canDeposit = UndersideSnow.exposed(probe, world(transform, probe), windX, windZ,
+                        transform::transformPositionInverse,
+                        (start, end) -> glassPathBlocked(level, ship, start, end),
+                        (start, end) -> glassPathBlocked(level, null, start, end));
+            }
             // AW 0.1.4 side dust and wind plaster. Select nested pixel masks as the cover changes.
             long seed = Mth.getSeed(pos) ^ (side.ordinal() * 0x9E3779B9L);
             float blotch = (seed >>> 12 & 255) / 255f;
@@ -304,10 +313,10 @@ public final class GlassSnow {
             if (top) density = Mth.clamp(Math.round(31 * lying * (float)Math.max(0, n.y)), 0, 31);
             // A single, outward-facing layer. A yaw change only changes new deposition.
             int limit = Mth.clamp(Math.round(31 * lying), 0, 31);
-            if (!top && box.maxY >= 0.999 && level.getBlockState(pos.above()).isAir()) {
+            if (!top && !bottom && box.maxY >= 0.999 && level.getBlockState(pos.above()).isAir()) {
                 density = Math.max(density, Math.round(5 * lying));
             }
-            if (canDeposit && density > 0 && glass(state)) {
+            if (!bottom && canDeposit && density > 0 && glass(state)) {
                 // Start next to the actual pane, even when it occupies only part of a block.
                 // Trace toward the incoming snow, so closed doors and neighbouring panes shelter it.
                 Vec3 start = world(transform, probe);
@@ -329,10 +338,9 @@ public final class GlassSnow {
             density = ShipSnowHistory.accumulate(ship, faceCenter, canDeposit ? density : 0, limit, level.getGameTime(),
                     SnowAccumulation.falling(net.antopfr.advancedweather.api.AdvancedWeatherClientAPI.getCurrentWeather()));
             if (density == 0) continue;
-            double u = top ? box.minX : right.x + right.z > 0 ? (zFace ? box.minX : box.minZ) : 1 - (zFace ? box.maxX : box.maxZ);
             building.add(new Face(ship, faceCenter, right.scale(width/2), vertical.scale(height/2), normal,
                     density, (int)seed & 15, LevelRenderer.getLightColor(level, sample), (float)width,
-                    (float)height, (float)u, top ? (float)box.minZ : (float)(1-box.maxY), glass(state)));
+                    (float)height, (float)geometry.u(), (float)geometry.v(), glass(state)));
 
         }
     }
