@@ -20,8 +20,6 @@ abstract class SeaShaderReadMixin {
             ci.setReturnValue(SeaShaderSource.patchDistant(ci.getReturnValue()));
         } else if (path.endsWith("shaders/program/gbuffers_terrain.glsl")) {
             ci.setReturnValue(SeaShaderSource.patchTerrain(ci.getReturnValue()));
-        } else if (path.endsWith("shaders/program/dh_terrain.glsl")) {
-            ci.setReturnValue(SeaShaderSource.patchDistantTerrain(ci.getReturnValue()));
         }
     }
 }

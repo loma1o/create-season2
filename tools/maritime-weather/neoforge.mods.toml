@@ -4,16 +4,9 @@ license="MIT"
 
 [[mods]]
 modId="friends_maritime_weather"
-version="1.1.16"
+version="1.1.15"
 displayName="Create Friends Maritime Weather"
 description="Local Overworld wind for ships and instruments, and thunderstorms for weather predicates."
-
-[[dependencies.friends_maritime_weather]]
-modId="distanthorizons"
-type="optional"
-versionRange="[3.3.3]"
-ordering="AFTER"
-side="CLIENT"
 
 [[mixins]]
 config="friends_maritime_weather.mixins.json"

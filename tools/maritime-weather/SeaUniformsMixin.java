@@ -17,7 +17,6 @@ abstract class SeaUniformsMixin {
     @Inject(method = "generalCommonUniforms", at = @At("TAIL"))
     private static void friends$uniforms(UniformHolder holder, FrameUpdateNotifier frames, PackDirectives pack, CallbackInfo ci) {
         ShaderSea.register(holder);
-        friends.maritime.DistantSnow.register(holder);
     }
 
     // AW publishes cover after the sky pass. Iris' shared custom-uniform cache updates

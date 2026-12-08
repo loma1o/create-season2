@@ -16,9 +16,7 @@
     "DryDimensionsMixin",
     "WindDimensionMixin",
     "WeatherCheckMixin",
-    "StormSwellMixin",
-    "ChunkSnowSendMixin",
-    "WeatherSnowWriteMixin"
+    "StormSwellMixin"
   ],
   "client": [
     "StationScreenMixin",
@@ -28,7 +26,6 @@
     "SeaUniformsMixin",
     "SeaSamplerMixin",
     "SeaRenderMixin",
-    "DhSnowDataMixin",
     "SeaOverlayMixin",
     "ShipRoofMixin",
     "SnowWindAccessor",
