@@ -29,6 +29,9 @@ float friendsCrest(vec4 shape) {
 #ifdef FRAGMENT_SHADER
 in vec4 friendsSeaSurface;
 in vec3 friendsSeaBase;
+#ifndef DH_WATER
+in float friendsIceDamping;
+#endif
 vec4 friendsSurfaceDetail() {
     vec4 result = friendsSeaSurface;
     float distant = smoothstep(64.0,128.0,length(friendsSeaBase.xy));
@@ -36,6 +39,9 @@ vec4 friendsSurfaceDetail() {
     float footprint = max(length(dFdx(friendsSeaBase.xy)), length(dFdy(friendsSeaBase.xy)));
     if (distant > 0.0 && friendsSeaBase.z > 0.5) {
         vec4 shape = friendsSpectrum(friendsSeaBase.xy, footprint);
+        #ifndef DH_WATER
+        shape *= friendsIceDamping;
+        #endif
         result.xyz = mix(result.xyz, vec3(shape.yz, friendsCrest(shape)), distant);
     }
     return result;
@@ -49,11 +55,27 @@ vec3 friendsTiltNormal(vec3 value, vec3 up, vec3 tiltedUp) {
 #ifdef VERTEX_SHADER
 out vec4 friendsSeaSurface;
 out vec3 friendsSeaBase;
+#ifndef DH_WATER
+out float friendsIceDamping;
+#endif
 uniform sampler2D friendsShoreMap;
 
 vec2 friendsColumn(ivec2 cell) {
     return texelFetch(friendsShoreMap, cell & ivec2(127), 0).rg;
 }
+#ifndef DH_WATER
+float friendsIceWeight(float adjacentDistance,float distanceXZ) {
+    float edge=smoothstep(0.0,1.0,adjacentDistance);
+    return mix(edge,1.0,smoothstep(32.0,46.0,distanceXZ));
+}
+float friendsIceEdge(ivec2 vertex,float distanceXZ) {
+    float a=texelFetch(friendsShoreMap,(vertex-ivec2(1,1))&ivec2(127),0).b;
+    float b=texelFetch(friendsShoreMap,(vertex-ivec2(0,1))&ivec2(127),0).b;
+    float c=texelFetch(friendsShoreMap,(vertex-ivec2(1,0))&ivec2(127),0).b;
+    float d=texelFetch(friendsShoreMap,vertex&ivec2(127),0).b;
+    return friendsIceWeight(min(min(a,b),min(c,d)),distanceXZ);
+}
+#endif
 bool friendsMoveSea(inout vec3 pos, float skyLight) {
     float distanceXZ = max(abs(pos.x), abs(pos.z));
     #ifdef DH_WATER
@@ -74,6 +96,10 @@ bool friendsMoveSea(inout vec3 pos, float skyLight) {
         nearMask = mix(max(max(a.r,b.r),max(c.r,d.r)), 1.0, smoothstep(32.0,46.0,distanceXZ));
     }
     if (nearMask <= 0.0) return false;
+    #ifndef DH_WATER
+    friendsIceDamping=distanceXZ<46.0?friendsIceEdge(vertex,distanceXZ):1.0;
+    nearMask *= friendsIceDamping;
+    #endif
     // Same geometry filter in vanilla and DH: no jump at the renderer boundary.
     vec4 shape = friendsSpectrum(pos.xz, max(1.0,length(pos.xz)/64.0));
     float h = friendsSeaFrame.w + shape.x;

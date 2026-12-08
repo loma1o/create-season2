@@ -32,7 +32,7 @@
     "TerrainCoverAccessor",
     "WeatherUniformMixin",
     "RoofTextureAccessor",
-    "PaneRoofMixin",
+    "DryRainMixin",
     "ShipWeatherPassMixin",
     "IrisShipCoverMixin",
     "FancyShipWeatherMixin",

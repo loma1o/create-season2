@@ -10,7 +10,7 @@ from snow_atlas import snow_atlas
 
 src = Path(__file__).resolve().parent
 repo = src.parents[1]
-jar = repo / "artifacts/friends-maritime-weather-1.1.15.jar"
+jar = repo / "artifacts/friends-maritime-weather-1.1.17.jar"
 classpath = Path(sys.argv[1]).read_text().strip().replace("\\", "/")
 with tempfile.TemporaryDirectory() as temp:
     classes = Path(temp) / "classes"
@@ -43,16 +43,7 @@ with tempfile.TemporaryDirectory() as temp:
             assert source.count("step(awGrain, awCover)") == 1
             source = source.replace("step(awFrostHash(", "friendsCoverMask(awFrostHash(")
             source = source.replace("step(awGrain, awCover)", "friendsCoverMask(awGrain, awCover)")
-            source = source.replace(marker, (src / "snow-drift.glsl").read_text() + "\n" + marker)
-            start = "for (int awStep = 1; awStep <= 3; awStep++)"
-            barrier = "if (awAheadGap.y > awHeight + 0.6 || awAheadGap.x < awLevel + 1.0) break;"
-            assert source.count(start) == 1 and source.count(barrier) == 1
-            source = source.replace(start,
-                "vec4 friendsStartGap = texelFetch(AwRoofMap, ivec2(mod(floor(awStart), 256.0)) + ivec2(256, 0), 0);\n"
-                "                    bool friendsStartOpen = friendsDriftGap(friendsStartGap, awHeight, awLevel)\n"
-                "                        || friendsPaneOpening(awStart, awHeight, awUpwind);\n"
-                "                    for (int awStep = 1; awStep <= 3 && friendsStartOpen; awStep++)")
-            source = source.replace(barrier, "if (!friendsDriftGap(awAheadGap, awHeight, awLevel)) break;")
+            # Restore the original AW upwind drift loop (user-requested glass-gate rollback).
             # At the middle of a vertical slab, a half-block probe lands exactly
             # on a column boundary. Keep the outside and owner probes inside their columns.
             for sign, distance, count in (("+", "0.508", 2), ("-", "0.492", 1)):

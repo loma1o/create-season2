@@ -82,6 +82,7 @@ public final class SeaShaderSource {
                     .replace("playerPos = position.xyz;", """
                         #if defined OVERWORLD && !defined GBUFFERS_COLORWHEEL_TRANSLUCENT
                         friendsSeaSurface = vec4(0.0);
+                        friendsIceDamping = 1.0;
                         friendsSeaBase = vec3(position.xz,0.0);
                         bool friendsMoved = mat == 32000 && friendsMoveSea(position.xyz,lmCoord.y);
                         // Side vertices still move to keep the water mesh connected.

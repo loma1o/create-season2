@@ -30,7 +30,7 @@ public class GroundUniformCheck {
         while (matcher.find()) {
             String type=matcher.group(1),name=matcher.group(2);
             if (type.equals("sampler2D")) {
-                if (!(name.equals("friendsAwRoofMap") || name.equals("friendsAwPaneMap")) || suppliers.containsKey(name)) throw new AssertionError("Sampler ownership");
+                if (!name.equals("friendsAwRoofMap") || suppliers.containsKey(name)) throw new AssertionError("Sampler ownership");
                 continue;
             }
             String method=switch(type) { case "vec4" -> "uniform4f"; case "vec3" -> "uniform3f"; default -> "uniform1f"; };
@@ -45,9 +45,9 @@ public class GroundUniformCheck {
             IrisGroundCover.capture(name.substring(7),new float[data.length]);
             checked++;
         }
-        if (checked!=17 || checked!=suppliers.size()) throw new AssertionError("Incomplete contract: "+checked);
+        if (checked!=16 || checked!=suppliers.size()) throw new AssertionError("Incomplete contract: "+checked);
         if (source.contains("fragColor") || source.contains("_linearFog") || source.contains("v_Material"))
             throw new AssertionError("Vanilla output leaked into shader-pack pass");
-        System.out.println("PASS: 17 AW uniforms forwarded with correct types, separate samplers and albedo-only output; no GL/game");
+        System.out.println("PASS: 16 AW uniforms forwarded with correct types, separate samplers and albedo-only output; no GL/game");
     }
 }

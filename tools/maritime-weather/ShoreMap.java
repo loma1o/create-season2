@@ -15,11 +15,15 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import org.lwjgl.opengl.GL11;
 
 final class ShoreMap {
-    // Eight by eight loaded chunks. Red = open sea, green = low sandy shore.
+    // Same eight by eight loaded chunks. Red = open sea, green = sandy shore,
+    // blue = capped distance from sea ice; computed only from already scanned data.
     static final int SIZE = 128;
     private static final int COUNT = 64;
     private final long[] keys = new long[COUNT], refreshed = new long[COUNT];
     private final LevelChunk[] chunks = new LevelChunk[COUNT];
+    private final boolean[] ice = new boolean[SIZE*SIZE];
+    private final byte[] iceDistance = new byte[SIZE*SIZE];
+    private int windowX,windowZ;
     private DynamicTexture texture;
     private long lastTick = Long.MIN_VALUE;
     private ClientLevel level;
@@ -33,6 +37,7 @@ final class ShoreMap {
     void reset() {
         level = null;
         Arrays.fill(chunks, null);
+        Arrays.fill(ice, false);
         if (texture != null) {
             texture.close();
             texture = null;
@@ -56,7 +61,8 @@ final class ShoreMap {
             }
             lastTick = tick;
             var image = texture.getPixels();
-            boolean dirty = false;
+            boolean dirty = rebuild || windowX!=centerX || windowZ!=centerZ;
+            windowX=centerX; windowZ=centerZ;
             int[] priority = new int[COUNT];
             Arrays.fill(priority, Integer.MAX_VALUE);
             for (int dz = -4; dz < 4; dz++) {
@@ -66,6 +72,8 @@ final class ShoreMap {
                     long key = ((long)cx << 32) | Integer.toUnsignedLong(cz);
                     var chunk = world.getChunkSource().getChunk(cx, cz, ChunkStatus.FULL, false);
                     if (keys[slot] != key || chunks[slot] != chunk) {
+                        for(int row=0;row<16;row++)
+                            Arrays.fill(ice,((cz&7)*16+row)*SIZE+(cx&7)*16,((cz&7)*16+row)*SIZE+(cx&7)*16+16,false);
                         if (chunks[slot] != null) {
                             image.fillRect((cx & 7) * 16, (cz & 7) * 16, 16, 16, 0);
                             dirty = true;
@@ -90,18 +98,29 @@ final class ShoreMap {
                 priority[best] = Integer.MAX_VALUE;
                 dirty = true;
             }
-            if (dirty) texture.upload();
+            if (dirty) {
+                int ox=(centerX-4)*16,oz=(centerZ-4)*16;
+                IceEdges.distances(ice,iceDistance,ox,oz);
+                for(int z=0;z<SIZE;z++) for(int x=0;x<SIZE;x++) {
+                    int px=(x+ox)&127,pz=(z+oz)&127;
+                    int blue=iceDistance[z*SIZE+x]*255/IceEdges.REACH;
+                    image.setPixelRGBA(px,pz,(image.getPixelRGBA(px,pz)&0xff00ffff)|(blue<<16));
+                }
+                texture.upload();
+            }
         } finally {
             GlStateManager._bindTexture(previous);
         }
     }
 
-    private static void scan(LevelChunk chunk, int sea, boolean oceansOnly, NativeImage image) {
+    private void scan(LevelChunk chunk, int sea, boolean oceansOnly, NativeImage image) {
         var p = new BlockPos.MutableBlockPos();
         int ox = chunk.getPos().getMinBlockX(), oz = chunk.getPos().getMinBlockZ();
         for (int z = oz; z < oz + 16; z++) {
             for (int x = ox; x < ox + 16; x++) {
                 int top = chunk.getHeight(Heightmap.Types.WORLD_SURFACE, x & 15, z & 15);
+                ice[(z&127)*SIZE+(x&127)]=chunk.getBlockState(p.set(x,sea-1,z)).is(BlockTags.ICE)
+                    || chunk.getBlockState(p.set(x,sea,z)).is(BlockTags.ICE);
                 int color = 0;
                 if (top >= sea - 1 && top <= sea + 1) {
                     var block = chunk.getBlockState(p.set(x, top, z));
