@@ -1953,7 +1953,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-maritime-weather.pw.toml"
-hash = "947f51ef769ac4b9ae54f275e93e57d015ae7d1d6467f118771d8b5e094b7581"
+hash = "68c38d392ba79a737a7325e3b3b38ac7eb52f57896a19258bf3507840be4a128"
 metafile = true
 
 [[files]]
@@ -2557,7 +2557,7 @@ metafile = true
 
 [[files]]
 file = "config/advancedweather.json"
-hash = "d2b4e60d0d1efb65854b0fef74370a53bd5a2a82f4c75c0cbda92f402a58b7d1"
+hash = "7991f390a8b15b8cc8827d0e072ab3119a7f63324001b82ab83af433ceebe707"
 
 [[files]]
 file = "config/ars_nouveau-client.toml"

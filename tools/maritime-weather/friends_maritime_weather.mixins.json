@@ -36,8 +36,7 @@
     "BlizzardShelterMixin",
     "BlizzardSpawnMixin",
     "BlizzardOverlayShelterMixin",
-    "BlizzardEmissionMixin",
-    "SnowfallRangeMixin"
+    "BlizzardEmissionMixin"
   ],
   "injectors": {
     "defaultRequire": 1

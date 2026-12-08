@@ -25,6 +25,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
@@ -56,7 +57,8 @@ public final class GlassSnow {
     private static Vec3 lastCenter = Vec3.ZERO;
 
     private record Face(ClientSubLevel ship, Vec3 center, Vec3 across, Vec3 up, Vec3 normal,
-                        int amount, int pattern, int light, float width, float height, float u, float v) {}
+                        int amount, int pattern, int light, float width, float height, float u, float v,
+                        boolean glass) {}
 
     @SubscribeEvent
     public static void leave(ClientPlayerNetworkEvent.LoggingOut event) {
@@ -171,6 +173,15 @@ public final class GlassSnow {
             vertex(buffer, pose, face, relative.add(right).subtract(up), normal, 1, 1);
             vertex(buffer, pose, face, relative.add(right).add(up), normal, 1, 0);
             vertex(buffer, pose, face, relative.subtract(right).add(up), normal, 0, 0);
+            if (face.glass) {
+                // The same exterior grains must be visible through transparent glass.
+                // Reverse winding instead of depositing a second layer inside the cabin.
+                Vec3 back = normal.scale(-1);
+                vertex(buffer, pose, face, relative.subtract(right).add(up), back, 0, 0);
+                vertex(buffer, pose, face, relative.add(right).add(up), back, 1, 0);
+                vertex(buffer, pose, face, relative.add(right).subtract(up), back, 1, 1);
+                vertex(buffer, pose, face, relative.subtract(right).subtract(up), back, 0, 1);
+            }
         }
         buffers.endBatch(LAYER);
     }
@@ -282,7 +293,8 @@ public final class GlassSnow {
                 lying = Mth.clamp(glide.base() + glide.pace() * GroundCover.snowClock(partial), 0, 1);
             }
             Vec3 n = rotate(transform, normal);
-            double wind = Math.max(0, n.x * SnowWindAccessor.windX() + n.z * SnowWindAccessor.windZ());
+            float windX = SnowWindAccessor.windX(), windZ = SnowWindAccessor.windZ();
+            double wind = Math.max(0, n.x * windX + n.z * windZ);
             // AW 0.1.4 side dust and wind plaster. Select nested pixel masks as the cover changes.
             long seed = Mth.getSeed(pos) ^ (side.ordinal() * 0x9E3779B9L);
             float blotch = (seed >>> 12 & 255) / 255f;
@@ -295,14 +307,42 @@ public final class GlassSnow {
             if (!top && box.maxY >= 0.999 && level.getBlockState(pos.above()).isAir()) {
                 density = Math.max(density, Math.round(5 * lying));
             }
+            if (canDeposit && density > 0 && glass(state)) {
+                // Start next to the actual pane, even when it occupies only part of a block.
+                // Trace toward the incoming snow, so closed doors and neighbouring panes shelter it.
+                Vec3 start = world(transform, probe);
+                Vec3 incoming = wind > 0.001 ? new Vec3(windX, 0, windZ).normalize() : n;
+                Vec3 end = start.add(incoming.scale(8)).add(0, 4, 0);
+                BlockPos actual = BlockPos.containing(start);
+                var terrain = chunk(level, null, actual.getX() >> 4, actual.getZ() >> 4);
+                if (terrain == null) continue;
+                int surface = terrain.getHeight(Heightmap.Types.WORLD_SURFACE, actual.getX(), actual.getZ());
+                // Decorative or non-colliding roofing can be above the motion-blocking height.
+                canDeposit = (surface + 1.0 <= start.y || !glassPathBlocked(level, null, start,
+                        new Vec3(start.x, surface + 1.0, start.z))) && !glassPathBlocked(level, null, start, end);
+                if (ship != null && canDeposit) {
+                    Vec3 roofEnd = new Vec3(probe.x, ship.getPlot().getBoundingBox().maxY() + 2.0, probe.z);
+                    canDeposit = !glassPathBlocked(level, ship, probe, roofEnd)
+                            && !glassPathBlocked(level, ship, probe, transform.transformPositionInverse(end));
+                }
+            }
             density = ShipSnowHistory.accumulate(ship, faceCenter, canDeposit ? density : 0, limit, level.getGameTime());
             if (density == 0) continue;
             double u = top ? box.minX : right.x + right.z > 0 ? (zFace ? box.minX : box.minZ) : 1 - (zFace ? box.maxX : box.maxZ);
             building.add(new Face(ship, faceCenter, right.scale(width/2), vertical.scale(height/2), normal,
                     density, (int)seed & 15, LevelRenderer.getLightColor(level, sample), (float)width,
-                    (float)height, (float)u, top ? (float)box.minZ : (float)(1-box.maxY)));
+                    (float)height, (float)u, top ? (float)box.minZ : (float)(1-box.maxY), glass(state)));
 
         }
+    }
+
+    private static boolean glassPathBlocked(ClientLevel level, ClientSubLevel ship, Vec3 start, Vec3 end) {
+        return BlockGetter.traverseBlocks(start, end, level, (world, pos) -> {
+            var c = chunk(world, ship, pos.getX() >> 4, pos.getZ() >> 4);
+            if (c == null) return ship == null ? Boolean.TRUE : null;
+            var block = c.getBlockState(pos);
+            return !block.isAir() && block.getShape(world, pos).clip(start, end, pos) != null ? Boolean.TRUE : null;
+        }, world -> Boolean.FALSE);
     }
 
     private static boolean roofAbove(ClientLevel level, ClientSubLevel ship, Vec3 localStart) {

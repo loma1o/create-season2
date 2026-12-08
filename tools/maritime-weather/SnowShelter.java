@@ -12,7 +12,7 @@ public final class SnowShelter {
         if (chunk == null) return true;
         // LevelChunk.getHeight returns the Y of the top block. Resolve the shape
         // in that last cell so slabs, panes and stairs do not expose their insides.
-        int top = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos.getX(), pos.getZ());
+        int top = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ());
         if (top != pos.getY()) return top > pos.getY();
         var shape = chunk.getBlockState(pos).getShape(level, pos);
         Vec3 local = point.subtract(Vec3.atLowerCornerOf(pos));
