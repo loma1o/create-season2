@@ -27,6 +27,8 @@
   "client": [
     "ShipCameraViewMixin",
     "MonitorCameraPassMixin",
+    "PanelFeedAccess",
+    "PanelLensMixin",
     "VistaCameraPassMixin",
     "VistaFeedBudgetMixin",
     "CameraDistantTerrainMixin",
