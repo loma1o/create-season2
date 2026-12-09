@@ -33,6 +33,7 @@
     "GlassOcclusionMixin",
     "ShipGlassLayerMixin",
     "DiagramMassReadoutMixin",
+    "DefaultBlockMassTooltipMixin",
     "FancyGlassLayerMixin",
     "ShipRoofMixin",
     "SnowWindAccessor",
