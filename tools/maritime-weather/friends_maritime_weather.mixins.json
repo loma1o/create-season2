@@ -25,6 +25,7 @@
     "StormSwellMixin"
   ],
   "client": [
+    "VortexSectionCoverMixin",
     "ShipCameraViewMixin",
     "MonitorCameraPassMixin",
     "PanelFeedAccess",
