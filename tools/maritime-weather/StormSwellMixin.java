@@ -15,7 +15,11 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value = OceanConditions.class, remap = false)
-abstract class StormSwellMixin {
+abstract class StormSwellMixin implements friends.maritime.HullWaveResponse {
+    @Unique private double friends$gain = 1.0;
+
+    @Override public double friends$hullGain() { return friends$gain; }
+
     @Shadow public abstract GerstnerWave[] components();
     @Shadow public abstract WavesConfig config();
     @Shadow public abstract double fetchFactor();
@@ -39,6 +43,7 @@ abstract class StormSwellMixin {
             friends$ratio += (ratio - friends$ratio) * blend;
         }
         friends$lastTime = time;
+        friends$gain = friends.maritime.HullWaveResponse.gain(friends$ratio);
         var cfg = config();
         double windX = Math.cos(windAngle), windZ = Math.sin(windAngle);
         double peak = 0.75 * Math.min(2.0 * cfg.maxWaveAmplitude, 5.6 * cfg.waveIntensity / 1.2);
