@@ -32,6 +32,7 @@
     "FeedSectionManagerMixin",
     "FeedSodiumViewMixin",
     "VistaCameraPassMixin",
+    "VistaFlywheelPassMixin",
     "VistaFeedBudgetMixin",
     "CameraDistantTerrainMixin",
     "StationScreenMixin",
