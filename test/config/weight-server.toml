@@ -1,2 +1,3 @@
 containerWeightEnabled = true
 tankWeightEnabled = true
+fluidBucketMass = 0.125

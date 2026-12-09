@@ -8,7 +8,7 @@ public interface HullWaveResponse {
     static double rainLimit(WeatherTypes weather) {
         return switch (weather) {
             case LIGHT_RAIN -> 0.55;
-            case HEAVY_RAIN -> 0.70;
+            case HEAVY_RAIN -> 0.74;
             default -> 1.0;
         };
     }

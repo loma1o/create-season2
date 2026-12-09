@@ -771,7 +771,7 @@ hash = "2003c6426be299def62a19ad3addf43a536f6de01ce412d78daf9dc5510bf12f"
 
 [[files]]
 file = "config/weight-server.toml"
-hash = "701659e9675d1cc3e37a65b8ee5c74bb0c306dae47beae874e3815961f9244c0"
+hash = "ccca81ae4fa74c2b78b91921c923d630c5fbacb3975d2b1308b2d13042733a2f"
 
 [[files]]
 file = "configureddefaults/config/DistantHorizons.toml"
@@ -1953,7 +1953,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-maritime-weather.pw.toml"
-hash = "cf1866ba89998601174ab39c9f635f400d044efc782d0e30c01b84fc86c94d19"
+hash = "d423e315b3e72a3cf0e0579b5f53ee326556df652680c84af262909e22b50a81"
 metafile = true
 
 [[files]]
