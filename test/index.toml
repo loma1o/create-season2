@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/dynamic_fps.json"
+hash = "13fd35096327ff5167186bc9ca632733186e618630e1f7f6571ef077213f0562"
+
+[[files]]
 file = "config/advancedweather-common.json"
 hash = "43be74b1ad766e8918fd2a6151af22181cd0ac6990a8da8eb2c11dedc3bd47ec"
 
@@ -1953,7 +1957,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-maritime-weather.pw.toml"
-hash = "acbba3d1e72aff139a3d62454a2c716bcbacfca8e8eef7ff5077470ed301cbd7"
+hash = "7c1a6efebca0400d05067fc8021f179e37d993c7a5c4148655c0d5460d5f3e3f"
 metafile = true
 
 [[files]]

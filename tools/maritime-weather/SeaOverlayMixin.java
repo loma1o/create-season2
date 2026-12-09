@@ -1,5 +1,10 @@
 package friends.maritime.mixin;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -21,6 +26,18 @@ abstract class SeaOverlayMixin {
     @ModifyVariable(method = "columnSurface", at = @At("HEAD"), argsOnly = true, ordinal = 2)
     private int friends$coastalScan(int cameraY, @Local(argsOnly = true) ClientLevel level) {
         return Math.min(cameraY, level.getSeaLevel() + 16);
+    }
+
+    // Beach swash uses the first solid top as its launch height. Ice is a lid, not a beach.
+    @ModifyArg(method = "columnSurface", index = 4, at = @At(value = "INVOKE",
+        target = "Ldev/ashok/sablewaves/client/WaveOverlayRenderer$Column;<init>(FIFFFJ)V"))
+    private float friends$excludeFrozenSurface(float groundY, @Local(argsOnly = true) ClientLevel level,
+            @Local(argsOnly = true, ordinal = 0) int x, @Local(argsOnly = true, ordinal = 1) int z) {
+        if (!Float.isFinite(groundY)) return groundY;
+        BlockPos top = new BlockPos(x, (int) groundY - 1, z);
+        BlockState state = level.getBlockState(top);
+        if (state.is(Blocks.SNOW)) state = level.getBlockState(top.below());
+        return state.is(BlockTags.ICE) || state.is(Blocks.FROSTED_ICE) ? Float.NaN : groundY;
     }
 
     @ModifyReturnValue(method = "shape", at = @At("RETURN"))
