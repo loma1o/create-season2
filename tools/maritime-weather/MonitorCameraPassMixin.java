@@ -1,7 +1,8 @@
 package friends.maritime.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import net.tonicarter.cameramonitoring.entity.CameraViewEntity;
+import org.spongepowered.asm.mixin.Shadow;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import org.spongepowered.asm.mixin.injection.Redirect;
@@ -35,10 +36,7 @@ abstract class MonitorCameraPassMixin {
         return Math.min(configured, 144);
     }
 
-    @ModifyReturnValue(method = "maxFeeds", at = @At("RETURN"))
-    private static int friends$singleLiveSource(int configured) {
-        return Math.min(configured, 1);
-    }
+    @Shadow private static CameraViewEntity anchor(Minecraft client) { throw new AssertionError(); }
 
     @WrapMethod(method = "request")
     private static void friends$request(BlockPos camera, int refreshHz, double distance, Operation<Void> original) {
@@ -76,7 +74,7 @@ abstract class MonitorCameraPassMixin {
             CameraFeedPass.run(() -> {
                 FeedEffects.enter(feed, timer);
                 try {
-                    PanelPerspective.render(camera, panel.friends$target(), timer);
+                    PanelPerspective.render(camera, anchor(client), panel.friends$target(), timer);
                     FeedEffects.afterPass(panel.friends$target(), feed);
                 } finally {
                     FeedEffects.leave(timer);
