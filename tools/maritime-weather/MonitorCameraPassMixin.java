@@ -40,7 +40,9 @@ abstract class MonitorCameraPassMixin {
 
     @WrapMethod(method = "request")
     private static void friends$request(BlockPos camera, int refreshHz, double distance, Operation<Void> original) {
-        if (!CameraFeedPass.active()) original.call(camera, Math.min(refreshHz, 6), distance);
+        if (!CameraFeedPass.active() && PanelFrameWatch.heapAllowsFrame()) {
+            original.call(camera, Math.min(refreshHz, 6), distance);
+        }
     }
 
     // The pinned renderer rebinds the main target after copying its texture. A modded
@@ -49,11 +51,7 @@ abstract class MonitorCameraPassMixin {
             target = "Lnet/tonicarter/cameramonitoring/client/render/LiveFeedRenderer;draw(Lnet/tonicarter/cameramonitoring/client/render/LiveFeedRenderer$Feed;Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/DeltaTracker;JZ)V"))
     private static void friends$restoreTargets(@Coerce Object feed, Minecraft client, DeltaTracker timer,
             long now, boolean shaders, Operation<Void> original) {
-        if (PanelFrameWatch.heapCritical()) {
-            PanelFrameWatch.reportLowHeap();
-            disabled = true;
-            return;
-        }
+        if (!PanelFrameWatch.heapAllowsFrame()) return;
         int read = GL11.glGetInteger(GL30.GL_READ_FRAMEBUFFER_BINDING);
         int draw = GL11.glGetInteger(GL30.GL_DRAW_FRAMEBUFFER_BINDING);
         int[] viewport = new int[4];

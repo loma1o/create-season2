@@ -21,13 +21,26 @@ public final class PanelFrameWatch {
         timer.scheduleWithFixedDelay(PanelFrameWatch::sample, 1, 1, TimeUnit.SECONDS);
     }
 
-    public static boolean heapCritical() {
-        Runtime vm = Runtime.getRuntime();
-        return vm.totalMemory() - vm.freeMemory() >= 0.90 * vm.maxMemory();
+    private static boolean heapPaused;
+    private static long nextHeapCheck;
+
+    static boolean shouldPause(boolean alreadyPaused, long used, long max) {
+        return alreadyPaused ? used > 0.85 * max : used >= 0.90 * max;
     }
 
-    public static void reportLowHeap() {
-        LOG.warn("Camera Monitoring wall feeds suspended: Java heap usage at or above 90 percent");
+    public static boolean heapAllowsFrame() {
+        long now = System.nanoTime();
+        if (heapPaused && now - nextHeapCheck < 0) return false;
+        Runtime vm = Runtime.getRuntime();
+        long used = vm.totalMemory() - vm.freeMemory();
+        boolean paused = shouldPause(heapPaused, used, vm.maxMemory());
+        if (paused != heapPaused) {
+            LOG.info("Camera Monitoring wall feeds {} (Java heap {} / {} MiB)",
+                paused ? "paused" : "resumed", used >> 20, vm.maxMemory() >> 20);
+        }
+        heapPaused = paused;
+        if (paused) nextHeapCheck = now + TimeUnit.SECONDS.toNanos(1);
+        return !paused;
     }
 
     public static long begin() {
