@@ -2356,11 +2356,6 @@ hash = "4790f81fac1ae7694f916c1732ca81483c468e2e1f5d52ebb75c890baa874d7a"
 metafile = true
 
 [[files]]
-file = "mods/sable-mass-view.pw.toml"
-hash = "310bdf013725b03e424e16a67e88653949bd157552feb1d5f1e48fe1ecd964af"
-metafile = true
-
-[[files]]
 file = "mods/sable.pw.toml"
 hash = "a6a94b2936eb2ab021374654dfbf5f3b6bee52eb74416d9fe7a140469ea0ec14"
 metafile = true
