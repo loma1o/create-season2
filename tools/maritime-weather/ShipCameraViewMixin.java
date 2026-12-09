@@ -3,7 +3,7 @@ package friends.maritime.mixin;
 import dev.ryanhcode.sable.companion.SableCompanion;
 import dev.ryanhcode.sable.sublevel.ClientSubLevel;
 import net.minecraft.client.Minecraft;
-import net.minecraft.world.phys.Vec3;
+import friends.maritime.ShipCameraAngles;
 import net.neoforged.neoforge.client.event.ViewportEvent.ComputeCameraAngles;
 import net.tonicarter.cameramonitoring.client.CMClientEvents;
 import net.tonicarter.cameramonitoring.client.ClientState;
@@ -25,9 +25,9 @@ abstract class ShipCameraViewMixin {
         if (!location.dimension().equals(client.level.dimension())) return;
         var sub = SableCompanion.INSTANCE.getContaining(client.level, location.pos());
         if (!(sub instanceof ClientSubLevel ship)) return;
-        Vec3 look = ship.renderPose().transformNormal(Vec3.directionFromRotation(event.getPitch(), event.getYaw()));
-        double horizontal = Math.hypot(look.x, look.z);
-        if (horizontal > 1e-7) event.setYaw((float) Math.toDegrees(Math.atan2(-look.x, look.z)));
-        event.setPitch((float) Math.toDegrees(Math.atan2(-look.y, horizontal)));
+        var angles = ShipCameraAngles.world(ship.renderPose().orientation(), event.getYaw(), event.getPitch(), event.getRoll());
+        event.setYaw((float) angles.x);
+        event.setPitch((float) angles.y);
+        event.setRoll((float) angles.z);
     }
 }
