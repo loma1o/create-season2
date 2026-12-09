@@ -125,7 +125,7 @@ final class ShoreMap {
                 if (top >= sea - 1 && top <= sea + 1) {
                     var block = chunk.getBlockState(p.set(x, top, z));
                     if (top == sea - 1 && block.getFluidState().isSource() && SeaTags.isSeaWater(block.getFluidState())
-                        && (!oceansOnly || SeaTags.isSeaBiome(chunk.getNoiseBiome(x >> 2, top >> 2, z >> 2)))) {
+                        && (!oceansOnly || dev.ashok.sablewaves.physics.WaterProbe.isSeaBiome(level, p))) {
                         color = 0xff0000ff;
                     } else if (block.is(BlockTags.SAND) || block.is(Blocks.GRAVEL)) {
                         color = 0xff00ff00;

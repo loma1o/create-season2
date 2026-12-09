@@ -13,10 +13,9 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 public final class LocalSea {
-    public static boolean thunderstorm(Level level) {
-        var weather = level instanceof ServerLevel server ? AdvancedWeatherAPI.getCurrentWeather(server)
+    public static net.antopfr.advancedweather.weather.WeatherTypes currentWeather(Level level) {
+        return level instanceof ServerLevel server ? AdvancedWeatherAPI.getCurrentWeather(server)
                                                           : AdvancedWeatherClientAPI.getCurrentWeather();
-        return weather == net.antopfr.advancedweather.weather.WeatherTypes.THUNDERSTORM;
     }
 
     // Separate maps per physics/render thread. Values never hold the weak keys.
@@ -53,8 +52,7 @@ public final class LocalSea {
         var dir = air.direction();
         double speed = air.speedKmh() / 3.6;
         ocean.supplyExternalWind(dir.x * speed, dir.z * speed);
-        var weather = level instanceof ServerLevel server ? AdvancedWeatherAPI.getCurrentWeather(server)
-                                                            : AdvancedWeatherClientAPI.getCurrentWeather();
+        var weather = currentWeather(level);
         double storm = switch (weather) {
             case THUNDERSTORM -> 1.0;
             case BLIZZARD -> 0.75;
