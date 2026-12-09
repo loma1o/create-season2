@@ -26,6 +26,7 @@
   ],
   "client": [
     "VortexSectionCoverMixin",
+    "VortexCameraPassMixin",
     "ShipCameraViewMixin",
     "MonitorCameraPassMixin",
     "PanelFeedAccess",
