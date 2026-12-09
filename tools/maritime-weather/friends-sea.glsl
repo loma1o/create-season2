@@ -21,7 +21,7 @@ vec4 friendsSpectrum(vec2 pos, float footprint) {
     if (detail > 0.0) shape += detail * (friendsWaveShape(friendsWave4,pos,footprint)
         + friendsWaveShape(friendsWave5,pos,footprint) + friendsWaveShape(friendsWave6,pos,footprint)
         + friendsWaveShape(friendsWave7,pos,footprint));
-    return shape;
+    return shape * 0.85;
 }
 float friendsCrest(vec4 shape) {
     return smoothstep(0.15,0.8,shape.x) * smoothstep(0.015,0.10,shape.w) * friendsSeaAppearance.x;

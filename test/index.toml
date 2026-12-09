@@ -747,7 +747,7 @@ hash = "fb5ff1984232edecfce6fbfa6deb6374bcd7bf898f58d2c51b9e46cbbbbb78fe"
 
 [[files]]
 file = "config/sablewaves.json"
-hash = "17e0876afab0ed9bfaea328e44fd15e3f24017beaf8bc70e81bbd79187e97891"
+hash = "f82a64941c58433c01392fba40430d21ecaf3903756541500442681d0bf86dff"
 
 [[files]]
 file = "config/sereneseasons/fertility.toml"
@@ -1953,7 +1953,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-maritime-weather.pw.toml"
-hash = "52b52d0c8ccc8ef7f02cd5a2e9d5e0c616ff26a06b206fcd1a236e926a378ac0"
+hash = "086340bfc6ad2e4b11d95219dd778bb419d1963fb18cad80d083cea9b4bed57e"
 metafile = true
 
 [[files]]
