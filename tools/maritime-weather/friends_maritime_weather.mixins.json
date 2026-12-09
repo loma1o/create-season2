@@ -22,6 +22,11 @@
     "StormSwellMixin"
   ],
   "client": [
+    "ShipCameraViewMixin",
+    "MonitorCameraPassMixin",
+    "VistaCameraPassMixin",
+    "VistaFeedBudgetMixin",
+    "CameraDistantTerrainMixin",
     "StationScreenMixin",
     "ClientCurrentMixin",
     "CurrentArrowMixin",
