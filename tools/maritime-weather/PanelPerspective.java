@@ -17,12 +17,6 @@ import org.joml.Vector3d;
 public final class PanelPerspective {
     private static AdvancedFbo scratch;
 
-    private static volatile Thread panelThread;
-
-    public static boolean drawingPanel() {
-        return Thread.currentThread() == panelThread;
-    }
-
     public static void release() {
         if (scratch != null) {
             scratch.free();
@@ -57,13 +51,8 @@ public final class PanelPerspective {
         anchor.yo = lens.y;
         anchor.zo = lens.z;
         var viewer = CMClientConfig.CONFIG.showOwnBodyOnFeed.get() ? anchor : client.getCameraEntity();
-        panelThread = Thread.currentThread();
-        try {
-            var result = VeilLevelPerspectiveRenderer.render(scratch, viewer, modelView, projection,
-                new Vector3d(lens.x, lens.y, lens.z), rotation, chunks, timer, false);
-            result.resolveToRenderTarget(output, org.lwjgl.opengl.GL11.GL_COLOR_BUFFER_BIT, org.lwjgl.opengl.GL11.GL_NEAREST);
-        } finally {
-            panelThread = null;
-        }
+        var result = VeilLevelPerspectiveRenderer.render(scratch, viewer, modelView, projection,
+            new Vector3d(lens.x, lens.y, lens.z), rotation, chunks, timer, false);
+        result.resolveToRenderTarget(output, org.lwjgl.opengl.GL11.GL_COLOR_BUFFER_BIT, org.lwjgl.opengl.GL11.GL_NEAREST);
     }
 }

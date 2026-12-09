@@ -29,7 +29,6 @@
     "MonitorCameraPassMixin",
     "PanelFeedAccess",
     "PanelLensMixin",
-    "PanelPipelineMixin",
     "VistaCameraPassMixin",
     "VistaFeedBudgetMixin",
     "CameraDistantTerrainMixin",
