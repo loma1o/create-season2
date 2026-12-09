@@ -38,6 +38,8 @@
     "VistaFeedBudgetMixin",
     "CameraDistantTerrainMixin",
     "StationScreenMixin",
+    "WindVaneSetupMixin",
+    "WindVaneRenderMixin",
     "SensorScreenMixin",
     "ClientCurrentMixin",
     "CurrentArrowMixin",
