@@ -27,6 +27,7 @@
     "SeaSamplerMixin",
     "SeaRenderMixin",
     "SeaOverlayMixin",
+    "GlassOcclusionMixin",
     "ShipRoofMixin",
     "SnowWindAccessor",
     "TerrainCoverAccessor",

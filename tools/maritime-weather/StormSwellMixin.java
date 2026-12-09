@@ -31,8 +31,8 @@ abstract class StormSwellMixin {
         friends$lastTime = time;
         // The upstream method freshly calculates all components before this hook.
         for (GerstnerWave wave : components()) {
-            wave.amplitude = Math.min(wave.amplitude * (1.0 + 0.65 * friends$storm),
-                                      (0.35 + 0.10 * friends$storm) / wave.k);
+            wave.amplitude = Math.min(wave.amplitude * (1.0 + 1.05 * friends$storm),
+                                      (0.35 + 0.20 * friends$storm) / wave.k);
         }
     }
 }

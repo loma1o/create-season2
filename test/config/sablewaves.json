@@ -1,7 +1,9 @@
 {
   "settingsVersion": 4,
   "wavesEnabled": true,
-  "waveOverlayEnabled": false,
+  "waveIntensity": 1.2,
+  "maxWaveAmplitude": 2.8,
+  "waveOverlayEnabled": true,
   "waveOverlayBeachFoam": true,
   "currentsEnabled": true,
   "ekmanCurrentEnabled": true,

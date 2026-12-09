@@ -2,7 +2,7 @@ package friends.maritime;
 
 /** Capped chessboard distance on the existing map window, not a toroidal world. */
 public final class IceEdges {
-    public static final int SIZE=128, REACH=8;
+    public static final int SIZE=128, REACH=12;
     public static void distances(boolean[] ice,byte[] out,int originX,int originZ) {
         for(int z=0;z<SIZE;z++) for(int x=0;x<SIZE;x++)
             out[z*SIZE+x]=(byte)(ice[((z+originZ)&127)*SIZE+((x+originX)&127)]?0:REACH);

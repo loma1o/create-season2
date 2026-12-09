@@ -79,6 +79,9 @@ public final class SeaShaderSource {
                 if (stream == null) throw new IllegalStateException("Missing friends-sea.glsl");
                 String patch = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
                 return text.replace("#include \"/lib/common.glsl\"", "#include \"/lib/common.glsl\"\n" + patch)
+                    // Deep Seas also patches this translucent program. Expose the pinned
+                    // pack's glass material IDs to its hull-depth discard.
+                    .replace("flat in int mat;", "flat in int mat;\nbool friendsIsClearGlass() { return mat == 32008 || mat == 32012; }")
                     .replace("playerPos = position.xyz;", """
                         #if defined OVERWORLD && !defined GBUFFERS_COLORWHEEL_TRANSLUCENT
                         friendsSeaSurface = vec4(0.0);

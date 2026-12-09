@@ -19,9 +19,9 @@ public class IceEdgeRun {
  static WEIGHT
  static int index(int x,int z) { return (z&127)*128+(x&127); }
  static float vertex(byte[] distance,int x,int z,float cameraDistance) {
-  int edge=8;
+  int edge=IceEdges.REACH;
   for(int dz=-1;dz<=0;dz++) for(int dx=-1;dx<=0;dx++) edge=Math.min(edge,distance[(z+dz)*128+x+dx]);
-  return friendsIceWeight((edge*255/8)/255f,cameraDistance);
+  return friendsIceWeight((edge*255/IceEdges.REACH)/255f,cameraDistance);
  }
  public static void main(String[] args) {
   var rng=new Random(731); var ice=new boolean[128*128]; var out=new byte[ice.length];
@@ -31,13 +31,13 @@ public class IceEdgeRun {
    for(var seed:seeds) { seed[0]=rng.nextInt(128); seed[1]=rng.nextInt(128); ice[index(ox+seed[0],oz+seed[1])]=true; }
    IceEdges.distances(ice,out,ox,oz);
    for(int z=0;z<128;z++) for(int x=0;x<128;x++) {
-    int expected=8;
+    int expected=IceEdges.REACH;
     for(var seed:seeds) expected=Math.min(expected,Math.max(Math.abs(x-seed[0]),Math.abs(z-seed[1])));
     check(out[z*128+x]==expected,"distance versus brute force, including wrapped/negative coordinates");
    }
   }
   Arrays.fill(ice,false); ice[index(0,64)]=true; IceEdges.distances(ice,out,0,0);
-  check(out[64*128+127]==8,"opposite map edges must not be neighbours");
+  check(out[64*128+127]==IceEdges.REACH,"opposite map edges must not be neighbours");
   Arrays.fill(ice,true); ice[index(64,64)]=false; IceEdges.distances(ice,out,0,0);
   for(int z=64;z<=65;z++) for(int x=64;x<=65;x++) check(vertex(out,x,z,0)==0,"one-block ice hole stays flat");
   for(int z=63;z<=65;z++) for(int x=63;x<=65;x++) ice[index(x,z)]=false;
