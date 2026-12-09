@@ -29,6 +29,8 @@
     "MonitorCameraPassMixin",
     "PanelFeedAccess",
     "PanelLensMixin",
+    "FeedSectionManagerMixin",
+    "FeedSodiumViewMixin",
     "VistaCameraPassMixin",
     "VistaFeedBudgetMixin",
     "CameraDistantTerrainMixin",

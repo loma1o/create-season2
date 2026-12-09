@@ -1,5 +1,6 @@
 package friends.maritime.mixin;
 
+import net.mehvahdjukaar.vista.integration.CompatHandler;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.tonicarter.cameramonitoring.entity.CameraViewEntity;
 import org.spongepowered.asm.mixin.Shadow;
@@ -45,7 +46,7 @@ abstract class MonitorCameraPassMixin {
         }
     }
 
-    // Feed eligibility still respects shaderPackFeeds. Veil handles the shader state.
+    // Feed eligibility still respects shaderPackFeeds.
     @Redirect(method = "shaderPackBlocks", at = @At(value = "INVOKE",
             target = "Lnet/tonicarter/cameramonitoring/client/IrisFeedPass;usable()Z"))
     private static boolean friends$perspectiveAvailable() {
@@ -74,7 +75,12 @@ abstract class MonitorCameraPassMixin {
             CameraFeedPass.run(() -> {
                 FeedEffects.enter(feed, timer);
                 try {
-                    PanelPerspective.render(camera, anchor(client), panel.friends$target(), timer);
+                    Runnable drawView = () -> PanelPerspective.render(camera, anchor(client), panel.friends$target(), timer);
+                    if (shaders) {
+                        CompatHandler.decorateRenderer(drawView).run();
+                    } else {
+                        drawView.run();
+                    }
                     FeedEffects.afterPass(panel.friends$target(), feed);
                 } finally {
                     FeedEffects.leave(timer);
