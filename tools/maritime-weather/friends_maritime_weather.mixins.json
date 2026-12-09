@@ -33,6 +33,7 @@
     "PanelLensMixin",
     "FeedSectionManagerMixin",
     "FeedSodiumViewMixin",
+    "PanelKelpShaderMixin",
     "VistaCameraPassMixin",
     "VistaFlywheelPassMixin",
     "VistaFeedBudgetMixin",

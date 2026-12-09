@@ -10,7 +10,7 @@ from snow_atlas import snow_atlas
 
 src = Path(__file__).resolve().parent
 repo = src.parents[1]
-jar = repo / "artifacts/friends-maritime-weather-1.1.40.jar"
+jar = repo / "artifacts/friends-maritime-weather-1.1.41.jar"
 classpath = Path(sys.argv[1]).read_text().strip().replace("\\", "/")
 if len(sys.argv) > 2:
     classpath += ";" + ";".join(Path(jar_path).resolve().as_posix() for jar_path in sys.argv[2:])
@@ -96,6 +96,19 @@ with tempfile.TemporaryDirectory() as temp:
                     ground = re.sub(r"\b" + name + r"\b", "friends" + name, ground)
                 assert not any(token in ground for token in ("v_Material", "v_Color", "fragColor", "_linearFog", "AwFrostLight"))
                 entries["friends-ground.glsl"] = ("#if defined FRAGMENT_SHADER && defined OVERWORLD && !defined GBUFFERS_COLORWHEEL\n" + ground + "\n#endif\n").encode()
+                # The default Sodium shader can draw shader-pack terrain meshes in a CCTV pass.
+                # Apply the sprite alpha mask before any weather coloring or depth write.
+                mask = """uniform vec4 friendsPanelKelpTip;
+uniform vec4 friendsPanelKelpStem;
+bool friendsInPanelSprite(vec2 uv, vec4 bounds) {
+    return all(greaterThanEqual(uv, bounds.xy)) && all(lessThan(uv, bounds.zw));
+}
+void tail() {
+    if (color.a < 0.1 && (friendsInPanelSprite(v_TexCoord, friendsPanelKelpTip) ||
+                          friendsInPanelSprite(v_TexCoord, friendsPanelKelpStem))) discard;
+"""
+                entries[path] = source.replace("void tail() {", mask).encode()
+
     entries["assets/friends_maritime_weather/textures/misc/glass_snow.png"] = snow_atlas()
     with zipfile.ZipFile(jar, "w") as archive:
         for name, data in sorted(entries.items()):
