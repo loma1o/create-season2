@@ -4,6 +4,9 @@
   "package": "friends.maritime.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "CameraMountMixin",
+    "DomeOrientationMixin",
+    "CameraViewLimitsMixin",
     "SailWindMixin",
     "SeaWeatherMixin",
     "HullMixin",
