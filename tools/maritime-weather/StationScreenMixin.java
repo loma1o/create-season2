@@ -1,6 +1,9 @@
 package friends.maritime.mixin;
 import friends.maritime.Wind;
-import friends.maritime.StationReading;
+import net.antopfr.advancedweather.client.state.ClientAtmosphereState;
+import net.antopfr.advancedweather.compat.catnip.Smoothed;
+import net.antopfr.advancedweather.content.block.sensor.IWeatherSensor.SensorType;
+import net.minecraft.core.BlockPos;
 
 import net.antopfr.advancedweather.client.wind.ClientWind;
 import net.antopfr.advancedweather.content.block.station.WeatherStationBlockEntity;
@@ -14,12 +17,45 @@ import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 abstract class StationScreenMixin {
     @Shadow @Final private WeatherStationBlockEntity station;
 
-    @Redirect(method = {"tick", "render"}, at = @At(value = "INVOKE",
-        target = "Lnet/antopfr/advancedweather/client/wind/ClientWind;regionalKmh()F"), require = 2)
-    private float measuredSpeed() {
-        if (!Wind.active(station.getLevel())) return ClientWind.regionalKmh();
-        float speed = ((StationReading)station).friends$speed();
-        return speed >= 0 ? speed : Wind.atInstrument(station.getLevel(), station.getBlockPos()).speedKmh();
+    @Shadow @Final private Smoothed displayTemp;
+    @Shadow @Final private Smoothed displayPressure;
+    @Shadow @Final private Smoothed displayHumidity;
+    @Shadow @Final private Smoothed displayWind;
+
+    @Unique
+    private BlockPos friends$position(SensorType type) {
+        var sensor = station.getSensor(type);
+        var pos = sensor == null ? station.getBlockPos() : sensor.pos();
+        return Wind.measurementBlock(station.getLevel(), pos);
+    }
+
+    @Redirect(method = "render", at = @At(value = "INVOKE", target =
+        "Lnet/antopfr/advancedweather/compat/catnip/Smoothed;getValue(F)F"), require = 4)
+    private float instrumentValue(Smoothed field, float partialTick) {
+        var level = station.getLevel();
+        if (field == displayTemp) return ClientAtmosphereState.getLocalTemperatureAt(level, friends$position(SensorType.THERMOMETER));
+        if (field == displayPressure) return ClientAtmosphereState.getLocalPressureAt(level, friends$position(SensorType.BAROMETER));
+        if (field == displayHumidity) return ClientAtmosphereState.getLocalHumidityAt(level, friends$position(SensorType.HYGROMETER));
+        if (field == displayWind) return Wind.atInstrument(level, station.getBlockPos()).speedKmh();
+        return field.getValue(partialTick);
+    }
+
+    @Redirect(method = "render", at = @At(value = "INVOKE", target =
+        "Lnet/antopfr/advancedweather/client/state/ClientAtmosphereState;getLocalTemperature()F"))
+    private float comfortTemperature() {
+        return instrumentValue(displayTemp, 0);
+    }
+
+    @Redirect(method = "render", at = @At(value = "INVOKE", target =
+        "Lnet/antopfr/advancedweather/client/state/ClientAtmosphereState;getLocalHumidity()F"))
+    private float comfortHumidity() {
+        return station.sensorAvailable(SensorType.HYGROMETER) ? instrumentValue(displayHumidity, 0) : ClientAtmosphereState.getLocalHumidity();
+    }
+
+    @Redirect(method = "render", at = @At(value = "INVOKE", target =
+        "Lnet/antopfr/advancedweather/client/wind/ClientWind;regionalKmh()F"))
+    private float comfortWind() {
+        return station.sensorAvailable(SensorType.ANEMOMETER) ? instrumentValue(displayWind, 0) : ClientWind.regionalKmh();
     }
 
     @ModifyArgs(method = "render", at = @At(value = "INVOKE", target =
@@ -28,7 +64,7 @@ abstract class StationScreenMixin {
         if (Wind.active(station.getLevel()) && Key.t("advancedweather.wind").equals(args.get(4))
                 && !"-".equals(args.get(5))) {
             String value = args.get(5);
-            args.set(5, value + Wind.label(((StationReading)station).friends$bearing()));
+            args.set(5, value + Wind.label(Wind.bearing(Wind.atInstrument(station.getLevel(), station.getBlockPos()))));
         }
     }
 }

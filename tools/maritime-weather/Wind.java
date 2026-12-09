@@ -20,10 +20,21 @@ public final class Wind {
             var sensor = station.getSensor(IWeatherSensor.SensorType.ANEMOMETER);
             if (sensor != null) pos = sensor.pos();
         }
+        var point = worldCenter(level, pos);
+        return WindField.sample(level, point.x, point.y, point.z);
+    }
+
+    public static BlockPos measurementBlock(Level level, BlockPos pos) {
+        if (level == null) return pos;
+        var center = worldCenter(level, pos);
+        return BlockPos.containing(center.x, center.y, center.z);
+    }
+
+    private static Vector3d worldCenter(Level level, BlockPos pos) {
         var point = new Vector3d(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
         var sub = SableCompanion.INSTANCE.getContaining(level, pos);
         if (sub != null) sub.logicalPose().transformPosition(point);
-        return WindField.sample(level, point.x, point.y, point.z);
+        return point;
     }
 
     // High Seas uses a dimensionless breeze of length 1; AW reports km/h.
