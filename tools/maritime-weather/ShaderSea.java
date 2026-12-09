@@ -16,7 +16,7 @@ import org.joml.Vector4f;
 
 public final class ShaderSea {
     private static final ShoreMap shore = new ShoreMap();
-    private static final Vector4f[] waves = new Vector4f[8];
+    private static final Vector4f[] waves = new Vector4f[4];
     private static final Vector4f frame = new Vector4f();
     private static final Vector4f appearance = new Vector4f();
     private static String lastStatus;

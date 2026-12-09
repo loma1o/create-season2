@@ -3,7 +3,6 @@
 uniform vec4 friendsSeaFrame;
 uniform vec4 friendsSeaAppearance;
 uniform vec4 friendsWave0, friendsWave1, friendsWave2, friendsWave3;
-uniform vec4 friendsWave4, friendsWave5, friendsWave6, friendsWave7;
 
 vec4 friendsWaveShape(vec4 component, vec2 pos, float footprint) {
     // Drop waves smaller than the geometry/pixel footprint instead of aliasing them.
@@ -17,10 +16,6 @@ vec4 friendsWaveShape(vec4 component, vec2 pos, float footprint) {
 vec4 friendsSpectrum(vec2 pos, float footprint) {
     vec4 shape = friendsWaveShape(friendsWave0,pos,footprint) + friendsWaveShape(friendsWave1,pos,footprint)
                + friendsWaveShape(friendsWave2,pos,footprint) + friendsWaveShape(friendsWave3,pos,footprint);
-    float detail = 1.0 - smoothstep(64.0,128.0,length(pos));
-    if (detail > 0.0) shape += detail * (friendsWaveShape(friendsWave4,pos,footprint)
-        + friendsWaveShape(friendsWave5,pos,footprint) + friendsWaveShape(friendsWave6,pos,footprint)
-        + friendsWaveShape(friendsWave7,pos,footprint));
     return shape * 0.85;
 }
 float friendsCrest(vec4 shape) {
