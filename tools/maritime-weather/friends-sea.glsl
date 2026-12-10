@@ -4,7 +4,7 @@ uniform vec4 friendsSeaFrame;
 uniform vec4 friendsSeaAppearance;
 uniform vec4 friendsWave0, friendsWave1, friendsWave2, friendsWave3;
 
-// Two broad world-anchored fields bend the distant wave trains into groups.
+// Two broad world-anchored fields bend wave trains into groups.
 // Their camera phases are reduced on the CPU, retaining precision far from spawn.
 vec4 friendsWaveShape(vec4 component, vec2 pos, mat2 jacobian,
                      float envelope, vec2 envelopeSlope, float footprint) {
@@ -14,33 +14,23 @@ vec4 friendsWaveShape(vec4 component, vec2 pos, mat2 jacobian,
     float phase = dot(component.xy, pos) + component.z;
     float base = component.w * retained;
     float height = base * envelope * cos(phase);
-    // Include group and transition derivatives so normals follow the displaced surface.
+    // Include group derivatives so normals follow the displaced surface.
     vec2 slope = base * (envelopeSlope * cos(phase) - envelope * sin(phase) * phaseSlope);
     return vec4(height, slope, height * dot(phaseSlope, phaseSlope));
 }
 vec4 friendsSpectrum(vec2 pos, float footprint) {
-    float distanceXZ = length(pos);
-    float t = clamp((distanceXZ - 96.0) / 160.0, 0.0, 1.0);
-    float groupMask = t * t * (3.0 - 2.0 * t);
-    mat2 jacobian = mat2(1.0);
-    float envelope = 1.0;
-    vec2 envelopeSlope = vec2(0.0);
-    if (groupMask > 0.0) {
-        vec2 groupK0 = vec2(0.0091, 0.0057);
-        vec2 groupK1 = vec2(-0.0043, 0.0109);
-        vec2 phase = vec2(dot(groupK0, pos), dot(groupK1, pos)) + friendsSeaAppearance.yz;
-        vec2 groupSin = sin(phase), groupCos = cos(phase);
-        vec2 maskSlope = (6.0 * t * (1.0 - t) / 160.0) * pos / max(distanceXZ, 0.001);
-        vec2 offset = vec2(4.0, 3.0) * groupSin;
-        jacobian += outerProduct(offset, maskSlope) + groupMask * mat2(
-            vec2(4.0 * groupCos.x * groupK0.x, 3.0 * groupCos.y * groupK1.x),
-            vec2(4.0 * groupCos.x * groupK0.y, 3.0 * groupCos.y * groupK1.y));
-        float variation = dot(vec2(0.16, 0.10), groupSin);
-        envelope += groupMask * variation;
-        envelopeSlope = maskSlope * variation + groupMask *
-            (0.16 * groupCos.x * groupK0 + 0.10 * groupCos.y * groupK1);
-        pos += groupMask * offset;
-    }
+    // One world-anchored field at every distance: no camera-centred regular patch.
+    vec2 groupK0 = vec2(0.0091, 0.0057);
+    vec2 groupK1 = vec2(-0.0043, 0.0109);
+    vec2 phase = vec2(dot(groupK0, pos), dot(groupK1, pos)) + friendsSeaAppearance.yz;
+    vec2 groupSin = sin(phase), groupCos = cos(phase);
+    vec2 offset = vec2(4.0, 3.0) * groupSin;
+    mat2 jacobian = mat2(1.0) + mat2(
+        vec2(4.0 * groupCos.x * groupK0.x, 3.0 * groupCos.y * groupK1.x),
+        vec2(4.0 * groupCos.x * groupK0.y, 3.0 * groupCos.y * groupK1.y));
+    float envelope = 1.0 + dot(vec2(0.16, 0.10), groupSin);
+    vec2 envelopeSlope = 0.16 * groupCos.x * groupK0 + 0.10 * groupCos.y * groupK1;
+    pos += offset;
     vec4 shape = friendsWaveShape(friendsWave0,pos,jacobian,envelope,envelopeSlope,footprint)
                + friendsWaveShape(friendsWave1,pos,jacobian,envelope,envelopeSlope,footprint)
                + friendsWaveShape(friendsWave2,pos,jacobian,envelope,envelopeSlope,footprint)
