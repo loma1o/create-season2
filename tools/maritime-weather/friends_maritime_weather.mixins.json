@@ -4,6 +4,8 @@
   "package": "friends.maritime.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "InlandWaveProbeMixin",
+    "BiomeWaveForceCapMixin",
     "DhQueueBackoffMixin",
     "JetStartupSoundMixin",
     "JetLowThrottleMixin",

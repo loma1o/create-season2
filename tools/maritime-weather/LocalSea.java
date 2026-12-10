@@ -32,6 +32,7 @@ public final class LocalSea {
             ocean = new OceanConditions(shared.config());
             map.put(key, ocean);
         }
+        ((BiomeWaveResponse)(Object)ocean).friends$biomeWaveGain(BiomeWaves.gain(level,x,z));
         weather(level, ocean, x, z);
         return ocean;
     }

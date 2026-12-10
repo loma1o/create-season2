@@ -3,6 +3,7 @@ package friends.maritime.mixin;
 import dev.ashok.sablewaves.ocean.GerstnerWave;
 import dev.ashok.sablewaves.ocean.OceanConditions;
 import friends.maritime.HullWaveResponse;
+import friends.maritime.BiomeWaveResponse;
 import friends.maritime.LocalSea;
 import friends.maritime.Wind;
 import friends.maritime.WeatherSwell;
@@ -16,7 +17,10 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value = OceanConditions.class, remap = false)
-abstract class StormSwellMixin implements HullWaveResponse {
+abstract class StormSwellMixin implements HullWaveResponse, BiomeWaveResponse {
+    @Unique private double friends$biomeGain=1.0;
+    @Override public double friends$biomeWaveGain(){return friends$biomeGain;}
+    @Override public void friends$biomeWaveGain(double gain){friends$biomeGain=gain;}
     @Unique private double friends$gain = 1.0;
 
     @Override public double friends$hullGain() { return friends$gain; }
@@ -57,7 +61,7 @@ abstract class StormSwellMixin implements HullWaveResponse {
             double alignment = Math.max(0, wave.dirX * windX + wave.dirZ * windZ);
             double reference = peak * wave.relAmplitude * (0.3 + 0.7 * alignment);
             wave.amplitude = WeatherSwell.amplitude(wave.amplitude, reference, wave.k, friends$ratio,
-                    friends$storm, cfg.fetchEnabled ? fetchFactor() : 1.0, wave.k > 0.4);
+                    friends$storm, cfg.fetchEnabled ? fetchFactor() : 1.0, wave.k > 0.4) * friends$biomeGain;
         }
     }
 }
