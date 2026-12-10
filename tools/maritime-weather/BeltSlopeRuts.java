@@ -16,6 +16,7 @@ public final class BeltSlopeRuts {
         double spacing = 0.12-0.06*slope;
         return spacing*spacing;
     }
+    public static boolean active() { return PRESS.get().pressure >= 0; }
     public static double enter(double slope) { State state=PRESS.get(); double old=state.pressure; state.pressure=slope; return old; }
     public static void restore(double old) { PRESS.get().pressure=old; }
     public static int depth(int original, int cap, double mass, double threshold, boolean belt) {
