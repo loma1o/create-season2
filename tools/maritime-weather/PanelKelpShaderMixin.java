@@ -2,13 +2,10 @@ package friends.maritime.mixin;
 
 import foundry.veil.api.client.render.VeilLevelPerspectiveRenderer;
 import friends.maritime.CameraFeedPass;
-import net.caffeinemc.mods.sodium.client.gl.shader.uniform.GlUniformFloat4v;
+import net.caffeinemc.mods.sodium.client.gl.shader.uniform.GlUniformFloat;
 import net.caffeinemc.mods.sodium.client.render.chunk.shader.ChunkShaderOptions;
 import net.caffeinemc.mods.sodium.client.render.chunk.shader.DefaultShaderInterface;
 import net.caffeinemc.mods.sodium.client.render.chunk.shader.ShaderBindingContext;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.resources.ResourceLocation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -17,31 +14,23 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value = DefaultShaderInterface.class, remap = false)
 abstract class PanelKelpShaderMixin {
-    @Unique private static final ResourceLocation friends$tip = ResourceLocation.withDefaultNamespace("block/kelp");
-    @Unique private static final ResourceLocation friends$stem = ResourceLocation.withDefaultNamespace("block/kelp_plant");
-    @Unique private static final float[] friends$disabled = {1, 1, 0, 0};
-    @Unique private GlUniformFloat4v friends$tipBounds;
-    @Unique private GlUniformFloat4v friends$stemBounds;
-    @Unique private boolean friends$enabled;
+    @Unique private GlUniformFloat friends$cutout;
+    @Unique private boolean friends$discardPass;
 
     @Inject(method = "<init>", at = @At("RETURN"))
-    private void friends$bindKelp(ShaderBindingContext context, ChunkShaderOptions options, CallbackInfo ci) {
-        friends$tipBounds = context.bindUniformOptional("friendsPanelKelpTip", GlUniformFloat4v::new);
-        friends$stemBounds = context.bindUniformOptional("friendsPanelKelpStem", GlUniformFloat4v::new);
+    private void friends$bindCutout(ShaderBindingContext context, ChunkShaderOptions options, CallbackInfo ci) {
+        friends$cutout = context.bindUniformOptional("friendsPanelCutout", GlUniformFloat::new);
+        friends$discardPass = options.pass().supportsFragmentDiscard() && !options.pass().isTranslucent();
     }
 
     @Inject(method = "setupState", at = @At("RETURN"))
-    private void friends$setKelp(CallbackInfo ci) {
-        if (friends$tipBounds == null || friends$stemBounds == null) return;
-        boolean enabled = CameraFeedPass.active() && VeilLevelPerspectiveRenderer.isRenderingPerspective();
-        if (enabled == friends$enabled) return;
-        friends$enabled = enabled;
-        friends$tipBounds.set(enabled ? friends$bounds(friends$tip) : friends$disabled);
-        friends$stemBounds.set(enabled ? friends$bounds(friends$stem) : friends$disabled);
-    }
-
-    @Unique private static float[] friends$bounds(ResourceLocation id) {
-        var sprite = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS).apply(id);
-        return new float[]{sprite.getU0(), sprite.getV0(), sprite.getU1(), sprite.getV1()};
+    private void friends$setCutout(CallbackInfo ci) {
+        if (friends$cutout == null) return;
+        // Iris-built meshes do not retain Sodium's per-vertex alpha cutoff.
+        // Restore the cutout mask for every sprite in secondary camera views only.
+        // Upload on every bind so nested views/reloads cannot leave stale atlas bounds/state.
+        boolean enabled = friends$discardPass && CameraFeedPass.active()
+            && VeilLevelPerspectiveRenderer.isRenderingPerspective();
+        friends$cutout.setFloat(enabled ? 0.1f : 0f);
     }
 }

@@ -10,7 +10,7 @@ from snow_atlas import snow_atlas
 
 src = Path(__file__).resolve().parent
 repo = src.parents[1]
-jar = repo / "artifacts/friends-maritime-weather-1.1.60.jar"
+jar = repo / "artifacts/friends-maritime-weather-1.1.61.jar"
 classpath = Path(sys.argv[1]).read_text().strip().replace("\\", "/")
 if len(sys.argv) > 2:
     classpath += ";" + ";".join(Path(jar_path).resolve().as_posix() for jar_path in sys.argv[2:])
@@ -100,14 +100,9 @@ with tempfile.TemporaryDirectory() as temp:
                 entries["friends-ground.glsl"] = ("#if defined FRAGMENT_SHADER && defined OVERWORLD && !defined GBUFFERS_COLORWHEEL\n" + ground + "\n#endif\n").encode()
                 # The default Sodium shader can draw shader-pack terrain meshes in a CCTV pass.
                 # Apply the sprite alpha mask before any weather coloring or depth write.
-                mask = """uniform vec4 friendsPanelKelpTip;
-uniform vec4 friendsPanelKelpStem;
-bool friendsInPanelSprite(vec2 uv, vec4 bounds) {
-    return all(greaterThanEqual(uv, bounds.xy)) && all(lessThan(uv, bounds.zw));
-}
+                mask = """uniform float friendsPanelCutout;
 void tail() {
-    if (color.a < 0.1 && (friendsInPanelSprite(v_TexCoord, friendsPanelKelpTip) ||
-                          friendsInPanelSprite(v_TexCoord, friendsPanelKelpStem))) discard;
+    if (friendsPanelCutout > 0.0 && color.a < friendsPanelCutout) discard;
 """
                 entries[path] = source.replace("void tail() {", mask).encode()
 
