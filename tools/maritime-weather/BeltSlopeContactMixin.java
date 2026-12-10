@@ -30,6 +30,10 @@ abstract class BeltSlopeContactMixin {
     private static void friends$pressSlope(ServerLevel level, Vec3 previous, BlockPos pos, Vec3 hit,
             Vec3 direction, double width, double length, double pressure, double mass, Operation<Void> original,
             @Local(argsOnly=true) ServerSubLevel ship, @Local BeltExcavation.TrackContact contact) {
+        if (!contact.beltSupport()) {
+            original.call(level,previous,pos,hit,direction,width,length,pressure,mass);
+            return;
+        }
         double old=BeltSlopeRuts.enter(friends$slope(ship,contact));
         try { original.call(level,previous,pos,hit,direction,width,length,pressure,mass); }
         finally { BeltSlopeRuts.restore(old); }

@@ -2,7 +2,7 @@ package friends.maritime;
 
 public final class BeltSlopeRuts {
     private BeltSlopeRuts() {}
-    private static final class State { double pressure; }
+    private static final class State { double pressure = -1; }
     private static final ThreadLocal<State> PRESS = ThreadLocal.withInitial(State::new);
     public static double slope(double upY) {
         if (!Double.isFinite(upY) || upY <= 0) return 0;
@@ -20,9 +20,10 @@ public final class BeltSlopeRuts {
     public static void restore(double old) { PRESS.get().pressure=old; }
     public static int depth(int original, int cap, double mass, double threshold, boolean belt) {
         double slope=PRESS.get().pressure;
-        if (!belt || slope<=0 || !Double.isFinite(mass) || mass<=0 || !Double.isFinite(threshold)) return original;
-        // Loaded tracks leave a deterministic 1..3 pixel rut on slopes, within the existing cap.
-        if (mass < Math.max(0,threshold)/(1+1.5*slope)) return original;
-        return Math.max(original, Math.min(cap, 1+(int)Math.floor(2*slope+1e-9)));
+        if (!belt || slope<0 || !Double.isFinite(mass) || mass<=0 || !Double.isFinite(threshold)) return original;
+        // A real loaded belt must deform soft terrain even below the old per-contact threshold.
+        int base = mass >= Math.max(0,threshold) ? 2 : 1;
+        int requested = base + (int)Math.floor(2*slope+1e-9);
+        return Math.max(original, Math.min(cap, requested));
     }
 }
