@@ -1,12 +1,12 @@
 name = "Create Friends - Season 2 Test"
 author = "Create Friends"
-version = "0.3.69"
+version = "0.3.70"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "0ebdebe349d6ffc495c5e0e64d14ef6e4f74e69f5bce5cfa71bf6e9b9f70b734"
+hash = "ae1d9f754dabe0e75bc97290d6c53a3b28aeaddf7e24ade7b03c2f70e086cc41"
 
 [versions]
 minecraft = "1.21.1"
