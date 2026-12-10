@@ -1983,7 +1983,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-maritime-weather.pw.toml"
-hash = "d511760d462dae00ec31262238a2e55d7f58781fed5432723538b6dd8330bccd"
+hash = "dd05abd721ce4f1af4e2d050822d58b126dd0df4e67bb918417fbd21b19d0436"
 metafile = true
 
 [[files]]

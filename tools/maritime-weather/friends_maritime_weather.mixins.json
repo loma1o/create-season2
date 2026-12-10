@@ -48,6 +48,8 @@
     "FeedSectionManagerMixin",
     "FeedSodiumViewMixin",
     "PanelKelpShaderMixin",
+    "WinchRopeVisibilityMixin",
+    "WinchRopeLayerMixin",
     "VistaCameraPassMixin",
     "VistaFlywheelPassMixin",
     "VistaFeedBudgetMixin",
