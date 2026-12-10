@@ -9,6 +9,10 @@ file = "config/explosionoverhaul/explosionoverhaul-client.toml"
 hash = "ecf8547760155c447c88bf0d25e2189b869b045a807f3c4145cebe36555d096a"
 
 [[files]]
+file = "config/flywheel-client.toml"
+hash = "c8283213de693bb41064ee2c297b8dbe86b3ae33c1e71f2acf35c72efbd156ec"
+
+[[files]]
 file = "config/dynamic_fps.json"
 hash = "13fd35096327ff5167186bc9ca632733186e618630e1f7f6571ef077213f0562"
 
@@ -18,7 +22,7 @@ hash = "43be74b1ad766e8918fd2a6151af22181cd0ac6990a8da8eb2c11dedc3bd47ec"
 
 [[files]]
 file = "config/bits_n_tracks-client.toml"
-hash = "2ab217d34d4fee308657761b225c6e1727b5557e6594559c0c556ed1fda5fc4e"
+hash = "a61cc15a69b1ca12eaad8747c2cc5d891dc35853653070dbdbabdec237baacab"
 
 [[files]]
 file = "config/aeronautics_fly_by_instruments-server.toml"
@@ -1979,7 +1983,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-maritime-weather.pw.toml"
-hash = "57f82a85f8372bad8f7a643ebb098d45439b7e813dd885fd2ea186f6070fe999"
+hash = "ac59ce3815008feff8ad8dfc4bc6bcb3b0ab75e63dd31fc9abc5c4a4cd7ec7fd"
 metafile = true
 
 [[files]]

@@ -1,6 +1,6 @@
 [client]
 # Use the native renderer for tracks and wheels on assembled vehicles.
 flywheelRendering = false
-disableFlywheelVisualization = false
+disableFlywheelVisualization = true
 trackUpdateRate = 30
 animationDistance = 48
