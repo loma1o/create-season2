@@ -11,6 +11,7 @@
     "ExplosionExtraAudioMixin",
     "RollingRutLifetimeMixin",
     "RutCleanupMixin",
+    "SandRutMaterialMixin",
     "CameraMountMixin",
     "DomeOrientationMixin",
     "CameraViewLimitsMixin",
