@@ -20,7 +20,7 @@
     "HullTerrainCutMixin",
     "BeltSlopeContactMixin",
     "BeltSlopeDepthMixin",
-    "BeltEdgePressMixin",
+    "BeltStepCutMixin",
     "CameraMountMixin",
     "DomeOrientationMixin",
     "CameraViewLimitsMixin",
