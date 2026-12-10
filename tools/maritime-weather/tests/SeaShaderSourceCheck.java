@@ -14,7 +14,7 @@ public class SeaShaderSourceCheck {
             if (!SeaShaderSource.supported || patched.equals(original)) throw new AssertionError("No patch");
             for (String marker : new String[]{"bool friendsMoved = mat == 32000", "if (!friendsMoved)",
                     "in vec4 friendsSeaSurface;", "out vec4 friendsSeaSurface;", "normalM = friendsTiltNormal",
-                    "crestFoam = friendsSurface.z", "friendsSeaSurface = vec4(0.0);", "friendsSurfaceDetail()", "uniform vec4 friendsSeaRegion;", "friendsRegionMask(pos.xz)"}) {
+                    "crestFoam = friendsSurface.z", "friendsSeaSurface = vec4(0.0);", "friendsSurfaceDetail()", "uniform vec4 friendsSeaRegion;", "float waterGain = friendsRegionMask(pos.xz);"}) {
                 if (!patched.contains(marker)) throw new AssertionError("Missing " + marker);
             }
             String other = original + "\n// unrecognized version\n";

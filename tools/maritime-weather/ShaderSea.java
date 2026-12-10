@@ -12,6 +12,8 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.util.Mth;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
 import org.joml.Vector4f;
 
 public final class ShaderSea {
@@ -95,10 +97,12 @@ public final class ShaderSea {
         double time = (level.getGameTime() + tracker.getGameTimeDeltaPartialTick(false)) * 0.05;
         LocalSea.weather(level, ocean, camera.x, camera.z);
         ocean.updateAt(level, time);
+        var cameraChunk=level.getChunkSource().getChunk(bx>>4,bz>>4,ChunkStatus.FULL,false);
+        float unknownGain=cameraChunk!=null && cameraChunk.getNoiseBiome(bx>>2,level.getSeaLevel()>>2,bz>>2).is(BiomeTags.IS_OCEAN)?1.0f:1.0f/3.0f;
         // Broad group fields use the same camera-relative phase convention as the waves.
         appearance.set(SeaVisualConfig.CREST_FOAM.get().floatValue(),
                 (float)Math.IEEEremainder(0.0091 * camera.x + 0.0057 * camera.z - 0.012 * time, 2 * Math.PI),
-                (float)Math.IEEEremainder(-0.0043 * camera.x + 0.0109 * camera.z - 0.008 * time, 2 * Math.PI), 0);
+                (float)Math.IEEEremainder(-0.0043 * camera.x + 0.0109 * camera.z - 0.008 * time, 2 * Math.PI), unknownGain);
         // Keep coordinates and phases small even far from spawn. Shader vertices are camera-relative.
         frame.set((float)((bx & 127) + camera.x - bx), (float)(level.getSeaLevel() - camera.y),
                   (float)((bz & 127) + camera.z - bz), (float)ocean.tideOffset());

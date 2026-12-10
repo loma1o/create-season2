@@ -1,2 +1,2 @@
-# Shared native rendering for Create mechanisms.
-backend = "flywheel:off"
+# Use normal instancing without shaders. ShaderBackendPolicyMixin selects native rendering with Iris active.
+backend = "flywheel:instancing"

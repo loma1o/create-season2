@@ -1,7 +1,7 @@
 package friends.maritime;
 
 import com.mojang.blaze3d.platform.NativeImage;
-import dev.ashok.sablewaves.SeaTags;
+import net.minecraft.tags.BiomeTags;
 import java.util.Arrays;
 import java.util.Comparator;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -58,7 +58,7 @@ final class SeaRegions {
             if(keys[slot]==key&&chunks[slot]==chunk&&tick-refreshed[slot]<100)continue;
             keys[slot]=key;chunks[slot]=chunk;refreshed[slot]=tick;
             for(int dz=0;dz<2;dz++)for(int dx=0;dx<2;dx++){
-                int alpha=chunk==null?128:SeaTags.isSeaBiome(chunk.getNoiseBiome(x*4+dx*2+1,sea>>2,z*4+dz*2+1))?255:0;
+                int alpha=chunk==null?128:chunk.getNoiseBiome(x*4+dx*2+1,sea>>2,z*4+dz*2+1).is(BiomeTags.IS_OCEAN)?255:0;
                 int px=(x*2+dx)&127,pz=(z*2+dz)&127;
                 int old=image.getPixelRGBA(px,pz),next=(old&0x00ffffff)|(alpha<<24);
                 if(old!=next){image.setPixelRGBA(px,pz,next);dirty=true;}

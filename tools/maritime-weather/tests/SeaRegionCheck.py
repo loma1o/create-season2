@@ -25,12 +25,13 @@ for _ in range(10000):
  blue=random.randrange(256);ice=(region&0xff00ffff)|(blue<<16)
  assert ice>>24==alpha and ice&0xffff==region&0xffff
  cases+=1
-# Loaded inland remains flat at 46+, rather than reverting to open-sea strength.
-for distance in (46,47,64,96,128,256,450):
- for alpha,expected in ((0,0),(255,1),(128,1)):
-  region=min(1,2*alpha/255)
-  assert region==expected
-  masked_slope=.3*region;masked_height=1.5*region
-  assert (masked_height==0 and masked_slope==0) if alpha==0 else masked_height==1.5
-  cases+=1
-print('PASS',cases,'world/pixel coordinates, negative/large positions, RGBA independence, inland/ocean/unknown mask cases; no runtime-world visual claim')
+# Exact one-third inland amplitude in both near and distant render paths.
+for distance in (0,1,24,32,46,47,64,96,128,256,450,4096):
+ for alpha in (0,255,128):
+  for fallback in (1/3,1):
+   region=fallback if alpha==128 else 1/3+(2/3)*(alpha/255)
+   expected=fallback if alpha==128 else 1/3 if alpha==0 else 1
+   assert abs(region-expected)<1e-14
+   assert abs((3*region)-(1 if alpha==0 else 3*expected))<1e-14
+   cases+=1
+print('PASS',cases,'world/pixel packing and one-third inland/ocean/unknown amplitude cases; no runtime-world visual claim')

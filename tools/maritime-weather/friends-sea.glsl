@@ -73,18 +73,20 @@ out float friendsIceDamping;
 uniform sampler2D friendsShoreMap;
 
 float friendsRegionCell(ivec2 cell) {
-    // Unknown/unloaded cells retain distant open-sea behavior; known inland is zero.
-    return min(1.0,2.0*texelFetch(friendsShoreMap,cell&ivec2(127),0).a);
+    // Unknown cells use the view-origin biome; known inland has one-third wave height.
+    float value=texelFetch(friendsShoreMap,cell&ivec2(127),0).a;
+    if(abs(value-128.0/255.0)<0.001)return friendsSeaAppearance.w;
+    return mix(1.0/3.0,1.0,value);
 }
 float friendsRegionMask(vec2 pos) {
     vec2 local=pos-friendsSeaRegion.zw;
-    if(any(lessThan(local,vec2(8.0)))||any(greaterThan(local,vec2(1008.0))))return 1.0;
+    if(any(lessThan(local,vec2(8.0)))||any(greaterThan(local,vec2(1008.0))))return friendsSeaAppearance.w;
     vec2 cell=pos/8.0+friendsSeaRegion.xy-0.5;
     ivec2 base=ivec2(floor(cell));vec2 f=fract(cell);
     float a=friendsRegionCell(base),b=friendsRegionCell(base+ivec2(1,0));
     float c=friendsRegionCell(base+ivec2(0,1)),d=friendsRegionCell(base+ivec2(1,1));
     float edge=min(min(local.x,local.y),min(1024.0-local.x,1024.0-local.y));
-    return mix(1.0,mix(mix(a,b,f.x),mix(c,d,f.x),f.y),smoothstep(8.0,24.0,edge));
+    return mix(friendsSeaAppearance.w,mix(mix(a,b,f.x),mix(c,d,f.x),f.y),smoothstep(8.0,24.0,edge));
 }
 vec2 friendsColumn(ivec2 cell) {
     return texelFetch(friendsShoreMap, cell & ivec2(127), 0).rg;
@@ -121,7 +123,7 @@ bool friendsMoveSea(inout vec3 pos, float skyLight) {
         d = friendsColumn(vertex);
         nearMask = mix(max(max(a.r,b.r),max(c.r,d.r)), 1.0, smoothstep(32.0,46.0,distanceXZ));
     }
-    nearMask *= mix(1.0,friendsRegionMask(pos.xz),smoothstep(24.0,46.0,distanceXZ));
+    float waterGain = friendsRegionMask(pos.xz);
     if (nearMask <= 0.0) return false;
     #ifndef DH_WATER
     friendsIceDamping=distanceXZ<46.0?friendsIceEdge(vertex,distanceXZ):1.0;
@@ -129,9 +131,9 @@ bool friendsMoveSea(inout vec3 pos, float skyLight) {
     #endif
     // Same geometry filter in vanilla and DH: no jump at the renderer boundary.
     vec4 shape = friendsSpectrum(pos.xz, max(1.0,length(pos.xz)/64.0));
-    float h = friendsSeaFrame.w + shape.x;
+    float h = friendsSeaFrame.w + shape.x * waterGain;
     friendsSeaBase = vec3(pos.xz,1.0);
-    friendsSeaSurface = vec4(shape.yz * nearMask, friendsCrest(shape) * nearMask, nearMask);
+    friendsSeaSurface = vec4(shape.yz * nearMask * waterGain, friendsCrest(shape) * nearMask * waterGain, nearMask * waterGain);
     pos.y += h * nearMask;
     vec2 inland = vec2(b.g + d.g - a.g - c.g, c.g + d.g - a.g - b.g);
     if (h > 0.0 && dot(inland,inland) > 0.1) {
