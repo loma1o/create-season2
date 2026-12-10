@@ -48,6 +48,7 @@
     "StationScreenMixin",
     "WindVaneSetupMixin",
     "WindVaneRenderMixin",
+    "PumpGearRendererMixin",
     "SensorScreenMixin",
     "ClientCurrentMixin",
     "CurrentArrowMixin",

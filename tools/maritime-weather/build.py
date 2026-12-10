@@ -10,7 +10,7 @@ from snow_atlas import snow_atlas
 
 src = Path(__file__).resolve().parent
 repo = src.parents[1]
-jar = repo / "artifacts/friends-maritime-weather-1.1.46.jar"
+jar = repo / "artifacts/friends-maritime-weather-1.1.47.jar"
 classpath = Path(sys.argv[1]).read_text().strip().replace("\\", "/")
 if len(sys.argv) > 2:
     classpath += ";" + ";".join(Path(jar_path).resolve().as_posix() for jar_path in sys.argv[2:])
@@ -34,6 +34,8 @@ with tempfile.TemporaryDirectory() as temp:
     entries["META-INF/neoforge.mods.toml"] = (src / "neoforge.mods.toml").read_bytes()
     mixins = "friends_maritime_weather.mixins.json"
     entries[mixins] = (src / mixins).read_bytes()
+    entries['assets/carwinch/models/block/coupling.json'] = (src / 'coupling-model.json').read_bytes()
+    entries['assets/upgrade_aquatic/models/block/potted_river_sapling.json'] = (src / 'potted-river-sapling-model.json').read_bytes()
     entries["friends-sea.glsl"] = (src / "friends-sea.glsl").read_bytes()
     entries["assets/advancedweather/sounds.json"] = (src / "wind-sounds.json").read_bytes()
     entries["assets/advancedweather/pinwheel/shaders/program/blizzard_overlay.fsh"] = (src / "blizzard_overlay.fsh").read_bytes()
