@@ -1,0 +1,5 @@
+["Async Crater"]
+enableAsyncCrater = false
+
+[Ambient]
+enableAmbientExplosions = false

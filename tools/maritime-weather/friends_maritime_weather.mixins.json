@@ -4,6 +4,11 @@
   "package": "friends.maritime.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "IndependentCreepersMixin",
+    "CreeperSourceMixin",
+    "ExplosionAudioPacketMixin",
+    "ExplosionAudioQueueMixin",
+    "ExplosionExtraAudioMixin",
     "RollingRutLifetimeMixin",
     "RutCleanupMixin",
     "CameraMountMixin",

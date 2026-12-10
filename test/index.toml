@@ -1,6 +1,14 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/explosionoverhaul/explosionoverhaul-common.toml"
+hash = "dfe7cbf81779df49ce9e6160382f7741d07e43961b122973bae9a1eac3adca9f"
+
+[[files]]
+file = "config/explosionoverhaul/explosionoverhaul-client.toml"
+hash = "ecf8547760155c447c88bf0d25e2189b869b045a807f3c4145cebe36555d096a"
+
+[[files]]
 file = "config/dynamic_fps.json"
 hash = "13fd35096327ff5167186bc9ca632733186e618630e1f7f6571ef077213f0562"
 
@@ -1361,6 +1369,11 @@ hash = "8c71c763594840f3f2d022eeb06091f6c92353f5923dd4da054f3432aa346cc9"
 metafile = true
 
 [[files]]
+file = "mods/explosion-overhaul.pw.toml"
+hash = "73fb7040aeacef83974dc9fa8f4b00b5d1b593135f31af7dc8b2572fbc5c95e7"
+metafile = true
+
+[[files]]
 file = "mods/cbc-neo-warfare.pw.toml"
 hash = "c3b3c290debd33f0836ec3de291f630393f61e5a2352b432b84c5a40e9c9924b"
 metafile = true
@@ -1966,7 +1979,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-maritime-weather.pw.toml"
-hash = "2a643fa8f8e47814c11cb4b808252266f62a930cd80fbc121f96805350d3ea0d"
+hash = "2dd44228fad03b116eb1c2a8729641598df71ecd6c248b62276f6d149ea7939f"
 metafile = true
 
 [[files]]

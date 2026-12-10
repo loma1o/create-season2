@@ -1,0 +1,8 @@
+["Render Settings"]
+firstLaunchComplete = true
+particleRenderMode = "REALISTIC"
+
+["Wind System".Concussion]
+enableDeafness = false
+enableLowPass = false
+enableHeartbeatPulse = false
