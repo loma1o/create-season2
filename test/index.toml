@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/explosionoverhaul/explosionoverhaul-common.toml"
-hash = "dfe7cbf81779df49ce9e6160382f7741d07e43961b122973bae9a1eac3adca9f"
+hash = "ff2bc358a3ee99daa97e175d076f81ec8c263ff51f58ce05427e8874ee7b5c08"
 
 [[files]]
 file = "config/explosionoverhaul/explosionoverhaul-client.toml"

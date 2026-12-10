@@ -3,3 +3,7 @@ enableAsyncCrater = false
 
 [Ambient]
 enableAmbientExplosions = false
+
+[Scan]
+enableBlockIndexing = false
+showScanProgressHUD = false
