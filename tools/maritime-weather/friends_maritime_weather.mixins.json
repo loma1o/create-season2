@@ -4,6 +4,8 @@
   "package": "friends.maritime.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "RollingRutLifetimeMixin",
+    "RutCleanupMixin",
     "CameraMountMixin",
     "DomeOrientationMixin",
     "CameraViewLimitsMixin",
