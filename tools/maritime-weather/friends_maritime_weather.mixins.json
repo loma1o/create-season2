@@ -49,6 +49,8 @@
     "WindVaneSetupMixin",
     "WindVaneRenderMixin",
     "PumpGearRendererMixin",
+    "TrackShadowPassMixin",
+    "TrackOutlineShadowMixin",
     "SensorScreenMixin",
     "ClientCurrentMixin",
     "CurrentArrowMixin",
