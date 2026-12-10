@@ -54,7 +54,8 @@ vec4 friendsSpectrum(vec2 pos, float footprint) {
               +friendsWaveShape(friendsWave3,pos,jacobian,packet,vec2(-0.24,-0.14),vec2(0.55,-0.65),footprint);
     // Foam forms in patches, rather than painting every crest into an uninterrupted stripe.
     shape.w*=mix(0.2,1.0,smoothstep(-0.4,0.6,packet[0].x+0.2*packet[0].y));
-    return shape*0.85;
+    // Shared visual normalization: 15% below .79 for every weather and biome.
+    return shape*0.7225;
 }
 float friendsCrest(vec4 shape) {
     return smoothstep(0.15,0.8,shape.x) * smoothstep(0.015,0.10,shape.w) * friendsSeaAppearance.x;
