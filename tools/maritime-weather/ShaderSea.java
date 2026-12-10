@@ -18,6 +18,7 @@ public final class ShaderSea {
     private static final ShoreMap shore = new ShoreMap();
     private static final Vector4f[] waves = new Vector4f[4];
     private static final Vector4f frame = new Vector4f();
+    private static final Vector4f region = new Vector4f();
     private static final Vector4f appearance = new Vector4f();
     private static String lastStatus;
     private static OceanConditions ocean;
@@ -45,6 +46,7 @@ public final class ShaderSea {
         var perFrame = UniformUpdateFrequency.PER_FRAME;
         holder.uniform4f(perFrame, "friendsSeaFrame", () -> frame);
         holder.uniform4f(perFrame, "friendsSeaAppearance", () -> appearance);
+        holder.uniform4f(perFrame, "friendsSeaRegion", () -> region);
         for (int i = 0; i < waves.length; i++) {
             final int index = i;
             holder.uniform4f(perFrame, "friendsWave" + i, () -> waves[index]);
@@ -100,6 +102,9 @@ public final class ShaderSea {
         // Keep coordinates and phases small even far from spawn. Shader vertices are camera-relative.
         frame.set((float)((bx & 127) + camera.x - bx), (float)(level.getSeaLevel() - camera.y),
                   (float)((bz & 127) + camera.z - bz), (float)ocean.tideOffset());
+        region.set((float)((Math.floorDiv(bx,8)&127)+(camera.x-Math.floorDiv(bx,8)*8.0)/8.0),
+                   (float)((Math.floorDiv(bz,8)&127)+(camera.z-Math.floorDiv(bz,8)*8.0)/8.0),
+                   (float)(((bx>>4)-32)*16.0-camera.x), (float)(((bz>>4)-32)*16.0-camera.z));
         var components = ocean.components();
         for (int i = 0; i < waves.length; i++) {
             var w = components[i];

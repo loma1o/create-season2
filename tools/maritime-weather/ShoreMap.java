@@ -20,6 +20,7 @@ final class ShoreMap {
     static final int SIZE = 128;
     private static final int COUNT = 64;
     private final long[] keys = new long[COUNT], refreshed = new long[COUNT];
+    private final SeaRegions regions = new SeaRegions();
     private final LevelChunk[] chunks = new LevelChunk[COUNT];
     private final boolean[] ice = new boolean[SIZE*SIZE];
     private final byte[] iceDistance = new byte[SIZE*SIZE];
@@ -36,6 +37,7 @@ final class ShoreMap {
 
     void reset() {
         level = null;
+        regions.reset();
         Arrays.fill(chunks, null);
         Arrays.fill(ice, false);
         if (texture != null) {
@@ -62,6 +64,7 @@ final class ShoreMap {
             lastTick = tick;
             var image = texture.getPixels();
             boolean dirty = rebuild || windowX!=centerX || windowZ!=centerZ;
+            boolean regionDirty = regions.update(world,centerX,centerZ,sea,image);
             windowX=centerX; windowZ=centerZ;
             int[] priority = new int[COUNT];
             Arrays.fill(priority, Integer.MAX_VALUE);
@@ -75,7 +78,10 @@ final class ShoreMap {
                         for(int row=0;row<16;row++)
                             Arrays.fill(ice,((cz&7)*16+row)*SIZE+(cx&7)*16,((cz&7)*16+row)*SIZE+(cx&7)*16+16,false);
                         if (chunks[slot] != null) {
-                            image.fillRect((cx & 7) * 16, (cz & 7) * 16, 16, 16, 0);
+                            for(int rz=0;rz<16;rz++)for(int rx=0;rx<16;rx++) {
+                                int px=(cx&7)*16+rx,pz=(cz&7)*16+rz;
+                                image.setPixelRGBA(px,pz,image.getPixelRGBA(px,pz)&0xff000000);
+                            }
                             dirty = true;
                         }
                         keys[slot] = key;
@@ -106,8 +112,8 @@ final class ShoreMap {
                     int blue=iceDistance[z*SIZE+x]*255/IceEdges.REACH;
                     image.setPixelRGBA(px,pz,(image.getPixelRGBA(px,pz)&0xff00ffff)|(blue<<16));
                 }
-                texture.upload();
             }
+            if(dirty || regionDirty) texture.upload();
         } finally {
             GlStateManager._bindTexture(previous);
         }
@@ -131,7 +137,8 @@ final class ShoreMap {
                         color = 0xff00ff00;
                     }
                 }
-                image.setPixelRGBA(x & (SIZE - 1), z & (SIZE - 1), color);
+                int px=x&(SIZE-1),pz=z&(SIZE-1);
+                image.setPixelRGBA(px,pz,(image.getPixelRGBA(px,pz)&0xff000000)|(color&0x00ffffff));
             }
         }
     }

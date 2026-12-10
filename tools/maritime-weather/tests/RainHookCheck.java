@@ -26,7 +26,7 @@ public class RainHookCheck {
             if(call.name.equals("isInSealedExact")) exact++;
             if(call.name.equals("cancel")) cancels++;
         }
-        if(exact!=1 || cancels!=1) throw new AssertionError("dry-compartment gate");
+        if(exact!=1 || cancels!=2) throw new AssertionError("ordinary impacts suppression plus freezing-rain dry-compartment gate");
         var lookup=method("com/maxenonyme/createsubmarine/submarine/compartment/CompartmentTracker","findSealedSublevelExact",null);
         boolean wetCheck=false;
         for(var instruction:lookup.instructions) if(instruction instanceof MethodInsnNode call && call.name.equals("plotFluidAt")) wetCheck=true;

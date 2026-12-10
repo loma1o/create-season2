@@ -35,6 +35,7 @@
     "StormSwellMixin"
   ],
   "client": [
+    "TrackEndpointCacheMixin",
     "VortexSectionCoverMixin",
     "VortexCameraPassMixin",
     "ShipCameraViewMixin",

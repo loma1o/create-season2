@@ -14,7 +14,7 @@ public class SeaShaderSourceCheck {
             if (!SeaShaderSource.supported || patched.equals(original)) throw new AssertionError("No patch");
             for (String marker : new String[]{"bool friendsMoved = mat == 32000", "if (!friendsMoved)",
                     "in vec4 friendsSeaSurface;", "out vec4 friendsSeaSurface;", "normalM = friendsTiltNormal",
-                    "crestFoam = friendsSurface.z", "friendsSeaSurface = vec4(0.0);", "friendsSurfaceDetail()"}) {
+                    "crestFoam = friendsSurface.z", "friendsSeaSurface = vec4(0.0);", "friendsSurfaceDetail()", "uniform vec4 friendsSeaRegion;", "friendsRegionMask(pos.xz)"}) {
                 if (!patched.contains(marker)) throw new AssertionError("Missing " + marker);
             }
             String other = original + "\n// unrecognized version\n";
@@ -35,7 +35,15 @@ public class SeaShaderSourceCheck {
                 if (!patcher.apply(input).equals(result)) throw new AssertionError("Reload " + name);
                 if (args.length > 1) Files.writeString(Path.of(args[1]).resolveSibling(name+".glsl"),result);
             }
-            System.out.println("PASS: shipped shader patch, rejection of changed source, reload; no game started");
+            String common = new String(zip.getInputStream(zip.getEntry("shaders/lib/common.glsl")).readAllBytes(),StandardCharsets.UTF_8);
+            String patchedCommon = SeaShaderSource.patchClouds(common);
+            if(!patchedCommon.contains("const float rainTexOpacity = 0.65;")
+                    || !patchedCommon.contains("const float rainTexOpacity = pow(0.65,")
+                    || !patchedCommon.contains("const float snowTexOpacity = 0.5;"))throw new AssertionError("Rain opacity or snow regression");
+            if(!SeaShaderSource.patchClouds(common+"\n").equals(common+"\n"))throw new AssertionError("Unknown common modified");
+            if(!SeaShaderSource.patchClouds(patchedCommon).equals(patchedCommon))throw new AssertionError("Common double patch");
+            if(args.length>1)Files.writeString(Path.of(args[1]).resolveSibling("common.glsl"),patchedCommon);
+            System.out.println("PASS: shipped water/terrain/common patches, rain opacity, unchanged snow, source guards and reload; no game started");
         }
     }
 }

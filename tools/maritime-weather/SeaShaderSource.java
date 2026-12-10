@@ -37,7 +37,9 @@ public final class SeaShaderSource {
                     + "#else\n"
                     + "    int cloudAlt1i = int(CLOUD_ALT1 + cloudHeightOffset);")
                 .replace("    int cloudAlt2i = int(CLOUD_ALT2 + cloudHeightOffset);",
-                    "    int cloudAlt2i = int(CLOUD_ALT2 + cloudHeightOffset);\n#endif");
+                    "    int cloudAlt2i = int(CLOUD_ALT2 + cloudHeightOffset);\n#endif")
+                .replace("const float rainTexOpacity = 0.25;", "const float rainTexOpacity = 0.65;")
+                .replace("const float rainTexOpacity = pow(0.25,", "const float rainTexOpacity = pow(0.65,");
         } catch (NoSuchAlgorithmException error) { throw new IllegalStateException(error); }
     }
 
@@ -57,7 +59,7 @@ public final class SeaShaderSource {
                 .replace("float fresnelM = (pow3(fresnel)", """
                     #ifdef OVERWORLD
                     vec4 friendsSurface = friendsSurfaceDetail();
-                    if (mat == DH_BLOCK_WATER && friendsSurface.w > 0.5) {
+                    if (mat == DH_BLOCK_WATER && friendsSurface.w > 0.001) {
                         vec3 tiltedUp = normalize(mat3(gbufferModelView) * vec3(-friendsSurface.x,1.0,-friendsSurface.y));
                         normalM = friendsTiltNormal(normalM,upVec,tiltedUp);
                         geoNormal = friendsTiltNormal(geoNormal,upVec,tiltedUp);
@@ -115,7 +117,7 @@ public final class SeaShaderSource {
                     .replace("// Blending", """
                         #if defined OVERWORLD && !defined GBUFFERS_COLORWHEEL_TRANSLUCENT
                         vec4 friendsSurface = friendsSurfaceDetail();
-                        if (mat == 32000 && friendsSurface.w > 0.5) {
+                        if (mat == 32000 && friendsSurface.w > 0.001) {
                             vec3 tiltedUp = normalize(mat3(gbufferModelView) *
                                 vec3(-friendsSurface.x, 1.0, -friendsSurface.y));
                             normalM = friendsTiltNormal(normalM, upVec, tiltedUp);
