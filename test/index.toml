@@ -9,6 +9,10 @@ file = "config/advancedweather-common.json"
 hash = "43be74b1ad766e8918fd2a6151af22181cd0ac6990a8da8eb2c11dedc3bd47ec"
 
 [[files]]
+file = "config/bits_n_tracks-client.toml"
+hash = "2ab217d34d4fee308657761b225c6e1727b5557e6594559c0c556ed1fda5fc4e"
+
+[[files]]
 file = "config/aeronautics_fly_by_instruments-server.toml"
 hash = "093bb03a9b7643b0c57e03158fbb19ef8828a5a915bcf2bcb11e010ac1fba871"
 
