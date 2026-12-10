@@ -14,7 +14,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class SeaShaderReadMixin {
     @Inject(method = "readFile", at = @At("RETURN"), cancellable = true)
     private static void friends$waterSource(Path path, CallbackInfoReturnable<String> ci) {
-        if (path.endsWith("shaders/program/gbuffers_water.glsl")) {
+        if (path.endsWith("shaders/lib/common.glsl")) {
+            ci.setReturnValue(SeaShaderSource.patchClouds(ci.getReturnValue()));
+        } else if (path.endsWith("shaders/program/gbuffers_water.glsl")) {
             ci.setReturnValue(SeaShaderSource.patch(ci.getReturnValue()));
         } else if (path.endsWith("shaders/program/dh_water.glsl")) {
             ci.setReturnValue(SeaShaderSource.patchDistant(ci.getReturnValue()));

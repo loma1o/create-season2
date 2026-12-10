@@ -22,6 +22,25 @@ public final class SeaShaderSource {
         }
     }
 
+    public static String patchClouds(String text) {
+        try {
+            if (!matches(text, "25ccf0f9e333f20ffb78a26e546dbc67ce11a8f932eb69695db1ef8e48202b58")) return text;
+            return text.replace("    float cloudHeightM = isnan(cloudHeight)",
+                    "#ifdef OVERWORLD\n"
+                    + "    uniform float friendsCloudAltitude;\n"
+                    + "#endif\n"
+                    + "    float cloudHeightM = isnan(cloudHeight)")
+                .replace("    int cloudAlt1i = int(CLOUD_ALT1 + cloudHeightOffset);",
+                    "#ifdef OVERWORLD\n"
+                    + "    int cloudAlt1i = int(friendsCloudAltitude + float(CLOUD_ALT1) - 192.0);\n"
+                    + "    int cloudAlt2i = int(friendsCloudAltitude + float(CLOUD_ALT2) - 192.0);\n"
+                    + "#else\n"
+                    + "    int cloudAlt1i = int(CLOUD_ALT1 + cloudHeightOffset);")
+                .replace("    int cloudAlt2i = int(CLOUD_ALT2 + cloudHeightOffset);",
+                    "    int cloudAlt2i = int(CLOUD_ALT2 + cloudHeightOffset);\n#endif");
+        } catch (NoSuchAlgorithmException error) { throw new IllegalStateException(error); }
+    }
+
     public static String patchDistant(String text) {
         try {
             distantSupported = matches(text, "26a848ad9b6757a061b0fc0ca01a0e1a515fc538a6d6d984cf442772c604eaea");

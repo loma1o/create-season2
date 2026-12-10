@@ -17,6 +17,9 @@ abstract class SeaUniformsMixin {
     @Inject(method = "generalCommonUniforms", at = @At("TAIL"))
     private static void friends$uniforms(UniformHolder holder, FrameUpdateNotifier frames, PackDirectives pack, CallbackInfo ci) {
         ShaderSea.register(holder);
+        holder.uniform1f(net.irisshaders.iris.gl.uniform.UniformUpdateFrequency.PER_FRAME,
+            "friendsCloudAltitude", (net.irisshaders.iris.gl.uniform.FloatSupplier)
+                net.antopfr.advancedweather.client.cloud.CloudState::altitude);
     }
 
     // AW publishes cover after the sky pass. Iris' shared custom-uniform cache updates
