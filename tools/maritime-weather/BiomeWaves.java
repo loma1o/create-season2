@@ -7,6 +7,7 @@ import net.minecraft.world.level.chunk.status.ChunkStatus;
 
 public final class BiomeWaves {
     public static final double INLAND_GAIN=1.0/3.0;
+    public static final double STRENGTH=1.33;
     private BiomeWaves() {}
     public static double gain(Level level,double x,double z) {
         if(!Wind.active(level))return 1.0;

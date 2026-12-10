@@ -18,6 +18,7 @@ public final class ShaderSea {
     private static final ShoreMap shore = new ShoreMap();
     private static final Vector4f[] waves = new Vector4f[4];
     private static final Vector4f frame = new Vector4f();
+    private static final Vector4f pattern = new Vector4f();
     private static final Vector4f region = new Vector4f();
     private static final Vector4f appearance = new Vector4f();
     private static String lastStatus;
@@ -47,6 +48,7 @@ public final class ShaderSea {
         holder.uniform4f(perFrame, "friendsSeaFrame", () -> frame);
         holder.uniform4f(perFrame, "friendsSeaAppearance", () -> appearance);
         holder.uniform4f(perFrame, "friendsSeaRegion", () -> region);
+        holder.uniform4f(perFrame, "friendsSeaPattern", () -> pattern);
         for (int i = 0; i < waves.length; i++) {
             final int index = i;
             holder.uniform4f(perFrame, "friendsWave" + i, () -> waves[index]);
@@ -96,10 +98,9 @@ public final class ShaderSea {
         LocalSea.weather(level, ocean, camera.x, camera.z);
         ocean.updateAt(level, time);
         float unknownGain=(float)BiomeWaves.gain(level,camera.x,camera.z);
-        // Broad group fields use the same camera-relative phase convention as the waves.
-        appearance.set(SeaVisualConfig.CREST_FOAM.get().floatValue(),
-                (float)Math.IEEEremainder(0.0091 * camera.x + 0.0057 * camera.z - 0.012 * time, 2 * Math.PI),
-                (float)Math.IEEEremainder(-0.0043 * camera.x + 0.0109 * camera.z - 0.008 * time, 2 * Math.PI), unknownGain);
+        appearance.set(SeaVisualConfig.CREST_FOAM.get().floatValue(),0,0,unknownGain);
+        int patternX=Math.floorDiv(bx,64),patternZ=Math.floorDiv(bz,64);
+        pattern.set(patternX,patternZ,(float)(camera.x-patternX*64.0),(float)(camera.z-patternZ*64.0));
         // Keep coordinates and phases small even far from spawn. Shader vertices are camera-relative.
         frame.set((float)((bx & 127) + camera.x - bx), (float)(level.getSeaLevel() - camera.y),
                   (float)((bz & 127) + camera.z - bz), (float)ocean.tideOffset());

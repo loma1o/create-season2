@@ -4,6 +4,7 @@ import dev.ashok.sablewaves.ocean.GerstnerWave;
 import dev.ashok.sablewaves.ocean.OceanConditions;
 import friends.maritime.HullWaveResponse;
 import friends.maritime.BiomeWaveResponse;
+import friends.maritime.BiomeWaves;
 import friends.maritime.LocalSea;
 import friends.maritime.Wind;
 import friends.maritime.WeatherSwell;
@@ -61,7 +62,7 @@ abstract class StormSwellMixin implements HullWaveResponse, BiomeWaveResponse {
             double alignment = Math.max(0, wave.dirX * windX + wave.dirZ * windZ);
             double reference = peak * wave.relAmplitude * (0.3 + 0.7 * alignment);
             wave.amplitude = WeatherSwell.amplitude(wave.amplitude, reference, wave.k, friends$ratio,
-                    friends$storm, cfg.fetchEnabled ? fetchFactor() : 1.0, wave.k > 0.4) * friends$biomeGain;
+                    friends$storm, cfg.fetchEnabled ? fetchFactor() : 1.0, wave.k > 0.4) * friends$biomeGain * BiomeWaves.STRENGTH;
         }
     }
 }

@@ -20,7 +20,7 @@ public class SeaRegionContractCheck {
    }
    return proxy;
   });ShaderSea.register(holder);
-  if(!names.equals(Set.of("friendsSeaFrame","friendsSeaAppearance","friendsSeaRegion","friendsWave0","friendsWave1","friendsWave2","friendsWave3")))throw new AssertionError(names);
-  System.out.println("PASS loaded-only chunk query, biome-only scan and seven vec4 sea uniform bindings; no game/GL");
+  if(!names.equals(Set.of("friendsSeaFrame","friendsSeaAppearance","friendsSeaRegion","friendsSeaPattern","friendsWave0","friendsWave1","friendsWave2","friendsWave3")))throw new AssertionError(names);
+  System.out.println("PASS loaded-only chunk query, biome-only scan and eight vec4 sea uniform bindings; no game/GL");
  }
 }

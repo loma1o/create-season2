@@ -3,40 +3,58 @@
 uniform vec4 friendsSeaFrame;
 uniform vec4 friendsSeaAppearance;
 uniform vec4 friendsSeaRegion;
+uniform vec4 friendsSeaPattern;
 uniform vec4 friendsWave0, friendsWave1, friendsWave2, friendsWave3;
 
-// Two broad world-anchored fields bend wave trains into groups.
-// Their camera phases are reduced on the CPU, retaining precision far from spawn.
-vec4 friendsWaveShape(vec4 component, vec2 pos, mat2 jacobian,
-                     float envelope, vec2 envelopeSlope, float footprint) {
-    vec2 phaseSlope = transpose(jacobian) * component.xy;
-    float retained = 1.0 - smoothstep(1.0, 3.0, length(phaseSlope) * footprint);
-    if (retained <= 0.0) return vec4(0.0);
-    float phase = dot(component.xy, pos) + component.z;
-    float base = component.w * retained;
-    float height = base * envelope * cos(phase);
-    // Include group derivatives so normals follow the displaced surface.
-    vec2 slope = base * (envelopeSlope * cos(phase) - envelope * sin(phase) * phaseSlope);
-    return vec4(height, slope, height * dot(phaseSlope, phaseSlope));
+// Smooth random wave packets on a world-anchored integer lattice. Four integer hashes,
+// no texture fetches and no extra short-wave components. Camera origin is split on the CPU.
+vec2 friendsPacketCorner(ivec2 cell) {
+    uint h=uint(cell.x)*1597334677u ^ uint(cell.y)*3812015801u ^ 0x9e3779b9u;
+    h=(h^(h>>16u))*2246822519u;
+    h=(h^(h>>13u))*3266489917u;
+    h=h^(h>>16u);
+    return vec2(h&65535u,h>>16u)*(2.0/65535.0)-1.0;
+}
+mat3x2 friendsPackets(vec2 pos) {
+    vec2 grid=(pos+friendsSeaPattern.zw)/64.0;
+    ivec2 base=ivec2(floor(grid))+ivec2(friendsSeaPattern.xy);
+    vec2 f=fract(grid);
+    vec2 u=f*f*f*(f*(f*6.0-15.0)+10.0);
+    vec2 du=30.0*f*f*(f-1.0)*(f-1.0)/64.0;
+    vec2 a=friendsPacketCorner(base),b=friendsPacketCorner(base+ivec2(1,0));
+    vec2 c=friendsPacketCorner(base+ivec2(0,1)),d=friendsPacketCorner(base+ivec2(1,1));
+    return mat3x2(mix(mix(a,b,u.x),mix(c,d,u.x),u.y),
+        mix(b-a,d-c,u.y)*du.x,mix(c-a,d-b,u.x)*du.y);
+}
+vec4 friendsWaveShape(vec4 component, vec2 pos, mat2 jacobian, mat3x2 packet,
+                     vec2 amplitudeWeight, vec2 phaseWeight, float footprint) {
+    vec2 phaseSlope=transpose(jacobian)*component.xy
+        +vec2(dot(phaseWeight,packet[1]),dot(phaseWeight,packet[2]));
+    float retained=1.0-smoothstep(1.0,3.0,length(phaseSlope)*footprint);
+    if(retained<=0.0)return vec4(0.0);
+    float phase=dot(component.xy,pos)+component.z+dot(phaseWeight,packet[0]);
+    float envelope=1.0+dot(amplitudeWeight,packet[0]);
+    vec2 envelopeSlope=vec2(dot(amplitudeWeight,packet[1]),dot(amplitudeWeight,packet[2]));
+    float base=component.w*retained;
+    float height=base*envelope*cos(phase);
+    vec2 slope=base*(envelopeSlope*cos(phase)-envelope*sin(phase)*phaseSlope);
+    return vec4(height,slope,height*dot(phaseSlope,phaseSlope));
 }
 vec4 friendsSpectrum(vec2 pos, float footprint) {
-    // One world-anchored field at every distance: no camera-centred regular patch.
-    vec2 groupK0 = vec2(0.0091, 0.0057);
-    vec2 groupK1 = vec2(-0.0043, 0.0109);
-    vec2 phase = vec2(dot(groupK0, pos), dot(groupK1, pos)) + friendsSeaAppearance.yz;
-    vec2 groupSin = sin(phase), groupCos = cos(phase);
-    vec2 offset = vec2(4.0, 3.0) * groupSin;
-    mat2 jacobian = mat2(1.0) + mat2(
-        vec2(4.0 * groupCos.x * groupK0.x, 3.0 * groupCos.y * groupK1.x),
-        vec2(4.0 * groupCos.x * groupK0.y, 3.0 * groupCos.y * groupK1.y));
-    float envelope = 1.0 + dot(vec2(0.16, 0.10), groupSin);
-    vec2 envelopeSlope = 0.16 * groupCos.x * groupK0 + 0.10 * groupCos.y * groupK1;
-    pos += offset;
-    vec4 shape = friendsWaveShape(friendsWave0,pos,jacobian,envelope,envelopeSlope,footprint)
-               + friendsWaveShape(friendsWave1,pos,jacobian,envelope,envelopeSlope,footprint)
-               + friendsWaveShape(friendsWave2,pos,jacobian,envelope,envelopeSlope,footprint)
-               + friendsWaveShape(friendsWave3,pos,jacobian,envelope,envelopeSlope,footprint);
-    return shape * 0.85;
+    mat3x2 packet=friendsPackets(pos);
+    vec2 offset=vec2(6.0,5.0)*packet[0];
+    mat2 jacobian=mat2(1.0)+mat2(
+        vec2(6.0*packet[1].x,5.0*packet[1].y),
+        vec2(6.0*packet[2].x,5.0*packet[2].y));
+    pos+=offset;
+    // Independent envelopes/phases break coherent rows without adding little bumps.
+    vec4 shape=friendsWaveShape(friendsWave0,pos,jacobian,packet,vec2(0.28,0.10),vec2(0.0,0.65),footprint)
+              +friendsWaveShape(friendsWave1,pos,jacobian,packet,vec2(-0.20,0.24),vec2(-0.8,0.0),footprint)
+              +friendsWaveShape(friendsWave2,pos,jacobian,packet,vec2(0.18,-0.22),vec2(0.5,0.4),footprint)
+              +friendsWaveShape(friendsWave3,pos,jacobian,packet,vec2(-0.24,-0.14),vec2(0.55,-0.65),footprint);
+    // Foam forms in patches, rather than painting every crest into an uninterrupted stripe.
+    shape.w*=mix(0.2,1.0,smoothstep(-0.4,0.6,packet[0].x+0.2*packet[0].y));
+    return shape*0.85;
 }
 float friendsCrest(vec4 shape) {
     return smoothstep(0.15,0.8,shape.x) * smoothstep(0.015,0.10,shape.w) * friendsSeaAppearance.x;
