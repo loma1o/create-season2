@@ -25,8 +25,8 @@ public final class FishingRecords {
         // rr.pb starts absent for a new player, making the upstream > comparison fail.
         var personal=board.getObjective("rr.pb");
         if(personal!=null)board.getOrCreatePlayerScore(player,personal);
-        record(board,player,"cf.fish.season","Сезон: вес ×0,1 кг",caught.value());
-        record(board,player,"cf.fish.alltime","За всё время: вес ×0,1 кг",caught.value());
+        record(board,player,"cf.fish.season","Рекорд сезона (г)",caught.value());
+        record(board,player,"cf.fish.alltime","Рекорд за всё время (г)",caught.value());
     }
     private static void record(Scoreboard board,ScoreHolder player,String name,String title,int weight) {
         Objective objective=board.getObjective(name);

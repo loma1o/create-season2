@@ -1,0 +1,25 @@
+{
+  "mod": "friends-maritime-weather-1.1.73.jar",
+  "sha256": "d6b365cdb8cb6ec4a8fc890f4af5e9c153f45f6cac01aa9719adbb4b1d69cd01",
+  "bytes": 449631,
+  "pack_files": 593,
+  "icons": 24,
+  "species": 31,
+  "combined_mixins": 418,
+  "transformed_present_targets": 328,
+  "unit_assertions": 6456,
+  "command_checks": 22,
+  "balance_checks": 56,
+  "adapter_checks": 31,
+  "unchanged_other_resources": true,
+  "changed_prior_entries": [
+    "META-INF/neoforge.mods.toml",
+    "friends/maritime/FishingBalance.class",
+    "friends/maritime/FishingRecords.class",
+    "friends/maritime/MaritimeWeather$1Setting.class",
+    "friends/maritime/MaritimeWeather.class",
+    "friends_maritime_weather.mixins.json"
+  ],
+  "no_game_launch": true,
+  "published": false
+}

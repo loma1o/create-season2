@@ -1,285 +1,254 @@
 {
-  "method": "minimum of3 independent inclusive uniform integer rolls,0.1kg resolution",
+  "method": "minimum of3 inclusive uniform integer gram rolls,0.001kg resolution",
   "species": [
     {
       "species": "cod",
       "min_kg": 0.4,
       "max_kg": 2.5,
-      "outcomes": 22,
-      "mean_kg": 0.9011363636363636,
-      "maximum_one_in": 10648,
-      "maximum_probability_after1000_of_same_species": 0.08964328369443873
+      "outcomes": 2101,
+      "mean_kg": 0.9247501189909567,
+      "maximum_one_in": 9274236301
     },
     {
       "species": "salmon",
       "min_kg": 0.8,
       "max_kg": 4.0,
-      "outcomes": 33,
-      "mean_kg": 1.5757575757575757,
-      "maximum_one_in": 35937,
-      "maximum_probability_after1000_of_same_species": 0.0274432605373164
+      "outcomes": 3201,
+      "mean_kg": 1.5997500781005936,
+      "maximum_one_in": 32798729601
     },
     {
       "species": "tropical",
       "min_kg": 0.1,
       "max_kg": 0.5,
-      "outcomes": 5,
-      "mean_kg": 0.18,
-      "maximum_one_in": 125,
-      "maximum_probability_after1000_of_same_species": 0.9996751580161032
+      "outcomes": 401,
+      "mean_kg": 0.1997506234413965,
+      "maximum_one_in": 64481201
     },
     {
       "species": "puffer",
       "min_kg": 0.3,
       "max_kg": 1.5,
-      "outcomes": 13,
-      "mean_kg": 0.5769230769230769,
-      "maximum_one_in": 2197,
-      "maximum_probability_after1000_of_same_species": 0.36572315460161403
+      "outcomes": 1201,
+      "mean_kg": 0.5997502081598668,
+      "maximum_one_in": 1732323601
     },
     {
       "species": "golden_bass",
       "min_kg": 0.8,
       "max_kg": 6.0,
-      "outcomes": 53,
-      "mean_kg": 2.0754716981132075,
-      "maximum_one_in": 148877,
-      "maximum_probability_after1000_of_same_species": 0.006694468358750077
+      "outcomes": 5201,
+      "mean_kg": 2.0997500480676794,
+      "maximum_one_in": 140689135601
     },
     {
       "species": "midnight_eel",
       "min_kg": 1.0,
       "max_kg": 7.0,
-      "outcomes": 61,
-      "mean_kg": 2.475409836065574,
-      "maximum_one_in": 226981,
-      "maximum_probability_after1000_of_same_species": 0.004395974099185521
+      "outcomes": 6001,
+      "mean_kg": 2.499750041659724,
+      "maximum_one_in": 216108018001
     },
     {
       "species": "storm_marlin",
       "min_kg": 3.0,
       "max_kg": 12.0,
-      "outcomes": 91,
-      "mean_kg": 5.225274725274725,
-      "maximum_one_in": 753571,
-      "maximum_probability_after1000_of_same_species": 0.00132613575700135
+      "outcomes": 9001,
+      "mean_kg": 5.249750027774692,
+      "maximum_one_in": 729243027001
     },
     {
       "species": "frostfin_char",
       "min_kg": 1.0,
       "max_kg": 5.5,
-      "outcomes": 46,
-      "mean_kg": 2.1005434782608696,
-      "maximum_one_in": 97336,
-      "maximum_probability_after1000_of_same_species": 0.010221149268261287
+      "outcomes": 4501,
+      "mean_kg": 2.1247500555432124,
+      "maximum_one_in": 91185763501
     },
     {
       "species": "ember_snapper",
       "min_kg": 0.6,
       "max_kg": 4.5,
-      "outcomes": 40,
-      "mean_kg": 1.550625,
-      "maximum_one_in": 64000,
-      "maximum_probability_after1000_of_same_species": 0.015503683173623845
+      "outcomes": 3901,
+      "mean_kg": 1.5747500640861316,
+      "maximum_one_in": 59364641701
     },
     {
       "species": "swamp_lurker",
       "min_kg": 1.5,
       "max_kg": 8.0,
-      "outcomes": 66,
-      "mean_kg": 3.100378787878788,
-      "maximum_one_in": 287496,
-      "maximum_probability_after1000_of_same_species": 0.0034722729817983932
+      "outcomes": 6501,
+      "mean_kg": 3.1247500384556224,
+      "maximum_one_in": 274751769501
     },
     {
       "species": "jungle_piranha",
       "min_kg": 0.5,
       "max_kg": 3.5,
-      "outcomes": 31,
-      "mean_kg": 1.2258064516129032,
-      "maximum_one_in": 29791,
-      "maximum_probability_after1000_of_same_species": 0.033010602692596716
+      "outcomes": 3001,
+      "mean_kg": 1.2497500833055648,
+      "maximum_one_in": 27027009001
     },
     {
       "species": "king_sturgeon",
       "min_kg": 8.0,
       "max_kg": 25.0,
-      "outcomes": 171,
-      "mean_kg": 12.225146198830409,
-      "maximum_one_in": 5000211,
-      "maximum_probability_after1000_of_same_species": 0.00019997158337145971
+      "outcomes": 17001,
+      "mean_kg": 12.249750014705018,
+      "maximum_one_in": 4913867051001
     },
     {
       "species": "copper_trout",
       "min_kg": 0.6,
       "max_kg": 3.5,
-      "outcomes": 30,
-      "mean_kg": 1.3008333333333333,
-      "maximum_one_in": 27000,
-      "maximum_probability_after1000_of_same_species": 0.036360216647896265
+      "outcomes": 2901,
+      "mean_kg": 1.3247500861771804,
+      "maximum_one_in": 24414238701
     },
     {
       "species": "whiskered_catfish",
       "min_kg": 2.0,
       "max_kg": 9.0,
-      "outcomes": 71,
-      "mean_kg": 3.725352112676056,
-      "maximum_one_in": 357911,
-      "maximum_probability_after1000_of_same_species": 0.002790095017793477
+      "outcomes": 7001,
+      "mean_kg": 3.7497500357091846,
+      "maximum_one_in": 343147021001
     },
     {
       "species": "lake_perch",
       "min_kg": 0.5,
       "max_kg": 3.0,
-      "outcomes": 26,
-      "mean_kg": 1.1009615384615385,
-      "maximum_one_in": 17576,
-      "maximum_probability_after1000_of_same_species": 0.05530899668804403
+      "outcomes": 2501,
+      "mean_kg": 1.1247500999600162,
+      "maximum_one_in": 15643757501
     },
     {
       "species": "mirror_carp",
       "min_kg": 1.5,
       "max_kg": 8.5,
-      "outcomes": 71,
-      "mean_kg": 3.225352112676056,
-      "maximum_one_in": 357911,
-      "maximum_probability_after1000_of_same_species": 0.002790095017793477
+      "outcomes": 7001,
+      "mean_kg": 3.2497500357091846,
+      "maximum_one_in": 343147021001
     },
     {
       "species": "moonlit_koi",
       "min_kg": 0.8,
       "max_kg": 5.0,
-      "outcomes": 43,
-      "mean_kg": 1.8255813953488371,
-      "maximum_one_in": 79507,
-      "maximum_probability_after1000_of_same_species": 0.012498820716185854
+      "outcomes": 4201,
+      "mean_kg": 1.8497500595096406,
+      "maximum_one_in": 74140932601
     },
     {
       "species": "silver_herring",
       "min_kg": 0.3,
       "max_kg": 2.0,
-      "outcomes": 18,
-      "mean_kg": 0.701388888888889,
-      "maximum_one_in": 5832,
-      "maximum_probability_after1000_of_same_species": 0.15758496148898588
+      "outcomes": 1701,
+      "mean_kg": 0.7247501469723692,
+      "maximum_one_in": 4921675101
     },
     {
       "species": "deep_grouper",
       "min_kg": 2.5,
       "max_kg": 11.0,
-      "outcomes": 86,
-      "mean_kg": 4.600290697674419,
-      "maximum_one_in": 636056,
-      "maximum_probability_after1000_of_same_species": 0.001570954605184163
+      "outcomes": 8501,
+      "mean_kg": 4.624750029408305,
+      "maximum_one_in": 614341775501
     },
     {
       "species": "sunfin_tuna",
       "min_kg": 3.0,
       "max_kg": 13.0,
-      "outcomes": 101,
-      "mean_kg": 5.475247524752475,
-      "maximum_one_in": 1030301,
-      "maximum_probability_after1000_of_same_species": 0.000970119748228992
+      "outcomes": 10001,
+      "mean_kg": 5.4997500249975,
+      "maximum_one_in": 1000300030001
     },
     {
       "species": "abyssal_angler",
       "min_kg": 1.5,
       "max_kg": 6.0,
-      "outcomes": 46,
-      "mean_kg": 2.6005434782608696,
-      "maximum_one_in": 97336,
-      "maximum_probability_after1000_of_same_species": 0.010221149268261287
+      "outcomes": 4501,
+      "mean_kg": 2.6247500555432124,
+      "maximum_one_in": 91185763501
     },
     {
       "species": "mudskip_gar",
       "min_kg": 2.0,
       "max_kg": 7.0,
-      "outcomes": 51,
-      "mean_kg": 3.2254901960784315,
-      "maximum_one_in": 132651,
-      "maximum_probability_after1000_of_same_species": 0.007510263062717161
+      "outcomes": 5001,
+      "mean_kg": 3.249750049990002,
+      "maximum_one_in": 125075015001
     },
     {
       "species": "thunderfin",
       "min_kg": 4.0,
       "max_kg": 14.0,
-      "outcomes": 101,
-      "mean_kg": 6.475247524752476,
-      "maximum_one_in": 1030301,
-      "maximum_probability_after1000_of_same_species": 0.000970119748228992
+      "outcomes": 10001,
+      "mean_kg": 6.4997500249975,
+      "maximum_one_in": 1000300030001
     },
     {
       "species": "glacier_pike",
       "min_kg": 3.0,
       "max_kg": 10.0,
-      "outcomes": 71,
-      "mean_kg": 4.725352112676056,
-      "maximum_one_in": 357911,
-      "maximum_probability_after1000_of_same_species": 0.002790095017793477
+      "outcomes": 7001,
+      "mean_kg": 4.749750035709184,
+      "maximum_one_in": 343147021001
     },
     {
       "species": "coral_empress",
       "min_kg": 2.0,
       "max_kg": 8.0,
-      "outcomes": 61,
-      "mean_kg": 3.475409836065574,
-      "maximum_one_in": 226981,
-      "maximum_probability_after1000_of_same_species": 0.004395974099185521
+      "outcomes": 6001,
+      "mean_kg": 3.499750041659724,
+      "maximum_one_in": 216108018001
     },
     {
       "species": "emperor_arowana",
       "min_kg": 3.0,
       "max_kg": 9.0,
-      "outcomes": 61,
-      "mean_kg": 4.475409836065574,
-      "maximum_one_in": 226981,
-      "maximum_probability_after1000_of_same_species": 0.004395974099185521
+      "outcomes": 6001,
+      "mean_kg": 4.499750041659723,
+      "maximum_one_in": 216108018001
     },
     {
       "species": "void_skate",
       "min_kg": 5.0,
       "max_kg": 15.0,
-      "outcomes": 101,
-      "mean_kg": 7.475247524752476,
-      "maximum_one_in": 1030301,
-      "maximum_probability_after1000_of_same_species": 0.000970119748228992
+      "outcomes": 10001,
+      "mean_kg": 7.4997500249975,
+      "maximum_one_in": 1000300030001
     },
     {
       "species": "ancient_coelacanth",
       "min_kg": 10.0,
       "max_kg": 20.0,
-      "outcomes": 101,
-      "mean_kg": 12.475247524752476,
-      "maximum_one_in": 1030301,
-      "maximum_probability_after1000_of_same_species": 0.000970119748228992
+      "outcomes": 10001,
+      "mean_kg": 12.4997500249975,
+      "maximum_one_in": 1000300030001
     },
     {
       "species": "ua_lionfish",
       "min_kg": 0.1,
       "max_kg": 1.5,
-      "outcomes": 15,
-      "mean_kg": 0.42666666666666664,
-      "maximum_one_in": 3375,
-      "maximum_probability_after1000_of_same_species": 0.2564655659590155
+      "outcomes": 1401,
+      "mean_kg": 0.4497501784439686,
+      "maximum_one_in": 2749884201
     },
     {
       "species": "ua_perch",
       "min_kg": 0.2,
       "max_kg": 2.0,
-      "outcomes": 19,
-      "mean_kg": 0.6263157894736843,
-      "maximum_one_in": 6859,
-      "maximum_probability_after1000_of_same_species": 0.13567331711920042
+      "outcomes": 1801,
+      "mean_kg": 0.6497501388117712,
+      "maximum_one_in": 5841725401
     },
     {
       "species": "ua_pike",
       "min_kg": 1.0,
       "max_kg": 8.0,
-      "outcomes": 71,
-      "mean_kg": 2.7253521126760565,
-      "maximum_one_in": 357911,
-      "maximum_probability_after1000_of_same_species": 0.002790095017793477
+      "outcomes": 7001,
+      "mean_kg": 2.7497500357091846,
+      "maximum_one_in": 343147021001
     }
   ],
-  "note": "Per-species probabilities only; species rarity, bait, catch rates, concurrency and player effort are not included. No live calendar-duration guarantee."
+  "note": "Native species rarity/catch rate and player effort are not included. No calendar-duration guarantee."
 }

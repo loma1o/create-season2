@@ -1,0 +1,98 @@
+{
+  "golden_bass": {
+    "carrier": "tropical_fish",
+    "cmd": 790001
+  },
+  "copper_trout": {
+    "carrier": "salmon",
+    "cmd": 790009
+  },
+  "whiskered_catfish": {
+    "carrier": "cod",
+    "cmd": 790010
+  },
+  "lake_perch": {
+    "carrier": "cod",
+    "cmd": 790011
+  },
+  "mirror_carp": {
+    "carrier": "salmon",
+    "cmd": 790012
+  },
+  "moonlit_koi": {
+    "carrier": "tropical_fish",
+    "cmd": 790013
+  },
+  "midnight_eel": {
+    "carrier": "cod",
+    "cmd": 790002
+  },
+  "silver_herring": {
+    "carrier": "cod",
+    "cmd": 790014
+  },
+  "storm_marlin": {
+    "carrier": "salmon",
+    "cmd": 790003
+  },
+  "sunfin_tuna": {
+    "carrier": "salmon",
+    "cmd": 790016
+  },
+  "deep_grouper": {
+    "carrier": "cod",
+    "cmd": 790015
+  },
+  "abyssal_angler": {
+    "carrier": "tropical_fish",
+    "cmd": 790017
+  },
+  "frostfin_char": {
+    "carrier": "salmon",
+    "cmd": 790004
+  },
+  "ember_snapper": {
+    "carrier": "tropical_fish",
+    "cmd": 790005
+  },
+  "swamp_lurker": {
+    "carrier": "cod",
+    "cmd": 790006
+  },
+  "jungle_piranha": {
+    "carrier": "tropical_fish",
+    "cmd": 790007
+  },
+  "mudskip_gar": {
+    "carrier": "cod",
+    "cmd": 790018
+  },
+  "thunderfin": {
+    "carrier": "salmon",
+    "cmd": 790019
+  },
+  "glacier_pike": {
+    "carrier": "salmon",
+    "cmd": 790020
+  },
+  "coral_empress": {
+    "carrier": "tropical_fish",
+    "cmd": 790021
+  },
+  "emperor_arowana": {
+    "carrier": "tropical_fish",
+    "cmd": 790022
+  },
+  "void_skate": {
+    "carrier": "salmon",
+    "cmd": 790023
+  },
+  "ancient_coelacanth": {
+    "carrier": "salmon",
+    "cmd": 790024
+  },
+  "king_sturgeon": {
+    "carrier": "salmon",
+    "cmd": 790008
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/tropical_fish"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 790001
+      },
+      "model": "friends_maritime_weather:item/golden_bass"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790002
+      },
+      "model": "friends_maritime_weather:item/tropical_fish_base"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790005
+      },
+      "model": "friends_maritime_weather:item/ember_snapper"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790006
+      },
+      "model": "friends_maritime_weather:item/tropical_fish_base"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790007
+      },
+      "model": "friends_maritime_weather:item/jungle_piranha"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790008
+      },
+      "model": "friends_maritime_weather:item/tropical_fish_base"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790013
+      },
+      "model": "friends_maritime_weather:item/moonlit_koi"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790014
+      },
+      "model": "friends_maritime_weather:item/tropical_fish_base"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790017
+      },
+      "model": "friends_maritime_weather:item/abyssal_angler"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790018
+      },
+      "model": "friends_maritime_weather:item/tropical_fish_base"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790021
+      },
+      "model": "friends_maritime_weather:item/coral_empress"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790022
+      },
+      "model": "friends_maritime_weather:item/emperor_arowana"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790023
+      },
+      "model": "friends_maritime_weather:item/tropical_fish_base"
+    }
+  ]
+}

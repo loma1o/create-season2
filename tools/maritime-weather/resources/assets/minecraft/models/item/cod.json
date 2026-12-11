@@ -1,0 +1,80 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/cod"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 790002
+      },
+      "model": "friends_maritime_weather:item/midnight_eel"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790003
+      },
+      "model": "friends_maritime_weather:item/cod_base"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790006
+      },
+      "model": "friends_maritime_weather:item/swamp_lurker"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790007
+      },
+      "model": "friends_maritime_weather:item/cod_base"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790010
+      },
+      "model": "friends_maritime_weather:item/whiskered_catfish"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790011
+      },
+      "model": "friends_maritime_weather:item/lake_perch"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790012
+      },
+      "model": "friends_maritime_weather:item/cod_base"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790014
+      },
+      "model": "friends_maritime_weather:item/silver_herring"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790015
+      },
+      "model": "friends_maritime_weather:item/deep_grouper"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790016
+      },
+      "model": "friends_maritime_weather:item/cod_base"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790018
+      },
+      "model": "friends_maritime_weather:item/mudskip_gar"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790019
+      },
+      "model": "friends_maritime_weather:item/cod_base"
+    }
+  ]
+}

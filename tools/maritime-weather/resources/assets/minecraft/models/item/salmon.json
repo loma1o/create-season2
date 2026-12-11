@@ -1,0 +1,104 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/salmon"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 790003
+      },
+      "model": "friends_maritime_weather:item/storm_marlin"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790004
+      },
+      "model": "friends_maritime_weather:item/frostfin_char"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790005
+      },
+      "model": "friends_maritime_weather:item/salmon_base"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790008
+      },
+      "model": "friends_maritime_weather:item/king_sturgeon"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790009
+      },
+      "model": "friends_maritime_weather:item/copper_trout"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790010
+      },
+      "model": "friends_maritime_weather:item/salmon_base"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790012
+      },
+      "model": "friends_maritime_weather:item/mirror_carp"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790013
+      },
+      "model": "friends_maritime_weather:item/salmon_base"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790016
+      },
+      "model": "friends_maritime_weather:item/sunfin_tuna"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790017
+      },
+      "model": "friends_maritime_weather:item/salmon_base"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790019
+      },
+      "model": "friends_maritime_weather:item/thunderfin"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790020
+      },
+      "model": "friends_maritime_weather:item/glacier_pike"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790021
+      },
+      "model": "friends_maritime_weather:item/salmon_base"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790023
+      },
+      "model": "friends_maritime_weather:item/void_skate"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790024
+      },
+      "model": "friends_maritime_weather:item/ancient_coelacanth"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 790025
+      },
+      "model": "friends_maritime_weather:item/salmon_base"
+    }
+  ]
+}

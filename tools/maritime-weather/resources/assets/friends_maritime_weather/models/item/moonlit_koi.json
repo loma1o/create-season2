@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "friends_maritime_weather:item/moonlit_koi"
+  }
+}

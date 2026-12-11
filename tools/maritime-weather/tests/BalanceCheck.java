@@ -17,7 +17,7 @@ public class BalanceCheck {
  static List<String> rewrite(String id,List<String> lines){return FishingBalance.rewrite(ResourceLocation.parse(id),lines);}
  static final class Source implements ExecutionCommandSource<Source> {
   final CommandDispatcher<Source> dispatcher=new CommandDispatcher<>();
-  Source(){for(String name:List.of("execute","scoreboard","function","data"))dispatcher.register(LiteralArgumentBuilder.<Source>literal(name).then(RequiredArgumentBuilder.<Source,String>argument("tail",StringArgumentType.greedyString()).executes(c->0)));}
+  Source(){for(String name:List.of("execute","scoreboard","function","data","friends_fishing"))dispatcher.register(LiteralArgumentBuilder.<Source>literal(name).then(RequiredArgumentBuilder.<Source,String>argument("tail",StringArgumentType.greedyString()).executes(c->0)));}
   public boolean hasPermission(int p){return true;}public Source withCallback(CommandResultCallback c){return this;}
   public CommandResultCallback callback(){return CommandResultCallback.EMPTY;}public CommandDispatcher<Source> dispatcher(){return dispatcher;}
   public void handleError(CommandExceptionType t,Message m,boolean b,TraceCallbacks c){throw new AssertionError(m.getString());}
@@ -38,8 +38,8 @@ public class BalanceCheck {
   try(var z=new ZipFile(args[0])) {
    var original=read(z,"catch/weigh");var patched=rewrite("reelrivals:catch/weigh",original);
    check(patched!=original,"weigh contract not found");
-   check(patched.stream().filter(s->s.contains("run random value")).count()==3,"three rolls");
-   check(patched.stream().filter(s->s.equals("scoreboard players operation @s rr.w < #cf.fish.sample rr.tmp")).count()==2,"two minimum reductions");
+   check(patched.stream().filter(s->s.equals("$friends_fishing weigh $(min) $(max)")).count()==1,"gram-based min-of-three command");
+   check(patched.contains("friends_fishing format")&&patched.stream().anyMatch(s->s.contains("#1000 rr.const")),"gram split and zero-padding formatter");
    check(patched.stream().noneMatch(s->s.contains("#frenzy")),"no physical frenzy multiplier");cases+=3;
    check(rewrite("other:catch/weigh",original)==original,"namespace");
    check(rewrite("reelrivals:catch/weigh_extra",original)==original,"path");

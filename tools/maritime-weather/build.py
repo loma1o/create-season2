@@ -10,7 +10,7 @@ from snow_atlas import snow_atlas
 
 src = Path(__file__).resolve().parent
 repo = src.parents[1]
-jar = repo / "artifacts/friends-maritime-weather-1.1.72.jar"
+jar = repo / "artifacts/friends-maritime-weather-1.1.73.jar"
 classpath = Path(sys.argv[1]).read_text().strip().replace("\\", "/")
 if len(sys.argv) > 2:
     classpath += ";" + ";".join(Path(jar_path).resolve().as_posix() for jar_path in sys.argv[2:])
@@ -107,6 +107,9 @@ void tail() {
                 entries[path] = source.replace("void tail() {", mask).encode()
 
     entries["assets/friends_maritime_weather/textures/misc/glass_snow.png"] = snow_atlas()
+    for resource in sorted((src / "resources").rglob("*")):
+        if resource.is_file():
+            entries[resource.relative_to(src / "resources").as_posix()] = resource.read_bytes()
     with zipfile.ZipFile(jar, "w") as archive:
         for name, data in sorted(entries.items()):
             archive.writestr(zipfile.ZipInfo(name), data, zipfile.ZIP_DEFLATED)

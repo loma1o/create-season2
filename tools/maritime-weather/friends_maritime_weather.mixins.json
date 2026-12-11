@@ -43,7 +43,9 @@
     "WindDimensionMixin",
     "WeatherCheckMixin",
     "CoastalProbeMixin",
-    "StormSwellMixin"
+    "StormSwellMixin",
+    "FishingCraftContextMixin",
+    "FishingRecipeMixin"
   ],
   "client": [
     "ConcussionMasterMixin",
