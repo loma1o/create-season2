@@ -2709,3 +2709,8 @@ metafile = true
 [[files]]
 file = "config/ironsable-server.toml"
 hash = "c3fe0e355d3b0a298a8576369feaf4bb2df30fb9af3cbff40f6406235ee5dca6"
+
+[[files]]
+file = "mods/ars-n-spells.pw.toml"
+hash = "36ad88adabe94c6fe59fd6698e40dcb9583033ff3a7a1908a6345f8c863f049b"
+metafile = true

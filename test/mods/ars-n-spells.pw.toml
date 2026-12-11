@@ -1,0 +1,12 @@
+name = "Ars 'n Spells"
+filename = "ars_n_spells-3.4.6.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/10147/684/ars_n_spells-3.4.6.jar"
+hash-format = "sha256"
+hash = "e36ce06b2d1110bb2fe10b062d945b6da25b610d8abd1aa0de9ecb9891802842"
+
+[update.curseforge]
+project-id = 1447914
+file-id = 10147684

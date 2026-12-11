@@ -455,7 +455,9 @@
         "META-INF/jarjar/mixinextras-neoforge-0.5.3.jar"
       ],
       "classes": 643,
-      "decision": "prepared; user asked how native mana balancing works, adoption still pending"
+      "decision": "added after owner approved native ISS Primary defaults",
+      "mana_mode": "iss_primary",
+      "config_policy": "No preseeded partial config: let3.4.6 generate its fresh native defaults and schema; no balance overrides"
     },
     {
       "slug": "ars-additions",
@@ -539,16 +541,16 @@
   "validation": {
     "constraints": 26,
     "classes_java_max": 21,
-    "inspected_classes": 1618,
+    "inspected_classes": 2261,
     "direct_methods": 12513,
     "direct_fields": 10238,
     "unresolved_runtime_scope_references": 0,
     "excluded_development_datagen_classes": 33,
-    "combined_mixins": 373,
-    "transformed_present_targets": 301,
+    "combined_mixins": 402,
+    "transformed_present_targets": 317,
     "environment_plugins_omitted_in_harness": true,
     "absent_optional_targets_excluded": true,
-    "pack_files": 584,
-    "notes": "Mixin test includes prepared IronSable; not full FML initialization, datapack reload, gameplay, shader, FPS or protection acceptance."
+    "pack_files": 585,
+    "notes": "Mixin test includes all installed additions; no full FML initialization, datapack reload, gameplay, shader, FPS or protection acceptance. Direct-reference statistics describe the previous1618-class group; extra643 Ars-n-Spells classes passed archive/Java/dependency and combined Mixin checks."
   }
 }
