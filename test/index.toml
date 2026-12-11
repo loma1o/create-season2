@@ -6,7 +6,7 @@ hash = "ff2bc358a3ee99daa97e175d076f81ec8c263ff51f58ce05427e8874ee7b5c08"
 
 [[files]]
 file = "config/explosionoverhaul/explosionoverhaul-client.toml"
-hash = "ecf8547760155c447c88bf0d25e2189b869b045a807f3c4145cebe36555d096a"
+hash = "40ef6fb93ffb73cd47764bf749589e8cf56597cd771fcc1a5c5b21f0c3abd505"
 
 [[files]]
 file = "config/flywheel-client.toml"
@@ -1983,7 +1983,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-maritime-weather.pw.toml"
-hash = "484dd0e3ef00f9a4b1dea88aef1391cbfe6a4a6ad98a7dfaad3e55b7fe849588"
+hash = "fa6cdbb0bd643e9e3c8ab744c141ef8099ae55f6fba3761d4ccc049cda076e86"
 metafile = true
 
 [[files]]

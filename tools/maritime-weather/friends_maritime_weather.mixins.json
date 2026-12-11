@@ -18,9 +18,10 @@
     "RutCleanupMixin",
     "SandRutMaterialMixin",
     "HullTerrainCutMixin",
+    "BodyRoadGateMixin",
+    "BeltRutProfileMixin",
     "BeltSlopeContactMixin",
     "BeltSlopeDepthMixin",
-    "BeltStepCutMixin",
     "CameraMountMixin",
     "DomeOrientationMixin",
     "CameraViewLimitsMixin",
@@ -41,6 +42,11 @@
     "StormSwellMixin"
   ],
   "client": [
+    "ConcussionMasterMixin",
+    "DeafnessMasterMixin",
+    "PanelFogAccess",
+    "PanelFogPassMixin",
+    "CannonPickRayMixin",
     "ShaderBackendPolicyMixin",
     "TrackDetailDistanceMixin",
     "VortexSectionCoverMixin",

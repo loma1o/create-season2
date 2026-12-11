@@ -1,8 +1,10 @@
 ["Render Settings"]
 firstLaunchComplete = true
+enableFlashEffect = false
 particleRenderMode = "REALISTIC"
 
 ["Wind System".Concussion]
+enableConcussion = false
 enableDeafness = false
 enableLowPass = false
 enableHeartbeatPulse = false

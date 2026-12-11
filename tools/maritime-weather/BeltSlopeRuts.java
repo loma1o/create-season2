@@ -16,13 +16,14 @@ public final class BeltSlopeRuts {
         double spacing = 0.12-0.06*slope;
         return spacing*spacing;
     }
+    public static boolean active() { return PRESS.get().pressure >= 0; }
     public static double enter(double slope) { State state=PRESS.get(); double old=state.pressure; state.pressure=slope; return old; }
     public static void restore(double old) { PRESS.get().pressure=old; }
     public static int depth(int original, int cap, double mass, double threshold, boolean belt) {
         double slope=PRESS.get().pressure;
         if (!belt || slope<0 || !Double.isFinite(mass) || mass<=0 || !Double.isFinite(threshold)) return original;
-        // A uniform one-pixel trace does not excavate a trough beneath the chassis.
+        // Centre depth; the separate footprint profile keeps the shoulders shallower.
         // Slope sampling may be denser, but depth no longer grows with slope/load.
-        return Math.min(cap,1);
+        return Math.min(cap,2);
     }
 }
