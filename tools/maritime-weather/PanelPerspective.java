@@ -54,5 +54,6 @@ public final class PanelPerspective {
         var result = VeilLevelPerspectiveRenderer.render(scratch, viewer, modelView, projection,
             new Vector3d(lens.x, lens.y, lens.z), rotation, chunks, timer, false);
         result.resolveToRenderTarget(output, org.lwjgl.opengl.GL11.GL_COLOR_BUFFER_BIT, org.lwjgl.opengl.GL11.GL_NEAREST);
+        PanelFeedAlpha.opaque(output);
     }
 }
