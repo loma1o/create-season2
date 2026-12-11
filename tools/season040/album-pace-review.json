@@ -1,0 +1,616 @@
+{
+  "trials_per_scenario": 250,
+  "seed": 390,
+  "model": "actual pack/card weights and probabilities;5 draws;150 numbers;best-rarity retention;health400..900;base rare+30",
+  "counts_are_events_not_hours": true,
+  "eligible_chests_only": true,
+  "excludes": [
+    "trading",
+    "crafting/repacking",
+    "opening/UI/travel time",
+    "real structure density and encounter rate"
+  ],
+  "game_launched": false,
+  "scenarios": {
+    "kills_only": {
+      "cycle": {
+        "eligible_kills": 100,
+        "expedition_chests": 0,
+        "deep_chests": 0,
+        "cataclysm_treasure_chests": 0
+      },
+      "summary": {
+        "points_400": {
+          "packs": {
+            "mean": 63.512,
+            "median": 64.0,
+            "p10": 55,
+            "p90": 72
+          },
+          "eligible_kills": {
+            "mean": 635.928,
+            "median": 634.0,
+            "p10": 506,
+            "p90": 748
+          },
+          "eligible_chests": {
+            "mean": 0,
+            "median": 0.0,
+            "p10": 0,
+            "p90": 0
+          }
+        },
+        "points_500": {
+          "packs": {
+            "mean": 101.408,
+            "median": 101.0,
+            "p10": 89,
+            "p90": 115
+          },
+          "eligible_kills": {
+            "mean": 1009.604,
+            "median": 999.5,
+            "p10": 838,
+            "p90": 1173
+          },
+          "eligible_chests": {
+            "mean": 0,
+            "median": 0.0,
+            "p10": 0,
+            "p90": 0
+          }
+        },
+        "first_base_category": {
+          "packs": {
+            "mean": 228.164,
+            "median": 227.0,
+            "p10": 174,
+            "p90": 285
+          },
+          "eligible_kills": {
+            "mean": 2282.804,
+            "median": 2246.0,
+            "p10": 1655,
+            "p90": 2865
+          },
+          "eligible_chests": {
+            "mean": 0,
+            "median": 0.0,
+            "p10": 0,
+            "p90": 0
+          }
+        },
+        "points_600": {
+          "packs": {
+            "mean": 169.972,
+            "median": 170.0,
+            "p10": 147,
+            "p90": 194
+          },
+          "eligible_kills": {
+            "mean": 1707.94,
+            "median": 1704.0,
+            "p10": 1444,
+            "p90": 1991
+          },
+          "eligible_chests": {
+            "mean": 0,
+            "median": 0.0,
+            "p10": 0,
+            "p90": 0
+          }
+        },
+        "points_700": {
+          "packs": {
+            "mean": 318.176,
+            "median": 317.0,
+            "p10": 282,
+            "p90": 359
+          },
+          "eligible_kills": {
+            "mean": 3180.048,
+            "median": 3187.0,
+            "p10": 2672,
+            "p90": 3630
+          },
+          "eligible_chests": {
+            "mean": 0,
+            "median": 0.0,
+            "p10": 0,
+            "p90": 0
+          }
+        },
+        "all_base_categories": {
+          "packs": {
+            "mean": 467.668,
+            "median": 449.0,
+            "p10": 350,
+            "p90": 610
+          },
+          "eligible_kills": {
+            "mean": 4656.14,
+            "median": 4508.5,
+            "p10": 3429,
+            "p90": 6147
+          },
+          "eligible_chests": {
+            "mean": 0,
+            "median": 0.0,
+            "p10": 0,
+            "p90": 0
+          }
+        },
+        "points_800": {
+          "packs": {
+            "mean": 721.136,
+            "median": 721.0,
+            "p10": 635,
+            "p90": 813
+          },
+          "eligible_kills": {
+            "mean": 7173.544,
+            "median": 7161.0,
+            "p10": 6285,
+            "p90": 8065
+          },
+          "eligible_chests": {
+            "mean": 0,
+            "median": 0.0,
+            "p10": 0,
+            "p90": 0
+          }
+        }
+      }
+    },
+    "mixed_20": {
+      "cycle": {
+        "eligible_kills": 100,
+        "expedition_chests": 12,
+        "deep_chests": 6,
+        "cataclysm_treasure_chests": 2
+      },
+      "summary": {
+        "points_400": {
+          "packs": {
+            "mean": 59.244,
+            "median": 59.0,
+            "p10": 52,
+            "p90": 66
+          },
+          "eligible_kills": {
+            "mean": 437.66,
+            "median": 439.5,
+            "p10": 355,
+            "p90": 522
+          },
+          "eligible_chests": {
+            "mean": 87.6,
+            "median": 88.0,
+            "p10": 71,
+            "p90": 103
+          }
+        },
+        "points_500": {
+          "packs": {
+            "mean": 94.168,
+            "median": 95.0,
+            "p10": 83,
+            "p90": 106
+          },
+          "eligible_kills": {
+            "mean": 698.92,
+            "median": 707.0,
+            "p10": 577,
+            "p90": 804
+          },
+          "eligible_chests": {
+            "mean": 139.608,
+            "median": 141.0,
+            "p10": 116,
+            "p90": 161
+          }
+        },
+        "points_600": {
+          "packs": {
+            "mean": 158.816,
+            "median": 159.0,
+            "p10": 139,
+            "p90": 182
+          },
+          "eligible_kills": {
+            "mean": 1178.496,
+            "median": 1183.0,
+            "p10": 1002,
+            "p90": 1348
+          },
+          "eligible_chests": {
+            "mean": 235.688,
+            "median": 236.5,
+            "p10": 200,
+            "p90": 270
+          }
+        },
+        "first_base_category": {
+          "packs": {
+            "mean": 211.968,
+            "median": 208.0,
+            "p10": 165,
+            "p90": 266
+          },
+          "eligible_kills": {
+            "mean": 1571.332,
+            "median": 1548.0,
+            "p10": 1186,
+            "p90": 1936
+          },
+          "eligible_chests": {
+            "mean": 314.26,
+            "median": 309.0,
+            "p10": 236,
+            "p90": 387
+          }
+        },
+        "points_700": {
+          "packs": {
+            "mean": 298.028,
+            "median": 300.0,
+            "p10": 261,
+            "p90": 330
+          },
+          "eligible_kills": {
+            "mean": 2208.444,
+            "median": 2189.0,
+            "p10": 1921,
+            "p90": 2491
+          },
+          "eligible_chests": {
+            "mean": 441.796,
+            "median": 438.5,
+            "p10": 382,
+            "p90": 498
+          }
+        },
+        "all_base_categories": {
+          "packs": {
+            "mean": 426.508,
+            "median": 419.5,
+            "p10": 319,
+            "p90": 550
+          },
+          "eligible_kills": {
+            "mean": 3167.104,
+            "median": 3086.5,
+            "p10": 2337,
+            "p90": 4045
+          },
+          "eligible_chests": {
+            "mean": 633.452,
+            "median": 617.5,
+            "p10": 470,
+            "p90": 808
+          }
+        },
+        "points_800": {
+          "packs": {
+            "mean": 670.136,
+            "median": 672.5,
+            "p10": 588,
+            "p90": 745
+          },
+          "eligible_kills": {
+            "mean": 4970.468,
+            "median": 4976.5,
+            "p10": 4294,
+            "p90": 5601
+          },
+          "eligible_chests": {
+            "mean": 994.048,
+            "median": 995.0,
+            "p10": 859,
+            "p90": 1120
+          }
+        }
+      }
+    },
+    "mixed_50": {
+      "cycle": {
+        "eligible_kills": 100,
+        "expedition_chests": 30,
+        "deep_chests": 15,
+        "cataclysm_treasure_chests": 5
+      },
+      "summary": {
+        "points_400": {
+          "packs": {
+            "mean": 55.708,
+            "median": 56.0,
+            "p10": 49,
+            "p90": 62
+          },
+          "eligible_kills": {
+            "mean": 296.224,
+            "median": 297.0,
+            "p10": 236,
+            "p90": 354
+          },
+          "eligible_chests": {
+            "mean": 148.392,
+            "median": 148.0,
+            "p10": 120,
+            "p90": 177
+          }
+        },
+        "points_500": {
+          "packs": {
+            "mean": 88.812,
+            "median": 89.0,
+            "p10": 79,
+            "p90": 99
+          },
+          "eligible_kills": {
+            "mean": 474.012,
+            "median": 472.0,
+            "p10": 393,
+            "p90": 556
+          },
+          "eligible_chests": {
+            "mean": 237.264,
+            "median": 237.0,
+            "p10": 197,
+            "p90": 276
+          }
+        },
+        "points_600": {
+          "packs": {
+            "mean": 149.08,
+            "median": 148.5,
+            "p10": 132,
+            "p90": 168
+          },
+          "eligible_kills": {
+            "mean": 794.016,
+            "median": 790.0,
+            "p10": 673,
+            "p90": 921
+          },
+          "eligible_chests": {
+            "mean": 397.16,
+            "median": 395.5,
+            "p10": 336,
+            "p90": 462
+          }
+        },
+        "first_base_category": {
+          "packs": {
+            "mean": 192.96,
+            "median": 191.0,
+            "p10": 148,
+            "p90": 239
+          },
+          "eligible_kills": {
+            "mean": 1033.132,
+            "median": 1027.0,
+            "p10": 756,
+            "p90": 1287
+          },
+          "eligible_chests": {
+            "mean": 516.44,
+            "median": 514.0,
+            "p10": 378,
+            "p90": 644
+          }
+        },
+        "points_700": {
+          "packs": {
+            "mean": 281.168,
+            "median": 282.0,
+            "p10": 246,
+            "p90": 316
+          },
+          "eligible_kills": {
+            "mean": 1504.552,
+            "median": 1496.5,
+            "p10": 1307,
+            "p90": 1702
+          },
+          "eligible_chests": {
+            "mean": 752.712,
+            "median": 749.0,
+            "p10": 653,
+            "p90": 850
+          }
+        },
+        "all_base_categories": {
+          "packs": {
+            "mean": 386.068,
+            "median": 371.5,
+            "p10": 279,
+            "p90": 504
+          },
+          "eligible_kills": {
+            "mean": 2065.652,
+            "median": 1982.0,
+            "p10": 1510,
+            "p90": 2710
+          },
+          "eligible_chests": {
+            "mean": 1032.916,
+            "median": 991.0,
+            "p10": 755,
+            "p90": 1355
+          }
+        },
+        "points_800": {
+          "packs": {
+            "mean": 634.62,
+            "median": 634.0,
+            "p10": 563,
+            "p90": 708
+          },
+          "eligible_kills": {
+            "mean": 3390.58,
+            "median": 3393.5,
+            "p10": 2940,
+            "p90": 3831
+          },
+          "eligible_chests": {
+            "mean": 1695.788,
+            "median": 1696.5,
+            "p10": 1471,
+            "p90": 1918
+          }
+        }
+      }
+    },
+    "chests_only": {
+      "cycle": {
+        "eligible_kills": 0,
+        "expedition_chests": 60,
+        "deep_chests": 30,
+        "cataclysm_treasure_chests": 10
+      },
+      "summary": {
+        "points_400": {
+          "packs": {
+            "mean": 49.66,
+            "median": 50.0,
+            "p10": 45,
+            "p90": 54
+          },
+          "eligible_kills": {
+            "mean": 0,
+            "median": 0.0,
+            "p10": 0,
+            "p90": 0
+          },
+          "eligible_chests": {
+            "mean": 282.888,
+            "median": 284.0,
+            "p10": 228,
+            "p90": 345
+          }
+        },
+        "points_500": {
+          "packs": {
+            "mean": 77.956,
+            "median": 78.0,
+            "p10": 70,
+            "p90": 86
+          },
+          "eligible_kills": {
+            "mean": 0,
+            "median": 0.0,
+            "p10": 0,
+            "p90": 0
+          },
+          "eligible_chests": {
+            "mean": 444.964,
+            "median": 445.5,
+            "p10": 367,
+            "p90": 521
+          }
+        },
+        "points_600": {
+          "packs": {
+            "mean": 129.132,
+            "median": 129.0,
+            "p10": 114,
+            "p90": 142
+          },
+          "eligible_kills": {
+            "mean": 0,
+            "median": 0.0,
+            "p10": 0,
+            "p90": 0
+          },
+          "eligible_chests": {
+            "mean": 738.38,
+            "median": 739.0,
+            "p10": 609,
+            "p90": 860
+          }
+        },
+        "first_base_category": {
+          "packs": {
+            "mean": 160.64,
+            "median": 158.5,
+            "p10": 125,
+            "p90": 199
+          },
+          "eligible_kills": {
+            "mean": 0,
+            "median": 0.0,
+            "p10": 0,
+            "p90": 0
+          },
+          "eligible_chests": {
+            "mean": 917.06,
+            "median": 898.5,
+            "p10": 691,
+            "p90": 1138
+          }
+        },
+        "points_700": {
+          "packs": {
+            "mean": 242.228,
+            "median": 240.5,
+            "p10": 216,
+            "p90": 273
+          },
+          "eligible_kills": {
+            "mean": 0,
+            "median": 0.0,
+            "p10": 0,
+            "p90": 0
+          },
+          "eligible_chests": {
+            "mean": 1382.484,
+            "median": 1385.5,
+            "p10": 1172,
+            "p90": 1589
+          }
+        },
+        "all_base_categories": {
+          "packs": {
+            "mean": 325.828,
+            "median": 315.0,
+            "p10": 247,
+            "p90": 409
+          },
+          "eligible_kills": {
+            "mean": 0,
+            "median": 0.0,
+            "p10": 0,
+            "p90": 0
+          },
+          "eligible_chests": {
+            "mean": 1860.448,
+            "median": 1799.0,
+            "p10": 1401,
+            "p90": 2431
+          }
+        },
+        "points_800": {
+          "packs": {
+            "mean": 552.16,
+            "median": 550.0,
+            "p10": 496,
+            "p90": 610
+          },
+          "eligible_kills": {
+            "mean": 0,
+            "median": 0.0,
+            "p10": 0,
+            "p90": 0
+          },
+          "eligible_chests": {
+            "mean": 3156.668,
+            "median": 3153.0,
+            "p10": 2805,
+            "p90": 3531
+          }
+        }
+      }
+    }
+  }
+}

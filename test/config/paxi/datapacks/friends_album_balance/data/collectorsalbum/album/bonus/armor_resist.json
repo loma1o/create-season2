@@ -3,7 +3,7 @@
     "text": "Защита коллекционера"
   },
   "description": {
-    "text": "30 карт брони: +2 брони. 30 мифических: +4 брони и сопротивление I."
+    "text": "30 карт брони от редкой редкости и выше: +2 брони. 30 мифических: +4 брони и сопротивление I."
   },
   "value": {
     "type": "collectorsalbum:config_toggle",
@@ -52,7 +52,13 @@
           "filter": {
             "cards": {
               "min": 30
-            }
+            },
+            "rarities": [
+              "rare",
+              "epic",
+              "legendary",
+              "mythical"
+            ]
           },
           "item": {
             "type": "collectorsalbum:attribute",

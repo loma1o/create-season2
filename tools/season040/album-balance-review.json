@@ -148,11 +148,11 @@
   },
   "at_least_one_mythical_card_per_eligible_kill": 0.012450596353321507,
   "health_points": [
-    300,
     400,
     500,
     600,
     700,
+    800,
     900
   ],
   "health_hp": [
@@ -190,12 +190,26 @@
   "drop_changes": false,
   "game_launched": false,
   "validation": {
-    "pack_files": 600,
+    "pack_files": 607,
     "bonus_overrides": 6,
     "health_boundaries": 14,
     "all_category_base_mythical_gates": true,
     "native_config_defaults_executed_without_game": true,
     "game_launched": false,
-    "published": false
-  }
+    "published": false,
+    "rare_category_gate_cases": 40,
+    "rewards_unchanged": true,
+    "all_shipped_files_tracked": true
+  },
+  "base_category_eligible_rarities": [
+    "rare",
+    "epic",
+    "legendary",
+    "mythical"
+  ],
+  "mythical_category_eligible_rarities": [
+    "mythical"
+  ],
+  "base_category_required_unique_cards": 30,
+  "pace_review": "album-pace-review.json"
 }

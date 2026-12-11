@@ -3,7 +3,7 @@
     "text": "Быстрые удары"
   },
   "description": {
-    "text": "30 разных карт категории дают первую награду; 30 мифических — усиленную."
+    "text": "30 разных карт категории от редкой редкости и выше дают первую награду; 30 мифических — усиленную."
   },
   "value": {
     "type": "collectorsalbum:config_toggle",
@@ -42,7 +42,13 @@
           "filter": {
             "cards": {
               "min": 30
-            }
+            },
+            "rarities": [
+              "rare",
+              "epic",
+              "legendary",
+              "mythical"
+            ]
           },
           "item": {
             "type": "collectorsalbum:attribute",

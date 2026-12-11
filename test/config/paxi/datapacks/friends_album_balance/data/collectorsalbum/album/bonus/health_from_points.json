@@ -3,7 +3,7 @@
     "text": "Здоровье коллекционера"
   },
   "description": {
-    "text": "От +4 до +8 сердец за очки альбома. Применяется только старшая открытая ступень."
+    "text": "От +4 до +8 сердец за 400–900 очков альбома. Применяется только старшая открытая ступень."
   },
   "value": {
     "type": "collectorsalbum:config_toggle",
@@ -33,7 +33,7 @@
         {
           "type": "collectorsalbum:album_point_filter",
           "filter": {
-            "min": 700
+            "min": 800
           },
           "item": {
             "type": "collectorsalbum:attribute",
@@ -51,7 +51,7 @@
         {
           "type": "collectorsalbum:album_point_filter",
           "filter": {
-            "min": 600
+            "min": 700
           },
           "item": {
             "type": "collectorsalbum:attribute",
@@ -69,7 +69,7 @@
         {
           "type": "collectorsalbum:album_point_filter",
           "filter": {
-            "min": 500
+            "min": 600
           },
           "item": {
             "type": "collectorsalbum:attribute",
@@ -87,7 +87,7 @@
         {
           "type": "collectorsalbum:album_point_filter",
           "filter": {
-            "min": 400
+            "min": 500
           },
           "item": {
             "type": "collectorsalbum:attribute",
@@ -105,7 +105,7 @@
         {
           "type": "collectorsalbum:album_point_filter",
           "filter": {
-            "min": 300
+            "min": 400
           },
           "item": {
             "type": "collectorsalbum:attribute",
