@@ -2747,3 +2747,31 @@ hash = "3ea6c62954cd25eaa58ade149c4b9023cad1e21c3d2dcea1a35bcf996152dc6b"
 [[files]]
 file = "config/paxi/datapacks/friends_magic_compat/data/ars_additions/recipe/apparatus/ender_source_jar.json"
 hash = "c3b193bfe8cf1b2ef1625d06e5976245d09fcac6db2e034ad4acb9d98a09d9c7"
+
+[[files]]
+file = "config/paxi/datapacks/friends_album_balance/data/collectorsalbum/album/bonus/health_from_points.json"
+hash = "4a681f8327f4cff6f17a009e1df03bad1ca7b72093b9f291f6c0298d25b473ee"
+
+[[files]]
+file = "config/paxi/datapacks/friends_album_balance/data/collectorsalbum/album/bonus/items_speed.json"
+hash = "3262caf0ee0e7f2ca081cdc146a6d5e74f99b295382a85c20d2fa0440359e5ef"
+
+[[files]]
+file = "config/paxi/datapacks/friends_album_balance/data/collectorsalbum/album/bonus/mob_strength.json"
+hash = "91ec2fd8a7fc3a8d110553e0241268d1d4043bc57e5c046aef72acc27fa97d5f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_album_balance/data/collectorsalbum/album/bonus/tools_haste.json"
+hash = "02427f16901e3a8b6e4cec5eadc16b2e39189a740363042b15da3096c1062446"
+
+[[files]]
+file = "config/paxi/datapacks/friends_album_balance/data/collectorsalbum/album/bonus/nature_regeneration.json"
+hash = "61314a1f604d8b7861d3e2dc1b1a819d95d6a4e34db7317ce8744536fc668556"
+
+[[files]]
+file = "config/paxi/datapacks/friends_album_balance/data/collectorsalbum/album/bonus/armor_resist.json"
+hash = "888130d9ddb57356c5bcbf5fc385db48ff204762964d0ff293380c541537418e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_album_balance/pack.mcmeta"
+hash = "90f912b7a1bddc9dad3684d168a563c2fb7405d7c379e9cd5fb76073a683938d"

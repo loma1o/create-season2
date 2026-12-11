@@ -1,0 +1,63 @@
+{
+  "title": {
+    "text": "Сила коллекционера"
+  },
+  "description": {
+    "text": "30 разных карт категории дают первую награду; 30 мифических — усиленную."
+  },
+  "value": {
+    "type": "collectorsalbum:config_toggle",
+    "config": "collectorsalbum",
+    "path": "bonusConfig.strengthBonusEnabled",
+    "enabled": {
+      "type": "collectorsalbum:first_applicable",
+      "items": [
+        {
+          "type": "collectorsalbum:category_cards",
+          "category": "collectorsalbum:mobs",
+          "filter": {
+            "cards": {
+              "min": 30
+            },
+            "rarities": [
+              "mythical"
+            ]
+          },
+          "item": {
+            "type": "collectorsalbum:attribute",
+            "attribute": "minecraft:generic.attack_damage",
+            "modifier": {
+              "id": "collectorsalbum:mob_strength",
+              "amount": 4.0,
+              "operation": "add_value"
+            },
+            "label": {
+              "text": "+4 урона атаки"
+            }
+          }
+        },
+        {
+          "type": "collectorsalbum:category_cards",
+          "category": "collectorsalbum:mobs",
+          "filter": {
+            "cards": {
+              "min": 30
+            }
+          },
+          "item": {
+            "type": "collectorsalbum:attribute",
+            "attribute": "minecraft:generic.attack_damage",
+            "modifier": {
+              "id": "collectorsalbum:mob_strength",
+              "amount": 2.0,
+              "operation": "add_value"
+            },
+            "label": {
+              "text": "+2 урона атаки"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

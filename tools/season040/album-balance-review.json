@@ -1,0 +1,201 @@
+{
+  "version": "collectorsalbum-neoforge-2.9.0+1.21.1.jar",
+  "sha256": "d913811264d1aa48cd9fa4adce4139f3cc0a14d5b7e1302e3881bdb4a4c350f2",
+  "pack_drop_per_eligible_kill": 0.1,
+  "pack_weights": {
+    "common": 30,
+    "uncommon": 25,
+    "rare": 18,
+    "epic": 13,
+    "legendary": 10,
+    "mythical": 4
+  },
+  "pack_contents": [
+    {
+      "pack": "common",
+      "pack_probability_given_drop": 0.3,
+      "card_weights": [
+        90,
+        25,
+        8,
+        5,
+        2,
+        0
+      ],
+      "per_card_probabilities": {
+        "common": 0.6923076923076923,
+        "uncommon": 0.19230769230769232,
+        "rare": 0.06153846153846154,
+        "epic": 0.038461538461538464,
+        "legendary": 0.015384615384615385,
+        "mythical": 0.0
+      },
+      "at_least_one_mythical_in_5": 0.0
+    },
+    {
+      "pack": "uncommon",
+      "pack_probability_given_drop": 0.25,
+      "card_weights": [
+        60,
+        40,
+        10,
+        8,
+        4,
+        2
+      ],
+      "per_card_probabilities": {
+        "common": 0.4838709677419355,
+        "uncommon": 0.3225806451612903,
+        "rare": 0.08064516129032258,
+        "epic": 0.06451612903225806,
+        "legendary": 0.03225806451612903,
+        "mythical": 0.016129032258064516
+      },
+      "at_least_one_mythical_in_5": 0.07808532616807254
+    },
+    {
+      "pack": "rare",
+      "pack_probability_given_drop": 0.18,
+      "card_weights": [
+        35,
+        50,
+        35,
+        15,
+        7,
+        4
+      ],
+      "per_card_probabilities": {
+        "common": 0.23972602739726026,
+        "uncommon": 0.3424657534246575,
+        "rare": 0.23972602739726026,
+        "epic": 0.10273972602739725,
+        "legendary": 0.04794520547945205,
+        "mythical": 0.0273972602739726
+      },
+      "at_least_one_mythical_in_5": 0.12968304756467713
+    },
+    {
+      "pack": "epic",
+      "pack_probability_given_drop": 0.13,
+      "card_weights": [
+        15,
+        35,
+        40,
+        25,
+        10,
+        6
+      ],
+      "per_card_probabilities": {
+        "common": 0.11450381679389313,
+        "uncommon": 0.26717557251908397,
+        "rare": 0.3053435114503817,
+        "epic": 0.19083969465648856,
+        "legendary": 0.07633587786259542,
+        "mythical": 0.04580152671755725
+      },
+      "at_least_one_mythical_in_5": 0.20896884844590036
+    },
+    {
+      "pack": "legendary",
+      "pack_probability_given_drop": 0.1,
+      "card_weights": [
+        0,
+        25,
+        45,
+        35,
+        15,
+        10
+      ],
+      "per_card_probabilities": {
+        "common": 0.0,
+        "uncommon": 0.19230769230769232,
+        "rare": 0.34615384615384615,
+        "epic": 0.2692307692307692,
+        "legendary": 0.11538461538461539,
+        "mythical": 0.07692307692307693
+      },
+      "at_least_one_mythical_in_5": 0.3298230777310642
+    },
+    {
+      "pack": "mythical",
+      "pack_probability_given_drop": 0.04,
+      "card_weights": [
+        0,
+        0,
+        50,
+        40,
+        30,
+        20
+      ],
+      "per_card_probabilities": {
+        "common": 0.0,
+        "uncommon": 0.0,
+        "rare": 0.35714285714285715,
+        "epic": 0.2857142857142857,
+        "legendary": 0.21428571428571427,
+        "mythical": 0.14285714285714285
+      },
+      "at_least_one_mythical_in_5": 0.5373356339620396
+    }
+  ],
+  "per_card_marginal_from_natural_drops": {
+    "common": 0.38669623074250453,
+    "uncommon": 0.25394489825731875,
+    "rare": 0.17036926910527447,
+    "epic": 0.10932145313844943,
+    "legendary": 0.05134359196274576,
+    "mythical": 0.028324556793707045
+  },
+  "at_least_one_mythical_card_per_eligible_kill": 0.012450596353321507,
+  "health_points": [
+    300,
+    400,
+    500,
+    600,
+    700,
+    900
+  ],
+  "health_hp": [
+    8,
+    10,
+    12,
+    14,
+    15,
+    16
+  ],
+  "bonuses": {
+    "speed": [
+      0.1,
+      0.2
+    ],
+    "attack_damage": [
+      2,
+      4
+    ],
+    "attack_speed": [
+      0.1,
+      0.15
+    ],
+    "armor": [
+      2,
+      4
+    ],
+    "mythical_armor_resistance": 1,
+    "luck": [
+      1,
+      2
+    ],
+    "regeneration": false
+  },
+  "drop_changes": false,
+  "game_launched": false,
+  "validation": {
+    "pack_files": 600,
+    "bonus_overrides": 6,
+    "health_boundaries": 14,
+    "all_category_base_mythical_gates": true,
+    "native_config_defaults_executed_without_game": true,
+    "game_launched": false,
+    "published": false
+  }
+}
