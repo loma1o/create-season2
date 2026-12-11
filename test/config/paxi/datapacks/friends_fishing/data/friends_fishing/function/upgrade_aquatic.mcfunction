@@ -1,0 +1,3 @@
+execute if entity @e[type=item,distance=..0.05,sort=nearest,limit=1,nbt={Item:{components:{"minecraft:custom_data":{reelrivals:{ua:1b,unweighed:1b,species:"ua_pike"}}}}}] run function friends_fishing:species/ua_pike
+execute if entity @e[type=item,distance=..0.05,sort=nearest,limit=1,nbt={Item:{components:{"minecraft:custom_data":{reelrivals:{ua:1b,unweighed:1b,species:"ua_perch"}}}}}] run function friends_fishing:species/ua_perch
+execute if entity @e[type=item,distance=..0.05,sort=nearest,limit=1,nbt={Item:{components:{"minecraft:custom_data":{reelrivals:{ua:1b,unweighed:1b,species:"ua_lionfish"}}}}}] run function friends_fishing:species/ua_lionfish

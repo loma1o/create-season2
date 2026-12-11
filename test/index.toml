@@ -1983,7 +1983,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-maritime-weather.pw.toml"
-hash = "2120f8c25395c50484181a5118dd6536933c3da4f009742d5956dc260792a6ae"
+hash = "6e6ff26df5fe8655d964ec1620299fc3872c03241982b49538b93dead87b3b4f"
 metafile = true
 
 [[files]]
@@ -2714,3 +2714,23 @@ hash = "c3fe0e355d3b0a298a8576369feaf4bb2df30fb9af3cbff40f6406235ee5dca6"
 file = "mods/ars-n-spells.pw.toml"
 hash = "36ad88adabe94c6fe59fd6698e40dcb9583033ff3a7a1908a6345f8c863f049b"
 metafile = true
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/pack.mcmeta"
+hash = "963e9f04ccd400d03595164b2aa535c5b24bc45bef5393ded5e909acd2ff576f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/ua_pike.mcfunction"
+hash = "c6b37b4d927d10f3c7f845d04909899c79d88791ebc663b6b07aa7421e5bd444"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/ua_perch.mcfunction"
+hash = "44b8fd8c8bc1fed990a5d9f5390aa1478a964b34a6f20eb2621c351a41d00b9a"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/ua_lionfish.mcfunction"
+hash = "2fd8854648c3ab4280dbdbca6cf4f088ff173cc53b9ef56044489dfd7a974fcb"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/upgrade_aquatic.mcfunction"
+hash = "b844ace9b67c7195f7b9aae221a313ba2eb8ca253e1573f54cf51a4c630373e4"

@@ -535,7 +535,7 @@
       },
       "bundled": [],
       "classes": 199,
-      "decision": "excluded: declared Minecraft range rejects1.21.1"
+      "decision": "Original21.3.0 accepted by actual FML4.0.45 support matrix; no JAR patch needed. Not installed pending gameplay policy; prior ordinary-Maven exclusion superseded."
     }
   ],
   "validation": {
@@ -546,11 +546,11 @@
     "direct_fields": 10238,
     "unresolved_runtime_scope_references": 0,
     "excluded_development_datagen_classes": 33,
-    "combined_mixins": 402,
-    "transformed_present_targets": 317,
+    "combined_mixins": 403,
+    "transformed_present_targets": 318,
     "environment_plugins_omitted_in_harness": true,
     "absent_optional_targets_excluded": true,
-    "pack_files": 585,
+    "pack_files": 590,
     "notes": "Mixin test includes all installed additions; no full FML initialization, datapack reload, gameplay, shader, FPS or protection acceptance. Direct-reference statistics describe the previous1618-class group; extra643 Ars-n-Spells classes passed archive/Java/dependency and combined Mixin checks."
   }
 }

@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="friends_maritime_weather"
-version="1.1.70"
+version="1.1.71"
 displayName="Create Friends Maritime Weather"
 description="Local Overworld wind for ships and instruments, and thunderstorms for weather predicates."
 
