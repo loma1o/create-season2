@@ -6,6 +6,7 @@
   "mixins": [
     "FishingRecordsMixin",
     "FishingLootMixin",
+    "FishingFunctionMixin",
     "InlandWaveProbeMixin",
     "BiomeWaveForceCapMixin",
     "DhQueueBackoffMixin",

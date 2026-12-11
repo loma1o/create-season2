@@ -1983,7 +1983,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-maritime-weather.pw.toml"
-hash = "6e6ff26df5fe8655d964ec1620299fc3872c03241982b49538b93dead87b3b4f"
+hash = "14f2d8506405b4f24363c392c2bcaeeaa6f25d912d14ae549b728287e1aa3f87"
 metafile = true
 
 [[files]]
@@ -2695,7 +2695,7 @@ metafile = true
 
 [[files]]
 file = "config/paxi/datapacks/friends_magic_compat/pack.mcmeta"
-hash = "8b30f917bc3716a64c774fe52e5bd57b70e68b46d7c25d4121b5988a8be19062"
+hash = "00e48a3d30a262eb236c31ff617b35a572f749f6535dd5452f364918ebd421bd"
 
 [[files]]
 file = "config/paxi/datapacks/friends_magic_compat/data/starbunclemania/recipe/mixing/liquid_source_1000.json"
@@ -2734,3 +2734,16 @@ hash = "2fd8854648c3ab4280dbdbca6cf4f088ff173cc53b9ef56044489dfd7a974fcb"
 [[files]]
 file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/upgrade_aquatic.mcfunction"
 hash = "b844ace9b67c7195f7b9aae221a313ba2eb8ca253e1573f54cf51a4c630373e4"
+
+[[files]]
+file = "mods/ars-additions.pw.toml"
+hash = "5ffd4dd5ec91bde43252131e31e828e61debdc6d4f994d2b4aade4013517b662"
+metafile = true
+
+[[files]]
+file = "config/paxi/datapacks/friends_magic_compat/data/ars_additions/recipe/apparatus/warp_index.json"
+hash = "3ea6c62954cd25eaa58ade149c4b9023cad1e21c3d2dcea1a35bcf996152dc6b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_magic_compat/data/ars_additions/recipe/apparatus/ender_source_jar.json"
+hash = "c3b193bfe8cf1b2ef1625d06e5976245d09fcac6db2e034ad4acb9d98a09d9c7"

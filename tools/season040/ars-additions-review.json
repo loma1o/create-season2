@@ -1,10 +1,10 @@
 {
   "checked": "2026-12-11",
   "original_2130_sha256": "e634a3f0c39cd38007608cce1974a7c9bbad7d8202bfb6c75f17c2901f362c9b",
-  "installed": false,
+  "installed": true,
   "original_jar_patch_needed": false,
   "loader": "FancyModLoader4.0.45",
-  "decision": "Prior ordinary Maven rejection superseded: actual native VersionSupportMatrix accepts Minecraft1.21 via1.21.1 fallback. Original21.3.0 is a technical candidate; gameplay policy pending.",
+  "decision": "Owner approved original21.3.0 with late Ars+Create recipes; native FML support, no manifest patch or override. Two apparatus recipes gate remote access, stabilized upgrade unchanged.",
   "versions": [
     {
       "version": "21.3.0",
@@ -824,13 +824,85 @@
     "direct_methods_resolved": 493,
     "direct_fields_resolved": 133,
     "excluded_development_datagen_classes": 25,
-    "combined_mixins": 414,
-    "transformed_present_targets": 324,
-    "note": "Candidate with pre-fishing1.1.70 compatibility JAR and selected stage5 mods; environment plugins omitted, no full FML/game launch."
+    "combined_mixins": 416,
+    "transformed_present_targets": 326,
+    "note": "Combined installed0.4.0 additions and custom1.1.72; environment plugins omitted in harness, no full FML/game launch."
   },
   "sources": [
     "https://www.curseforge.com/minecraft/mc-mods/ars-additions/files/7646325",
     "https://github.com/Jarva/Ars-Additions/blob/1.21.0/gradle.properties",
     "https://modrinth.com/mod/ars-additions/versions"
-  ]
+  ],
+  "recipe_overrides": {
+    "warp_index": {
+      "type": "ars_nouveau:enchanting_apparatus",
+      "keepNbtOfReagent": false,
+      "pedestalItems": [
+        {
+          "item": "ars_nouveau:enchanters_eye"
+        },
+        {
+          "item": "ars_nouveau:scryers_crystal"
+        },
+        {
+          "item": "ars_nouveau:starbuncle_charm"
+        },
+        {
+          "item": "ars_nouveau:bookwyrm_charm"
+        },
+        {
+          "item": "create:precision_mechanism"
+        },
+        {
+          "item": "ars_nouveau:wilden_tribute"
+        }
+      ],
+      "reagent": {
+        "item": "ars_nouveau:mundane_belt"
+      },
+      "result": {
+        "count": 1,
+        "id": "ars_additions:warp_index"
+      },
+      "sourceCost": 10000
+    },
+    "ender_source_jar": {
+      "type": "ars_nouveau:enchanting_apparatus",
+      "keepNbtOfReagent": false,
+      "pedestalItems": [
+        {
+          "item": "minecraft:ender_pearl"
+        },
+        {
+          "item": "minecraft:ender_pearl"
+        },
+        {
+          "item": "minecraft:popped_chorus_fruit"
+        },
+        {
+          "item": "minecraft:popped_chorus_fruit"
+        },
+        {
+          "item": "create:precision_mechanism"
+        },
+        {
+          "item": "create:precision_mechanism"
+        },
+        {
+          "item": "ars_nouveau:abjuration_essence"
+        },
+        {
+          "item": "ars_nouveau:manipulation_essence"
+        }
+      ],
+      "reagent": {
+        "item": "ars_nouveau:source_jar"
+      },
+      "result": {
+        "count": 1,
+        "id": "ars_additions:ender_source_jar"
+      },
+      "sourceCost": 10000
+    }
+  }
 }

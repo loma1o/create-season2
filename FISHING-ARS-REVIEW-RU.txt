@@ -1,3 +1,5 @@
+Актуализация: Ars Additions21.3.0 теперь добавлен после согласования поздних крафтов; вес рыб/Feeding Frenzy изменены для1.1.72. Текущие параметры и проверки: FISHING-PROGRESSION-RU.txt.
+
 CREATE FRIENDS · РЫБАЛКА И ARS ADDITIONS · 11 ДЕКАБРЯ 2026
 
 Связка Upgrade Aquatic7.0.2 / Reel Rivals1.4.1
