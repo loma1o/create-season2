@@ -1,0 +1,90 @@
+"""Build the Windows server starter ZIP without launching Minecraft.
+
+Optional first import: --preset-export <native PresetExport ZIP>
+                      --reterraforged-jar <pinned ReTerraForged JAR>
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import tomllib
+import zipfile
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+TEMPLATE = HERE / 'template'
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def zip_bytes(entries, destination):
+    with zipfile.ZipFile(destination, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as output:
+        for name, data in sorted(entries.items()):
+            item = zipfile.ZipInfo(name, (2020, 1, 1, 0, 0, 0))
+            item.compress_type = zipfile.ZIP_DEFLATED
+            item.external_attr = 0o100644 << 16
+            output.writestr(item, data)
+
+
+def build(export=None, rtf=None):
+    source = REPO / 'test/config/reterraforged/presets/Create Friends 1024.json'
+    preset_zip = TEMPLATE / 'Create-Friends-1024.zip'
+    if export:
+        with zipfile.ZipFile(export) as jar:
+            entries = {name: jar.read(name) for name in jar.namelist() if not name.endswith('/')}
+        zip_bytes(entries, preset_zip)
+    with zipfile.ZipFile(preset_zip) as jar:
+        exported = json.loads(jar.read('data/reterraforged/reterraforged/worldgen/preset/preset.json'))
+        if exported != json.loads(source.read_text('utf-8')):
+            raise ValueError('Native exported preset differs from the current pack. Re-export it; do not silently reuse the default.')
+        noise = json.loads(jar.read('data/minecraft/worldgen/noise_settings/overworld.json'))
+        dimension = json.loads(jar.read('data/minecraft/dimension_type/overworld.json'))
+        assert noise['sea_level'] == 144 and dimension['min_y'] == -256 and dimension['height'] == 1280
+    if rtf:
+        with zipfile.ZipFile(rtf) as jar:
+            for name in ('LICENSE_reterraforged', 'licenses/reterraforged/COPYING', 'licenses/reterraforged/LICENSE-MIT'):
+                path = TEMPLATE / 'licenses' / Path(name).name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(jar.read(name).replace(b'\r\n', b'\n').rstrip(b'\n') + b'\n')
+    pack = tomllib.loads((REPO / 'test/pack.toml').read_text('utf-8'))
+    manifest = {
+        'schema': 1, 'kitVersion': '1.0.0', 'baselinePackVersion': pack['version'],
+        'minecraft': pack['versions']['minecraft'], 'neoforge': pack['versions']['neoforge'],
+        'packUrl': 'https://loma1o.github.io/create-season2/test/pack.toml',
+        'bootstrapUrl': 'https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/packwiz-installer-bootstrap.jar',
+        'bootstrapSha256': 'a8fbb24dc604278e97f4688e82d3d91a318b98efc08d5dbfcbcbcab6443d116c',
+        'packwizUrl': 'https://github.com/packwiz/packwiz-installer/releases/download/v0.5.14/packwiz-installer.jar',
+        'packwizSha256': 'c9f646908d340d84773948a9a7d98bc1dae250d35e1016dc6e2b8459760b5598',
+        'neoforgeUrl': 'https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.256/neoforge-21.1.256-installer.jar',
+        'neoforgeSha256': '4aad931e8fd85fbf6ba35bab647811069d35ff010900492e39db1cb8b017348c',
+        'worldPresetSha256': sha(preset_zip.read_bytes()),
+        'presetSourceSha256': sha(source.read_bytes()),
+        'dedicatedRuntimeTested': False,
+    }
+    assert manifest['minecraft'] == '1.21.1' and manifest['neoforge'] == '21.1.256', 'Update installer pins and validate a new kit for this loader.'
+    (TEMPLATE / 'kit.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8', newline='\n')
+    (TEMPLATE / 'settings.json').write_text(json.dumps({'java': 'java', 'autoUpdate': True}, indent=2) + '\n', encoding='utf-8', newline='\n')
+    for action in ('INSTALL', 'START', 'UPDATE', 'BACKUP', 'CHECK'):
+        script = '@echo off\r\ncd /d "%~dp0"\r\npowershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0server.ps1" -Action ' + action.title() + '\r\nset "FRIENDS_EXIT=%ERRORLEVEL%"\r\npause\r\nexit /b %FRIENDS_EXIT%\r\n'
+        (TEMPLATE / (action + '.cmd')).write_bytes(script.encode('ascii'))
+    entries = {'Create-Friends-Server-Test/' + p.relative_to(TEMPLATE).as_posix(): p.read_bytes()
+               for p in TEMPLATE.rglob('*') if p.is_file()}
+    # Include the static, pinned-JAR inventory; it deliberately does not claim runtime acceptance.
+    entries['Create-Friends-Server-Test/server-audit.json'] = (HERE / 'server-audit.json').read_bytes()
+    destination = REPO / 'Create-Friends-S2-Test-Server.zip'
+    zip_bytes(entries, destination)
+    result = {'archive': destination.name, 'bytes': destination.stat().st_size,
+              'sha256': sha(destination.read_bytes()), 'files': len(entries),
+              'dedicatedRuntimeTested': False}
+    (HERE / 'build-result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8', newline='\n')
+    print(json.dumps(result))
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--preset-export', type=Path)
+    parser.add_argument('--reterraforged-jar', type=Path)
+    args = parser.parse_args()
+    build(args.preset_export, args.reterraforged_jar)

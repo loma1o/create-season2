@@ -1,0 +1,2111 @@
+{
+  "runtime_tested": false,
+  "included": [
+    {
+      "file": "aces_spell_utils-1.2.7.5-1.21.1.jar",
+      "metafile": "aces-spell-utils.pw.toml",
+      "sha256": "8fac6ed778cbb6a7f2ba8ef80e5ca7c8585dabffcdd73b9402457b75f317ff14"
+    },
+    {
+      "file": "advancedweather-0.1.4.jar",
+      "metafile": "advanced-weather.pw.toml",
+      "sha256": "f19c8dc663a4560a334cb8ef3112380b0dfb9e99d9aee39ed83af5a184cdf2e5"
+    },
+    {
+      "file": "aeroclaims-0.9.5.jar",
+      "metafile": "aeroclaims.pw.toml",
+      "sha256": "79269040ac9ea1b286aa5be5d5d47a662cfcec6fba5af2d1a7d39475bd55172e"
+    },
+    {
+      "file": "aeronautics-contraption-compat-1.1.3.jar",
+      "metafile": "aeronautics-contraption-compat.pw.toml",
+      "sha256": "2a036ea40d6ce50510bd12e9e8d3d2b561ab8aca612d8492da3866006bd12584"
+    },
+    {
+      "file": "aeronautics_fly_by_instruments-0.4.3.jar",
+      "metafile": "aeronautics-fly-by-instruments.pw.toml",
+      "sha256": "87831ead14f3b1f02bfe893061054ed288e44fae8f93cd72bfa3625298695b54"
+    },
+    {
+      "file": "amendments-1.21-2.3.4-neoforge.jar",
+      "metafile": "amendments.pw.toml",
+      "sha256": "439c97ca95a51d055804eced7d85480c72ac3b6d31695ae07ee5be9eb8988deb"
+    },
+    {
+      "file": "ApothicAttributes-1.21.1-2.11.0.jar",
+      "metafile": "apothic-attributes.pw.toml",
+      "sha256": "17c42bb6dd5c0d820fe090e1bb5959578cd5ab7b70caf98a2a59b319fcc7e1ba"
+    },
+    {
+      "file": "ApothicEnchanting-1.21.1-1.6.4.jar",
+      "metafile": "apothic-enchanting.pw.toml",
+      "sha256": "aff9837f45c1c981d47a9e60b780c37a151ef881937faf5f72092895104c8bbb"
+    },
+    {
+      "file": "appleskin-neoforge-mc1.21-3.0.9.jar",
+      "metafile": "appleskin.pw.toml",
+      "sha256": "38b48dd6231341c9f964ce6e42c57ec866c6cc8f72bec938390a59bafb3922df"
+    },
+    {
+      "file": "aquaculturedelight-1.2.0-neoforge-1.21.1.jar",
+      "metafile": "aquaculture-delight.pw.toml",
+      "sha256": "0a0565d1a3801b00801ecec70dcb2c240e68bae9a41ffd4ffa6d0365226b9875"
+    },
+    {
+      "file": "Aquaculture-1.21.1-2.7.22.jar",
+      "metafile": "aquaculture.pw.toml",
+      "sha256": "d77cc93b1285e16c2e8dae27565e96c86fbcaec811904b9cdc23a9fc379585ad"
+    },
+    {
+      "file": "architectury-13.0.12-neoforge.jar",
+      "metafile": "architectury-api.pw.toml",
+      "sha256": "aa558d884c9d35399bf5471e042d6be30c32e4a1cf0a5d06a4480ad49dba3ac0"
+    },
+    {
+      "file": "ars_additions-1.21.1-21.3.0.jar",
+      "metafile": "ars-additions.pw.toml",
+      "sha256": "e634a3f0c39cd38007608cce1974a7c9bbad7d8202bfb6c75f17c2901f362c9b"
+    },
+    {
+      "file": "ars_creo-1.21.1-5.4.0.jar",
+      "metafile": "ars-creo.pw.toml",
+      "sha256": "50f0fe5c5f855151c1482c1772ea94c2eaadc2b0c85c963bb9aeb421fc801e4f"
+    },
+    {
+      "file": "ars_n_spells-3.4.6.jar",
+      "metafile": "ars-n-spells.pw.toml",
+      "sha256": "e36ce06b2d1110bb2fe10b062d945b6da25b610d8abd1aa0de9ecb9891802842"
+    },
+    {
+      "file": "ars_nouveau-1.21.1-5.14.0.jar",
+      "metafile": "ars-nouveau.pw.toml",
+      "sha256": "24cb2ec429f830428fb7d133c6240605431d3ea6dfa0a0e5dc513a0f52b22092"
+    },
+    {
+      "file": "ars_technica-1.21.1-2.7.6.jar",
+      "metafile": "ars-technica.pw.toml",
+      "sha256": "64b70f39f8c8ca38262c69e2b84a6494a8a11c8ef7e570d8136b1818d5d3159d"
+    },
+    {
+      "file": "arts_and_crafts-neoforge-1.21.1-1.6.1.jar",
+      "metafile": "artsandcrafts.pw.toml",
+      "sha256": "1faa37f39e081decf6235635869235d993430c78fe4620d9fb49b21f6f3e056b"
+    },
+    {
+      "file": "atmospheric-1.21.1-7.0.1.jar",
+      "metafile": "atmospheric.pw.toml",
+      "sha256": "8b6ec8e5029f0a18b2c57301887342200f25cf657b8cdf6fdd40f08f4ad20444"
+    },
+    {
+      "file": "autumnity-1.21.1-6.0.1.jar",
+      "metafile": "autumnity.pw.toml",
+      "sha256": "6f63c19610a973e1dc1ac67714c7aa6c54848d62d1099eed13853abc0e034104"
+    },
+    {
+      "file": "azimuth-1.4.10.jar",
+      "metafile": "azimuth-api.pw.toml",
+      "sha256": "e9f56d10a6ae56c8d02d2e9e1668c7b70d545d8e20cf4972f0710e9b01989d8a"
+    },
+    {
+      "file": "azurelib-neo-1.21.1-3.2.10.jar",
+      "metafile": "azurelib.pw.toml",
+      "sha256": "84fdf8cded12c61a2628e27a0513af64049c01d3af5edf90b26ed532689d4267"
+    },
+    {
+      "file": "balm-neoforge-1.21.1-21.0.67.jar",
+      "metafile": "balm.pw.toml",
+      "sha256": "eaae887582a67a02f55a970ec2d7353f1886a99924ed6144aa4d898266606c34"
+    },
+    {
+      "file": "bclib-21.0.31.jar",
+      "metafile": "bclib-neoforge.pw.toml",
+      "sha256": "1314f4ac0be4e3419c04882509477695b2808f2e192a42d3cb0c1e24865d3de3"
+    },
+    {
+      "file": "bellsandwhistles-0.4.7-1.21.1.jar",
+      "metafile": "bellsandwhistles.pw.toml",
+      "sha256": "a438cf2ea3a05120e12342484f1e12ca11526fbf4195d259ce1d7df8a9b3ffca"
+    },
+    {
+      "file": "betterarcheology-neoforge-1.21.1-1.3.9.jar",
+      "metafile": "better-archeology.pw.toml",
+      "sha256": "b972bf4f95bfc48103a0f8e2112d565703cff2bd9cdb0f016caf159febb6986c"
+    },
+    {
+      "file": "better-compatability-checker-neoforge-21.1.8.jar",
+      "metafile": "better-compatibility-checker.pw.toml",
+      "sha256": "1ed1373aa54a486f19a0c68c7446fe39c227628e7f5048bff97917189307e7e8"
+    },
+    {
+      "file": "BetterEnd-21.0.40.jar",
+      "metafile": "betterend-neoforge.pw.toml",
+      "sha256": "eac11ac3da2a0ada321e12d72329aef6d69c4d8305820fbe131842ef09f669f8"
+    },
+    {
+      "file": "bits_n_tracks-3.0.4.jar",
+      "metafile": "bits-n-tracks-ce.pw.toml",
+      "sha256": "6b9d27be34ae524867fd16d76745d23582ecc0fc12ee9067466748ecf44ca645"
+    },
+    {
+      "file": "create_bb-1.0.8-1.21.1.jar",
+      "metafile": "blocks-bogies.pw.toml",
+      "sha256": "36a1cf8eaef08254085f9190b6a3130dd787747ee30fb8eeb606d6a6e0f9bf4f"
+    },
+    {
+      "file": "blueprint-1.21.1-8.2.0.jar",
+      "metafile": "blueprint.pw.toml",
+      "sha256": "698b2e901e371202a583c1057fa50bb7b2415a359263b37dc8e62d3b73ea8a74"
+    },
+    {
+      "file": "boatload-1.21.1-6.0.2.jar",
+      "metafile": "boatload.pw.toml",
+      "sha256": "e9e3ac4e5a625254f475f72eb36692cc49ff9c1f6afd42758eb82987d6d90b54"
+    },
+    {
+      "file": "bookshelf-neoforge-1.21.1-21.1.81.jar",
+      "metafile": "bookshelf-lib.pw.toml",
+      "sha256": "19e88d40da2b6a114c2b808f7fb469d96e66a5379df0a8a43fcb7834498b3e76"
+    },
+    {
+      "file": "BrewinAndChewin-neoforge-4.5.0+1.21.1.jar",
+      "metafile": "brewin-and-chewin.pw.toml",
+      "sha256": "9f6581823c2449dde4ac1e9b4f5a7cc226c42e058e656741ab392f714f443971"
+    },
+    {
+      "file": "caelus-neoforge-7.0.1+1.21.1.jar",
+      "metafile": "caelus.pw.toml",
+      "sha256": "432a645557f29de159d9edde2fd109f8e3b32ff30895b4fede04ee5f1a1a682f"
+    },
+    {
+      "file": "cameramonitoring-neoforge-1.21.1-1.6.8.jar",
+      "metafile": "camera-monitoring.pw.toml",
+      "sha256": "284ba8cf70685c6579c2a088d8a407630caf2f01c09ea199122111fb16918b88"
+    },
+    {
+      "file": "cataclysm_spellbooks-1.1.15-1.21.jar",
+      "metafile": "cataclysm-spellbooks.pw.toml",
+      "sha256": "46e66d47204a5e4d68e146b23920255d6958a22b10371f7365716b427c75d290"
+    },
+    {
+      "file": "cbcmodernwarfare-0.0.6v+mc.1.21.1-neoforge.jar",
+      "metafile": "cbc-neo-warfare.pw.toml",
+      "sha256": "f8bbfcb4766f08a88c773a60aa154c4eb9704f974266e00f00569c765667a348"
+    },
+    {
+      "file": "cc-tweaked-1.21.1-forge-1.120.2.jar",
+      "metafile": "cc-tweaked.pw.toml",
+      "sha256": "e8651fe24b384e925e563c9ad077644744474e2e7c0adb8e6d5b4757598dce9f"
+    },
+    {
+      "file": "cdg-oil-info-1.0.0.jar",
+      "metafile": "cdg-oil-info.pw.toml",
+      "sha256": "e000f3f5e95a0cfc1a0fa66e49313bb14050fdb0532df6cbe61b58a1803244df"
+    },
+    {
+      "file": "alltheleaks-1.1.16-1.21.1-neoforge.jar",
+      "metafile": "cf-1091339.pw.toml",
+      "sha256": "05dea4e7a7ca3c6e11804adc79cee3534eb3f2ef1ea49bbf9afb839227e3bba5"
+    },
+    {
+      "file": "create_kart-3.1.0-neoforge-1.21.1.jar",
+      "metafile": "cf-1148009.pw.toml",
+      "sha256": "fc67b9e0cfde86f414fc0f9c1265499b7f5139dd7506579a7b13aed21343ad66"
+    },
+    {
+      "file": "extra_create_recipes_1.21.1_v1.jar",
+      "metafile": "cf-1266786.pw.toml",
+      "sha256": "40b20257d3bef83319d2f21e437c2896fc732cfe68fb21f642dc051af17e2a23"
+    },
+    {
+      "file": "coppersplashing_1.21.1_v1.jar",
+      "metafile": "cf-1266798.pw.toml",
+      "sha256": "8c57197e1b079f06106902e02ed222998735a83eae30285d6b7d2565106777ff"
+    },
+    {
+      "file": "Aoc_Core_1.21_v2.jar",
+      "metafile": "cf-1288893.pw.toml",
+      "sha256": "1a532a1441aa678ae3f46d7c9ba00ec77692c95d7d6291b9568727e1be7abd7a"
+    },
+    {
+      "file": "i_architecture-0.1.1b.jar",
+      "metafile": "cf-1316585.pw.toml",
+      "sha256": "295edfb0f3dec36bc294debe377425a9ad21f7ce98305ca9f7b03d4b0605a544"
+    },
+    {
+      "file": "createprism-1.2.4.jar",
+      "metafile": "cf-1355767.pw.toml",
+      "sha256": "c047c242a2e7346e8b0bf22f5680e50adfbf9235c77ccd93442bb97a19620246"
+    },
+    {
+      "file": "aeroworks-1.5.0.jar",
+      "metafile": "cf-1522473.pw.toml",
+      "sha256": "30bad4bf907ee5ae2849de163634cf9a5bc8507bb4b12d7d291c59f3265d7bad"
+    },
+    {
+      "file": "shtreimel-neoforge-1.21.1-0.7.0.jar",
+      "metafile": "cf-1529625.pw.toml",
+      "sha256": "dde0dba382dfe3741656e97dba8c67889c01d5c9d38dd19dd600ba5f601af512"
+    },
+    {
+      "file": "snassets-1.0.3.jar",
+      "metafile": "cf-1592344.pw.toml",
+      "sha256": "03d76f48ac8e1eb1e2b19727fba8ffe08c74976bbf562fd76de52ef1ebf9ac6c"
+    },
+    {
+      "file": "sablexaeromaps-1.21.1-1.4.2.jar",
+      "metafile": "cf-1622142.pw.toml",
+      "sha256": "08f5d2582707ecd2c50916c911dd50bad9370c4aa08fc4d6adb43dac3bf128cf"
+    },
+    {
+      "file": "coroutil-neoforge-1.21.0-1.3.9.jar",
+      "metafile": "cf-237749.pw.toml",
+      "sha256": "097434e256a428335cc4e9b718ad7bb9c6804c2c775aa3dd7149a6904adca2bc"
+    },
+    {
+      "file": "netherportalfix-neoforge-1.21.1-21.1.1.jar",
+      "metafile": "cf-241160.pw.toml",
+      "sha256": "c1077de0c7f1ff5289d1852e0674d9c477247d4318c9809b21c60e56a31ae31a"
+    },
+    {
+      "file": "ToastControl-1.21.1-9.0.1.jar",
+      "metafile": "cf-271740.pw.toml",
+      "sha256": "f80bc1be4375faaac73971e6d51cc1500935f7144fa33108ee4f2fdbd8f70f66"
+    },
+    {
+      "file": "ftb-quests-neoforge-2101.1.39.jar",
+      "metafile": "cf-289412.pw.toml",
+      "sha256": "40f9bea7bb96e8129303b0dc1b9e47b38234f52018ff332f967be03df07a466e"
+    },
+    {
+      "file": "corpse-neoforge-1.21.1-1.1.13.jar",
+      "metafile": "cf-316582.pw.toml",
+      "sha256": "f61e750eb2cb49867483d34d6630e02597a52e41680fc38d1c65ece4ef36fd2b"
+    },
+    {
+      "file": "cupboard-1.21.1-4.2.jar",
+      "metafile": "cf-326652.pw.toml",
+      "sha256": "5162922647fe07c7b9f446870915b57ddd0ae9dcf56b243611130fea30f2f77a"
+    },
+    {
+      "file": "kotlinforforge-5.13.0-all.jar",
+      "metafile": "cf-351264.pw.toml",
+      "sha256": "1aa52c3e992d8ee4d1b9e9bdb0c62bf7ad03845195136d63f312ade6f30809de"
+    },
+    {
+      "file": "backpacked-neoforge-1.21.1-3.0.5.jar",
+      "metafile": "cf-352835.pw.toml",
+      "sha256": "203f673ec7ea9e805ef10aff2725d770e0d9fba7add801dec5e31b312b419c01"
+    },
+    {
+      "file": "productivebees-1.21.1-13.14.0.jar",
+      "metafile": "cf-377897.pw.toml",
+      "sha256": "2a7ecbcebb8bb91eca141261addfcdbc112f0be160b618ed47960c3b20ff0bf4"
+    },
+    {
+      "file": "ftb-library-neoforge-2101.1.40.jar",
+      "metafile": "cf-404465.pw.toml",
+      "sha256": "d97d8ae91b5049406f1bac5634ecbceafe7ff0f00e850047792deef4aec05d50"
+    },
+    {
+      "file": "ftb-teams-neoforge-2101.1.12.jar",
+      "metafile": "cf-404468.pw.toml",
+      "sha256": "b3f33436070b7ae4a706280561f1d2f1d1eb1a089cb13ec9851e99646165aed2"
+    },
+    {
+      "file": "JustEnoughProfessions-neoforge-1.21.1-4.0.5.jar",
+      "metafile": "cf-417645.pw.toml",
+      "sha256": "b34d6bb434d507874a6ebe49d40169c26f7cad8f51c9ffea615eedb153746696"
+    },
+    {
+      "file": "connectivity-1.21.1-7.7.jar",
+      "metafile": "cf-470193.pw.toml",
+      "sha256": "d2f7cecb93199139c4ff783161c4b9ec106589f72bb3febe85349178e7547cf3"
+    },
+    {
+      "file": "framework-neoforge-1.21.1-0.13.11.jar",
+      "metafile": "cf-549225.pw.toml",
+      "sha256": "429ea90a162d7c25c1463ee60979e4d7b1ddb525d9384a3a2a2f45d70bda03f5"
+    },
+    {
+      "file": "lootintegrations-1.21.1-4.9.jar",
+      "metafile": "cf-580689.pw.toml",
+      "sha256": "1414d44d0406c0b68861f76a7e4b36809bd1ee46643ca7d3e98b28170da01d89"
+    },
+    {
+      "file": "smoothchunk-1.21-4.4.jar",
+      "metafile": "cf-582327.pw.toml",
+      "sha256": "b12cb6c8de15e65f749ec6421786fe62e2125b9b55b3c1f707d0400493c0fbad"
+    },
+    {
+      "file": "structureessentials-1.21.1-5.1.jar",
+      "metafile": "cf-832882.pw.toml",
+      "sha256": "5f18930f7c76dff89dce9837ef3a048b202bf5c942777fb0527311923e01e16f"
+    },
+    {
+      "file": "leaky-1.21-3.8.jar",
+      "metafile": "cf-856906.pw.toml",
+      "sha256": "7194fc2756d43e05b926e064ab1a382a650d16ece76e28beb2488cb37ac64627"
+    },
+    {
+      "file": "gpumemleakfix-1.21-1.8.jar",
+      "metafile": "cf-882495.pw.toml",
+      "sha256": "4bd0682e26b8d4ba78442ce8d969fc7fa3cac2c21fc600de34a54b2ff7814931"
+    },
+    {
+      "file": "EpheroLib-1.21.1-NEO-FORGE-1.2.0.jar",
+      "metafile": "cf-885449.pw.toml",
+      "sha256": "875647ca276c2cfc9418ee2d62398c61380eac8d79ab0e555aefa09ac3b07d18"
+    },
+    {
+      "file": "forgified-fabric-api-0.116.15+2.3.5+1.21.1.jar",
+      "metafile": "cf-889079.pw.toml",
+      "sha256": "56cb524bcbb2430113f586d4d58ba79bfd66f73684c019aacb528690c3d8d07d"
+    },
+    {
+      "file": "ftb-xmod-compat-neoforge-21.1.14.jar",
+      "metafile": "cf-889915.pw.toml",
+      "sha256": "143c79710af4e17dbff7bb933f2e17c667091353e188e5d53fdaab4220a5ff64"
+    },
+    {
+      "file": "connector-2.0.0-beta.17+1.21.1-full.jar",
+      "metafile": "cf-890127.pw.toml",
+      "sha256": "5a4ad10e57b8b1690832d9b77fc488fbe5e7cf41ac5a90d9f569bd78fbea25be"
+    },
+    {
+      "file": "interiors-0.6.1 v3.jar",
+      "metafile": "cf-906239.pw.toml",
+      "sha256": "d230a2960dcb0c3d5753bc1d4adb71c8c18c9491b8e3cfd4a6b56533dae7a2c6"
+    },
+    {
+      "file": "TerraBlender-neoforge-1.21.1-4.1.0.8.jar",
+      "metafile": "cf-940057.pw.toml",
+      "sha256": "edb34c388fe17ea88d0a7fd11174bbf8ae8f28a4c8ce886f1bf9a5cf0ebc36b8"
+    },
+    {
+      "file": "ftb-filter-system-neoforge-21.1.5.jar",
+      "metafile": "cf-943925.pw.toml",
+      "sha256": "0d6b9fe2d0d26ed326ed074b18d436d51e2a610042577093b2bba71f895f243b"
+    },
+    {
+      "file": "create_connected-1.3.4-mc1.21.1.jar",
+      "metafile": "cf-947914.pw.toml",
+      "sha256": "3b270005503a0bad5912d20e58414e1e627cc394bb0bf34f9dd07c4bc2116ffe"
+    },
+    {
+      "file": "chipped-neoforge-1.21.1-4.0.2.jar",
+      "metafile": "chipped.pw.toml",
+      "sha256": "18ac6fd6b30db4922ccc6ee8bea5b113f69587505b7529834f37ace506427291"
+    },
+    {
+      "file": "chunkactivitytracker-neoforge-1.0.1-1.21.1.jar",
+      "metafile": "chunk-activity-tracker.pw.toml",
+      "sha256": "4b0dc7252b626c80be0fb9e3e72ea3b461f33cdc66d6c08bad320a4ed4b864e3"
+    },
+    {
+      "file": "Chunky-NeoForge-1.4.23.jar",
+      "metafile": "chunky.pw.toml",
+      "sha256": "d72f235cf1f56f2c374f52c00bdda5034524b28142305a84cfc123a3f92ad274"
+    },
+    {
+      "file": "cloth-config-15.0.140-neoforge.jar",
+      "metafile": "cloth-config.pw.toml",
+      "sha256": "65e722e0d98431a07c45f8bdd8d529a217cc8c175fde1740248bd5c1b4f3c0d4"
+    },
+    {
+      "file": "CloudWorksAPI-1.0.4-1.21.1.jar",
+      "metafile": "cloudworks-api.pw.toml",
+      "sha256": "71f232e0fec4f682b73bbc47c9a0565d6b7115f0ee5d6210c4518ce86da9477b"
+    },
+    {
+      "file": "Clumps-neoforge-1.21.1-19.0.0.1.jar",
+      "metafile": "clumps.pw.toml",
+      "sha256": "b524ccdace2ef8fd19f5b2074f7de1103ac5065c52553f064c00e098346c293e"
+    },
+    {
+      "file": "ColdSweat-2.4.5.jar",
+      "metafile": "cold-sweat.pw.toml",
+      "sha256": "94998dcaa29fe02ef1c610b775c0134ecece4249271773af216be6c8ff0c0f17"
+    },
+    {
+      "file": "collective-1.21.1-8.88.jar",
+      "metafile": "collective.pw.toml",
+      "sha256": "4db27de0aca605045ba3a1229b6f7e21ac2bcbb26c70a892f305978f6ba65800"
+    },
+    {
+      "file": "collectorsalbum-neoforge-2.9.0+1.21.1.jar",
+      "metafile": "collectors-album.pw.toml",
+      "sha256": "d913811264d1aa48cd9fa4adce4139f3cc0a14d5b7e1302e3881bdb4a4c350f2"
+    },
+    {
+      "file": "configurable-3.5.3+1.21.1-neoforge.jar",
+      "metafile": "configurable.pw.toml",
+      "sha256": "c1f5e1aa101b7ace79344f5b0e2a1ce542905732bec439bd5fc695e918a11f0b"
+    },
+    {
+      "file": "configuration-neoforge-1.21.1-3.1.1.jar",
+      "metafile": "configuration.pw.toml",
+      "sha256": "b903cc326e10af63226c7a45571bda1e0cf88b978c9920275806e852bcd92bc1"
+    },
+    {
+      "file": "ConfiguredDefaults-v21.1.3-1.21.1-NeoForge.jar",
+      "metafile": "configured-defaults.pw.toml",
+      "sha256": "48b97dada951826b4abf9b2dcab79c0e701bb2980c5bca4977bac7ca0c264ea7"
+    },
+    {
+      "file": "cookingforblockheads-neoforge-1.21.1-21.1.25.jar",
+      "metafile": "cooking-for-blockheads.pw.toml",
+      "sha256": "1482f72cc96e15d3e6a8f903246d112bc4f4112b524aa0465cda13c152b79b75"
+    },
+    {
+      "file": "aerocopycats-1.1.1.jar",
+      "metafile": "copycats-plus-aeronautics-weight.pw.toml",
+      "sha256": "3199c2afddb6eea98f041ea9a36aed71542213aedf0fdd0da21f6be4a1e72ae8"
+    },
+    {
+      "file": "copycats-3.0.11+mc.1.21.1-neoforge.jar",
+      "metafile": "copycats.pw.toml",
+      "sha256": "eab9c71e0cc133c38f1063fc9c892599207240a1f0559ce1e3ecddc4ad7aa759"
+    },
+    {
+      "file": "CraterLib-Neoforge-1.21-3.1.3.jar",
+      "metafile": "craterlib.pw.toml",
+      "sha256": "a0f41b3a262d5f9a6dd090c0aade394a687a613daa70e549210de0834954c51e"
+    },
+    {
+      "file": "climbable_ropes-2.2.3.jar",
+      "metafile": "create-aeronautics-climbable-rope.pw.toml",
+      "sha256": "d227c3206393c86f03599df3c5336bb66846738496c39e95f7c7de1843524c3d"
+    },
+    {
+      "file": "aerocouriers-0.3.3.jar",
+      "metafile": "create-aeronautics-couriers.pw.toml",
+      "sha256": "87d05fa6a82346445915ef333dcde53891113dee24542e1aa8ecd43f9e9badec"
+    },
+    {
+      "file": "gadgets-and-gizmos-bundled-2.1.3.jar",
+      "metafile": "create-aeronautics-gadgets-and-gizmos.pw.toml",
+      "sha256": "35746ba0ab857fb7202a526040a9fd8a9665c0f70ec616fe560502d13e53f2bf"
+    },
+    {
+      "file": "create_aeronautics_throwable_rope_connector-0.5.1.jar",
+      "metafile": "create-aeronautics-throwable-rope-connector.pw.toml",
+      "sha256": "3e4347a707d67b6915107986f2c3f9a32aef4fe54be9664a7a068d709852d584"
+    },
+    {
+      "file": "create_aeronautics_toolgun-0.3.9.jar",
+      "metafile": "create-aeronautics-toolgun.pw.toml",
+      "sha256": "8760fa997cadb324dbfdf2106b3035b8360e5fc6889b8f43a54f24171b31267f"
+    },
+    {
+      "file": "create_aeronautics_transmission_linkage-0.2.9.jar",
+      "metafile": "create-aeronautics-transmission-linkage.pw.toml",
+      "sha256": "2b1015c61e66e6e9df0e74e819e2797882b9ca246afc431984858fce95752c41"
+    },
+    {
+      "file": "weight-1.2.1.jar",
+      "metafile": "create-aeronautics-weight.pw.toml",
+      "sha256": "38f771a134273c50bb8a31345d6261fa906d0667ebc50d484f5fa41a781aa71b"
+    },
+    {
+      "file": "createaeronauticscurios-neoforge-1.21.1-2.3.jar",
+      "metafile": "create-aeronautics-x-curios-api-compat.pw.toml",
+      "sha256": "a9dd62a20597b075b304c235d76b32fa77ab8c34ea0b6ea859857ba2b7ff575e"
+    },
+    {
+      "file": "create-aeronautics-bundled-1.21.1-1.3.3.jar",
+      "metafile": "create-aeronautics.pw.toml",
+      "sha256": "f430c52eedc1a20f7458c9f5b07cc212fe90869bd302c69c6dedf7b75a2a5c9f"
+    },
+    {
+      "file": "CreateAlerted-0.2.2.jar",
+      "metafile": "create-alerted.pw.toml",
+      "sha256": "b861836b759d0c495b731ec532a70d7e5e6d02c8c424d902d4cc6a6987dfa729"
+    },
+    {
+      "file": "create_aquatic_ambitions-1.21.1-2.0.4.jar",
+      "metafile": "create-aquatic-ambitions.pw.toml",
+      "sha256": "d50180fd30dc7f034ea4ad5185d18cfa652457be1d8e7a45f0b491d0e6642d44"
+    },
+    {
+      "file": "create_avionics-neoforge-1.21.1-0.7.0.jar",
+      "metafile": "create-avionics.pw.toml",
+      "sha256": "ad80e3d5ca6fafb1575f823c0bb904b55872a41f9761f5639d759a6ef317e69e"
+    },
+    {
+      "file": "createbigcannons-5.11.7+mc.1.21.1.jar",
+      "metafile": "create-big-cannons.pw.toml",
+      "sha256": "ea017ab94637032d039899d88404838d173fa0e6286657cae6a6c3af459e87ca"
+    },
+    {
+      "file": "createbionics-2.5.3.jar",
+      "metafile": "create-bionics.pw.toml",
+      "sha256": "2f026ce97461e8238cf0e4a13f6f33b063e78fe26ae044eece56893238d015ed"
+    },
+    {
+      "file": "bits_n_bobs-2.3.5.jar",
+      "metafile": "create-bits-n-bobs.pw.toml",
+      "sha256": "3e1647383c6ed1d629b6f20210179d5870bcbf8ba2a2a0ec58af69b53513db68"
+    },
+    {
+      "file": "create_bitterballen+1.21.1-1.0.4.jar",
+      "metafile": "create-bitterballen.pw.toml",
+      "sha256": "9acff36bae9088e67f8162718bb3e620d6dc3f1d201a17bbc8da844d993507df"
+    },
+    {
+      "file": "create_blaze_burner_fuels-1.0.3-neoforge-1.21.1.jar",
+      "metafile": "create-blaze-burner-fuels.pw.toml",
+      "sha256": "d08c8dc120a2a1362d49fff3fab93a591a4d2cb3e0cf4740e52af883904519e3"
+    },
+    {
+      "file": "cbbees-1.7.0.jar",
+      "metafile": "create-buzzy-bees.pw.toml",
+      "sha256": "b47a2aed3861cdc5811d9d2feca7f10c627a3742290ae9eb3f46700e568e6348"
+    },
+    {
+      "file": "createcafe-1.4.3.jar",
+      "metafile": "create-cafe.pw.toml",
+      "sha256": "ee8b0f78812d6a97aab0c1416ee599a538ebeac8456b1e494d06a48fbe9eff14"
+    },
+    {
+      "file": "create-central-kitchen-2.6.2b.jar",
+      "metafile": "create-central-kitchen.pw.toml",
+      "sha256": "5b9ad4df5b53a6c2450f52dfacd58ad51d77ca5ca562547aeec7601c9f9ec192"
+    },
+    {
+      "file": "create_cheese_factory-1.5.1-neoforge-1.21.1.jar",
+      "metafile": "create-cheese.pw.toml",
+      "sha256": "8b2f7742e0c8485d550c36f9bcb1b6f0c636fd7fd3a0a9411d30bed8ba7685e8"
+    },
+    {
+      "file": "create_chocolate_fountain-1.21.1-1.1.0.jar",
+      "metafile": "create-chocolate-fountain.pw.toml",
+      "sha256": "295a34095366147c206f101d1f00f81daf53735d05be865be4eba3d709461274"
+    },
+    {
+      "file": "createclothes-1.0-1.21.1.jar",
+      "metafile": "create-clothes.pw.toml",
+      "sha256": "0cadc80c08934316902208c7957317fb019d82f404b80f4037def04d28a85010"
+    },
+    {
+      "file": "simulatedcoasters-0.1.6.jar",
+      "metafile": "create-coasters-simulated.pw.toml",
+      "sha256": "197c667ec57ff6d231b7fd81b270d96f4ba8109b02e706a6830d580e9d609cc5"
+    },
+    {
+      "file": "colored_packages-neoforge-1.1.1+1.21.1.jar",
+      "metafile": "create-colored-packages.pw.toml",
+      "sha256": "83f916b2f1fcf4b81107528177b8ac04c9fdadae2a22461f558984308e80757b"
+    },
+    {
+      "file": "compactgearbox-1.0.2.jar",
+      "metafile": "create-compact-gearbox-transmisson.pw.toml",
+      "sha256": "2a77dc79156aab783b12e78fbb468cc72c0194b824b77c9b2cdc9ecce441aad7"
+    },
+    {
+      "file": "create-confectionery1.21.1_v1.1.3b.jar",
+      "metafile": "create-confectionery.pw.toml",
+      "sha256": "1a5022528f5c06bf2cdd39c71169c90cd61e80c3f44879c747a7debd63e25a96"
+    },
+    {
+      "file": "createdeco-2.1.3.jar",
+      "metafile": "create-deco.pw.toml",
+      "sha256": "edacf1ad0bd6b9f1667d711650dc0cde604356d91caca7ca1ec428c2f9400c6e"
+    },
+    {
+      "file": "create_deep_dark-3.0.2-neoforge-1.21.1.jar",
+      "metafile": "create-deep-dark.pw.toml",
+      "sha256": "7e1fe63771b9a586a6f5740cb4dbc653e0d7a44f17538db67ad6ce843362112b"
+    },
+    {
+      "file": "create_submarine-3.4.8.jar",
+      "metafile": "create-deep-seas.pw.toml",
+      "sha256": "fbba14e1fd94420903f6515820378fd76eba935edef6914f36faa42db84816ef"
+    },
+    {
+      "file": "create_deepfried-forge-1.21.1-0.1.3C.jar",
+      "metafile": "create-deepfried.pw.toml",
+      "sha256": "a298140ce265aec78087d19545f7432e0525fc55d9ac45ae29827ecd82db4091"
+    },
+    {
+      "file": "Design-n-Decor-1.21.1-2.2b.jar",
+      "metafile": "create-design-n-decor.pw.toml",
+      "sha256": "af0264e8ba44b77744d9a6173b79fcc39758c5b975fbb377d4000e85bfcd2c8f"
+    },
+    {
+      "file": "gasoline_engine.jar",
+      "metafile": "create-diesel-generators-gasoline.pw.toml",
+      "sha256": "2c3ce35e7366e853410806258fcfd6d45d3ac0f7acac84d1c1635117c62c056d"
+    },
+    {
+      "file": "createdieselgenerators-1.21.1-1.3.15.jar",
+      "metafile": "create-diesel-generators.pw.toml",
+      "sha256": "56ef1d574278fc311f1ffa223dbd613077b899354a18d01ae8dca2578a4e2990"
+    },
+    {
+      "file": "CreateDragonsPlus-1.11.9.jar",
+      "metafile": "create-dragons-plus.pw.toml",
+      "sha256": "37f05a6775bbe811fe8c2833fa6289a1c704d0b25bdd5f239d343a5c6f62ed8a"
+    },
+    {
+      "file": "DnDesires-1.21.1-2.3a-BETA.jar",
+      "metafile": "create-dreams-and-desires.pw.toml",
+      "sha256": "d3f7f2384e8327c81671f2d48df15a0bba98ef04b727a430079cfc9145a7a379"
+    },
+    {
+      "file": "create_echo_radars-1.2.0.jar",
+      "metafile": "create-echo-radars.pw.toml",
+      "sha256": "ad8994a4f9518a0eeebf6714e9a59b5659ed82256a66ad08ca6541b2ce148a61"
+    },
+    {
+      "file": "Create Encased-1.21.1-1.10.1-fix1.jar",
+      "metafile": "create-encased.pw.toml",
+      "sha256": "4dc71dd8620465d89b9914761c5d133e246d1eeadd8d648cba53e094982f0f28"
+    },
+    {
+      "file": "create-enchantment-industry-2.4.2.jar",
+      "metafile": "create-enchantment-industry.pw.toml",
+      "sha256": "81f192bb53888e01f87a82eaac2f261c93715f2221dbcf5d8a8d414f912f75ef"
+    },
+    {
+      "file": "create_engines-2.4.0-1.21.1.jar",
+      "metafile": "create-engine-engineer.pw.toml",
+      "sha256": "0223b6d63bf586569ef7b620d4c4a5d0f15631d6601df29652ac53e0ea5e3008"
+    },
+    {
+      "file": "create_factory-0.7b-1.21.1.jar",
+      "metafile": "create-factory.pw.toml",
+      "sha256": "a2dc0e9dd3c894e1373512035a6483701827a42e1f3da334da9457c124639f6e"
+    },
+    {
+      "file": "create_fantasizing-1.21.1-1.2.1-hotfix.jar",
+      "metafile": "create-fantasizing-again.pw.toml",
+      "sha256": "1a7bb8b3fefbfd3189c1a73a9ecb790d759fd2d77feb63a13a01b32488ceb6ce"
+    },
+    {
+      "file": "CreateFastSchematicCannon-2.6.3-neoforge-1.21.1.jar",
+      "metafile": "create-fast-schematic-cannon.pw.toml",
+      "sha256": "062a395d87f8526bb441d03f47570c72852260e8eff7b7d1c7943d9bf165f267"
+    },
+    {
+      "file": "createfood-neoforge-1.21.1-3.1.0.jar",
+      "metafile": "create-food.pw.toml",
+      "sha256": "e8a1355c2325462bfa67b088ee6d20df945d1b1dbe1ed1accf69056c548e68b5"
+    },
+    {
+      "file": "createframed-1.21.1-1.8.2.jar",
+      "metafile": "create-framed.pw.toml",
+      "sha256": "a1f0434f5485de5ba5683320ebca7b71841488421a5249641ae357dbeeb35283"
+    },
+    {
+      "file": "creategarnished-0.1.7.4+1.21.1-neoforged.jar",
+      "metafile": "create-garnished-reworked.pw.toml",
+      "sha256": "b92220f179391b85348a0b648e51f59cc2d434c30b831c2c75f0f5de16ab251c"
+    },
+    {
+      "file": "guidancecompass-1.0.0.jar",
+      "metafile": "create-guidance-compass.pw.toml",
+      "sha256": "fb08c225d8c1e5fc3d0325e1621fcbfec8c3cf35f472b76e51adae25db18fd3d"
+    },
+    {
+      "file": "create-high-skies-0.4.3.jar",
+      "metafile": "create-high-skies.pw.toml",
+      "sha256": "1cf47ada03b6ab6c955178ca4045ddfdbe54e4ddf54bdf853df65ad1260628bf"
+    },
+    {
+      "file": "create-integrated-farming-1.4.4.jar",
+      "metafile": "create-integrated-farming.pw.toml",
+      "sha256": "ed9ee886491a9d42912bda674de5c86827ef097406538dca5eb4ae3f55490f01"
+    },
+    {
+      "file": "createlightworks-neoforge-1.21.1-1.2.0.jar",
+      "metafile": "create-lightworks.pw.toml",
+      "sha256": "7bbf79a61fc6559abd93d72816963889f3e78a8add4497d88b38353b45a69f5c"
+    },
+    {
+      "file": "mechanical_botany-1.1.3+1.21.1-neoforged.jar",
+      "metafile": "create-mechanical-botany.pw.toml",
+      "sha256": "b6959cbb275e1d381e33455487f9e54a8aa0d8c4408a37d50ee98eda59deaf48"
+    },
+    {
+      "file": "Create-Mechanical-Drive-1.1.0.jar",
+      "metafile": "create-mechanical-drive.pw.toml",
+      "sha256": "1bc9ce41cf381ec4148fa21d1ad3483c1706f6f73b20d49c8b0e49e7fc37ecb9"
+    },
+    {
+      "file": "create_mechanical_extruder-1.21.1-2.2.2-6.0.10.jar",
+      "metafile": "create-mechanical-extruder.pw.toml",
+      "sha256": "d192d0e665df0af3a06f65ffe0abad49beed802fdafebfcd8f4e9cf3b6b5c139"
+    },
+    {
+      "file": "createmetalwork-neoforge-1.21.1-3.1.0.jar",
+      "metafile": "create-metalwork.pw.toml",
+      "sha256": "03561ffab9fe1406832df31904dcf6f50aed4a82fdf4a672507316df871f9d04"
+    },
+    {
+      "file": "create_things_and_misc-4.1.1-neoforge-1.21.1.jar",
+      "metafile": "create-misc-and-things.pw.toml",
+      "sha256": "37cfe32ca602a37bd21307e6f456a35788c30315722f14e07326ff555d188fc0"
+    },
+    {
+      "file": "create_mob_spawners-1.1.0.jar",
+      "metafile": "create-mob-spawners.pw.toml",
+      "sha256": "f85f11f4b183d45b30ead9883e7a83730aa4a2ab1179551c063f75e346d40ba7"
+    },
+    {
+      "file": "create_mobile_packages-1.21.1-0.7.8.jar",
+      "metafile": "create-mobile-packages.pw.toml",
+      "sha256": "74a03a7d8112fd9a93d163ce73f34f43b4a0e44f2df6c595cc7ba1a24b40d095"
+    },
+    {
+      "file": "cmpackagecouriers-neoforge-2.3.1.jar",
+      "metafile": "create-more-package-couriers.pw.toml",
+      "sha256": "96fe86385386af42bc661f82bd189476b63ecdd3e38bfb33607bbb022759df61"
+    },
+    {
+      "file": "create-new-age-1.2.0+neoforge-mc1.21.1.jar",
+      "metafile": "create-new-age.pw.toml",
+      "sha256": "a217ea21ccc8364e99d86777e519436bc7c94516df9737ad0103047e48a44717"
+    },
+    {
+      "file": "northstar_structures-1.1.0.jar",
+      "metafile": "create-northstar-structures.pw.toml",
+      "sha256": "67932157711482e0ece0cfe95be18182914408c7469a3ccff7e9863f9211c349"
+    },
+    {
+      "file": "create_optical-0.4.2.jar",
+      "metafile": "create-optical.pw.toml",
+      "sha256": "52d32c5362617c7b796efbc1a588e4d844107252fe30c5645eb10741d5c090bd"
+    },
+    {
+      "file": "coedeposits-0.2.0.jar",
+      "metafile": "create-ore-excavation-deposits.pw.toml",
+      "sha256": "043662cd7f5ddb659fc8db175d47fa03e3eee69216f744c42630916c81829195"
+    },
+    {
+      "file": "createoreexcavation-1.21-1.6.8.jar",
+      "metafile": "create-ore-excavation.pw.toml",
+      "sha256": "d3a2e1a6e65de7e50ae9e279de399b6535da407abc8e6b4688a56f2e461aab99"
+    },
+    {
+      "file": "createornithopterglider-1.2.1-1.21.1.jar",
+      "metafile": "create-ornithopter-glider.pw.toml",
+      "sha256": "de84f20bc680dbb7bbc18460cf87bd67382c80f74434fac61699070872f3860f"
+    },
+    {
+      "file": "create_pattern_schematics-2.0.10.jar",
+      "metafile": "create-pattern-schematics.pw.toml",
+      "sha256": "d6525b9ab9914a194ca5aa00e6605f5977d8ac28722cdccce018da44f62bc5c5"
+    },
+    {
+      "file": "petrochem-neoforge-1.21.1-1.3.3.jar",
+      "metafile": "create-petrochem.pw.toml",
+      "sha256": "b387734243bc27b1195253e5b73ac1db5f92fa70149d5443d9a5f890f44a3b82"
+    },
+    {
+      "file": "powerchip-2.1.2.jar",
+      "metafile": "create-power-chip.pw.toml",
+      "sha256": "46c2dc85e2b57e6a570029c4ef2e7d1de56b4da01d1c86750dfa907641534a99"
+    },
+    {
+      "file": "create_power_loader-2.0.5-mc1.21.1.jar",
+      "metafile": "create-power-loader.pw.toml",
+      "sha256": "69fb0433dcba1597e7fbc06b2731ebd441f8ed99e20d8ec798d852d6865d1bd7"
+    },
+    {
+      "file": "createpropellers-0.4.0.jar",
+      "metafile": "create-propellers.pw.toml",
+      "sha256": "46baccfc1d7a95b35b598e197dc08b326faa386b4194dfe8eed7c3460289fb26"
+    },
+    {
+      "file": "createpropulsion-2.1.jar",
+      "metafile": "create-propulsion-simulated.pw.toml",
+      "sha256": "87a303f6d47b6f9e3bec2f6acb3cc23fd7ee78963cf439255c5aad6665a08e1a"
+    },
+    {
+      "file": "create_radar-5.1.3-1.21.1.jar",
+      "metafile": "create-radars.pw.toml",
+      "sha256": "f06300fe8a5e663720f38944094b2f367d6912e15a4e1c6c0daf4369cb6d2c25"
+    },
+    {
+      "file": "createrailwaysnavigator-0.10.1-beta+mc1.21.1-neoforge.jar",
+      "metafile": "create-railways-navigator.pw.toml",
+      "sha256": "2f8e2041970bd7cc170cecad1f430e9a80b3d7834972a26d6bf046d5986c9d01"
+    },
+    {
+      "file": "create_ratatouille-1.21.1-1.4.1.jar",
+      "metafile": "create-ratatouille.pw.toml",
+      "sha256": "3041ed0735e79422baad67a837dfd25dd42395e4921fe57c54fc1b40a8c83e97"
+    },
+    {
+      "file": "rubberworks-neoforge-1.21.1-1.1.5.jar",
+      "metafile": "create-rubberworks.pw.toml",
+      "sha256": "8f8ac0758666349d9bfe5c163f0937638911f2f4f8bfcdaefef673b41ce3de2d"
+    },
+    {
+      "file": "create_simulated_additions-0.2.3-neoforge-1.21.1.jar",
+      "metafile": "create-simulated-additions.pw.toml",
+      "sha256": "a0179bf55a2b2f33956663a85a37461bf861add7144a69e066d2b005bb1ca956"
+    },
+    {
+      "file": "create_smart_diesel_generator-1.21.1.jar",
+      "metafile": "create-smart-diesel-generator-addon.pw.toml",
+      "sha256": "934eae67cf516b36965cc6a31da80cece9c88d252006eaf0443e08251d95e52c"
+    },
+    {
+      "file": "pipeorgans-0.9.2.1+1.21.1.jar",
+      "metafile": "create-sound-of-steam.pw.toml",
+      "sha256": "66fb5da1e011ba473ad2f26c55d23eada103ca09e71f399cc2c6b23950e9fec6"
+    },
+    {
+      "file": "createsprings-1.2.1-neoforge.jar",
+      "metafile": "create-springs.pw.toml",
+      "sha256": "3f9dc9c20110a6e64962da2d0cb1cf96ba8582e0216b97839910544d91520a96"
+    },
+    {
+      "file": "create-stockmarket-1.1.1+mc1.21.1.jar",
+      "metafile": "create-stock-market.pw.toml",
+      "sha256": "130557c0f7d536b4d0623df274029e664f4b034a628979fb812c60b469845c38"
+    },
+    {
+      "file": "create_generators-1.2.5-neoforge-1.21.1.jar",
+      "metafile": "create-stone-generators.pw.toml",
+      "sha256": "04789729c6708f1ce03e2d8022007f91143da708820b2b54a227714fdc58ebd2"
+    },
+    {
+      "file": "create-stuff-additions1.21.1_v2.1.4b.jar",
+      "metafile": "create-stuff-additions.pw.toml",
+      "sha256": "4aee9a1af2754609ab31bfebf13dc0d7d648e61e440232dbf9bb3459941e23d5"
+    },
+    {
+      "file": "sable_sa_compat-1.0.4.jar",
+      "metafile": "create-stuff-n-additions-x-sable-aeronautics-compat.pw.toml",
+      "sha256": "7ec43d925f7379a6c55f0ea9a94f3510baa3e71f1de9b8df01d30a8d4bccf2e3"
+    },
+    {
+      "file": "create_thaumaturgy-1.21.1-0.19.0.jar",
+      "metafile": "create-thaumaturgy.pw.toml",
+      "sha256": "9fd474518954336518129185c7a85d1699b739c2bac8d439f85adc7d9e1ab151"
+    },
+    {
+      "file": "create_tilting_control-0.9.0.jar",
+      "metafile": "create-tilting-controls.pw.toml",
+      "sha256": "b88e028c383ae67a997ccbb2494d924878c015ed4300776058c58210c2e3bc57"
+    },
+    {
+      "file": "carwinch-1.1.1.jar",
+      "metafile": "create-tow-haul.pw.toml",
+      "sha256": "3695be5a30024709f14dc1218f11a022b080ad9d4dd674486a4981527a35bce1"
+    },
+    {
+      "file": "trading_floor-3.0.16.jar",
+      "metafile": "create-trading-floor.pw.toml",
+      "sha256": "f0aacddb1f8f191f13b79c603e52bd49a6d1cb918078d8a3bdcb2621c88b8d40"
+    },
+    {
+      "file": "create_train_parts-0.6.1-1.21.1-6.0.10-281.jar",
+      "metafile": "create-train-parts.pw.toml",
+      "sha256": "2ae98d098ba7c1fe9d133746ea8ffd2724e588d6412aba550b56eafada326ca8"
+    },
+    {
+      "file": "createtransmission-1.2.2+neoforge-create6-1.21.1.jar",
+      "metafile": "create-transmission.pw.toml",
+      "sha256": "0869f9cbf7c291ed680df8bb345cfffb63ed2c7b494eddb8314778cda848e8fe"
+    },
+    {
+      "file": "create_tweaked_controllers-1.21.1-1.2.7.jar",
+      "metafile": "create-tweaked-controllers.pw.toml",
+      "sha256": "eda56263fabfcf4064dbaa8950a7f469775d4457dc807ee84ba29169690fda34"
+    },
+    {
+      "file": "createvehiclesurplus-0.8.0.jar",
+      "metafile": "create-vehicle-surplus.pw.toml",
+      "sha256": "bd369a5e2c94b77b2087f6dc72e7c6c6da22a99fb3c2c84c91c5fc5a6598d317"
+    },
+    {
+      "file": "create_vibrant_vaults-0.3.2.jar",
+      "metafile": "create-vibrant-vaults.pw.toml",
+      "sha256": "cebf5d1d1793fbfc2ee25b63d6f929910ad04ff72da5c1a6987d33961708cff1"
+    },
+    {
+      "file": "create_winery-2.0.3-neoforge-1.21.1.jar",
+      "metafile": "create-winery.pw.toml",
+      "sha256": "c7be80af447af50406e645a24d78cb0078e68144c45a18f72cef5c8ccd5a470a"
+    },
+    {
+      "file": "create_wrapped-1.0.3-neoforge-1.21.1.jar",
+      "metafile": "create-wrapped.pw.toml",
+      "sha256": "2f56bb7508c8ae2eeffaea65d655080334a3d814394a89a7510b81b0e22790e5"
+    },
+    {
+      "file": "create-1.21.1-6.0.10.jar",
+      "metafile": "create.pw.toml",
+      "sha256": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a"
+    },
+    {
+      "file": "createaddition-1.7.2.jar",
+      "metafile": "createaddition.pw.toml",
+      "sha256": "71e9c3ac39089e72c1e47a129a44e41eb55efc9534eecfdead8da8fb64313414"
+    },
+    {
+      "file": "createmechanicalconfection-0.3.0.jar",
+      "metafile": "createmechanical-confection.pw.toml",
+      "sha256": "596be136459fec44b6ab8205016822933fb23e9b5bd00d8660468bf6a07a42e9"
+    },
+    {
+      "file": "crittersandcompanions-neoforge-1.21.1-2.7.0.jar",
+      "metafile": "critters-and-companions.pw.toml",
+      "sha256": "bc09d4e9996fae2c17092b3f58e2cc6ffe49d176e7cdf06495eeb4ac9a85b5dd"
+    },
+    {
+      "file": "culturaldelights-1.21.1-0.19.8.jar",
+      "metafile": "cultural-delights.pw.toml",
+      "sha256": "3d9a370d90faa6d9e9437f6aefd87158fa8890ef60a16037b565fe3d4f2e77fc"
+    },
+    {
+      "file": "curios-neoforge-9.5.1+1.21.1.jar",
+      "metafile": "curios.pw.toml",
+      "sha256": "a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde"
+    },
+    {
+      "file": "dashpanels-2.1+neoforge1.21.1.jar",
+      "metafile": "dashpanels.pw.toml",
+      "sha256": "2598d248c4820d58c5fb7e19ddf2106960d758b6ff7c419aa4bc57e176b2540b"
+    },
+    {
+      "file": "delightfulcreators-1.2.1.jar",
+      "metafile": "delightful-creators.pw.toml",
+      "sha256": "a639782d829bac212567b0bb07bbcc3f2d98f2a3d1e37d87111bcfccf1765aa8"
+    },
+    {
+      "file": "despawntweaks-neoforge-1.0.0-1.21.1.jar",
+      "metafile": "despawn-tweaks.pw.toml",
+      "sha256": "c3c65c7c58657b2b73db2a25d5c9acccb0115a2d64af40426db5d43c32028981"
+    },
+    {
+      "file": "appleseed-3.0.2-1.21.1.jar",
+      "metafile": "diet-appleseed-edition.pw.toml",
+      "sha256": "612b404fe6180e004febc2d0840b2b73dec2c7eb7ca1f9b50fd6533b79309498"
+    },
+    {
+      "file": "dimensional_sable-1.1.0.jar",
+      "metafile": "dimensional-sable.pw.toml",
+      "sha256": "c1cb8db8a4241d7301eb45322807a4cbe8fad3920b7d1a0318f973b4591ba681"
+    },
+    {
+      "file": "dragonlib-3.0.29+mc1.21.1-neoforge.jar",
+      "metafile": "dragonlib.pw.toml",
+      "sha256": "33a81190f76c9cbacced6c22685e4ccc3a025940c41d3abc6d29f4a558915493"
+    },
+    {
+      "file": "dungeons-and-taverns-v4.4.4.jar",
+      "metafile": "dungeons-and-taverns.pw.toml",
+      "sha256": "1db28e89e0cb76aebe9e40955d1866e8ac1779575d15c2a1e250ac804a762d05"
+    },
+    {
+      "file": "e4mc-neoforge-6.2.3.jar",
+      "metafile": "e4mc.pw.toml",
+      "sha256": "6000692f216faa67f8a6be26fad6dffd54f1c229ee290f355cd42792c4cdbd57"
+    },
+    {
+      "file": "EasyAnvils-v21.1.0-1.21.1-NeoForge.jar",
+      "metafile": "easy-anvils.pw.toml",
+      "sha256": "dcd0e562710a639b4fdd60a7500dc9404c6fbd1007215a088248ce1c57ccc6dc"
+    },
+    {
+      "file": "EasyMagic-v21.1.4-1.21.1-NeoForge.jar",
+      "metafile": "easy-magic.pw.toml",
+      "sha256": "e641a83dcd0dd1a66c545069a706349df94f5b64dc5a252944596439009a699f"
+    },
+    {
+      "file": "ecologics-1.21.1-2.3.7.jar",
+      "metafile": "ecologics.pw.toml",
+      "sha256": "1fb3ce04b425018154a63d8719bfcf1418734ea7e36b71bd10e7aa0c773cbeae"
+    },
+    {
+      "file": "enchdesc-neoforge-1.21.1-21.1.11.jar",
+      "metafile": "enchantment-descriptions.pw.toml",
+      "sha256": "868d3eab3305d96dd3ecf510d18a7aa7444e2aea168695cf4aff23a96bec975f"
+    },
+    {
+      "file": "endrem-neoforge-1.21.1-6.3.0.jar",
+      "metafile": "endrem.pw.toml",
+      "sha256": "666898b9cb494b9806bb05fdd03e948c0bb2e500ea8da3922c2dd8a824d9dafe"
+    },
+    {
+      "file": "escalated-1.3.2+mc.1.21.1.jar",
+      "metafile": "escalated.pw.toml",
+      "sha256": "c25ee54ebec01dcf5d471853f862391e3636c185daa88dba519d66326d60b1be"
+    },
+    {
+      "file": "etched-5.1.0.jar",
+      "metafile": "etched.pw.toml",
+      "sha256": "be4fa9704e3621acd55e738d7dd4d9bb229c13d4b82482044f8c3cba58e1f516"
+    },
+    {
+      "file": "everycomp-1.21-2.11.62-neoforge.jar",
+      "metafile": "every-compat.pw.toml",
+      "sha256": "8b2f8d2a54fa8b82f01fbb5149ebd7343ad6264173cf06708e9e18027ccf6a8b"
+    },
+    {
+      "file": "explosionoverhaul-0.2.3.0-neoforge.jar",
+      "metafile": "explosion-overhaul.pw.toml",
+      "sha256": "f6f8040cf1a177cc771c2d5f32677323b4bb87b41db210877de0192489ed8af1"
+    },
+    {
+      "file": "exposure_create-neoforge-1.21.1-0.1.1.jar",
+      "metafile": "exposure-create-recipes.pw.toml",
+      "sha256": "44f1de3099d681865c15b8157a4e11b4b5d20108a2358509448c8704e0c77ddd"
+    },
+    {
+      "file": "exposure_polaroid-neoforge-1.21.1-1.1.6.jar",
+      "metafile": "exposure-polaroid.pw.toml",
+      "sha256": "a39485de154de47422671b763677814bfe09227214775c78a0052e5b22b30e61"
+    },
+    {
+      "file": "exposure-neoforge-1.21.1-1.9.21.jar",
+      "metafile": "exposure.pw.toml",
+      "sha256": "4d8bbb335523e10fd2d11eeaac3a0356c8c542f61620d5853b2ddfbe39c4276a"
+    },
+    {
+      "file": "fancymenu_neoforge_3.11.0_MC_1.21.1.jar",
+      "metafile": "fancymenu.pw.toml",
+      "sha256": "f17e251ad5eeeb67daf7e0da9b4ceaaf350b768d9b54f342baa8087e7ccddbd4"
+    },
+    {
+      "file": "FarmersDelight-1.21.1-1.3.4.jar",
+      "metafile": "farmers-delight.pw.toml",
+      "sha256": "139ad7696462c89c03eea463f805abffa552526c5dadaadae221dd9624cb197c"
+    },
+    {
+      "file": "ferritecore-7.0.3-neoforge.jar",
+      "metafile": "ferrite-core.pw.toml",
+      "sha256": "d87ea28262715ebff45b8a82d493e6b468e7a4521bc021df5d88302196d030a8"
+    },
+    {
+      "file": "FramedBlocks-10.6.3.jar",
+      "metafile": "framedblocks.pw.toml",
+      "sha256": "4c2d7de3bee56eb2d0e4e336734c7fc15fcbeb4f20cfc320e747722386f61b66"
+    },
+    {
+      "file": "friends-ice-studs-1.0.0.jar",
+      "metafile": "friends-ice-studs.pw.toml",
+      "sha256": "0d7443434c4f54da9a8a8ef9f6eba534aa0c15b8c24561992816983c28304cb6"
+    },
+    {
+      "file": "friends-maritime-weather-1.1.74.jar",
+      "metafile": "friends-maritime-weather.pw.toml",
+      "sha256": "51f86bc8bfb90ce1790158e5d25f6ee436b951dd2d5128c3d07e844ca334c954"
+    },
+    {
+      "file": "friends-monument-floor-1.1.0.jar",
+      "metafile": "friends-monument-floor.pw.toml",
+      "sha256": "e5b62c0bf85888e764619a5bff1f72bd7b80ec87b18261bb45fe587595dce0fd"
+    },
+    {
+      "file": "fruitsdelight-1.2.14+2.jar",
+      "metafile": "fruits-delight.pw.toml",
+      "sha256": "d232020cd52323d90b4611b2e919ae64f5f10031bc0c428a26ea8a5de30149c7"
+    },
+    {
+      "file": "gallery-1.21.1-2.0.1.jar",
+      "metafile": "gallery.pw.toml",
+      "sha256": "76c6dc099bb0d05daf0f226bef99efa05aeabc0db1b6efa7b6187fcaa53a4ffb"
+    },
+    {
+      "file": "GnKinetics-1.21.1-1.0m.jar",
+      "metafile": "gears-n-kinetics.pw.toml",
+      "sha256": "9f5e699b59282464aad038b88f89634b080fbee23a1e5dab5b7d954b4f10893b"
+    },
+    {
+      "file": "geckolib-neoforge-1.21.1-4.9.6.jar",
+      "metafile": "geckolib.pw.toml",
+      "sha256": "f1d8bb6beb736d566e1ef5f9cf53ffe32d820668c79ca4599c856c61f4aed9ee"
+    },
+    {
+      "file": "gigeresque-neoforge-1.21.1-0.8.16.jar",
+      "metafile": "gigeresque.pw.toml",
+      "sha256": "b0c38fae40b89d0b950ba20f0ba1959058e9d95ad3db4559def11377d6183feb"
+    },
+    {
+      "file": "GlitchCore-neoforge-1.21.1-2.1.0.2.jar",
+      "metafile": "glitchcore.pw.toml",
+      "sha256": "59d2a3fb3d6877e43018fd6a2b199d526074a864276a5f49091409a1cdc62fae"
+    },
+    {
+      "file": "handcrafted-neoforge-1.21.1-4.0.3.jar",
+      "metafile": "handcrafted.pw.toml",
+      "sha256": "6f2a776fb28ed07d370899814e5e711fbeebe31396097d78a3b550439b364948"
+    },
+    {
+      "file": "hardcorerevival-neoforge-1.21.1-21.1.22.jar",
+      "metafile": "hardcore-revival.pw.toml",
+      "sha256": "a851b0d0aba315db4a2a7cecb20ea5caa6765a0fb0d66996a779c735d9dfaa16"
+    },
+    {
+      "file": "hexcast-neoforged-1.21.1-0.11.1-19+neoforge.1.21.1.jar",
+      "metafile": "hexcast-neoforged.pw.toml",
+      "sha256": "54739b9fb0b4bf1e00d4e3c1c9fbc28d3f28f13d98f9ee049c9f9d4dec5a8ec0"
+    },
+    {
+      "file": "create_hypertube-0.6.1-NEOFORGE.jar",
+      "metafile": "hypertube.pw.toml",
+      "sha256": "4f6ae73e4b5f5c252682ea860d614a04dbaea24d10792ba2907f9e662d9a1d29"
+    },
+    {
+      "file": "Iceberg-1.21.1-neoforge-1.3.2.jar",
+      "metafile": "iceberg.pw.toml",
+      "sha256": "0d620c975619b04110b94a73d5b42d252563ff59c1eae9d21ab2ee7e38460a3c"
+    },
+    {
+      "file": "idas-1.14.0+1.21.1-neoforge.jar",
+      "metafile": "idas.pw.toml",
+      "sha256": "36df60a527352005bbffd851e1e29bd31ab5e6404d5396dda67cf17bc38dd0af"
+    },
+    {
+      "file": "integrated_api-neoforge-1.21.1-1.10.0.jar",
+      "metafile": "integrated-api.pw.toml",
+      "sha256": "8480e2e224036e9a29f42583d4ef2b71e9cf1d9a6f38e812fdd362f328f22b70"
+    },
+    {
+      "file": "integrated_stronghold-1.2.0-1.21.1-neoforge.jar",
+      "metafile": "integrated-stronghold.pw.toml",
+      "sha256": "e77d205d71d5d62336329fb55b53cd79b2659e2ef383fa340e55eb477c43ec75"
+    },
+    {
+      "file": "integrated_villages-1.4.0-1.21.1-neoforge.jar",
+      "metafile": "integrated-villages.pw.toml",
+      "sha256": "2d99714760fe10a3b9d6c84af0949ff406c87c26ba66bb7b5bfa4769c54e0dd2"
+    },
+    {
+      "file": "irons_lib-1.21.1-2.4.0.jar",
+      "metafile": "irons-lib.pw.toml",
+      "sha256": "bb283384114f1f872b982b2abceed073e69eb345451af2b14a966a532662a3cd"
+    },
+    {
+      "file": "irons_spellbooks-1.21.1-3.16.4.jar",
+      "metafile": "irons-spells-n-spellbooks.pw.toml",
+      "sha256": "c4db1ace9dc8b7440e53186c1f481d967af23a936abbcca372f6317cd354f9fd"
+    },
+    {
+      "file": "ironsable-1.3.0.jar",
+      "metafile": "ironsable.pw.toml",
+      "sha256": "7f258bc35a30763a3fd74546ac285b7155c3e22fd7c84aba61342b05bd8a38f9"
+    },
+    {
+      "file": "JadeAddons-1.21.1-NeoForge-6.1.2.jar",
+      "metafile": "jade-addons-forge.pw.toml",
+      "sha256": "1e7ce561f66c90446797e57f836c4459bb0dbc408b6bd551e5e18038774641ae"
+    },
+    {
+      "file": "Jade-1.21.1-NeoForge-15.10.6.jar",
+      "metafile": "jade.pw.toml",
+      "sha256": "276f1f65a20d04f536989c4f311949d770b52c440c23c2b904a08860f3c93810"
+    },
+    {
+      "file": "jei-1.21.1-neoforge-19.76.1.484.jar",
+      "metafile": "jei.pw.toml",
+      "sha256": "792672a26e6f301916d2e234ca90311a3d9bc4ca2681fb2e4b967b07a97f0554"
+    },
+    {
+      "file": "jetchamber-1.0.0-mc1.21.1-neoforge.jar",
+      "metafile": "jet-chamber.pw.toml",
+      "sha256": "cf86ecedaf45a0d75ccebe9b2f0f708429922c51e2537ce717c271b22fbba1bb"
+    },
+    {
+      "file": "jinxedlib-neoforge-1.21.1-1.0.4.jar",
+      "metafile": "jinxedlib.pw.toml",
+      "sha256": "6c49a583e23c50cae21cd3530c96329c7b3c0c180f8aaa7047e0b5770cc70630"
+    },
+    {
+      "file": "konkrete_neoforge_1.9.9_MC_1.21.jar",
+      "metafile": "konkrete.pw.toml",
+      "sha256": "791c5538751dd3015ef3a2ce92d98719e1a28a48ebbd817b78506771256654cd"
+    },
+    {
+      "file": "L_Ender's Cataclysm 1.21.1-3.33.jar",
+      "metafile": "l_enders-cataclysm.pw.toml",
+      "sha256": "371956d0c2e3b56729ee93b955e936875d210e372fe734cdb74326d89ef79875"
+    },
+    {
+      "file": "let_it_walk-1.0.0.jar",
+      "metafile": "let-it-walk.pw.toml",
+      "sha256": "37c83fa3f8b31148f5822a6719e25e92d27e755ad92aac8866d65b26e3009c61"
+    },
+    {
+      "file": "lionfishapi-3.1.jar",
+      "metafile": "lionfish-api.pw.toml",
+      "sha256": "aeebf0692650afbbc78259c0d4e3d5b7edf037707e8ae5d56045066d83a19cf6"
+    },
+    {
+      "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+      "metafile": "lithium.pw.toml",
+      "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+    },
+    {
+      "file": "lithostitched-1.8.1-neoforge-21.1.jar",
+      "metafile": "lithostitched.pw.toml",
+      "sha256": "e0da669fa5facc61a09b9b7bae21b322993de1fcd1eb05787adffb7309598cca"
+    },
+    {
+      "file": "lmft-1.1.1+1.21.9-neoforge.jar",
+      "metafile": "lmft.pw.toml",
+      "sha256": "932765aae037197e8acfe7a90d9e473b143e3e785655c24c02b30c7013cd4458"
+    },
+    {
+      "file": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+      "metafile": "lootr.pw.toml",
+      "sha256": "5c74de4709d1c13b25880fdd241a89d5d9f331346d20edc76f80ccd4d99dc66c"
+    },
+    {
+      "file": "mcw-bridges-3.1.2-mc1.21.1neoforge.jar",
+      "metafile": "macaws-bridges.pw.toml",
+      "sha256": "070b817d3282760d9789b22ce13779613c8b558e02012fd5884d343175d88fd9"
+    },
+    {
+      "file": "mcw-doors-1.1.5-mc1.21.1neoforge.jar",
+      "metafile": "macaws-doors.pw.toml",
+      "sha256": "87261e309f5e10c9910169d5acbba613cab3a2d2270698b0bd47e657a45b0518"
+    },
+    {
+      "file": "mcw-furniture-3.4.1-mc1.21.1neoforge.jar",
+      "metafile": "macaws-furniture.pw.toml",
+      "sha256": "819fda8059b210e9de8b9275c8b8e0d931054af5a5ad47771c72d9fd4ab85e88"
+    },
+    {
+      "file": "mcw-roofs-2.3.2-mc1.21.1neoforge.jar",
+      "metafile": "macaws-roofs.pw.toml",
+      "sha256": "25c79def993a24b05b0f8494ee9417717d469bc000d5ed7c219b47dcc3b3e9c8"
+    },
+    {
+      "file": "mcw-mcwwindows-2.4.2-mc1.21.1neoforge.jar",
+      "metafile": "macaws-windows.pw.toml",
+      "sha256": "8970c40ec622edd34c9b055226b403af08ab441c77303a6dc625ae18005f8184"
+    },
+    {
+      "file": "mechanicals-1.21.1-1.1.6.jar",
+      "metafile": "mechanicals-lib.pw.toml",
+      "sha256": "0ce9bb97a68a2fc7340695eacd5b9898f2dc481dc6384df62bfb10c92c9de549"
+    },
+    {
+      "file": "melody_neoforge_1.0.10_MC_1.21.jar",
+      "metafile": "melody.pw.toml",
+      "sha256": "6b973a4564703c531fc0eae09db08b07a38091e0a743c687b8d2049457e84871"
+    },
+    {
+      "file": "mezz_config-1.21.1-neoforge-0.7.1-standalone.jar",
+      "metafile": "mezzconfig.pw.toml",
+      "sha256": "c42510938584eda0aae134003e367d745fd32ceac1836221cecac4cbc7bfa3a1"
+    },
+    {
+      "file": "modernfix-neoforge-5.28.0+mc1.21.1.jar",
+      "metafile": "modernfix.pw.toml",
+      "sha256": "a2a6c96a5b56a1ab329a6dab1b1ae84eb73942df394201bb53f3904b061d153a"
+    },
+    {
+      "file": "moonlight-1.21.1-3.9.2-neoforge.jar",
+      "metafile": "moonlight.pw.toml",
+      "sha256": "e76335a75894a88cdb1991c49e7c6955a49c2a89e95207f8c659cd94ad3da87c"
+    },
+    {
+      "file": "naturalist-2.0.7-neoforge-1.21.1.jar",
+      "metafile": "naturalist.pw.toml",
+      "sha256": "2740593710eba0a917f862e535f3e2ef06c39ccdd6441986da02f9dd4394f03a"
+    },
+    {
+      "file": "neruina-3.3.5+1.21.1-neoforge.jar",
+      "metafile": "neruina.pw.toml",
+      "sha256": "61b99ef4e22590930d27c01a1bfe4c5d8da424515959c48a27905e23044c1f2d"
+    },
+    {
+      "file": "NoChatReports-NEOFORGE-1.21.1-v2.9.1.jar",
+      "metafile": "no-chat-reports.pw.toml",
+      "sha256": "866ac9a47afcd829bdb03890b5d8f80bb4c6f47332c64717b6e909bee51337b6"
+    },
+    {
+      "file": "noisium-neoforge-2.7.0+mc1.21-1.21.1.jar",
+      "metafile": "noisiumforked.pw.toml",
+      "sha256": "ca097cd53fcdabecbcbf22e2515eb1956f313f094cd3a0506800ebf239e255f9"
+    },
+    {
+      "file": "northstar_aeronautics_compat-0.2.0.jar",
+      "metafile": "northstar-aeronautics-compat.pw.toml",
+      "sha256": "25d4b5e76910f7d45614156c55f55caae273c5b112c57bb0cfec006b1109e37c"
+    },
+    {
+      "file": "Northstar-0.6.6+1.21.1.jar",
+      "metafile": "northstar-redux.pw.toml",
+      "sha256": "d5b349c772b3de193547853219b7402b654345de271d8a32896f5a29718d3a20"
+    },
+    {
+      "file": "Nullscape_1.21.x_v1.2.14.jar",
+      "metafile": "nullscape.pw.toml",
+      "sha256": "8749c6fdda659335e50116c18e012cdf8699b3789859c82559af2c6f425c93ae"
+    },
+    {
+      "file": "CreateNumismatics-1.1.0+neoforge-mc1.21.1.jar",
+      "metafile": "numismatics.pw.toml",
+      "sha256": "d33a33b46f923462ae6806a024851afaefa473ced0e95bf405f8ebc13abce767"
+    },
+    {
+      "file": "open-parties-and-claims-neoforge-1.21.1-0.34.1.jar",
+      "metafile": "open-parties-and-claims.pw.toml",
+      "sha256": "55891dca028337ede5ac540aff8362ecf946c3e00ca39818485eed7636298f96"
+    },
+    {
+      "file": "packetfixer-3.3.1-1.20.5-1.21.X-merged.jar",
+      "metafile": "packet-fixer.pw.toml",
+      "sha256": "2979a8a3f44e5d5df4f9f6315d18c220f3debf736bb8a2c2740acdfb13bd820f"
+    },
+    {
+      "file": "Patched-9.0.0+1.21.1-neoforge.jar",
+      "metafile": "patched.pw.toml",
+      "sha256": "fe71c6bdf8475b5ad72400f612c67757490492b1e89507154d903ffd1c3836fd"
+    },
+    {
+      "file": "Patchouli-1.21.1-93-NEOFORGE.jar",
+      "metafile": "patchouli.pw.toml",
+      "sha256": "959af52ed6640c316c3a8469203420be4aeea11ad6603890ba83bf48f5d9f993"
+    },
+    {
+      "file": "paucal-0.7.0+neoforge-1.21.1.jar",
+      "metafile": "paucal.pw.toml",
+      "sha256": "0989af16436cecdaceeb031d48f29db00da556bf4178edac4538153cb82be385"
+    },
+    {
+      "file": "Paxi-1.21.1-NeoForge-5.1.3.jar",
+      "metafile": "paxi.pw.toml",
+      "sha256": "4b60f8eb3b8b8880eff7c3ac825cde84394848eac3915ed61ade607cdd331ce7"
+    },
+    {
+      "file": "personality-1.21.1-5.0.2.jar",
+      "metafile": "personality.pw.toml",
+      "sha256": "9c0fd81a32f60b8af933816d06f2cf58d53ce6433221b820ab0b90df686df248"
+    },
+    {
+      "file": "PickUpNotifier-v21.1.1-1.21.1-NeoForge.jar",
+      "metafile": "pick-up-notifier.pw.toml",
+      "sha256": "b49535698de9c7b5a879c8ec99175771d87d5261d5cc4c6152ba1fa51fc5676a"
+    },
+    {
+      "file": "Placebo-1.21.1-9.9.4.jar",
+      "metafile": "placebo.pw.toml",
+      "sha256": "d8952c019d6e54befe37155bc9876985ec57bf73dd33872115c7a65ac6bceba0"
+    },
+    {
+      "file": "player-animation-lib-forge-2.0.4+1.21.1.jar",
+      "metafile": "playeranimator.pw.toml",
+      "sha256": "dbe5de45f5cd60c0e5e47af14e6d564534a98456e973cf670cb881f6938eee92"
+    },
+    {
+      "file": "postcard_camera-neoforge-0.1.1-1.21.1.jar",
+      "metafile": "postcard-camera.pw.toml",
+      "sha256": "df4e73b743971fd8c471fc1e9efb425ea80f44b7c99a7a570b12b50b66d044b2"
+    },
+    {
+      "file": "powergrid-mc1.21.1-0.6.2.jar",
+      "metafile": "power-grid.pw.toml",
+      "sha256": "e40d67a874431925d502af88e85064883c67936cfd689033d7df560cffcf19e7"
+    },
+    {
+      "file": "prickle-neoforge-1.21.1-21.1.11.jar",
+      "metafile": "prickle.pw.toml",
+      "sha256": "ccf46c442ed3c7fe41ad056f0940560829ec4dd88360985dfacd78f4614eb167"
+    },
+    {
+      "file": "puzzleslib-v21.1.66-mc1.21.1+neoforge.jar",
+      "metafile": "puzzles-lib.pw.toml",
+      "sha256": "cb02de7e1d4a133746ec7b43a64eddc2cb621122cdc49e134a15272f456c31f2"
+    },
+    {
+      "file": "Quark-4.1-489.jar",
+      "metafile": "quark.pw.toml",
+      "sha256": "bd7e38bc3ea20b9643b93868bfd1b0dac7673974e7f698395a6183a9c8af651b"
+    },
+    {
+      "file": "r-ui-lib-neoforge-0.11.0.jar",
+      "metafile": "r-ui-lib.pw.toml",
+      "sha256": "24f8f9be3413ee457bf288413d74e3c964e5a3ae6b3375899f29bcbce60972c6"
+    },
+    {
+      "file": "redirected-neoforge-1.0.0-1.21.1.jar",
+      "metafile": "redirected.pw.toml",
+      "sha256": "bdaf4c3399b7436d3be7d79729d87ed707a964420dc58720e13fb2f4960c8b9e"
+    },
+    {
+      "file": "redomesticate-2.2.0+1.21.1-neoforge.jar",
+      "metafile": "redomesticate.pw.toml",
+      "sha256": "21f12874bdfc3715ce4d2a91d754c94c1f4a42b46ddf94129a1aa339439103be"
+    },
+    {
+      "file": "ReelRivals-1.4.1+mc1.21.1-neoforge.jar",
+      "metafile": "reel-rivals.pw.toml",
+      "sha256": "d7ec2f790c90b4071fb1c7b032c5089f7cccb3b671e2c25b3d048332ac213259"
+    },
+    {
+      "file": "reliable_recipes-3.9.0-1.21.1-neoforge.jar",
+      "metafile": "reliable-recipes.pw.toml",
+      "sha256": "cc017ef052289a5b477c4f758728f325b4f1c3ffa70f968982e49fbce6415692"
+    },
+    {
+      "file": "reliable_remover-3.9.4+1.21.1-neoforge.jar",
+      "metafile": "reliable-remover.pw.toml",
+      "sha256": "d485d5e8379203579f61bfc7725a54ca7ff1b75690bae7c240dfb5df7b110435"
+    },
+    {
+      "file": "resourcefulconfig-neoforge-1.21-3.0.11.jar",
+      "metafile": "resourceful-config.pw.toml",
+      "sha256": "25b4f3502d25c535004acd4a9420272fff01d2f1e2df352239fec93fdab005d4"
+    },
+    {
+      "file": "resourcefullib-neoforge-1.21-3.0.12.jar",
+      "metafile": "resourceful-lib.pw.toml",
+      "sha256": "5e36f2c69de008dc5795f730c84ab767688f15c810944b585485349a0c911261"
+    },
+    {
+      "file": "reterraforged-0.0.34-neoforge-1.21.1.jar",
+      "metafile": "reterraforged.pw.toml",
+      "sha256": "42be851bec91e448ac40728112f981c62d0c98e137255e61d9d5f6f434133066"
+    },
+    {
+      "file": "ritchiesprojectilelib-2.1.2+mc.1.21.1-neoforge.jar",
+      "metafile": "rpl.pw.toml",
+      "sha256": "cc509060833736fb650aa4c36b1ce33a7eeeb9ca6e9f8e80a7c951c9e7487b24"
+    },
+    {
+      "file": "sable-neoforge-1.21.1-2.0.6.jar",
+      "metafile": "sable.pw.toml",
+      "sha256": "9c199157843bf953a47dff625fc5bb41c01a90538d35ad18e6996bbcb8a617c2"
+    },
+    {
+      "file": "sablewaves-2.31.0.jar",
+      "metafile": "sablewaves.pw.toml",
+      "sha256": "f4627bf8e4a11b0a2132f3e97066fe82cf6aeeb73faaa4865f951317a644f95d"
+    },
+    {
+      "file": "SereneSeasons-neoforge-1.21.1-10.1.0.9.jar",
+      "metafile": "serene-seasons.pw.toml",
+      "sha256": "ce8cf6bd31f70b794fe97d88b4cd2beb45f83387fe20c8dcf39c92121ccaa723"
+    },
+    {
+      "file": "morepropulsion-1.4.0.jar",
+      "metafile": "simulated-jet-engines.pw.toml",
+      "sha256": "5d1cbab5c00d6b2c8e6bf57aae18b540722b3e8548b9174d91bce0ad6e8ef742"
+    },
+    {
+      "file": "sliceanddice-4.3.4-neoforge.jar",
+      "metafile": "slice-and-dice.pw.toml",
+      "sha256": "b3982e89611761d7f1cdce90794cd88498a2c9e1447d8a1aba33ed831f3c9201"
+    },
+    {
+      "file": "smarterfarmers-1.21-2.2.4-neoforge.jar",
+      "metafile": "smarter-farmers-farmers-replant.pw.toml",
+      "sha256": "96cd9c5cb6e358798de09c5de13a1201a01da680cad8ec5a0d5a309106293d13"
+    },
+    {
+      "file": "someassemblyrequired-5.2.8.jar",
+      "metafile": "some-assembly-required.pw.toml",
+      "sha256": "df9f369a544418ca51011c3291382cdb9ac7fd014b0d54cf433f5875035226ae"
+    },
+    {
+      "file": "sophisticatedbackpacks-1.21.1-3.26.23.2263.jar",
+      "metafile": "sophisticated-backpacks.pw.toml",
+      "sha256": "8df6a8ebad2aebc71bc54e51eddd47fe931ed8bc338f7d1924e272ac72e38092"
+    },
+    {
+      "file": "sophisticatedcore-1.21.1-1.5.44.2506.jar",
+      "metafile": "sophisticated-core.pw.toml",
+      "sha256": "e984cdc53de9d60f30b213f1171a1c807d86976d4dc8de597b732228be99fe57"
+    },
+    {
+      "file": "sophisticatedstorage-1.21.1-1.6.24.2256.jar",
+      "metafile": "sophisticated-storage.pw.toml",
+      "sha256": "bfe449c01511b50d7b689c8dabc3b36f583ad30e2f4ef767087add5bf30489ab"
+    },
+    {
+      "file": "starbunclemania-1.21.1-1.5.9.jar",
+      "metafile": "starbunclemania.pw.toml",
+      "sha256": "193b43af8169ff7551504c895e674e39201d026e189cecb16ca2cfaec7903c72"
+    },
+    {
+      "file": "StorageDrawers-neoforge-1.21.1-13.11.4.jar",
+      "metafile": "storagedrawers.pw.toml",
+      "sha256": "7d768aaaecbd0228c57d3a3c1fcee0c04469a42ea218925f93763ed33afe566c"
+    },
+    {
+      "file": "struts-1.3.1.jar",
+      "metafile": "strut-your-stuff.pw.toml",
+      "sha256": "21002a8b6881a3d08da74f03f29ab23551db50d755d7e75b8b94847511d9a863"
+    },
+    {
+      "file": "supplementaries-1.21.1-4.1.4-neoforge.jar",
+      "metafile": "supplementaries.pw.toml",
+      "sha256": "04bf0c80070fdcafd4dfc2f8a259d32ec7abc7c31b7667e00d01d67e77d5c7f0"
+    },
+    {
+      "file": "Terralith_1.21.1_v2.6.2_Neoforge.jar",
+      "metafile": "terralith.pw.toml",
+      "sha256": "d38bd304897731b42f6c013cdc07e082e74411e80c74aabcee385251beb3b546"
+    },
+    {
+      "file": "thaumaturge-1.21.1-NeoForge-1.1.1.jar",
+      "metafile": "thaumaturge.pw.toml",
+      "sha256": "52587fe1f024a6af874174ff8a9c10d4b7c15328584eaa643c288fd3914d63df"
+    },
+    {
+      "file": "through-mud-beta-0.11.jar",
+      "metafile": "through-mud.pw.toml",
+      "sha256": "7308535df262e41ec9c7d1a52459143b175b7d866f8a125249ef0fdd70bc5bc0"
+    },
+    {
+      "file": "tonicore-neoforge-1.21.1-1.0.3.jar",
+      "metafile": "tonis-core-lib.pw.toml",
+      "sha256": "6f348aac6e16eaaf7382352806bfda5f3e4f9921fcfae6d33c548b706380ca09"
+    },
+    {
+      "file": "tradeworks-1.0.7.jar",
+      "metafile": "tradeworks.pw.toml",
+      "sha256": "661c1849e68ae5cb38c6e1871222067dc21858e9a966e3c61365596d3c9374da"
+    },
+    {
+      "file": "TradingPost-v21.1.1-1.21.1-NeoForge.jar",
+      "metafile": "trading-post.pw.toml",
+      "sha256": "655e6d187ac592caeac02e37a0325d5d5cfeee48a043c4e4a9d0e02366afc1b6"
+    },
+    {
+      "file": "txnilib-neoforge-1.0.24-1.21.1.jar",
+      "metafile": "txnilib.pw.toml",
+      "sha256": "411e811a6a53a63c2716dbf71cd1167e3a98d000b884458759d6192720be3e18"
+    },
+    {
+      "file": "upgrade_aquatic-1.21.1-7.0.2.jar",
+      "metafile": "upgrade-aquatic.pw.toml",
+      "sha256": "436e05528d6f477375d84ef60ab7d91ca9f38682cb8ec0a9a8d1984526c4402f"
+    },
+    {
+      "file": "vista-1.21.1-6.0.2-neoforge.jar",
+      "metafile": "vista.pw.toml",
+      "sha256": "b2cf5bbb3e7f896ea32cdf3a71a608f8827090c1e1a9035da7d0388ccf015260"
+    },
+    {
+      "file": "VisualWorkbench-v21.1.2-1.21.1-NeoForge.jar",
+      "metafile": "visual-workbench.pw.toml",
+      "sha256": "f9bea7865d57c0f32075fc1e8b760d048cf77513c8d93fa41c181ad190eb4449"
+    },
+    {
+      "file": "VS-Sable-HoseConnectors-0.2.2-1.21.1.jar",
+      "metafile": "vs-sable-hose-connectors.pw.toml",
+      "sha256": "3c856ad8357157749e9ac3f2a3ae9c75113db146af3c510eef5794a17239b758"
+    },
+    {
+      "file": "watut-neoforge-1.21.0-1.2.7.jar",
+      "metafile": "what-are-they-up-to.pw.toml",
+      "sha256": "b1aac4b9832e16439ee86f27814f7b6a42f2f6bea0ea6949dfffffcd0599d88c"
+    },
+    {
+      "file": "worldweaver-21.0.34.jar",
+      "metafile": "worldweaver-neoforge.pw.toml",
+      "sha256": "f4afc3b2b4539a73bd72c3a910fe428c9d5e632ff9af3dd747641e6619f14ca7"
+    },
+    {
+      "file": "wunderlib-21.0.11.jar",
+      "metafile": "wunderlib-neoforge.pw.toml",
+      "sha256": "2f39302b8da949195ffc57d07d0668f867c8ba9f2874bb6eef0bdd1e9fed9ba4"
+    },
+    {
+      "file": "xaerominimap-neoforge-1.21.1-26.6.0.jar",
+      "metafile": "xaeros-minimap.pw.toml",
+      "sha256": "d3398221b2262abfe2d394b588122e5b3fd2e4d8c4bf66a5fd357352fcf51b2e"
+    },
+    {
+      "file": "xaeroworldmap-neoforge-1.21.1-1.47.0.jar",
+      "metafile": "xaeros-world-map.pw.toml",
+      "sha256": "6a42b6f01bd96b496e5fcc07d4541bad1a699d9ec8ad58ad40d5dcfe23a7d4c7"
+    },
+    {
+      "file": "yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar",
+      "metafile": "yacl.pw.toml",
+      "sha256": "b5c30321b46cfaa521645a04aff89d2804d8167a25bb23ad4b1ae8da73093a2f"
+    },
+    {
+      "file": "YungsApi-1.21.1-NeoForge-5.1.9.jar",
+      "metafile": "yungs-api.pw.toml",
+      "sha256": "375e0b2f988ab4f5bde182166c0f0b102377adc8f823660c24ade08b0b3cde56"
+    },
+    {
+      "file": "Zeta-1.1-41.jar",
+      "metafile": "zeta.pw.toml",
+      "sha256": "b33193ef4fb9ee7a66c45ab9b3d6e0ec2210f7acdd4442122a862ae5d61e3060"
+    },
+    {
+      "file": "zetter-1.21.1-0.21.7.jar",
+      "metafile": "zetter-painting-mod.pw.toml",
+      "sha256": "dcd0ababc71a009f5e348736a5424e04f87a50348d17f712bec2e534715407fc"
+    }
+  ],
+  "excluded_client": [
+    "skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
+    "athena-neoforge-1.21.1-4.0.6.jar",
+    "bwncr-neoforge-1.21.1-3.20.4.jar",
+    "BHMenu-NeoForge-1.21-2.4.4.jar",
+    "boatiview-neoforge-0.0.6-1.21.1.jar",
+    "aero-shadow-fix-2.1.0.jar",
+    "chat_heads-0.15.7-neoforge-1.21.jar",
+    "colorwheel_patcher-neoforge-1.0.5+mc1.21.1.jar",
+    "colorwheel-neoforge-1.3.2+mc1.21.1.jar",
+    "continuity-3.0.0+1.21.neoforge.jar",
+    "contraption-lights-neoforge-1.21.1-1.6.0.jar",
+    "Controlling-neoforge-1.21.1-19.0.7.jar",
+    "nowheel-2.1.1+1.21.1neoforge.jar",
+    "rolling-tones-0.2.2.jar",
+    "CutThrough-v21.1.0-1.21.1-NeoForge.jar",
+    "DistantHorizons-3.3.3-1.21.1-fabric-neoforge.jar",
+    "drippyloadingscreen_neoforge_3.1.5_MC_1.21.1.jar",
+    "dynamic-fps-3.11.4+minecraft-1.21.0-neoforge.jar",
+    "entity_model_features-3.3.15-1.21-neoforge.jar",
+    "entityculling-neoforge-1.12.2-mc1.21.1.jar",
+    "entity_texture_features-7.2.8-1.21-neoforge.jar",
+    "friends-chunky-startup-1.0.0.jar",
+    "friends-client-preferences-1.3.1.jar",
+    "friends-ore-guide-1.2.1.jar",
+    "ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar",
+    "iris_bonk-1.21.1-0.1.5-neoforge.jar",
+    "iris-neoforge-1.8.14-beta.1+mc1.21.1.jar",
+    "IrisSearch-1.8.4-neoforge.jar",
+    "Highlighter-1.21-neoforge-1.1.11.jar",
+    "sablejade-1.3.0.jar",
+    "JustEnoughResources-NeoForge-1.21.1-1.6.0.66.jar",
+    "justenoughbreeding-neoforge-1.21.1-3.3.1.jar",
+    "lambdynamiclights-4.8.11+1.21.1.jar",
+    "NoChatRestrictions-NeoForge-MC1.21.11-v1.1.0.jar",
+    "notenoughanimations-neoforge-1.12.7-mc1.21.1.jar",
+    "ResourcePackOverrides-v21.1.0-1.21.1-NeoForge.jar",
+    "Searchables-neoforge-1.21.1-1.0.2.jar",
+    "SimpleRPC-4.1.4.jar",
+    "sodium-extra-neoforge-0.9.5+mc1.21.1.jar",
+    "sodium-neoforge-0.8.13+mc1.21.1.jar",
+    "veil_bonk-1.21.1-0.3.2-neoforge.jar",
+    "world_preview-1.3.1.jar"
+  ],
+  "missing": [],
+  "required_dependency_errors": [],
+  "warnings": [],
+  "mod_ids": [
+    "aces_spell_utils",
+    "advancedweather",
+    "aeroclaims",
+    "aerocopycats",
+    "aerocouriers",
+    "aeronautics",
+    "aeronautics_bundled",
+    "aeronautics_curios_compat",
+    "aeronautics_fly_by_instruments",
+    "aeronautics_utility_objects",
+    "aeroworks",
+    "alltheleaks",
+    "amendments",
+    "aoc",
+    "apollib",
+    "apothic_attributes",
+    "apothic_enchanting",
+    "appleseed",
+    "appleskin",
+    "aquaculture",
+    "aquaculturedelight",
+    "architectury",
+    "ars_additions",
+    "ars_creo",
+    "ars_n_spells",
+    "ars_nouveau",
+    "ars_technica",
+    "arts_and_crafts",
+    "atmosphere",
+    "atmospheric",
+    "autumnity",
+    "azimuth",
+    "azurelib",
+    "backpacked",
+    "balm",
+    "bcc",
+    "bclib",
+    "bellsandwhistles",
+    "betterarcheology",
+    "betterend",
+    "biolith",
+    "bits_n_bobs",
+    "bits_n_tracks",
+    "blueprint",
+    "boatload",
+    "bookshelf",
+    "brewinandchewin",
+    "caelus",
+    "cameramonitoring",
+    "carwinch",
+    "cataclysm",
+    "cataclysm_spellbooks",
+    "cbbees",
+    "cbcmodernwarfare",
+    "cdg_oil_info",
+    "chipped",
+    "chunkactivitytracker",
+    "chunky",
+    "climbable_ropes",
+    "cloth_config",
+    "cloudworks_api",
+    "clumps",
+    "cmpackagecouriers",
+    "codecui",
+    "coedeposits",
+    "cold_sweat",
+    "collective",
+    "collectorsalbum",
+    "colored_packages",
+    "combustiontuning",
+    "compactgearbox",
+    "compat_manager",
+    "computercraft",
+    "conditional_mixin",
+    "configurable",
+    "configuration",
+    "configureddefaults",
+    "connectivity",
+    "connector",
+    "contraption_thrust_compat",
+    "cookingforblockheads",
+    "copycats",
+    "coroutil",
+    "corpse",
+    "craterlib",
+    "create",
+    "create_abyss",
+    "create_aeronautics_throwable_rope_connector",
+    "create_aeronautics_toolgun",
+    "create_alerted",
+    "create_aquatic_ambitions",
+    "create_avionics",
+    "create_bb",
+    "create_bic_bit",
+    "create_blaze_burner_fuels",
+    "create_central_kitchen",
+    "create_cheese",
+    "create_chocolate_fountain",
+    "create_confectionery",
+    "create_connected",
+    "create_copper_splashing",
+    "create_deep_dark",
+    "create_deepfried",
+    "create_dragons_plus",
+    "create_echo_radars",
+    "create_enchantment_industry",
+    "create_engines",
+    "create_factory",
+    "create_factory_abstractions",
+    "create_fantasizing",
+    "create_generators",
+    "create_high_seas",
+    "create_hypertube",
+    "create_integrated_farming",
+    "create_kart",
+    "create_mechanical_extruder",
+    "create_mob_spawners",
+    "create_mobile_packages",
+    "create_new_age",
+    "create_optical",
+    "create_pattern_schematics",
+    "create_power_loader",
+    "create_radar",
+    "create_sa",
+    "create_simulated_additions",
+    "create_smart_diesel_generator",
+    "create_submarine",
+    "create_thaumaturgy",
+    "create_things_and_misc",
+    "create_tilting_control",
+    "create_train_parts",
+    "create_tweaked_controllers",
+    "create_vibrant_vaults",
+    "create_winery",
+    "create_wrapped",
+    "createaddition",
+    "createbigcannons",
+    "createbionics",
+    "createcafe",
+    "createcasing",
+    "createclothes",
+    "createdeco",
+    "createdieselgenerators",
+    "createfastschematiccannon",
+    "createfood",
+    "createframed",
+    "creategarnished",
+    "createmechanicalconfection",
+    "createmetalwork",
+    "createoreexcavation",
+    "createornithopterglider",
+    "createprism",
+    "createpropellers",
+    "createpropulsion",
+    "createrailwaysnavigator",
+    "createsprings",
+    "createthrusters",
+    "createthrusters_bundled",
+    "createtransmission",
+    "createvehiclesurplus",
+    "crittersandcompanions",
+    "culturaldelights",
+    "cupboard",
+    "curios",
+    "dashpanels",
+    "delightfulcreators",
+    "despawntweaks",
+    "dimensional_sable",
+    "dndecor",
+    "dndesires",
+    "dragonlib",
+    "e4mc",
+    "easyanvils",
+    "easymagic",
+    "ecologics",
+    "enchdesc",
+    "endrem",
+    "epherolib",
+    "escalated",
+    "esl",
+    "etched",
+    "everycomp",
+    "explosionoverhaul",
+    "exposure",
+    "exposure_create",
+    "exposure_polaroid",
+    "extra_create_recipes",
+    "fabric_api",
+    "fabric_api_base",
+    "fabric_api_lookup_api_v1",
+    "fabric_biome_api_v1",
+    "fabric_block_api_v1",
+    "fabric_block_view_api_v2",
+    "fabric_blockrenderlayer_v1",
+    "fabric_client_tags_api_v1",
+    "fabric_command_api_v2",
+    "fabric_content_registries_v0",
+    "fabric_convention_tags_v1",
+    "fabric_convention_tags_v2",
+    "fabric_data_attachment_api_v1",
+    "fabric_data_generation_api_v1",
+    "fabric_entity_events_v1",
+    "fabric_events_interaction_v0",
+    "fabric_game_rule_api_v1",
+    "fabric_gametest_api_v1",
+    "fabric_item_api_v1",
+    "fabric_item_group_api_v1",
+    "fabric_key_binding_api_v1",
+    "fabric_lifecycle_events_v1",
+    "fabric_loot_api_v2",
+    "fabric_loot_api_v3",
+    "fabric_message_api_v1",
+    "fabric_model_loading_api_v1",
+    "fabric_networking_api_v1",
+    "fabric_object_builder_api_v1",
+    "fabric_particles_v1",
+    "fabric_recipe_api_v1",
+    "fabric_registry_sync_v0",
+    "fabric_renderer_api_v1",
+    "fabric_renderer_indigo",
+    "fabric_renderer_registries_v1",
+    "fabric_rendering_data_attachment_v1",
+    "fabric_rendering_fluids_v1",
+    "fabric_rendering_v1",
+    "fabric_resource_conditions_api_v1",
+    "fabric_resource_loader_v0",
+    "fabric_screen_api_v1",
+    "fabric_screen_handler_api_v1",
+    "fabric_sound_api_v1",
+    "fabric_tag_api_v1",
+    "fabric_transfer_api_v1",
+    "fabric_transitive_access_wideners_v1",
+    "fancymenu",
+    "fancytabsections",
+    "farmersdelight",
+    "ferritecore",
+    "flywheel",
+    "forgeconfigapiport",
+    "forgified_fabric_api",
+    "framedblocks",
+    "framework",
+    "friends_ice_studs",
+    "friends_maritime_weather",
+    "friends_monument_floor",
+    "fruitsdelight",
+    "ftbfiltersystem",
+    "ftblibrary",
+    "ftbquests",
+    "ftbteams",
+    "ftbxmodcompat",
+    "fusion",
+    "gadgetsngizmos",
+    "gallery",
+    "geckolib",
+    "gigeresque",
+    "glitchcore",
+    "gnkinetics",
+    "gpumemleakfix",
+    "greenhouseconfig",
+    "greenhouseconfig_night_config",
+    "greenhouseconfig_toml",
+    "guidancecompass",
+    "handcrafted",
+    "hardcorerevival",
+    "hexcasting",
+    "high_skies",
+    "i_architecture",
+    "iceberg",
+    "idas",
+    "infiniverse",
+    "integrated_api",
+    "integrated_stronghold",
+    "integrated_villages",
+    "interiors",
+    "irons_lib",
+    "irons_spellbooks",
+    "ironsable",
+    "jade",
+    "jadeaddons",
+    "java",
+    "jei",
+    "jinxedlib",
+    "justenoughprofessions",
+    "konkrete",
+    "kotlinforforge",
+    "kuma_api",
+    "l2core",
+    "l2harvester",
+    "lambdynlights_api",
+    "leaky",
+    "let_it_walk",
+    "lightworks",
+    "lionfishapi",
+    "lithium",
+    "lithostitched",
+    "lmft",
+    "lootintegrations",
+    "lootr",
+    "mcwbridges",
+    "mcwdoors",
+    "mcwfurnitures",
+    "mcwroofs",
+    "mcwwindows",
+    "mechanical_botany",
+    "mechanical_drive",
+    "mechanicals",
+    "melody",
+    "mezz_config",
+    "minecraft",
+    "modernfix",
+    "moonlight",
+    "morepropulsion",
+    "mr_dungeons_andtaverns",
+    "munurak_jetchamber",
+    "naturalist",
+    "neoforge",
+    "neruina",
+    "netherportalfix",
+    "nochatreports",
+    "noisium",
+    "northstar",
+    "northstar_aeronautics_compat",
+    "northstar_structures",
+    "nuggets",
+    "nullscape",
+    "numismatics",
+    "offroad",
+    "openpartiesandclaims",
+    "packetfixer",
+    "patched",
+    "patchouli",
+    "paucal",
+    "paxi",
+    "personality",
+    "petrochem",
+    "pickupnotifier",
+    "pipeorgans",
+    "placebo",
+    "playeranimator",
+    "ponder",
+    "postcard_camera",
+    "powerchip",
+    "powergrid",
+    "prickle",
+    "productivebees",
+    "productivelib",
+    "purrlib",
+    "puzzleslib",
+    "quark",
+    "r_ui_lib",
+    "ratatouille",
+    "redirected",
+    "redomesticate",
+    "reelrivals",
+    "reliable_recipes",
+    "reliable_remover",
+    "resourcefulconfig",
+    "resourcefullib",
+    "reterraforged",
+    "ritchiesprojectilelib",
+    "rubberworks",
+    "sable",
+    "sable_sa_compat",
+    "sablecompanion",
+    "sablewaves",
+    "sablexaeromaps",
+    "sauce",
+    "sereneseasons",
+    "shtreimel",
+    "simulated",
+    "simulatedcoasters",
+    "sliceanddice",
+    "smarterfarmers",
+    "smoothchunk",
+    "snassets",
+    "someassemblyrequired",
+    "sophisticatedbackpacks",
+    "sophisticatedcore",
+    "sophisticatedstorage",
+    "starbunclemania",
+    "stockmarket",
+    "storagedrawers",
+    "structureessentials",
+    "struts",
+    "supplementaries",
+    "terrablender",
+    "terralith",
+    "thaumaturge",
+    "through_mud",
+    "toastcontrol",
+    "tonicore",
+    "tradeworks",
+    "trading_floor",
+    "tradingpost",
+    "txnilib",
+    "upgrade_aquatic",
+    "veil",
+    "vista",
+    "visualworkbench",
+    "vsfluidlink",
+    "watut",
+    "wdutils",
+    "weight",
+    "wover",
+    "wunderlib",
+    "xaerolib",
+    "xaerominimap",
+    "xaeroworldmap",
+    "yet_another_config_lib_v3",
+    "yungsapi",
+    "zeta",
+    "zetter"
+  ],
+  "limitations": [
+    "No dedicated-server startup",
+    "No dependency version-range resolution",
+    "No claim of server entrypoint/mixin or gameplay compatibility"
+  ]
+}

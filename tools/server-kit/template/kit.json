@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kitVersion": "1.0.0",
+  "baselinePackVersion": "0.4.0",
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.256",
+  "packUrl": "https://loma1o.github.io/create-season2/test/pack.toml",
+  "bootstrapUrl": "https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/packwiz-installer-bootstrap.jar",
+  "bootstrapSha256": "a8fbb24dc604278e97f4688e82d3d91a318b98efc08d5dbfcbcbcab6443d116c",
+  "packwizUrl": "https://github.com/packwiz/packwiz-installer/releases/download/v0.5.14/packwiz-installer.jar",
+  "packwizSha256": "c9f646908d340d84773948a9a7d98bc1dae250d35e1016dc6e2b8459760b5598",
+  "neoforgeUrl": "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.256/neoforge-21.1.256-installer.jar",
+  "neoforgeSha256": "4aad931e8fd85fbf6ba35bab647811069d35ff010900492e39db1cb8b017348c",
+  "worldPresetSha256": "5d83835689757ae2a22783fc78899aa735c5188def4b6fa9747764489088a32d",
+  "presetSourceSha256": "a3b314e114d8b08ad595108c7888c3a076ec342bc6a95d8aa54d79e9e600a3ce",
+  "dedicatedRuntimeTested": false
+}
