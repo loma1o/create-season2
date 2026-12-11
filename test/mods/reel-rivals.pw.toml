@@ -1,0 +1,12 @@
+name = "Reel Rivals"
+filename = "ReelRivals-1.4.1+mc1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/kjZva5Zm/versions/RXfhUhHI/ReelRivals-1.4.1%2Bmc1.21.1-neoforge.jar"
+hash-format = "sha256"
+hash = "d7ec2f790c90b4071fb1c7b032c5089f7cccb3b671e2c25b3d048332ac213259"
+
+[update.modrinth]
+mod-id = "kjZva5Zm"
+version = "RXfhUhHI"

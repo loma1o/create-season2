@@ -1,0 +1,12 @@
+name = "Iron's Lib"
+filename = "irons_lib-1.21.1-2.4.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/9nfaJPtX/versions/26w23ufT/irons_lib-1.21.1-2.4.0.jar"
+hash-format = "sha256"
+hash = "bb283384114f1f872b982b2abceed073e69eb345451af2b14a966a532662a3cd"
+
+[update.modrinth]
+mod-id = "9nfaJPtX"
+version = "26w23ufT"

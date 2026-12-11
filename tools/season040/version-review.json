@@ -1,0 +1,2812 @@
+{
+  "checked_at": "2026-12-11",
+  "minecraft": "1.21.1",
+  "loader": "neoforge",
+  "installed_choices": [
+    {
+      "name": "Ars Creo",
+      "version": "5.4.0",
+      "metafile": "test/mods/ars-creo.pw.toml",
+      "sha256": "50f0fe5c5f855151c1482c1772ea94c2eaadc2b0c85c963bb9aeb421fc801e4f",
+      "url": "https://cdn.modrinth.com/data/fZ324GMc/versions/LqOllHms/ars_creo-1.21.1-5.4.0.jar"
+    },
+    {
+      "name": "Iron's Spells 'n Spellbooks",
+      "version": "1.21.1-3.16.4",
+      "metafile": "test/mods/irons-spells-n-spellbooks.pw.toml",
+      "sha256": "c4db1ace9dc8b7440e53186c1f481d967af23a936abbcca372f6317cd354f9fd",
+      "url": "https://cdn.modrinth.com/data/s4OWxYQQ/versions/Gzh2DpBL/irons_spellbooks-1.21.1-3.16.4.jar"
+    },
+    {
+      "name": "Thaumaturge",
+      "version": "1.1.1",
+      "metafile": "test/mods/thaumaturge.pw.toml",
+      "sha256": "52587fe1f024a6af874174ff8a9c10d4b7c15328584eaa643c288fd3914d63df",
+      "url": "https://mediafilez.forgecdn.net/files/9815/157/thaumaturge-1.21.1-NeoForge-1.1.1.jar"
+    },
+    {
+      "name": "Create: Thaumaturgy",
+      "version": "0.19.0",
+      "metafile": "test/mods/create-thaumaturgy.pw.toml",
+      "sha256": "9fd474518954336518129185c7a85d1699b739c2bac8d439f85adc7d9e1ab151",
+      "url": "https://mediafilez.forgecdn.net/files/10119/748/create_thaumaturgy-1.21.1-0.19.0.jar"
+    },
+    {
+      "name": "HexCast NEOFORGED (unofficial port)",
+      "version": "0.11.1-19",
+      "metafile": "test/mods/hexcast-neoforged.pw.toml",
+      "sha256": "54739b9fb0b4bf1e00d4e3c1c9fbc28d3f28f13d98f9ee049c9f9d4dec5a8ec0",
+      "url": "https://cdn.modrinth.com/data/lZGsiJ1L/versions/3qkLQwpf/hexcast-neoforged-1.21.1-0.11.1-19%2Bneoforge.1.21.1.jar"
+    },
+    {
+      "name": "Apothic Enchanting",
+      "version": "1.21.1-1.6.4",
+      "metafile": "test/mods/apothic-enchanting.pw.toml",
+      "sha256": "aff9837f45c1c981d47a9e60b780c37a151ef881937faf5f72092895104c8bbb",
+      "url": "https://cdn.modrinth.com/data/pL8MtgqY/versions/JAQJkLJ1/ApothicEnchanting-1.21.1-1.6.4.jar"
+    },
+    {
+      "name": "Hardcore Revival",
+      "version": "21.1.22+neoforge-1.21.1",
+      "metafile": "test/mods/hardcore-revival.pw.toml",
+      "sha256": "a851b0d0aba315db4a2a7cecb20ea5caa6765a0fb0d66996a779c735d9dfaa16",
+      "url": "https://cdn.modrinth.com/data/HqKoXaXz/versions/uz0zlIe3/hardcorerevival-neoforge-1.21.1-21.1.22.jar"
+    },
+    {
+      "name": "Collector's Album",
+      "version": "2.9.0+1.21.1",
+      "metafile": "test/mods/collectors-album.pw.toml",
+      "sha256": "d913811264d1aa48cd9fa4adce4139f3cc0a14d5b7e1302e3881bdb4a4c350f2",
+      "url": "https://cdn.modrinth.com/data/4pdmGHx9/versions/wfBI9VYm/collectorsalbum-neoforge-2.9.0%2B1.21.1.jar"
+    },
+    {
+      "name": "Dungeons and Taverns",
+      "version": "v4.4.4+mod",
+      "metafile": "test/mods/dungeons-and-taverns.pw.toml",
+      "sha256": "1db28e89e0cb76aebe9e40955d1866e8ac1779575d15c2a1e250ac804a762d05",
+      "url": "https://cdn.modrinth.com/data/tpehi7ww/versions/BYUUUeZA/dungeons-and-taverns-v4.4.4.jar"
+    },
+    {
+      "name": "L_Ender's Cataclysm",
+      "version": "3.33",
+      "metafile": "test/mods/l_enders-cataclysm.pw.toml",
+      "sha256": "371956d0c2e3b56729ee93b955e936875d210e372fe734cdb74326d89ef79875",
+      "url": "https://mediafilez.forgecdn.net/files/8931/182/L_Ender%27s%20Cataclysm%201.21.1-3.33.jar",
+      "download_note": "Official CurseForge CDN fallback, verified identical to Modrinth SHA-512 after stalled Modrinth download."
+    },
+    {
+      "name": "Reel Rivals",
+      "version": "1.4.1+mc1.21.1-neoforge",
+      "metafile": "test/mods/reel-rivals.pw.toml",
+      "sha256": "d7ec2f790c90b4071fb1c7b032c5089f7cccb3b671e2c25b3d048332ac213259",
+      "url": "https://cdn.modrinth.com/data/kjZva5Zm/versions/RXfhUhHI/ReelRivals-1.4.1%2Bmc1.21.1-neoforge.jar"
+    },
+    {
+      "name": "Apothic Attributes",
+      "version": "1.21.1-2.11.0",
+      "metafile": "test/mods/apothic-attributes.pw.toml",
+      "sha256": "17c42bb6dd5c0d820fe090e1bb5959578cd5ab7b70caf98a2a59b319fcc7e1ba",
+      "url": "https://cdn.modrinth.com/data/DGaH8Rh0/versions/64fZbLnj/ApothicAttributes-1.21.1-2.11.0.jar"
+    },
+    {
+      "name": "Configuration",
+      "version": "3.1.1",
+      "metafile": "test/mods/configuration.pw.toml",
+      "sha256": "b903cc326e10af63226c7a45571bda1e0cf88b978c9920275806e852bcd92bc1",
+      "url": "https://cdn.modrinth.com/data/3WjjSM5O/versions/6Mztfq1u/configuration-neoforge-1.21.1-3.1.1.jar"
+    },
+    {
+      "name": "Iron's Lib",
+      "version": "1.21.1-2.4.0",
+      "metafile": "test/mods/irons-lib.pw.toml",
+      "sha256": "bb283384114f1f872b982b2abceed073e69eb345451af2b14a966a532662a3cd",
+      "url": "https://cdn.modrinth.com/data/9nfaJPtX/versions/26w23ufT/irons_lib-1.21.1-2.4.0.jar"
+    },
+    {
+      "name": "PAUCAL",
+      "version": "0.7.0",
+      "metafile": "test/mods/paucal.pw.toml",
+      "sha256": "0989af16436cecdaceeb031d48f29db00da556bf4178edac4538153cb82be385",
+      "url": "https://cdn.modrinth.com/data/TZo2wHFe/versions/zgpdzVKd/paucal-0.7.0%2Bneoforge-1.21.1.jar"
+    },
+    {
+      "name": "Lionfish API",
+      "version": "3.1",
+      "metafile": "test/mods/lionfish-api.pw.toml",
+      "sha256": "aeebf0692650afbbc78259c0d4e3d5b7edf037707e8ae5d56045066d83a19cf6",
+      "url": "https://cdn.modrinth.com/data/FoVacERa/versions/fTRMVgyZ/lionfishapi-3.1.jar"
+    }
+  ],
+  "catalogues": {
+    "apothic-attributes": {
+      "project_id": "DGaH8Rh0",
+      "source": "https://api.modrinth.com/v2/project/DGaH8Rh0/version",
+      "compatible_versions": [
+        {
+          "version": "1.21.1-2.11.0",
+          "id": "64fZbLnj",
+          "channel": "release",
+          "published": "2026-09-29T04:49:30.492394Z"
+        },
+        {
+          "version": "1.21.1-2.10.1",
+          "id": "Xtaunf84",
+          "channel": "release",
+          "published": "2026-07-24T20:35:13.359105Z"
+        },
+        {
+          "version": "1.21.1-2.10.0",
+          "id": "7r6iuon2",
+          "channel": "release",
+          "published": "2026-07-20T04:31:31.848872Z"
+        },
+        {
+          "version": "1.21.1-2.9.1",
+          "id": "Z0nG7STl",
+          "channel": "release",
+          "published": "2026-06-19T01:22:52.160851Z"
+        }
+      ]
+    },
+    "apothic-enchanting": {
+      "project_id": "pL8MtgqY",
+      "source": "https://api.modrinth.com/v2/project/pL8MtgqY/version",
+      "compatible_versions": [
+        {
+          "version": "1.21.1-1.6.4",
+          "id": "JAQJkLJ1",
+          "channel": "release",
+          "published": "2026-10-08T04:28:30.583030Z"
+        },
+        {
+          "version": "1.21.1-1.6.3",
+          "id": "9ABEeMkc",
+          "channel": "release",
+          "published": "2026-10-04T05:22:39.811710Z"
+        },
+        {
+          "version": "1.21.1-1.6.2",
+          "id": "2vH7csNR",
+          "channel": "release",
+          "published": "2026-09-03T05:25:53.358602Z"
+        },
+        {
+          "version": "1.21.1-1.6.1",
+          "id": "56c0M28v",
+          "channel": "release",
+          "published": "2026-08-19T07:35:24.360520Z"
+        },
+        {
+          "version": "1.21.1-1.6.0",
+          "id": "HpSrSsv3",
+          "channel": "release",
+          "published": "2026-07-20T04:43:22.373221Z"
+        },
+        {
+          "version": "1.21.1-1.5.3",
+          "id": "CZ1OdBnA",
+          "channel": "release",
+          "published": "2026-06-19T01:26:45.048059Z"
+        }
+      ]
+    },
+    "ars-additions": {
+      "project_id": "GYK6Gk8R",
+      "source": "https://api.modrinth.com/v2/project/GYK6Gk8R/version",
+      "compatible_versions": [
+        {
+          "version": "21.3.0",
+          "id": "aQ0r5GD2",
+          "channel": "release",
+          "published": "2026-02-18T22:46:53.537356Z"
+        },
+        {
+          "version": "21.2.3",
+          "id": "B0CEA8jG",
+          "channel": "release",
+          "published": "2025-08-26T00:10:46.803559Z"
+        },
+        {
+          "version": "21.2.2",
+          "id": "VS35BpPs",
+          "channel": "release",
+          "published": "2025-04-06T18:15:08.151869Z"
+        },
+        {
+          "version": "21.2.0",
+          "id": "BSLKcNdS",
+          "channel": "release",
+          "published": "2025-03-08T22:21:02.665195Z"
+        },
+        {
+          "version": "21.1.6",
+          "id": "tKSFIos5",
+          "channel": "release",
+          "published": "2025-02-06T16:05:35.514933Z"
+        },
+        {
+          "version": "21.1.5",
+          "id": "a2XxgryW",
+          "channel": "release",
+          "published": "2024-12-05T00:51:18.558999Z"
+        },
+        {
+          "version": "21.1.4",
+          "id": "Ufb9o5eb",
+          "channel": "release",
+          "published": "2024-11-01T09:46:16.616446Z"
+        },
+        {
+          "version": "21.1.3",
+          "id": "5mUJMatg",
+          "channel": "release",
+          "published": "2024-10-30T23:32:35.832588Z"
+        },
+        {
+          "version": "21.1.2",
+          "id": "dOOluRhi",
+          "channel": "release",
+          "published": "2024-10-27T22:13:41.813201Z"
+        },
+        {
+          "version": "21.1.1",
+          "id": "i2Kfys5f",
+          "channel": "release",
+          "published": "2024-10-22T08:06:38.022415Z"
+        },
+        {
+          "version": "21.1.0",
+          "id": "zshk2MXk",
+          "channel": "release",
+          "published": "2024-10-21T22:21:39.615552Z"
+        },
+        {
+          "version": "21.0.2",
+          "id": "7z2AnyJY",
+          "channel": "release",
+          "published": "2024-09-06T19:42:41.626941Z"
+        },
+        {
+          "version": "21.0.1",
+          "id": "BlFlsF2P",
+          "channel": "release",
+          "published": "2024-08-30T23:46:17.057080Z"
+        },
+        {
+          "version": "21.0.0-alpha2",
+          "id": "uq5jhisd",
+          "channel": "alpha",
+          "published": "2024-08-25T20:39:36.482537Z"
+        },
+        {
+          "version": "21.0.0-alpha1",
+          "id": "v14bCrXq",
+          "channel": "alpha",
+          "published": "2024-08-25T00:22:20.407480Z"
+        }
+      ]
+    },
+    "ars-creo": {
+      "project_id": "fZ324GMc",
+      "source": "https://api.modrinth.com/v2/project/fZ324GMc/version",
+      "compatible_versions": [
+        {
+          "version": "5.4.0",
+          "id": "LqOllHms",
+          "channel": "release",
+          "published": "2026-05-24T17:22:00.935775Z"
+        },
+        {
+          "version": "5.3.1",
+          "id": "l9IAhn9x",
+          "channel": "release",
+          "published": "2026-05-22T00:32:03.563376Z"
+        },
+        {
+          "version": "5.3.0",
+          "id": "59SNV4wT",
+          "channel": "release",
+          "published": "2026-05-20T14:16:29.710360Z"
+        },
+        {
+          "version": "5.2.0",
+          "id": "qXMGsOrj",
+          "channel": "release",
+          "published": "2026-01-26T05:16:50.162172Z"
+        },
+        {
+          "version": "5.2.0",
+          "id": "97dAXuzS",
+          "channel": "release",
+          "published": "2026-01-26T01:50:38.783419Z"
+        }
+      ]
+    },
+    "ars-n-spells": {
+      "project_id": "NlMT8pQt",
+      "source": "https://api.modrinth.com/v2/project/NlMT8pQt/version",
+      "compatible_versions": [
+        {
+          "version": "3.3.5",
+          "id": "5OeZngO7",
+          "channel": "release",
+          "published": "2026-10-02T04:01:58.881953Z"
+        },
+        {
+          "version": "3.2.4",
+          "id": "VFyvh1bi",
+          "channel": "release",
+          "published": "2026-09-04T02:24:11.732687Z"
+        },
+        {
+          "version": "3.2.2",
+          "id": "mENKy7pT",
+          "channel": "release",
+          "published": "2026-08-29T00:38:38.815966Z"
+        },
+        {
+          "version": "3.0.1",
+          "id": "JD5XzVCD",
+          "channel": "release",
+          "published": "2026-07-06T14:50:49.101881Z"
+        },
+        {
+          "version": "2.5.0",
+          "id": "S3eaWoEd",
+          "channel": "release",
+          "published": "2026-06-15T02:56:54.979474Z"
+        }
+      ]
+    },
+    "ars-nouveau": {
+      "project_id": "TKB6INcv",
+      "source": "https://api.modrinth.com/v2/project/TKB6INcv/version",
+      "compatible_versions": [
+        {
+          "version": "5.14.0",
+          "id": "QdnXYimH",
+          "channel": "release",
+          "published": "2026-11-30T02:07:28.637811Z"
+        },
+        {
+          "version": "5.13.5",
+          "id": "ALmdjtiq",
+          "channel": "release",
+          "published": "2026-11-09T03:43:00.664236Z"
+        },
+        {
+          "version": "5.13.4",
+          "id": "CHw9k5Va",
+          "channel": "release",
+          "published": "2026-11-03T13:57:57.454678Z"
+        },
+        {
+          "version": "5.13.3",
+          "id": "yWDnir1o",
+          "channel": "release",
+          "published": "2026-10-03T21:59:44.363453Z"
+        },
+        {
+          "version": "5.13.2",
+          "id": "1VWyxABY",
+          "channel": "release",
+          "published": "2026-09-27T18:45:34.496419Z"
+        },
+        {
+          "version": "5.13.1",
+          "id": "qEFs5RRw",
+          "channel": "release",
+          "published": "2026-08-24T03:30:50.873063Z"
+        },
+        {
+          "version": "5.13.0",
+          "id": "ugLa4qlw",
+          "channel": "release",
+          "published": "2026-07-27T03:35:03.988972Z"
+        },
+        {
+          "version": "5.12.1",
+          "id": "7IK2KsiH",
+          "channel": "release",
+          "published": "2026-06-30T14:27:53.066110Z"
+        },
+        {
+          "version": "5.12.0",
+          "id": "lEeNuwlW",
+          "channel": "release",
+          "published": "2026-06-17T00:52:47.743394Z"
+        },
+        {
+          "version": "5.11.7",
+          "id": "7it3AMKj",
+          "channel": "release",
+          "published": "2026-06-05T16:58:06.663445Z"
+        },
+        {
+          "version": "5.11.6",
+          "id": "ZjQKuuy5",
+          "channel": "release",
+          "published": "2026-05-27T01:58:01.421539Z"
+        },
+        {
+          "version": "5.11.5",
+          "id": "8VP4YHYr",
+          "channel": "release",
+          "published": "2026-05-13T04:15:19.408288Z"
+        },
+        {
+          "version": "5.11.4",
+          "id": "IFrXME1k",
+          "channel": "release",
+          "published": "2026-05-08T23:53:34.682297Z"
+        },
+        {
+          "version": "5.11.3",
+          "id": "BmGGrC9A",
+          "channel": "release",
+          "published": "2026-03-15T22:08:16.641988Z"
+        },
+        {
+          "version": "5.11.2",
+          "id": "jQHRV6Y0",
+          "channel": "release",
+          "published": "2026-02-16T16:05:03.694138Z"
+        },
+        {
+          "version": "5.11.1",
+          "id": "iZimtaF0",
+          "channel": "release",
+          "published": "2026-01-04T18:43:07.922579Z"
+        },
+        {
+          "version": "5.11.0",
+          "id": "o3KBA7yy",
+          "channel": "release",
+          "published": "2025-12-30T00:21:29.835575Z"
+        },
+        {
+          "version": "5.10.6",
+          "id": "pFwdTxwL",
+          "channel": "release",
+          "published": "2025-10-12T18:19:26.163582Z"
+        },
+        {
+          "version": "5.10.5",
+          "id": "DwPYVJRe",
+          "channel": "release",
+          "published": "2025-09-28T22:27:46.092667Z"
+        },
+        {
+          "version": "5.10.4",
+          "id": "kbGRLdlE",
+          "channel": "release",
+          "published": "2025-09-02T04:15:16.006668Z"
+        },
+        {
+          "version": "5.10.3",
+          "id": "xIV96Oiu",
+          "channel": "release",
+          "published": "2025-07-30T04:01:47.155770Z"
+        },
+        {
+          "version": "5.10.2",
+          "id": "25UIRyBN",
+          "channel": "release",
+          "published": "2025-07-15T03:23:33.095468Z"
+        },
+        {
+          "version": "5.10.1",
+          "id": "GDlb35ZZ",
+          "channel": "release",
+          "published": "2025-07-14T02:43:25.216689Z"
+        },
+        {
+          "version": "5.10.0",
+          "id": "wMbhv5fp",
+          "channel": "release",
+          "published": "2025-07-12T01:10:18.192321Z"
+        },
+        {
+          "version": "5.9.4",
+          "id": "XbkLdBPV",
+          "channel": "release",
+          "published": "2025-06-29T04:14:05.330736Z"
+        },
+        {
+          "version": "5.9.3",
+          "id": "OxDRzp1L",
+          "channel": "release",
+          "published": "2025-06-28T21:41:42.408080Z"
+        },
+        {
+          "version": "5.9.2",
+          "id": "OBJEolKK",
+          "channel": "release",
+          "published": "2025-06-27T22:55:46.665740Z"
+        },
+        {
+          "version": "5.9.1",
+          "id": "EqUriQjO",
+          "channel": "release",
+          "published": "2025-06-25T14:47:53.242262Z"
+        },
+        {
+          "version": "5.9.0",
+          "id": "6HjOoz99",
+          "channel": "release",
+          "published": "2025-06-25T14:09:03.604114Z"
+        },
+        {
+          "version": "5.8.6",
+          "id": "qVheh4H2",
+          "channel": "release",
+          "published": "2025-06-13T15:36:38.679815Z"
+        },
+        {
+          "version": "5.8.5",
+          "id": "eWFT4zXG",
+          "channel": "release",
+          "published": "2025-06-13T00:59:22.582857Z"
+        },
+        {
+          "version": "5.8.4",
+          "id": "asuvWDxU",
+          "channel": "release",
+          "published": "2025-06-11T16:42:01.677612Z"
+        },
+        {
+          "version": "5.8.3",
+          "id": "3ZneDEV4",
+          "channel": "release",
+          "published": "2025-05-15T22:12:16.514181Z"
+        },
+        {
+          "version": "5.8.2",
+          "id": "c8Ssk6O6",
+          "channel": "release",
+          "published": "2025-04-26T20:17:00.122375Z"
+        }
+      ]
+    },
+    "collectors-album": {
+      "project_id": "4pdmGHx9",
+      "source": "https://api.modrinth.com/v2/project/4pdmGHx9/version",
+      "compatible_versions": [
+        {
+          "version": "2.9.0+1.21.1",
+          "id": "wfBI9VYm",
+          "channel": "release",
+          "published": "2026-10-17T14:07:41.428827Z"
+        },
+        {
+          "version": "2.8.2+1.21.1",
+          "id": "QLVKkTHv",
+          "channel": "release",
+          "published": "2026-09-25T15:16:29.471299Z"
+        },
+        {
+          "version": "2.8.0+1.21.1",
+          "id": "Yvm5QCJY",
+          "channel": "release",
+          "published": "2026-08-07T15:55:02.938525Z"
+        },
+        {
+          "version": "2.6.1",
+          "id": "OCK4esOi",
+          "channel": "release",
+          "published": "2026-05-07T14:49:34.528210Z"
+        },
+        {
+          "version": "2.6.0",
+          "id": "8NU5V7HV",
+          "channel": "release",
+          "published": "2026-01-07T17:56:32.960579Z"
+        },
+        {
+          "version": "2.5.0",
+          "id": "vpjoprYN",
+          "channel": "release",
+          "published": "2025-07-17T18:17:54.713129Z"
+        },
+        {
+          "version": "2.4.0",
+          "id": "MgzsN9PS",
+          "channel": "release",
+          "published": "2025-06-08T14:07:34.854651Z"
+        },
+        {
+          "version": "2.3.0",
+          "id": "bDtUIvPG",
+          "channel": "release",
+          "published": "2025-06-01T20:38:35.099752Z"
+        },
+        {
+          "version": "2.2.1",
+          "id": "2tOOWqD7",
+          "channel": "release",
+          "published": "2025-04-23T12:03:40.419903Z"
+        },
+        {
+          "version": "2.2.0",
+          "id": "ZJKG912s",
+          "channel": "release",
+          "published": "2025-03-29T15:23:15.288509Z"
+        },
+        {
+          "version": "2.1.6",
+          "id": "gn1C8xhb",
+          "channel": "release",
+          "published": "2025-03-16T14:56:45.921243Z"
+        },
+        {
+          "version": "2.1.5",
+          "id": "CJdPM1l0",
+          "channel": "release",
+          "published": "2024-12-30T17:02:42.051216Z"
+        },
+        {
+          "version": "2.1.4",
+          "id": "soyfGTCw",
+          "channel": "release",
+          "published": "2024-11-14T23:59:29.832827Z"
+        },
+        {
+          "version": "2.1.3",
+          "id": "YhDakAMu",
+          "channel": "release",
+          "published": "2024-10-02T19:02:00.786225Z"
+        },
+        {
+          "version": "2.1.2",
+          "id": "FmZKYJbt",
+          "channel": "release",
+          "published": "2024-08-20T18:33:23.284716Z"
+        },
+        {
+          "version": "2.1.1",
+          "id": "dWdmfzlo",
+          "channel": "release",
+          "published": "2024-08-15T19:35:51.011946Z"
+        },
+        {
+          "version": "2.1.0",
+          "id": "KsgEVTDg",
+          "channel": "release",
+          "published": "2024-08-11T10:54:48.444616Z"
+        }
+      ]
+    },
+    "configuration": {
+      "project_id": "3WjjSM5O",
+      "source": "https://api.modrinth.com/v2/project/3WjjSM5O/version",
+      "compatible_versions": [
+        {
+          "version": "3.1.1",
+          "id": "6Mztfq1u",
+          "channel": "release",
+          "published": "2025-07-17T16:35:10.242772Z"
+        },
+        {
+          "version": "3.1.0",
+          "id": "5yOMqwTs",
+          "channel": "release",
+          "published": "2024-10-01T21:06:27.410714Z"
+        },
+        {
+          "version": "3.0.0",
+          "id": "zX1zVjiu",
+          "channel": "release",
+          "published": "2024-08-10T20:21:19.587597Z"
+        }
+      ]
+    },
+    "create-enchantment-industry": {
+      "project_id": "JWGBpFUP",
+      "source": "https://api.modrinth.com/v2/project/JWGBpFUP/version",
+      "compatible_versions": [
+        {
+          "version": "2.5.4b",
+          "id": "L6VSDdC4",
+          "channel": "beta",
+          "published": "2026-10-09T04:17:40.641650Z"
+        },
+        {
+          "version": "2.5.4",
+          "id": "WJ2VPWAG",
+          "channel": "beta",
+          "published": "2026-09-17T03:23:27.054308Z"
+        },
+        {
+          "version": "2.5.3b",
+          "id": "ASyjJTVL",
+          "channel": "beta",
+          "published": "2026-08-29T16:49:51.448316Z"
+        },
+        {
+          "version": "2.5.3",
+          "id": "Y6ZGWuZr",
+          "channel": "beta",
+          "published": "2026-08-22T11:58:26.167586Z"
+        },
+        {
+          "version": "2.5.2",
+          "id": "LOammszO",
+          "channel": "beta",
+          "published": "2026-08-18T09:35:37.051128Z"
+        },
+        {
+          "version": "2.5.1b",
+          "id": "wYGhrJPO",
+          "channel": "beta",
+          "published": "2026-08-12T01:38:51.156098Z"
+        },
+        {
+          "version": "2.5.1",
+          "id": "FBBRa9Pr",
+          "channel": "beta",
+          "published": "2026-08-04T15:26:38.183651Z"
+        },
+        {
+          "version": "2.5.0",
+          "id": "FE6xtrC7",
+          "channel": "beta",
+          "published": "2026-08-01T09:49:32.120216Z"
+        },
+        {
+          "version": "2.5.0-preview-alpha1",
+          "id": "8XedJhwv",
+          "channel": "alpha",
+          "published": "2026-06-15T02:54:40.272979Z"
+        },
+        {
+          "version": "2.4.2",
+          "id": "qUpvzZ83",
+          "channel": "release",
+          "published": "2026-06-13T10:31:57.948301Z"
+        },
+        {
+          "version": "2.4.1",
+          "id": "QclZk1u6",
+          "channel": "release",
+          "published": "2026-06-06T07:11:35.006003Z"
+        },
+        {
+          "version": "2.4.0",
+          "id": "1ct4DxaA",
+          "channel": "beta",
+          "published": "2026-06-05T15:05:19.391404Z"
+        },
+        {
+          "version": "2.3.1",
+          "id": "zjSKnkVT",
+          "channel": "release",
+          "published": "2026-04-23T05:38:16.102313Z"
+        },
+        {
+          "version": "2.3.0",
+          "id": "o56ltpU3",
+          "channel": "release",
+          "published": "2026-02-21T02:51:31.129575Z"
+        },
+        {
+          "version": "2.2.5b",
+          "id": "RhbACzlM",
+          "channel": "release",
+          "published": "2025-11-13T07:05:40.617239Z"
+        },
+        {
+          "version": "2.2.5",
+          "id": "73AaO9k3",
+          "channel": "release",
+          "published": "2025-11-12T12:33:36.767685Z"
+        },
+        {
+          "version": "2.2.4",
+          "id": "WIxFZoRd",
+          "channel": "release",
+          "published": "2025-10-28T04:22:35.027808Z"
+        },
+        {
+          "version": "2.2.3",
+          "id": "MX1kUszH",
+          "channel": "release",
+          "published": "2025-10-09T00:28:19.149236Z"
+        },
+        {
+          "version": "2.2.2b",
+          "id": "xqcOSCRj",
+          "channel": "release",
+          "published": "2025-09-12T23:38:43.896332Z"
+        },
+        {
+          "version": "2.2.2",
+          "id": "fq6vaJiG",
+          "channel": "release",
+          "published": "2025-09-07T23:35:00.462714Z"
+        },
+        {
+          "version": "2.2.1b",
+          "id": "pmJFALu2",
+          "channel": "release",
+          "published": "2025-09-06T23:43:32.194416Z"
+        },
+        {
+          "version": "2.2.1",
+          "id": "wn3mPSaU",
+          "channel": "release",
+          "published": "2025-09-06T03:32:11.342150Z"
+        },
+        {
+          "version": "2.2.0",
+          "id": "i1D2jIwZ",
+          "channel": "release",
+          "published": "2025-08-31T14:21:07.370611Z"
+        },
+        {
+          "version": "2.1.7",
+          "id": "MYRXafDX",
+          "channel": "release",
+          "published": "2025-07-03T07:18:11.747612Z"
+        },
+        {
+          "version": "2.1.6",
+          "id": "p8KnWGu6",
+          "channel": "release",
+          "published": "2025-06-13T06:32:13.954066Z"
+        },
+        {
+          "version": "2.1.5",
+          "id": "hA7oxhH2",
+          "channel": "release",
+          "published": "2025-05-20T03:07:57.013420Z"
+        },
+        {
+          "version": "2.1.4",
+          "id": "xpUZho45",
+          "channel": "release",
+          "published": "2025-05-16T00:22:16.329691Z"
+        },
+        {
+          "version": "2.1.3",
+          "id": "f5oaKhrn",
+          "channel": "release",
+          "published": "2025-05-12T09:52:40.622551Z"
+        },
+        {
+          "version": "2.1.2",
+          "id": "qDJsCymP",
+          "channel": "release",
+          "published": "2025-05-11T06:08:03.630861Z"
+        },
+        {
+          "version": "2.1.1",
+          "id": "Cc2WPZ0j",
+          "channel": "release",
+          "published": "2025-05-04T09:41:22.618403Z"
+        },
+        {
+          "version": "2.1.0",
+          "id": "bpx0xEzC",
+          "channel": "release",
+          "published": "2025-04-30T09:08:41.148206Z"
+        },
+        {
+          "version": "2.0.13",
+          "id": "Mrkfh7lW",
+          "channel": "release",
+          "published": "2025-04-27T15:02:36.339800Z"
+        },
+        {
+          "version": "2.0.12",
+          "id": "6Sm3fbJb",
+          "channel": "release",
+          "published": "2025-04-23T10:25:13.219249Z"
+        },
+        {
+          "version": "2.0.11",
+          "id": "iaHj6457",
+          "channel": "beta",
+          "published": "2025-04-21T07:21:40.881012Z"
+        },
+        {
+          "version": "2.0.10",
+          "id": "YW12m7oK",
+          "channel": "beta",
+          "published": "2025-04-20T07:50:57.094799Z"
+        },
+        {
+          "version": "2.0.9",
+          "id": "tVEC7kDx",
+          "channel": "beta",
+          "published": "2025-04-19T14:38:51.454385Z"
+        },
+        {
+          "version": "2.0.8",
+          "id": "6veBkaak",
+          "channel": "beta",
+          "published": "2025-04-17T06:01:30.931133Z"
+        },
+        {
+          "version": "2.0.7",
+          "id": "uOTEbQ2D",
+          "channel": "beta",
+          "published": "2025-04-16T01:56:08.398437Z"
+        },
+        {
+          "version": "2.0.6",
+          "id": "zQ5PjeES",
+          "channel": "beta",
+          "published": "2025-04-15T02:36:02.007616Z"
+        },
+        {
+          "version": "2.0.5",
+          "id": "oiPS4tLA",
+          "channel": "beta",
+          "published": "2025-04-14T01:49:26.832914Z"
+        },
+        {
+          "version": "2.0.4",
+          "id": "C3VWIAB4",
+          "channel": "beta",
+          "published": "2025-04-13T03:37:51.562405Z"
+        },
+        {
+          "version": "2.0.2",
+          "id": "Ue21yTlu",
+          "channel": "beta",
+          "published": "2025-04-12T11:40:50.909107Z"
+        },
+        {
+          "version": "2.0.1",
+          "id": "hY8pRy9F",
+          "channel": "beta",
+          "published": "2025-04-12T06:53:06.216054Z"
+        },
+        {
+          "version": "2.0.0",
+          "id": "P0gWpW7Y",
+          "channel": "beta",
+          "published": "2025-04-12T00:50:21.097036Z"
+        }
+      ]
+    },
+    "dungeons-and-taverns": {
+      "project_id": "tpehi7ww",
+      "source": "https://api.modrinth.com/v2/project/tpehi7ww/version",
+      "compatible_versions": [
+        {
+          "version": "v4.4.4+mod",
+          "id": "BYUUUeZA",
+          "channel": "release",
+          "published": "2024-09-29T19:53:08.688601Z"
+        },
+        {
+          "version": "v4.4.3+mod",
+          "id": "bJq6DOLA",
+          "channel": "release",
+          "published": "2024-09-26T20:51:29.358322Z"
+        },
+        {
+          "version": "v4.4.2+mod",
+          "id": "ABI4t0RK",
+          "channel": "release",
+          "published": "2024-09-26T20:35:48.014348Z"
+        },
+        {
+          "version": "v4.4.1+mod",
+          "id": "3pKP7GfI",
+          "channel": "release",
+          "published": "2024-09-26T19:49:43.591157Z"
+        },
+        {
+          "version": "4.4+mod",
+          "id": "oiBH7RGx",
+          "channel": "release",
+          "published": "2024-09-15T05:43:10.633927Z"
+        },
+        {
+          "version": "v4.3+mod",
+          "id": "PoMcAQWW",
+          "channel": "release",
+          "published": "2024-08-11T20:25:09.313756Z"
+        }
+      ]
+    },
+    "fintastic": {
+      "project_id": "s91ifBqW",
+      "source": "https://api.modrinth.com/v2/project/s91ifBqW/version",
+      "compatible_versions": [
+        {
+          "version": "1.21.1-3.3",
+          "id": "QyDbmh7J",
+          "channel": "release",
+          "published": "2026-07-19T14:59:19.852214Z"
+        }
+      ]
+    },
+    "fowlplay": {
+      "project_id": "WpXfePbg",
+      "source": "https://api.modrinth.com/v2/project/WpXfePbg/version",
+      "compatible_versions": [
+        {
+          "version": "1.2.4+1.21.1-neoforge",
+          "id": "AYohpwY8",
+          "channel": "release",
+          "published": "2026-11-24T19:26:09.175898Z"
+        },
+        {
+          "version": "1.2.3+1.21.1-neoforge",
+          "id": "kZyPjCmU",
+          "channel": "release",
+          "published": "2026-08-04T21:33:55.981360Z"
+        },
+        {
+          "version": "1.2.2+1.21.1-neoforge",
+          "id": "Ax2DbKoP",
+          "channel": "release",
+          "published": "2026-07-31T22:03:56.036164Z"
+        },
+        {
+          "version": "1.2.1+1.21.1-neoforge",
+          "id": "OYMIKqja",
+          "channel": "release",
+          "published": "2026-06-30T03:17:19.064544Z"
+        },
+        {
+          "version": "1.2.0+1.21.1-neoforge",
+          "id": "b8RarI02",
+          "channel": "release",
+          "published": "2026-06-23T23:22:48.791095Z"
+        },
+        {
+          "version": "1.1.2+1.21.1-neoforge",
+          "id": "F8PYwXS5",
+          "channel": "release",
+          "published": "2025-12-31T18:02:50.929178Z"
+        },
+        {
+          "version": "1.1.1+1.21.1-neoforge",
+          "id": "E8sSxhfr",
+          "channel": "release",
+          "published": "2025-12-06T18:01:24.940203Z"
+        },
+        {
+          "version": "1.1.0+1.21.1-neoforge",
+          "id": "KetYYg16",
+          "channel": "release",
+          "published": "2025-12-05T17:17:41.311705Z"
+        },
+        {
+          "version": "1.1.0-beta.6+1.21.1-neoforge",
+          "id": "nAg8WrkS",
+          "channel": "beta",
+          "published": "2025-11-23T01:12:15.610945Z"
+        },
+        {
+          "version": "1.1.0-beta.5+1.21.1-neoforge",
+          "id": "IknNGALU",
+          "channel": "beta",
+          "published": "2025-11-19T03:37:33.389958Z"
+        },
+        {
+          "version": "1.1.0-beta.4+1.21.1-neoforge",
+          "id": "PdcNePC3",
+          "channel": "beta",
+          "published": "2025-11-16T04:21:03.848057Z"
+        },
+        {
+          "version": "1.1.0-beta.3+1.21.1-neoforge",
+          "id": "Vc3u6Hop",
+          "channel": "beta",
+          "published": "2025-10-19T17:52:40.656024Z"
+        },
+        {
+          "version": "1.1.0-beta.2+1.21.1-neoforge",
+          "id": "MdrBRtrE",
+          "channel": "beta",
+          "published": "2025-10-18T17:40:59.898974Z"
+        },
+        {
+          "version": "1.1.0-beta.1+1.21.1-neoforge",
+          "id": "9DtKaNZ3",
+          "channel": "beta",
+          "published": "2025-10-18T15:37:31.984211Z"
+        },
+        {
+          "version": "1.0.0+1.21.1-neoforge",
+          "id": "o3xdxJLk",
+          "channel": "release",
+          "published": "2025-07-29T21:39:11.297939Z"
+        },
+        {
+          "version": "1.0.0-beta.12+1.21.1-neoforge",
+          "id": "Ab0qdifs",
+          "channel": "beta",
+          "published": "2025-07-15T23:52:11.814494Z"
+        },
+        {
+          "version": "1.0.0-beta.11+1.21.1-neoforge",
+          "id": "SWOBV0LZ",
+          "channel": "beta",
+          "published": "2025-06-27T20:15:48.501303Z"
+        },
+        {
+          "version": "1.0.0-beta.10+1.21.1-neoforge",
+          "id": "UrTG6dMB",
+          "channel": "beta",
+          "published": "2025-06-26T17:05:18.469975Z"
+        },
+        {
+          "version": "1.0.0-beta.9+1.21.1-sinytra",
+          "id": "HzQ9vKVs",
+          "channel": "beta",
+          "published": "2025-04-12T22:26:10.801198Z"
+        },
+        {
+          "version": "1.0.0-beta.8+1.21.1-sinytra",
+          "id": "aLIdJQwV",
+          "channel": "beta",
+          "published": "2025-04-12T03:02:12.303748Z"
+        },
+        {
+          "version": "1.0.0-beta.7+1.21.1-sinytra",
+          "id": "XBFpQ1Nb",
+          "channel": "beta",
+          "published": "2025-03-12T04:00:08.781815Z"
+        }
+      ]
+    },
+    "hardcore-revival": {
+      "project_id": "HqKoXaXz",
+      "source": "https://api.modrinth.com/v2/project/HqKoXaXz/version",
+      "compatible_versions": [
+        {
+          "version": "21.1.22+neoforge-1.21.1",
+          "id": "uz0zlIe3",
+          "channel": "release",
+          "published": "2026-09-08T13:22:24.208062Z"
+        },
+        {
+          "version": "21.1.20+neoforge-1.21.1",
+          "id": "omfiJTxJ",
+          "channel": "release",
+          "published": "2026-08-21T05:41:57.016344Z"
+        },
+        {
+          "version": "21.1.19+neoforge-1.21.1",
+          "id": "HPl79znW",
+          "channel": "release",
+          "published": "2026-08-14T07:50:00.555149Z"
+        },
+        {
+          "version": "21.1.18+neoforge-1.21.1",
+          "id": "ZA1Yr6hf",
+          "channel": "release",
+          "published": "2026-07-31T06:35:20.805408Z"
+        },
+        {
+          "version": "21.1.17+neoforge-1.21.1",
+          "id": "ucgXANhv",
+          "channel": "release",
+          "published": "2026-07-10T06:00:53.098017Z"
+        },
+        {
+          "version": "21.1.16+neoforge-1.21.1",
+          "id": "cisVxHWW",
+          "channel": "release",
+          "published": "2026-07-03T06:16:47.984585Z"
+        },
+        {
+          "version": "21.1.15+neoforge-1.21.1",
+          "id": "3WWOFcO5",
+          "channel": "release",
+          "published": "2026-06-13T07:38:47.447705Z"
+        },
+        {
+          "version": "21.1.14+neoforge-1.21.1",
+          "id": "RNtG0obY",
+          "channel": "release",
+          "published": "2026-04-22T10:26:59.423387Z"
+        },
+        {
+          "version": "21.1.13+neoforge-1.21.1",
+          "id": "TjnZlO72",
+          "channel": "release",
+          "published": "2026-02-21T16:29:14.726882Z"
+        },
+        {
+          "version": "21.1.12+neoforge-1.21.1",
+          "id": "8snZ5j4i",
+          "channel": "release",
+          "published": "2026-02-11T15:59:04.313867Z"
+        },
+        {
+          "version": "21.1.11+neoforge-1.21.1",
+          "id": "U8B5vjqK",
+          "channel": "release",
+          "published": "2025-12-10T14:30:03.720841Z"
+        },
+        {
+          "version": "21.1.9+neoforge-1.21.1",
+          "id": "y3thm3wI",
+          "channel": "release",
+          "published": "2025-11-01T19:05:44.735235Z"
+        },
+        {
+          "version": "21.1.8+neoforge-1.21.1",
+          "id": "5B4eETFU",
+          "channel": "release",
+          "published": "2025-07-25T08:22:16.084185Z"
+        },
+        {
+          "version": "21.1.7+neoforge-1.21.1",
+          "id": "4bSDbAcX",
+          "channel": "release",
+          "published": "2025-04-11T16:57:26.494319Z"
+        },
+        {
+          "version": "21.1.6+neoforge-1.21.1",
+          "id": "VgLdYfuX",
+          "channel": "release",
+          "published": "2025-02-01T23:05:40.784130Z"
+        },
+        {
+          "version": "21.1.5+neoforge-1.21.1",
+          "id": "XWdvsFEh",
+          "channel": "release",
+          "published": "2024-11-04T07:26:18.222948Z"
+        },
+        {
+          "version": "21.1.4+neoforge-1.21.1",
+          "id": "UjPqKpTu",
+          "channel": "release",
+          "published": "2024-10-30T17:21:20.504902Z"
+        },
+        {
+          "version": "21.1.2+neoforge-1.21.1",
+          "id": "AmQ7fs9w",
+          "channel": "release",
+          "published": "2024-09-17T07:12:51.383839Z"
+        },
+        {
+          "version": "21.1.1+neoforge-1.21.1",
+          "id": "G0r0PKDc",
+          "channel": "release",
+          "published": "2024-08-13T05:32:47.683515Z"
+        }
+      ]
+    },
+    "hex-casting": {
+      "project_id": "nTW3yKrm",
+      "source": "https://api.modrinth.com/v2/project/nTW3yKrm/version",
+      "compatible_versions": []
+    },
+    "hexcast-neoforged": {
+      "project_id": "lZGsiJ1L",
+      "source": "https://api.modrinth.com/v2/project/lZGsiJ1L/version",
+      "compatible_versions": [
+        {
+          "version": "0.11.1-19",
+          "id": "3qkLQwpf",
+          "channel": "release",
+          "published": "2026-11-02T12:47:00.084817Z"
+        },
+        {
+          "version": "0.11.1-16",
+          "id": "pceyKFMr",
+          "channel": "release",
+          "published": "2026-07-08T16:55:29.521563Z"
+        }
+      ]
+    },
+    "hybrid-aquatic": {
+      "project_id": "HH4FjUqN",
+      "source": "https://api.modrinth.com/v2/project/HH4FjUqN/version",
+      "compatible_versions": [
+        {
+          "version": "mc1.21.1-1.7.5-neoforge",
+          "id": "pcVzvhyp",
+          "channel": "release",
+          "published": "2026-12-05T20:37:39.174945Z"
+        },
+        {
+          "version": "mc1.21.1-1.7.4-neoforge",
+          "id": "jdOU7Pzu",
+          "channel": "release",
+          "published": "2026-10-04T22:47:25.160769Z"
+        },
+        {
+          "version": "mc1.21.1-1.7.3-neoforge",
+          "id": "WoaSrx48",
+          "channel": "release",
+          "published": "2026-09-22T23:16:42.353196Z"
+        },
+        {
+          "version": "mc1.21.1-1.7.2-neoforge",
+          "id": "PgAiinc1",
+          "channel": "release",
+          "published": "2026-09-15T22:08:19.816361Z"
+        },
+        {
+          "version": "mc1.21.1-1.7.0-neoforge",
+          "id": "7DUMeGLM",
+          "channel": "release",
+          "published": "2026-09-13T00:15:22.639127Z"
+        },
+        {
+          "version": "1.6.9-neoforge",
+          "id": "nSHix8lr",
+          "channel": "release",
+          "published": "2026-08-07T11:10:22.185093Z"
+        },
+        {
+          "version": "1.6.8-neoforge",
+          "id": "NUmFVw9p",
+          "channel": "release",
+          "published": "2026-07-19T02:19:16.346834Z"
+        },
+        {
+          "version": "1.6.7-neoforge",
+          "id": "o2nkL7fw",
+          "channel": "release",
+          "published": "2026-07-13T21:49:15.064986Z"
+        },
+        {
+          "version": "1.6.6-neoforge",
+          "id": "GMB0oO6v",
+          "channel": "release",
+          "published": "2026-07-12T18:21:56.495524Z"
+        },
+        {
+          "version": "1.6.5-neoforge",
+          "id": "49Eue9RH",
+          "channel": "release",
+          "published": "2026-07-11T22:34:59.790637Z"
+        },
+        {
+          "version": "1.5.5-neoforge",
+          "id": "1DTuj8UO",
+          "channel": "release",
+          "published": "2026-03-01T03:05:49.423207Z"
+        },
+        {
+          "version": "1.5.4-neoforge",
+          "id": "LfdJVCH9",
+          "channel": "release",
+          "published": "2026-01-03T01:42:45.729160Z"
+        },
+        {
+          "version": "1.5.3-neoforge",
+          "id": "gHtzPaZY",
+          "channel": "release",
+          "published": "2025-11-09T09:05:01.620554Z"
+        },
+        {
+          "version": "1.5.2-neoforge",
+          "id": "V9FdEmtE",
+          "channel": "release",
+          "published": "2025-10-27T21:55:42.526618Z"
+        },
+        {
+          "version": "1.5.1-neoforge",
+          "id": "zCGfWzcA",
+          "channel": "release",
+          "published": "2025-10-17T22:48:16.498494Z"
+        }
+      ]
+    },
+    "irons-lib": {
+      "project_id": "9nfaJPtX",
+      "source": "https://api.modrinth.com/v2/project/9nfaJPtX/version",
+      "compatible_versions": [
+        {
+          "version": "1.21.1-2.4.0",
+          "id": "26w23ufT",
+          "channel": "release",
+          "published": "2026-11-18T17:30:58.365756Z"
+        },
+        {
+          "version": "1.21.1-2.3.0",
+          "id": "dgH7P81J",
+          "channel": "release",
+          "published": "2026-10-25T23:31:19.997180Z"
+        },
+        {
+          "version": "1.21.1-2.2.0",
+          "id": "lUwUKYPl",
+          "channel": "release",
+          "published": "2026-09-25T17:10:56.610575Z"
+        },
+        {
+          "version": "1.21.1-2.1.1",
+          "id": "LCz9eJnc",
+          "channel": "release",
+          "published": "2026-09-21T15:21:35.488977Z"
+        },
+        {
+          "version": "1.21.1-2.1.0",
+          "id": "sQyzhxuH",
+          "channel": "release",
+          "published": "2026-07-04T21:36:13.219117Z"
+        },
+        {
+          "version": "1.21.1-1.1.0",
+          "id": "2K9JED9J",
+          "channel": "release",
+          "published": "2026-06-15T18:32:58.484052Z"
+        },
+        {
+          "version": "1.21.1-1.0.2",
+          "id": "sRMMFgei",
+          "channel": "release",
+          "published": "2026-04-12T15:57:24.438892Z"
+        },
+        {
+          "version": "1.21.1-1.0.1",
+          "id": "bMwxBAZy",
+          "channel": "release",
+          "published": "2026-03-28T19:07:17.264200Z"
+        },
+        {
+          "version": "1.21.1-1.0.0",
+          "id": "HtBJ3Dmt",
+          "channel": "release",
+          "published": "2026-03-27T18:58:41.752276Z"
+        }
+      ]
+    },
+    "irons-spells-n-spellbooks": {
+      "project_id": "s4OWxYQQ",
+      "source": "https://api.modrinth.com/v2/project/s4OWxYQQ/version",
+      "compatible_versions": [
+        {
+          "version": "1.21.1-3.16.4",
+          "id": "Gzh2DpBL",
+          "channel": "release",
+          "published": "2026-11-19T16:16:23.649162Z"
+        },
+        {
+          "version": "1.21.1-3.16.3",
+          "id": "slKLosTb",
+          "channel": "release",
+          "published": "2026-08-18T20:35:24.636459Z"
+        },
+        {
+          "version": "1.21.1-3.16.2",
+          "id": "RtvqnbKi",
+          "channel": "release",
+          "published": "2026-07-04T21:36:57.465785Z"
+        },
+        {
+          "version": "1.21.1-3.16.1",
+          "id": "l6y70Qts",
+          "channel": "release",
+          "published": "2026-06-15T18:32:00.968194Z"
+        },
+        {
+          "version": "1.21.1-3.16.0",
+          "id": "AvHIYbZi",
+          "channel": "release",
+          "published": "2026-06-05T19:56:38.381869Z"
+        },
+        {
+          "version": "1.21.1-3.15.6",
+          "id": "GpAw0Y4D",
+          "channel": "release",
+          "published": "2026-04-12T15:59:58.224850Z"
+        },
+        {
+          "version": "1.21.1-3.15.5",
+          "id": "sPqLXk3a",
+          "channel": "release",
+          "published": "2026-03-27T18:55:33.440245Z"
+        },
+        {
+          "version": "1.21.1-3.15.2",
+          "id": "Cu7ovsnN",
+          "channel": "release",
+          "published": "2026-01-30T23:39:49.652601Z"
+        },
+        {
+          "version": "1.21.1-3.15.1",
+          "id": "5pHjdPbv",
+          "channel": "release",
+          "published": "2026-01-30T19:44:37.450372Z"
+        },
+        {
+          "version": "1.21.1-3.15.0",
+          "id": "7vZVzEH1",
+          "channel": "release",
+          "published": "2026-01-07T19:43:26.177318Z"
+        },
+        {
+          "version": "1.21.1-3.14.8",
+          "id": "4GN2MStD",
+          "channel": "release",
+          "published": "2025-12-07T19:15:18.674375Z"
+        },
+        {
+          "version": "1.21.1-3.14.4",
+          "id": "9PTiIbvt",
+          "channel": "release",
+          "published": "2025-10-07T14:02:31.128073Z"
+        },
+        {
+          "version": "1.21.1-3.13.0",
+          "id": "ffmzJG9V",
+          "channel": "release",
+          "published": "2025-06-28T16:44:56.326947Z"
+        },
+        {
+          "version": "1.21.1-3.12.3",
+          "id": "lWV4r0pV",
+          "channel": "release",
+          "published": "2025-06-20T01:57:19.080990Z"
+        },
+        {
+          "version": "1.21.1-3.12.2",
+          "id": "iOTl8hda",
+          "channel": "release",
+          "published": "2025-06-19T16:46:20.314708Z"
+        },
+        {
+          "version": "1.21.1-3.12.1",
+          "id": "uYnBmwyP",
+          "channel": "release",
+          "published": "2025-05-25T20:08:27.483249Z"
+        },
+        {
+          "version": "1.21.1-3.11.0",
+          "id": "K4HCDykO",
+          "channel": "release",
+          "published": "2025-04-15T00:15:12.772642Z"
+        },
+        {
+          "version": "1.21.1-3.10.1",
+          "id": "CyKAZm7z",
+          "channel": "release",
+          "published": "2025-03-18T14:09:26.654889Z"
+        },
+        {
+          "version": "1.21-3.9.0",
+          "id": "9IkMSFyF",
+          "channel": "release",
+          "published": "2025-03-08T21:38:22.428290Z"
+        },
+        {
+          "version": "1.21-3.8.8",
+          "id": "SIe0lwUd",
+          "channel": "release",
+          "published": "2025-01-18T23:20:37.113758Z"
+        },
+        {
+          "version": "1.21-3.8.4",
+          "id": "uUoaTkvx",
+          "channel": "release",
+          "published": "2024-10-31T19:02:57.834101Z"
+        },
+        {
+          "version": "1.21-3.8.3",
+          "id": "aWaheue9",
+          "channel": "release",
+          "published": "2024-10-30T20:04:22.726620Z"
+        },
+        {
+          "version": "1.21-3.8.0",
+          "id": "i4wOaL4l",
+          "channel": "release",
+          "published": "2024-10-22T00:17:46.496194Z"
+        },
+        {
+          "version": "1.21-3.5.0",
+          "id": "XT2DT00u",
+          "channel": "release",
+          "published": "2024-09-07T01:05:00.061971Z"
+        },
+        {
+          "version": "1.21-3.4.4",
+          "id": "qoBnKL48",
+          "channel": "release",
+          "published": "2024-08-17T02:11:29.401868Z"
+        }
+      ]
+    },
+    "lionfish-api": {
+      "project_id": "FoVacERa",
+      "source": "https://api.modrinth.com/v2/project/FoVacERa/version",
+      "compatible_versions": [
+        {
+          "version": "3.1",
+          "id": "fTRMVgyZ",
+          "channel": "release",
+          "published": "2026-06-30T09:52:22.341109Z"
+        },
+        {
+          "version": "3.0",
+          "id": "mWkKVbyd",
+          "channel": "release",
+          "published": "2026-06-11T08:10:59.864093Z"
+        },
+        {
+          "version": "2.8",
+          "id": "EuxMIyMd",
+          "channel": "release",
+          "published": "2026-05-15T17:29:14.273920Z"
+        },
+        {
+          "version": "2.7",
+          "id": "FaK9Vh36",
+          "channel": "release",
+          "published": "2026-04-17T17:43:27.509652Z"
+        }
+      ]
+    },
+    "lithostitched": {
+      "project_id": "XaDC71GB",
+      "source": "https://api.modrinth.com/v2/project/XaDC71GB/version",
+      "compatible_versions": [
+        {
+          "version": "1.8.1-neoforge-21.1",
+          "id": "cZu4cHY3",
+          "channel": "release",
+          "published": "2026-10-14T08:23:50.068986Z"
+        },
+        {
+          "version": "1.8.0-neoforge-21.1",
+          "id": "sPmtDq1X",
+          "channel": "release",
+          "published": "2026-09-22T03:18:49.456663Z"
+        },
+        {
+          "version": "1.8.0+beta6-neoforge-21.1",
+          "id": "xDAotknu",
+          "channel": "release",
+          "published": "2026-09-06T06:19:10.109145Z"
+        },
+        {
+          "version": "1.8.0+beta4-neoforge-21.1",
+          "id": "81DDKTGJ",
+          "channel": "release",
+          "published": "2026-08-16T06:54:52.775896Z"
+        },
+        {
+          "version": "1.7.13-neoforge-21.1",
+          "id": "qPASucBM",
+          "channel": "release",
+          "published": "2026-07-06T00:40:07.645421Z"
+        },
+        {
+          "version": "1.7.12-neoforge-21.1",
+          "id": "vioNV2Gt",
+          "channel": "release",
+          "published": "2026-06-26T03:12:20.361306Z"
+        },
+        {
+          "version": "1.7.11-neoforge-21.1",
+          "id": "a9fuYUVh",
+          "channel": "release",
+          "published": "2026-06-24T17:43:45.472309Z"
+        },
+        {
+          "version": "1.7.10+beta4-neoforge-21.1",
+          "id": "4mhJgBQx",
+          "channel": "beta",
+          "published": "2026-06-15T11:14:52.203214Z"
+        },
+        {
+          "version": "1.7.10+beta3-neoforge-21.1",
+          "id": "cSWf6M1G",
+          "channel": "beta",
+          "published": "2026-06-12T16:51:17.409992Z"
+        },
+        {
+          "version": "1.7.9-neoforge-21.1",
+          "id": "wiffJSbz",
+          "channel": "release",
+          "published": "2026-05-28T05:34:03.355819Z"
+        },
+        {
+          "version": "1.7.8-neoforge-21.1",
+          "id": "vIIBwaTC",
+          "channel": "release",
+          "published": "2026-05-28T02:30:33.088777Z"
+        },
+        {
+          "version": "1.7.7-neoforge-21.1",
+          "id": "Nf30FMLg",
+          "channel": "release",
+          "published": "2026-05-17T05:22:39.069810Z"
+        },
+        {
+          "version": "1.7.6-neoforge-21.1",
+          "id": "rs8lbH3l",
+          "channel": "release",
+          "published": "2026-05-16T07:31:45.169541Z"
+        },
+        {
+          "version": "1.7.5-neoforge-21.1",
+          "id": "2L1EEQuD",
+          "channel": "release",
+          "published": "2026-05-15T05:42:51.080792Z"
+        },
+        {
+          "version": "1.7.3-neoforge-21.1",
+          "id": "3yrFEAmj",
+          "channel": "release",
+          "published": "2026-05-08T05:47:26.279471Z"
+        },
+        {
+          "version": "1.7.2-neoforge-21.1",
+          "id": "IONexlgI",
+          "channel": "release",
+          "published": "2026-04-25T05:06:04.855936Z"
+        },
+        {
+          "version": "1.7.1-neoforge-21.1",
+          "id": "zilMIERn",
+          "channel": "release",
+          "published": "2026-04-24T17:28:30.765198Z"
+        },
+        {
+          "version": "1.7.0-neoforge-21.1",
+          "id": "29zrKXCQ",
+          "channel": "release",
+          "published": "2026-04-22T01:23:22.212321Z"
+        },
+        {
+          "version": "1.6.8-neoforge-21.1",
+          "id": "nWAodGqn",
+          "channel": "release",
+          "published": "2026-04-17T07:17:06.132633Z"
+        },
+        {
+          "version": "1.6.6-neoforge-21.1",
+          "id": "Ny5JYVK8",
+          "channel": "release",
+          "published": "2026-04-15T01:26:18.194833Z"
+        },
+        {
+          "version": "1.6.5-neoforge-21.1",
+          "id": "keVceya0",
+          "channel": "release",
+          "published": "2026-03-29T02:42:18.467013Z"
+        },
+        {
+          "version": "1.6.3-neoforge-21.1",
+          "id": "W21CcpMS",
+          "channel": "release",
+          "published": "2026-03-27T20:06:37.324767Z"
+        },
+        {
+          "version": "1.6.1-neoforge-1.21.1",
+          "id": "bVdEj2PN",
+          "channel": "release",
+          "published": "2026-03-09T01:26:26.175141Z"
+        },
+        {
+          "version": "1.6.0-neoforge-1.21.1",
+          "id": "u0UUKAE1",
+          "channel": "release",
+          "published": "2026-03-06T02:33:37.643024Z"
+        },
+        {
+          "version": "1.5.7-neoforge-1.21.1",
+          "id": "HsoCbRc0",
+          "channel": "release",
+          "published": "2025-12-30T02:46:55.341673Z"
+        },
+        {
+          "version": "1.5.6-neoforge-1.21.1",
+          "id": "oqWcDEXt",
+          "channel": "release",
+          "published": "2025-12-25T06:03:29.499224Z"
+        },
+        {
+          "version": "1.5.4-neoforge-1.21.1",
+          "id": "8FDhXGkE",
+          "channel": "release",
+          "published": "2025-12-17T02:51:32.343277Z"
+        },
+        {
+          "version": "1.5.3-neoforge-1.21.1",
+          "id": "ltnBesQ4",
+          "channel": "release",
+          "published": "2025-12-15T02:39:08.268577Z"
+        },
+        {
+          "version": "1.5.2-neoforge-1.21.1",
+          "id": "dGZOQXkv",
+          "channel": "release",
+          "published": "2025-12-09T01:26:02.974098Z"
+        },
+        {
+          "version": "1.5.0-neoforge-1.21.1",
+          "id": "LB6vOkpN",
+          "channel": "release",
+          "published": "2025-10-03T20:53:11.896713Z"
+        },
+        {
+          "version": "1.5.0-beta6-neoforge-1.21.1",
+          "id": "4YkDhFjR",
+          "channel": "beta",
+          "published": "2025-09-30T21:10:20.409234Z"
+        },
+        {
+          "version": "1.5.0+beta5",
+          "id": "8OBTydX5",
+          "channel": "beta",
+          "published": "2025-09-25T20:45:52.951891Z"
+        },
+        {
+          "version": "1.5.0+beta4",
+          "id": "tb9qGIZl",
+          "channel": "beta",
+          "published": "2025-09-03T00:45:08.768125Z"
+        },
+        {
+          "version": "1.5.0+beta3",
+          "id": "IPQmlfic",
+          "channel": "beta",
+          "published": "2025-08-31T01:51:52.871007Z"
+        },
+        {
+          "version": "1.5.0+beta2",
+          "id": "P6xqzoFX",
+          "channel": "beta",
+          "published": "2025-08-30T02:40:47.466059Z"
+        },
+        {
+          "version": "1.4.11-neoforge-1.21",
+          "id": "r3TO8PWe",
+          "channel": "release",
+          "published": "2025-07-08T06:52:29.516555Z"
+        },
+        {
+          "version": "1.4.10-neoforge-1.21",
+          "id": "EyQwt9dC",
+          "channel": "release",
+          "published": "2025-06-28T04:43:19.535748Z"
+        },
+        {
+          "version": "1.4.9-neoforge-1.21",
+          "id": "SMyZBK8W",
+          "channel": "release",
+          "published": "2025-06-28T03:29:57.546739Z"
+        },
+        {
+          "version": "1.4.8-neoforge-1.21",
+          "id": "tqkhEU8J",
+          "channel": "release",
+          "published": "2025-05-18T02:01:03.273690Z"
+        },
+        {
+          "version": "1.4.7-neoforge-1.21",
+          "id": "fJ9j38WC",
+          "channel": "release",
+          "published": "2025-05-15T20:12:12.074941Z"
+        },
+        {
+          "version": "1.4.5-neoforge-1.21",
+          "id": "1nTTeEvq",
+          "channel": "release",
+          "published": "2025-02-17T02:31:04.083636Z"
+        },
+        {
+          "version": "1.4.4-neoforge-1.21",
+          "id": "9eV0Gw8j",
+          "channel": "release",
+          "published": "2025-02-12T00:32:28.497314Z"
+        },
+        {
+          "version": "1.4.2",
+          "id": "Q8TwwzCq",
+          "channel": "release",
+          "published": "2025-02-03T20:20:37.315346Z"
+        },
+        {
+          "version": "1.4.1",
+          "id": "P18vZu4E",
+          "channel": "release",
+          "published": "2025-01-12T23:43:32.673133Z"
+        },
+        {
+          "version": "1.4",
+          "id": "5rArHYcp",
+          "channel": "release",
+          "published": "2025-01-09T21:15:01.055396Z"
+        },
+        {
+          "version": "1.3.10",
+          "id": "2U6vToGD",
+          "channel": "release",
+          "published": "2024-12-20T23:38:20.968343Z"
+        },
+        {
+          "version": "1.3.9",
+          "id": "832Juby9",
+          "channel": "release",
+          "published": "2024-12-03T23:35:10.256379Z"
+        },
+        {
+          "version": "1.3.8",
+          "id": "F1It74nU",
+          "channel": "release",
+          "published": "2024-11-23T21:06:22.550044Z"
+        },
+        {
+          "version": "1.3.7",
+          "id": "pyF1NdTr",
+          "channel": "release",
+          "published": "2024-11-23T07:26:51.468869Z"
+        },
+        {
+          "version": "1.3.6",
+          "id": "uAC9OdYL",
+          "channel": "release",
+          "published": "2024-11-22T23:26:57.125286Z"
+        },
+        {
+          "version": "1.3.5",
+          "id": "faMsb1o3",
+          "channel": "release",
+          "published": "2024-11-22T22:50:36.721443Z"
+        },
+        {
+          "version": "1.3.4",
+          "id": "wHZ4Skp8",
+          "channel": "release",
+          "published": "2024-10-27T22:27:15.073483Z"
+        },
+        {
+          "version": "1.3.1a",
+          "id": "HJrI8SHi",
+          "channel": "release",
+          "published": "2024-09-22T17:52:22.842155Z"
+        },
+        {
+          "version": "1.3.1",
+          "id": "PWFjbGew",
+          "channel": "release",
+          "published": "2024-09-22T05:04:56.642924Z"
+        },
+        {
+          "version": "1.3.0",
+          "id": "EWM24gdc",
+          "channel": "release",
+          "published": "2024-09-17T00:41:10.563219Z"
+        },
+        {
+          "version": "1.2.6",
+          "id": "UV9akXBT",
+          "channel": "release",
+          "published": "2024-08-31T00:19:26.596566Z"
+        },
+        {
+          "version": "1.2.5a",
+          "id": "yK0ChVxe",
+          "channel": "release",
+          "published": "2024-08-30T06:26:17.057987Z"
+        },
+        {
+          "version": "1.2.5a",
+          "id": "K5Kvl5Yi",
+          "channel": "release",
+          "published": "2024-08-18T17:34:17.440009Z"
+        }
+      ]
+    },
+    "l_enders-cataclysm": {
+      "project_id": "46KJle7n",
+      "source": "https://api.modrinth.com/v2/project/46KJle7n/version",
+      "compatible_versions": [
+        {
+          "version": "3.33",
+          "id": "PsPYpoCC",
+          "channel": "release",
+          "published": "2026-09-20T13:46:34.684045Z"
+        },
+        {
+          "version": "3.32",
+          "id": "695vQRhD",
+          "channel": "release",
+          "published": "2026-07-03T15:53:39.608855Z"
+        },
+        {
+          "version": "3.31-optimaztion2",
+          "id": "bC6QOYxp",
+          "channel": "release",
+          "published": "2026-06-30T10:19:39.117364Z"
+        },
+        {
+          "version": "3.31-optimaztion",
+          "id": "axOt8N57",
+          "channel": "release",
+          "published": "2026-06-28T15:11:30.474529Z"
+        },
+        {
+          "version": "3.31",
+          "id": "uvjXrHuz",
+          "channel": "release",
+          "published": "2026-06-14T07:44:46.686234Z"
+        },
+        {
+          "version": "3.30",
+          "id": "ulbHcO9y",
+          "channel": "release",
+          "published": "2026-06-10T14:21:52.827568Z"
+        },
+        {
+          "version": "3.27",
+          "id": "RM2acghH",
+          "channel": "release",
+          "published": "2026-04-11T04:44:45.740705Z"
+        },
+        {
+          "version": "3.26",
+          "id": "yMCpCCrA",
+          "channel": "release",
+          "published": "2026-03-31T06:17:40.191703Z"
+        },
+        {
+          "version": "3.25",
+          "id": "VSTFI2yO",
+          "channel": "release",
+          "published": "2026-03-27T08:58:36.127450Z"
+        },
+        {
+          "version": "3.24",
+          "id": "d63cScc1",
+          "channel": "release",
+          "published": "2026-02-28T17:29:13.253585Z"
+        },
+        {
+          "version": "3.23",
+          "id": "ZvFa0rJG",
+          "channel": "release",
+          "published": "2026-02-05T09:49:55.749186Z"
+        },
+        {
+          "version": "3.22",
+          "id": "ZOA4oOW9",
+          "channel": "release",
+          "published": "2026-02-01T13:24:59.582731Z"
+        },
+        {
+          "version": "3.21",
+          "id": "2sYwGFQJ",
+          "channel": "release",
+          "published": "2026-01-31T17:36:25.665031Z"
+        },
+        {
+          "version": "3.20",
+          "id": "toLYjYPC",
+          "channel": "release",
+          "published": "2026-01-31T09:13:13.374186Z"
+        },
+        {
+          "version": "3.19",
+          "id": "faFsTDt4",
+          "channel": "release",
+          "published": "2026-01-30T14:19:54.399934Z"
+        },
+        {
+          "version": "3.18",
+          "id": "BawJI0Li",
+          "channel": "release",
+          "published": "2026-01-30T14:03:03.507903Z"
+        },
+        {
+          "version": "3.17",
+          "id": "gC2ndQyl",
+          "channel": "release",
+          "published": "2026-01-30T10:24:17.630815Z"
+        },
+        {
+          "version": "3.16",
+          "id": "FSm3cpWc",
+          "channel": "release",
+          "published": "2025-08-20T10:32:04.547087Z"
+        },
+        {
+          "version": "3.15",
+          "id": "wdUO0pSd",
+          "channel": "release",
+          "published": "2025-08-05T00:24:24.792007Z"
+        },
+        {
+          "version": "3.14",
+          "id": "6UGOayKg",
+          "channel": "release",
+          "published": "2025-08-04T12:32:49.544352Z"
+        },
+        {
+          "version": "3.14",
+          "id": "pHd10MSn",
+          "channel": "release",
+          "published": "2025-08-04T12:31:51.898320Z"
+        },
+        {
+          "version": "3.12",
+          "id": "SCztAWEg",
+          "channel": "release",
+          "published": "2025-08-04T08:01:15.736244Z"
+        },
+        {
+          "version": "3.11",
+          "id": "q4S0G33N",
+          "channel": "release",
+          "published": "2025-07-31T14:54:51.521228Z"
+        },
+        {
+          "version": "3.10",
+          "id": "8tZK6jS2",
+          "channel": "release",
+          "published": "2025-07-27T21:59:24.446900Z"
+        },
+        {
+          "version": "3.09",
+          "id": "NVhE2AGf",
+          "channel": "release",
+          "published": "2025-07-20T11:30:47.392919Z"
+        },
+        {
+          "version": "3.08",
+          "id": "1KJmGnTp",
+          "channel": "release",
+          "published": "2025-07-14T19:43:41.188970Z"
+        },
+        {
+          "version": "3.07",
+          "id": "SMYzptWz",
+          "channel": "release",
+          "published": "2025-07-04T14:26:14.069839Z"
+        },
+        {
+          "version": "3.06",
+          "id": "GK9xmAMF",
+          "channel": "release",
+          "published": "2025-07-02T13:10:35.345720Z"
+        },
+        {
+          "version": "3.05",
+          "id": "tKooaz1a",
+          "channel": "release",
+          "published": "2025-06-29T19:39:26.968593Z"
+        },
+        {
+          "version": "3.04",
+          "id": "TAsjHFu7",
+          "channel": "release",
+          "published": "2025-06-23T14:59:57.471976Z"
+        },
+        {
+          "version": "3.03",
+          "id": "wJ5tQ2CK",
+          "channel": "release",
+          "published": "2025-06-22T06:34:30.617798Z"
+        },
+        {
+          "version": "3.02",
+          "id": "ub347xvo",
+          "channel": "release",
+          "published": "2025-06-21T12:25:53.155284Z"
+        },
+        {
+          "version": "3.01",
+          "id": "OjBI9Ox1",
+          "channel": "release",
+          "published": "2025-06-20T13:00:42.706026Z"
+        },
+        {
+          "version": "3.00",
+          "id": "qZr3iKik",
+          "channel": "release",
+          "published": "2025-06-20T01:33:27.880660Z"
+        },
+        {
+          "version": "2.66-1.21.1",
+          "id": "5Jdv2V6q",
+          "channel": "release",
+          "published": "2025-05-06T08:04:07.702331Z"
+        },
+        {
+          "version": "2.65-1.21.1",
+          "id": "F7PnB5dO",
+          "channel": "release",
+          "published": "2025-04-16T15:27:59.619358Z"
+        },
+        {
+          "version": "2.64-1.21.1",
+          "id": "Rjm5si1z",
+          "channel": "release",
+          "published": "2025-04-13T14:55:50.161739Z"
+        },
+        {
+          "version": "2.63-1.21.1",
+          "id": "uWtRXlbj",
+          "channel": "release",
+          "published": "2025-03-31T09:20:01.910668Z"
+        },
+        {
+          "version": "2.60-1.21.1",
+          "id": "fpJqEGqD",
+          "channel": "release",
+          "published": "2025-03-18T12:38:21.276244Z"
+        },
+        {
+          "version": "2.59-1.21.1",
+          "id": "LljnD0U0",
+          "channel": "release",
+          "published": "2025-03-18T12:18:15.783078Z"
+        },
+        {
+          "version": "2.58-1.21.1",
+          "id": "o84MERiP",
+          "channel": "release",
+          "published": "2025-03-06T06:00:38.955435Z"
+        },
+        {
+          "version": "2.57-1.21.1",
+          "id": "IN8Rst7i",
+          "channel": "release",
+          "published": "2025-03-03T23:14:05.348700Z"
+        },
+        {
+          "version": "2.56-1.21.1",
+          "id": "d485hVC9",
+          "channel": "release",
+          "published": "2025-02-19T04:28:22.552240Z"
+        },
+        {
+          "version": "2.55-1.21.1",
+          "id": "hyqxMkFa",
+          "channel": "release",
+          "published": "2025-02-15T15:45:21.053916Z"
+        },
+        {
+          "version": "2.54-1.21.1",
+          "id": "1w4giRKU",
+          "channel": "release",
+          "published": "2025-02-15T15:06:21.172939Z"
+        },
+        {
+          "version": "2.53-1.21.1",
+          "id": "7sRBSchc",
+          "channel": "release",
+          "published": "2025-02-09T11:40:48.398584Z"
+        },
+        {
+          "version": "2.52-1.21.1",
+          "id": "yNBJjI0B",
+          "channel": "release",
+          "published": "2025-02-07T18:26:13.669872Z"
+        }
+      ]
+    },
+    "minecraft-comes-alive-reborn": {
+      "project_id": "1W98a849",
+      "source": "https://api.modrinth.com/v2/project/1W98a849/version",
+      "compatible_versions": [
+        {
+          "version": "7.8.1+1.21.1",
+          "id": "OaTJr5uv",
+          "channel": "release",
+          "published": "2026-12-10T23:53:39.126326Z"
+        },
+        {
+          "version": "7.8.0-beta.6+1.21.1",
+          "id": "fXVH3GEL",
+          "channel": "beta",
+          "published": "2026-12-08T01:22:49.167342Z"
+        },
+        {
+          "version": "7.8.0-beta.5+1.21.1",
+          "id": "NPHx6EUf",
+          "channel": "beta",
+          "published": "2026-12-06T22:42:15.643387Z"
+        },
+        {
+          "version": "7.8.0-beta.4+1.21.1",
+          "id": "tyz7ondO",
+          "channel": "beta",
+          "published": "2026-12-06T15:22:38.622362Z"
+        },
+        {
+          "version": "7.8.0-beta.3+1.21.1",
+          "id": "hUzKFiLt",
+          "channel": "beta",
+          "published": "2026-12-06T03:33:05.890335Z"
+        },
+        {
+          "version": "7.8.0-beta.2+1.21.1",
+          "id": "5pcxhYua",
+          "channel": "beta",
+          "published": "2026-12-06T02:00:46.269302Z"
+        },
+        {
+          "version": "7.8.0-beta.1+1.21.1",
+          "id": "ZvtiqhuE",
+          "channel": "beta",
+          "published": "2026-11-27T23:34:30.979085Z"
+        },
+        {
+          "version": "7.7.36+1.21.1",
+          "id": "S2Ln2tIn",
+          "channel": "release",
+          "published": "2026-08-16T00:09:37.917119Z"
+        },
+        {
+          "version": "7.7.35-beta.3+1.21.1",
+          "id": "9KVEft4s",
+          "channel": "beta",
+          "published": "2026-08-09T22:17:51.831780Z"
+        },
+        {
+          "version": "7.7.34-beta.3+1.21.1",
+          "id": "W8C5hpO5",
+          "channel": "beta",
+          "published": "2026-08-08T05:07:05.918132Z"
+        },
+        {
+          "version": "7.7.32+1.21.1",
+          "id": "xkIJL7fH",
+          "channel": "release",
+          "published": "2026-07-31T13:40:07.296931Z"
+        },
+        {
+          "version": "7.7.32-beta.2+1.21.1",
+          "id": "ifHOdXuo",
+          "channel": "beta",
+          "published": "2026-07-31T13:39:38.192116Z"
+        },
+        {
+          "version": "7.7.31-beta.1+1.21.1",
+          "id": "N2VqttvP",
+          "channel": "beta",
+          "published": "2026-07-30T00:00:39.717370Z"
+        },
+        {
+          "version": "7.7.31+1.21.1",
+          "id": "STIDbKnb",
+          "channel": "release",
+          "published": "2026-07-29T23:59:29.523173Z"
+        },
+        {
+          "version": "7.7.30+1.21.1",
+          "id": "3otMUG2c",
+          "channel": "release",
+          "published": "2026-07-27T23:28:52.488470Z"
+        },
+        {
+          "version": "7.7.29+1.21.1",
+          "id": "8dxvvxtH",
+          "channel": "release",
+          "published": "2026-07-26T21:21:45.515884Z"
+        },
+        {
+          "version": "7.7.28+1.21.1",
+          "id": "2Q2h1LVK",
+          "channel": "release",
+          "published": "2026-07-25T20:25:07.225801Z"
+        },
+        {
+          "version": "7.7.27+1.21.1",
+          "id": "60sNxWfp",
+          "channel": "release",
+          "published": "2026-07-24T02:24:45.828354Z"
+        },
+        {
+          "version": "7.7.26+1.21.1",
+          "id": "UQMpMaLn",
+          "channel": "release",
+          "published": "2026-07-23T21:40:27.938150Z"
+        },
+        {
+          "version": "7.7.25+1.21.1",
+          "id": "wLcDOIHS",
+          "channel": "release",
+          "published": "2026-07-22T16:00:51.347227Z"
+        },
+        {
+          "version": "7.7.24+1.21.1",
+          "id": "orOYArY5",
+          "channel": "release",
+          "published": "2026-07-21T23:53:12.323205Z"
+        },
+        {
+          "version": "7.7.23+1.21.1",
+          "id": "ETNzHncU",
+          "channel": "release",
+          "published": "2026-07-21T03:32:21.969494Z"
+        },
+        {
+          "version": "7.7.23-alpha.3+1.21.1",
+          "id": "FmeoY6JN",
+          "channel": "alpha",
+          "published": "2026-07-19T17:48:36.567987Z"
+        },
+        {
+          "version": "7.7.23-alpha.1+1.21.1",
+          "id": "Vj4MTGY7",
+          "channel": "alpha",
+          "published": "2026-07-16T03:46:16.259423Z"
+        },
+        {
+          "version": "7.7.22+1.21.1",
+          "id": "YKhJZ85x",
+          "channel": "release",
+          "published": "2026-07-14T22:57:01.827764Z"
+        },
+        {
+          "version": "7.7.21+1.21.1",
+          "id": "A3jGCmWD",
+          "channel": "release",
+          "published": "2026-07-14T01:10:45.756867Z"
+        },
+        {
+          "version": "7.7.20+1.21.1",
+          "id": "GMCjVfDc",
+          "channel": "release",
+          "published": "2026-07-13T14:06:13.785845Z"
+        },
+        {
+          "version": "7.7.19+1.21.1",
+          "id": "NwuxAa8z",
+          "channel": "release",
+          "published": "2026-07-10T22:20:32.490631Z"
+        },
+        {
+          "version": "7.7.18+1.21.1",
+          "id": "n2lyck9R",
+          "channel": "release",
+          "published": "2026-07-10T20:58:23.889471Z"
+        },
+        {
+          "version": "7.7.18-beta.10+1.21.1",
+          "id": "8qfeeSa9",
+          "channel": "beta",
+          "published": "2026-07-07T15:25:56.200258Z"
+        },
+        {
+          "version": "7.7.18-beta.9+1.21.1",
+          "id": "4ED6RaPM",
+          "channel": "beta",
+          "published": "2026-07-07T03:47:48.733842Z"
+        },
+        {
+          "version": "7.7.18-beta.8+1.21.1",
+          "id": "Ptctzzy2",
+          "channel": "beta",
+          "published": "2026-07-05T22:06:45.080161Z"
+        },
+        {
+          "version": "7.7.18-beta.7+1.21.1",
+          "id": "5vIITj6A",
+          "channel": "beta",
+          "published": "2026-07-04T11:37:46.480421Z"
+        },
+        {
+          "version": "7.7.18-beta.6+1.21.1",
+          "id": "rUQhbhCi",
+          "channel": "beta",
+          "published": "2026-07-03T03:49:22.384769Z"
+        },
+        {
+          "version": "7.7.18-beta.5+1.21.1",
+          "id": "CCvmApXg",
+          "channel": "beta",
+          "published": "2026-07-02T02:06:07.683896Z"
+        },
+        {
+          "version": "7.7.18-beta.4+1.21.1",
+          "id": "ZkhAWZXa",
+          "channel": "beta",
+          "published": "2026-06-29T20:19:47.123449Z"
+        },
+        {
+          "version": "7.7.18-beta.3+1.21.1",
+          "id": "JYX0fDPk",
+          "channel": "beta",
+          "published": "2026-06-29T13:37:56.731137Z"
+        },
+        {
+          "version": "7.7.18-beta.2+1.21.1",
+          "id": "X4gbiDiz",
+          "channel": "beta",
+          "published": "2026-06-29T08:41:47.580908Z"
+        },
+        {
+          "version": "7.7.18-beta.1+1.21.1",
+          "id": "EYIv7hTt",
+          "channel": "beta",
+          "published": "2026-06-28T20:08:14.414991Z"
+        },
+        {
+          "version": "7.7.17+1.21.1",
+          "id": "FddzQiXV",
+          "channel": "release",
+          "published": "2026-06-26T19:43:00.527901Z"
+        },
+        {
+          "version": "7.7.16+1.21.1",
+          "id": "FPM8evtk",
+          "channel": "release",
+          "published": "2026-06-25T19:00:27.968251Z"
+        },
+        {
+          "version": "7.7.15+1.21.1",
+          "id": "qgg7zJiC",
+          "channel": "release",
+          "published": "2026-06-25T03:25:42.547600Z"
+        },
+        {
+          "version": "7.7.14+1.21.1",
+          "id": "L2e9NB1G",
+          "channel": "release",
+          "published": "2026-06-24T19:58:11.520171Z"
+        },
+        {
+          "version": "7.7.13+1.21.1",
+          "id": "iiWd0Tnm",
+          "channel": "release",
+          "published": "2026-06-24T19:15:03.402027Z"
+        },
+        {
+          "version": "7.7.12+1.21.1",
+          "id": "AgzLGj5l",
+          "channel": "release",
+          "published": "2026-06-21T08:20:47.164521Z"
+        },
+        {
+          "version": "7.7.11+1.21.1",
+          "id": "GSiz8Dqy",
+          "channel": "release",
+          "published": "2026-06-14T13:45:17.890613Z"
+        },
+        {
+          "version": "7.7.10+1.21.1",
+          "id": "jUR1gnO0",
+          "channel": "release",
+          "published": "2026-06-09T06:47:45.568534Z"
+        },
+        {
+          "version": "7.7.9+1.21.1",
+          "id": "FwrKX5iZ",
+          "channel": "release",
+          "published": "2026-06-06T09:17:06.963246Z"
+        },
+        {
+          "version": "7.7.8+1.21.1",
+          "id": "6O76vnJz",
+          "channel": "release",
+          "published": "2026-06-04T10:37:55.440523Z"
+        },
+        {
+          "version": "7.7.7+1.21.1",
+          "id": "uZa9ZX7n",
+          "channel": "release",
+          "published": "2026-04-15T12:24:16.045426Z"
+        },
+        {
+          "version": "7.7.6+1.21.1",
+          "id": "pUsRHHSh",
+          "channel": "release",
+          "published": "2026-03-02T20:26:13.003561Z"
+        },
+        {
+          "version": "7.7.5+1.21.1",
+          "id": "zJBMalQi",
+          "channel": "release",
+          "published": "2025-11-30T16:10:30.723395Z"
+        },
+        {
+          "version": "7.7.3+1.21.1",
+          "id": "tZJzZoxi",
+          "channel": "release",
+          "published": "2025-11-09T20:59:15.998714Z"
+        },
+        {
+          "version": "7.7.2+1.21.1",
+          "id": "N5Xkd69u",
+          "channel": "release",
+          "published": "2025-10-30T21:33:14.015227Z"
+        },
+        {
+          "version": "7.7.1+1.21.1",
+          "id": "JjTwbYTp",
+          "channel": "release",
+          "published": "2025-10-21T16:49:31.730009Z"
+        },
+        {
+          "version": "7.7.0+1.21.1",
+          "id": "EGdYukBI",
+          "channel": "release",
+          "published": "2025-10-21T16:33:18.636272Z"
+        }
+      ]
+    },
+    "northstar-redux": {
+      "project_id": "UZiq3QVW",
+      "source": "https://api.modrinth.com/v2/project/UZiq3QVW/version",
+      "compatible_versions": [
+        {
+          "version": "0.6.6+1.21.1",
+          "id": "2xMVbJcV",
+          "channel": "beta",
+          "published": "2026-09-23T11:51:35.782710Z"
+        },
+        {
+          "version": "0.6.5+1.21.1",
+          "id": "DnRbB3Dp",
+          "channel": "beta",
+          "published": "2026-09-09T14:06:20.197088Z"
+        },
+        {
+          "version": "0.6.4+1.21.1",
+          "id": "COjXrpwb",
+          "channel": "beta",
+          "published": "2026-07-22T12:42:54.416599Z"
+        },
+        {
+          "version": "0.6.3+1.21.1",
+          "id": "md0Go19S",
+          "channel": "beta",
+          "published": "2026-07-08T17:14:32.710508Z"
+        },
+        {
+          "version": "0.6.2+1.21.1",
+          "id": "uJD9zeZc",
+          "channel": "beta",
+          "published": "2026-06-30T14:53:06.457159Z"
+        },
+        {
+          "version": "0.6.1+1.21.1",
+          "id": "g1gCeovO",
+          "channel": "beta",
+          "published": "2026-06-23T15:08:48.612457Z"
+        },
+        {
+          "version": "0.6.0+1.21.1",
+          "id": "8FzpoMGq",
+          "channel": "beta",
+          "published": "2026-06-22T15:03:18.376334Z"
+        },
+        {
+          "version": "0.5.4+1.21.1",
+          "id": "3WY6clPk",
+          "channel": "beta",
+          "published": "2026-01-17T17:56:10.124335Z"
+        },
+        {
+          "version": "0.5.3+1.21.1",
+          "id": "d1m3pUYb",
+          "channel": "beta",
+          "published": "2025-12-18T13:17:03.989771Z"
+        },
+        {
+          "version": "0.5.2+1.21.1",
+          "id": "CxbjgSRc",
+          "channel": "beta",
+          "published": "2025-11-22T13:40:58.358983Z"
+        },
+        {
+          "version": "0.5.1+1.21.1",
+          "id": "H4GFM1oH",
+          "channel": "beta",
+          "published": "2025-11-02T23:31:53.245978Z"
+        },
+        {
+          "version": "0.5.0+1.21.1",
+          "id": "JzCW7n3J",
+          "channel": "beta",
+          "published": "2025-11-02T14:51:22.498914Z"
+        },
+        {
+          "version": "0.4.2+1.21.1",
+          "id": "UHqnT56w",
+          "channel": "beta",
+          "published": "2025-09-29T15:37:48.466264Z"
+        },
+        {
+          "version": "0.4.1+1.21.1",
+          "id": "yURySRCF",
+          "channel": "beta",
+          "published": "2025-09-27T13:50:23.784029Z"
+        },
+        {
+          "version": "0.4.0+1.21.1",
+          "id": "CxeXvdGX",
+          "channel": "alpha",
+          "published": "2025-09-24T12:57:21.467743Z"
+        }
+      ]
+    },
+    "paucal": {
+      "project_id": "TZo2wHFe",
+      "source": "https://api.modrinth.com/v2/project/TZo2wHFe/version",
+      "compatible_versions": [
+        {
+          "version": "0.7.0",
+          "id": "zgpdzVKd",
+          "channel": "alpha",
+          "published": "2024-09-01T23:39:19.487696Z"
+        }
+      ]
+    },
+    "playeranimator": {
+      "project_id": "gedNE4y2",
+      "source": "https://api.modrinth.com/v2/project/gedNE4y2/version",
+      "compatible_versions": [
+        {
+          "version": "2.0.4+1.21.1-forge",
+          "id": "HJZB6bmA",
+          "channel": "beta",
+          "published": "2025-12-28T21:00:18.426451Z"
+        },
+        {
+          "version": "2.0.1+1.21.1-forge",
+          "id": "q60QWuOK",
+          "channel": "beta",
+          "published": "2024-12-26T11:16:39.010890Z"
+        },
+        {
+          "version": "2.0.0+1.21.1-forge",
+          "id": "YMsfZkrU",
+          "channel": "beta",
+          "published": "2024-12-20T13:11:41.434808Z"
+        }
+      ]
+    },
+    "reel-rivals": {
+      "project_id": "kjZva5Zm",
+      "source": "https://api.modrinth.com/v2/project/kjZva5Zm/version",
+      "compatible_versions": [
+        {
+          "version": "1.4.1+mc1.21.1-neoforge",
+          "id": "RXfhUhHI",
+          "channel": "release",
+          "published": "2026-08-30T03:08:51.848380Z"
+        },
+        {
+          "version": "1.4.0+mc1.21.1-neoforge",
+          "id": "WEgQPvKY",
+          "channel": "release",
+          "published": "2026-08-09T18:54:53.274512Z"
+        }
+      ]
+    },
+    "thaumaturge": {
+      "source": "https://www.curseforge.com/minecraft/mc-mods/thaumaturge/files/all",
+      "compatible_versions": [
+        "1.1.1",
+        "1.1.0"
+      ]
+    },
+    "create-thaumaturgy": {
+      "source": "https://www.curseforge.com/minecraft/mc-mods/createthaumaturgy/files/all",
+      "channel": "beta",
+      "compatible_versions": [
+        "0.19.0",
+        "0.18.0",
+        "0.17.1",
+        "0.17.0",
+        "0.16.0",
+        "0.15.0",
+        "0.14.0",
+        "0.13.0",
+        "0.12.0",
+        "0.11.0",
+        "0.10.0",
+        "0.9.0",
+        "0.8.0",
+        "0.6.0",
+        "0.5.0",
+        "0.4.0",
+        "0.3.0",
+        "0.2.1",
+        "0.2.0",
+        "0.1.0"
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+name = "Apothic Enchanting"
+filename = "ApothicEnchanting-1.21.1-1.6.4.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/pL8MtgqY/versions/JAQJkLJ1/ApothicEnchanting-1.21.1-1.6.4.jar"
+hash-format = "sha256"
+hash = "aff9837f45c1c981d47a9e60b780c37a151ef881937faf5f72092895104c8bbb"
+
+[update.modrinth]
+mod-id = "pL8MtgqY"
+version = "JAQJkLJ1"

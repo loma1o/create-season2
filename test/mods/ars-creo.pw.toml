@@ -1,0 +1,12 @@
+name = "Ars Creo"
+filename = "ars_creo-1.21.1-5.4.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/fZ324GMc/versions/LqOllHms/ars_creo-1.21.1-5.4.0.jar"
+hash-format = "sha256"
+hash = "50f0fe5c5f855151c1482c1772ea94c2eaadc2b0c85c963bb9aeb421fc801e4f"
+
+[update.modrinth]
+mod-id = "fZ324GMc"
+version = "LqOllHms"

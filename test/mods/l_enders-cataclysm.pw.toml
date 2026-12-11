@@ -1,0 +1,12 @@
+name = "L_Ender's Cataclysm"
+filename = "L_Ender's Cataclysm 1.21.1-3.33.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/8931/182/L_Ender%27s%20Cataclysm%201.21.1-3.33.jar"
+hash-format = "sha256"
+hash = "371956d0c2e3b56729ee93b955e936875d210e372fe734cdb74326d89ef79875"
+
+[update.curseforge]
+project-id = 551586
+file-id = 8931182

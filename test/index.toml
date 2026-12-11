@@ -1983,7 +1983,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-maritime-weather.pw.toml"
-hash = "6d951b1503d55fa1edf22f6ed1fdd43c57b9d69f485186579c1526f58df99b6c"
+hash = "2120f8c25395c50484181a5118dd6536933c3da4f009742d5956dc260792a6ae"
 metafile = true
 
 [[files]]
@@ -2591,4 +2591,84 @@ hash = "601b416b892de06e50e1e2eb8188bbcda2eb70b3ff4f04e24b3a1b55139a65c9"
 [[files]]
 file = "mods/create-compact-gearbox-transmisson.pw.toml"
 hash = "fd7427c4222f15c1e9e8dcc47e956d02a168474f884a08749a8e7405a1d4ed00"
+metafile = true
+
+[[files]]
+file = "mods/ars-creo.pw.toml"
+hash = "a51978d328125be884050940c1d81b714e891768bc246ea3ffba582b5a568961"
+metafile = true
+
+[[files]]
+file = "mods/irons-spells-n-spellbooks.pw.toml"
+hash = "18cc038e0fbed14d3ed4e48bc91deac5319cd1e6fd34b225d32acd103272cf41"
+metafile = true
+
+[[files]]
+file = "mods/thaumaturge.pw.toml"
+hash = "53cabc4ded45ee9ff2c678a9c44761e7135b465f25edb91f96d8ebde61398581"
+metafile = true
+
+[[files]]
+file = "mods/create-thaumaturgy.pw.toml"
+hash = "9092b75dee22f7b7638553e8f4601a7cff96a9bd295f3239ec8c2e42b88ce456"
+metafile = true
+
+[[files]]
+file = "mods/hexcast-neoforged.pw.toml"
+hash = "e87402560f8023147c69b9d878f563224b71e3ea58229cfd7a2fd920b057fa8b"
+metafile = true
+
+[[files]]
+file = "mods/apothic-enchanting.pw.toml"
+hash = "f68284b34a5a97d444459462f382b5f84e9e62dbd9a1013b2541ff08e9659ac6"
+metafile = true
+
+[[files]]
+file = "mods/hardcore-revival.pw.toml"
+hash = "00d5dc0447076d1d0fcb746c15e7bdb4f377b6a6ce6efcd7975794764586563a"
+metafile = true
+
+[[files]]
+file = "mods/collectors-album.pw.toml"
+hash = "de8b201450a3b56c6062881163fcd03f84dfdc148f1c04ab189525f9c7d0b783"
+metafile = true
+
+[[files]]
+file = "mods/dungeons-and-taverns.pw.toml"
+hash = "dbb0070e9bacce7c2d53e4939ed29d0a82139c01ebbd55215666218e05625042"
+metafile = true
+
+[[files]]
+file = "mods/l_enders-cataclysm.pw.toml"
+hash = "0be7f3cfa4819521476c045135aab3d3d7d474131b32ed01834555b36bff252c"
+metafile = true
+
+[[files]]
+file = "mods/reel-rivals.pw.toml"
+hash = "9e7de30194927964e95fa6d55e727d3953c236ddc9696334523316ddb2427497"
+metafile = true
+
+[[files]]
+file = "mods/apothic-attributes.pw.toml"
+hash = "b43f597f0fd9f79a55656d68a24f6a9482d1065729d683c3211910f0fc4930c8"
+metafile = true
+
+[[files]]
+file = "mods/configuration.pw.toml"
+hash = "01d7e7f913dd8b559e0f67705df88a4b1d692f320959fbc13e654e5fd9c5e4e7"
+metafile = true
+
+[[files]]
+file = "mods/irons-lib.pw.toml"
+hash = "5611023c4a0703e337ac943674f481bc6904f198e945a195d6c0f7bca4742ac0"
+metafile = true
+
+[[files]]
+file = "mods/paucal.pw.toml"
+hash = "3a20f6e5b711fd1ddf1ba3d84b10747362200d0636fd26452d21d5943eb66288"
+metafile = true
+
+[[files]]
+file = "mods/lionfish-api.pw.toml"
+hash = "3dc0a5de4261608d00638f5d733d11ab149818e7c8c2f9c08fd3e7b5f6be941b"
 metafile = true

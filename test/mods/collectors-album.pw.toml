@@ -1,0 +1,12 @@
+name = "Collector's Album"
+filename = "collectorsalbum-neoforge-2.9.0+1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/4pdmGHx9/versions/wfBI9VYm/collectorsalbum-neoforge-2.9.0%2B1.21.1.jar"
+hash-format = "sha256"
+hash = "d913811264d1aa48cd9fa4adce4139f3cc0a14d5b7e1302e3881bdb4a4c350f2"
+
+[update.modrinth]
+mod-id = "4pdmGHx9"
+version = "wfBI9VYm"

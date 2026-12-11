@@ -1,0 +1,12 @@
+name = "HexCast NEOFORGED (unofficial port)"
+filename = "hexcast-neoforged-1.21.1-0.11.1-19+neoforge.1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/lZGsiJ1L/versions/3qkLQwpf/hexcast-neoforged-1.21.1-0.11.1-19%2Bneoforge.1.21.1.jar"
+hash-format = "sha256"
+hash = "54739b9fb0b4bf1e00d4e3c1c9fbc28d3f28f13d98f9ee049c9f9d4dec5a8ec0"
+
+[update.modrinth]
+mod-id = "lZGsiJ1L"
+version = "3qkLQwpf"
