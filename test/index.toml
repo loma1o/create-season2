@@ -2700,3 +2700,12 @@ hash = "8b30f917bc3716a64c774fe52e5bd57b70e68b46d7c25d4121b5988a8be19062"
 [[files]]
 file = "config/paxi/datapacks/friends_magic_compat/data/starbunclemania/recipe/mixing/liquid_source_1000.json"
 hash = "95fbb9b39f8b4ca5bfec2d324bb6617b1d38ce6a7fccf2138bbb66c7c9b98323"
+
+[[files]]
+file = "mods/ironsable.pw.toml"
+hash = "9d96e87f3c38357ef0442cad3f21f37208009f7e18e07715deff96ae38d9a973"
+metafile = true
+
+[[files]]
+file = "config/ironsable-server.toml"
+hash = "c3fe0e355d3b0a298a8576369feaf4bb2df30fb9af3cbff40f6406235ee5dca6"

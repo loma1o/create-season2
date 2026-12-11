@@ -1,0 +1,3 @@
+# Small ship Portal transport: native mass limit, not a block count.
+[portal]
+maxShipMass = 200.0

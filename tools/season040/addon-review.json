@@ -361,7 +361,8 @@
       },
       "bundled": [],
       "classes": 119,
-      "decision": "prepared; ship portal choice pending"
+      "decision": "added after owner approved small ship Portal transport",
+      "ship_portal_max_mass": 200.0
     },
     {
       "slug": "ars-n-spells",
@@ -454,7 +455,7 @@
         "META-INF/jarjar/mixinextras-neoforge-0.5.3.jar"
       ],
       "classes": 643,
-      "decision": "prepared; mana/progression choice pending"
+      "decision": "prepared; user asked how native mana balancing works, adoption still pending"
     },
     {
       "slug": "ars-additions",
@@ -547,7 +548,7 @@
     "transformed_present_targets": 301,
     "environment_plugins_omitted_in_harness": true,
     "absent_optional_targets_excluded": true,
-    "pack_files": 582,
+    "pack_files": 584,
     "notes": "Mixin test includes prepared IronSable; not full FML initialization, datapack reload, gameplay, shader, FPS or protection acceptance."
   }
 }
