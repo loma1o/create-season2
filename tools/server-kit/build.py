@@ -50,7 +50,7 @@ def build(export=None, rtf=None):
                 path.write_bytes(jar.read(name).replace(b'\r\n', b'\n').rstrip(b'\n') + b'\n')
     pack = tomllib.loads((REPO / 'test/pack.toml').read_text('utf-8'))
     manifest = {
-        'schema': 1, 'kitVersion': '1.0.0', 'baselinePackVersion': pack['version'],
+        'schema': 1, 'kitVersion': '1.0.1', 'baselinePackVersion': pack['version'],
         'minecraft': pack['versions']['minecraft'], 'neoforge': pack['versions']['neoforge'],
         'packUrl': 'https://loma1o.github.io/create-season2/test/pack.toml',
         'bootstrapUrl': 'https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/packwiz-installer-bootstrap.jar',

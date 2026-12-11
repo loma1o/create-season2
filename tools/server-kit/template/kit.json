@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "kitVersion": "1.0.0",
+  "kitVersion": "1.0.1",
   "baselinePackVersion": "0.4.0",
   "minecraft": "1.21.1",
   "neoforge": "21.1.256",

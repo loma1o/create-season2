@@ -87,7 +87,7 @@ level-name=world
 level-type=minecraft:normal
 gamemode=survival
 difficulty=normal
-max-players=5
+max-players=2147483647
 view-distance=10
 simulation-distance=6
 online-mode=true
@@ -101,7 +101,7 @@ allow-flight=true
 "@
     }
     $jvm = Join-Path $runtime 'user_jvm_args.txt'
-    if (-not (Test-Path -LiteralPath $jvm)) { Write-Utf8 $jvm "-Xms4G`n-Xmx12G`n" }
+    if (-not (Test-Path -LiteralPath $jvm)) { Write-Utf8 $jvm "-Xms4G`n-Xmx16G`n" }
     $eula = Join-Path $runtime 'eula.txt'
     if (-not (Test-Path -LiteralPath $eula)) { Write-Utf8 $eula "# Read https://aka.ms/MinecraftEULA before accepting.`neula=false`n" }
 }
