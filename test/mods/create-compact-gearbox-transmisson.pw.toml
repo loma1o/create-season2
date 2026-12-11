@@ -1,0 +1,12 @@
+name = "Create: Compact Gearbox - Transmisson"
+filename = "compactgearbox-1.0.2.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/8026/557/compactgearbox-1.0.2.jar"
+hash-format = "sha256"
+hash = "2a77dc79156aab783b12e78fbb468cc72c0194b824b77c9b2cdc9ecce441aad7"
+
+[update.curseforge]
+project-id = 1527808
+file-id = 8026557

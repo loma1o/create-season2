@@ -2587,3 +2587,8 @@ hash = "d6e1ab6ea9ba276bae6a99352588fabe42121c18dcedd5ccc47d1d37b9400aa4"
 [[files]]
 file = "config/ars_nouveau-client.toml"
 hash = "601b416b892de06e50e1e2eb8188bbcda2eb70b3ff4f04e24b3a1b55139a65c9"
+
+[[files]]
+file = "mods/create-compact-gearbox-transmisson.pw.toml"
+hash = "fd7427c4222f15c1e9e8dcc47e956d02a168474f884a08749a8e7405a1d4ed00"
+metafile = true
