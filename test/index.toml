@@ -2672,3 +2672,31 @@ metafile = true
 file = "mods/lionfish-api.pw.toml"
 hash = "3dc0a5de4261608d00638f5d733d11ab149818e7c8c2f9c08fd3e7b5f6be941b"
 metafile = true
+
+[[files]]
+file = "mods/cataclysm-spellbooks.pw.toml"
+hash = "f8ab6d21cde722406470fca6d6daf3b32cee690b6c0b4a5c3016c8d934c1c764"
+metafile = true
+
+[[files]]
+file = "mods/ars-technica.pw.toml"
+hash = "92f81ad20711d3aefe904a4047187af74f5451eacd42f740a5804c0454d5e2b8"
+metafile = true
+
+[[files]]
+file = "mods/starbunclemania.pw.toml"
+hash = "27a16ceb3eb97685007e23fc473b6d211deebb96c3c82224f5ac5ab617fab9c7"
+metafile = true
+
+[[files]]
+file = "mods/aces-spell-utils.pw.toml"
+hash = "cc4b2cdf1acc3a6c53340f6deed5b2218e1a1d992c88adc767491f0c60af4d92"
+metafile = true
+
+[[files]]
+file = "config/paxi/datapacks/friends_magic_compat/pack.mcmeta"
+hash = "8b30f917bc3716a64c774fe52e5bd57b70e68b46d7c25d4121b5988a8be19062"
+
+[[files]]
+file = "config/paxi/datapacks/friends_magic_compat/data/starbunclemania/recipe/mixing/liquid_source_1000.json"
+hash = "95fbb9b39f8b4ca5bfec2d324bb6617b1d38ce6a7fccf2138bbb66c7c9b98323"

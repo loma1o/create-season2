@@ -1,0 +1,553 @@
+{
+  "checked": "2026-12-11",
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.256",
+  "game_launched": false,
+  "publication": "pending existing direct Codex approval; no push attempted in this task",
+  "entries": [
+    {
+      "slug": "cataclysm-spellbooks",
+      "url": "https://cdn.modrinth.com/data/3FEg0A8D/versions/7fmcTGwb/cataclysm_spellbooks-1.1.15-1.21.jar",
+      "filename": "cataclysm_spellbooks-1.1.15-1.21.jar",
+      "sha256": "46e66d47204a5e4d68e146b23920255d6958a22b10371f7365716b427c75d290",
+      "origin": {
+        "modrinth": "3FEg0A8D",
+        "version": "7fmcTGwb",
+        "number": "1.1.15-1.21",
+        "type": "beta"
+      },
+      "manifest": {
+        "modLoader": "javafml",
+        "loaderVersion": "[1,)",
+        "license": "All Rights Reserved",
+        "mods": [
+          {
+            "modId": "cataclysm_spellbooks",
+            "version": "1.1.15-1.21",
+            "displayName": "Cataclysm: Spellbooks",
+            "authors": "StarOcean, Ace The Eldritch King",
+            "description": "An integration mod between L_Ender's Cataclysm and Iron's Spells 'n Spellbooks\nAdds in a new armor set, spellbooks, and unique spells to the game\nStarOcean for the lovely models, textures, and the whole idea, and Hal for the awesome Cursium flying animations!\n"
+          }
+        ],
+        "dependencies": {
+          "cataclysm_spellbooks": [
+            {
+              "modId": "neoforge",
+              "type": "required",
+              "versionRange": "[21.1.219,)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "minecraft",
+              "type": "required",
+              "versionRange": "[1.21.1]",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "azurelib",
+              "type": "required",
+              "versionRange": "[3.1.0,)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "aces_spell_utils",
+              "type": "required",
+              "versionRange": "[1.1.6,)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            }
+          ]
+        }
+      },
+      "bundled": [],
+      "classes": 227,
+      "decision": "added"
+    },
+    {
+      "slug": "ars-technica",
+      "url": "https://mediafilez.forgecdn.net/files/7642/730/ars_technica-1.21.1-2.7.6.jar",
+      "filename": "ars_technica-1.21.1-2.7.6.jar",
+      "sha256": "64b70f39f8c8ca38262c69e2b84a6494a8a11c8ef7e570d8136b1818d5d3159d",
+      "origin": {
+        "curseforge": 1096161,
+        "file": 7642730
+      },
+      "manifest": {
+        "modLoader": "javafml",
+        "loaderVersion": "[4,)",
+        "issueTrackerURL": "http://my.issue.tracker/",
+        "license": "GNU Lesser General Public License v3.0",
+        "mods": [
+          {
+            "modId": "ars_technica",
+            "version": "2.7.6",
+            "displayName": "Ars Technica",
+            "credits": "Alexthw, BaileyHoll, Jarva, and a bunch of other awesome Starbuncles",
+            "authors": "zeroregard",
+            "description": "This Ars Nouveau/Create add-on integrates machinery into magic. Become the Technomancer to build faster and summon entities that magically transform items.\n"
+          }
+        ],
+        "mixins": [
+          {
+            "config": "ars_technica.mixins.json"
+          }
+        ],
+        "dependencies": {
+          "ars_technica": [
+            {
+              "modId": "minecraft",
+              "versionRange": "[1.21,)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "ars_nouveau",
+              "versionRange": "[1.21.1-5.11,)",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            },
+            {
+              "modId": "create",
+              "type": "required",
+              "versionRange": "[6.0.8,)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "neoforge",
+              "type": "required",
+              "versionRange": "[21.1.205,)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            }
+          ]
+        }
+      },
+      "bundled": [
+        "META-INF/jarjar/sauce-1.21.1-0.0.16.46.jar"
+      ],
+      "classes": 206,
+      "decision": "added with fluid recipe namespace fix"
+    },
+    {
+      "slug": "starbunclemania",
+      "url": "https://mediafilez.forgecdn.net/files/8964/554/starbunclemania-1.21.1-1.5.9.jar",
+      "filename": "starbunclemania-1.21.1-1.5.9.jar",
+      "sha256": "193b43af8169ff7551504c895e674e39201d026e189cecb16ca2cfaec7903c72",
+      "origin": {
+        "curseforge": 746215,
+        "file": 8964554
+      },
+      "manifest": {
+        "modLoader": "javafml",
+        "loaderVersion": "[4,)",
+        "issueTrackerURL": "https://github.com/Alexthw46/StarbuncleMania/issues",
+        "license": "GNU Lesser General Public License v3.0",
+        "mods": [
+          {
+            "modId": "starbunclemania",
+            "version": "${file.jarVersion}",
+            "displayName": "Starbunclemania",
+            "credits": "BaileyH, MehVahdJukaar, Pupnewfster",
+            "authors": "Alexthw",
+            "description": "Starbuncles will conquer the world\n"
+          }
+        ],
+        "mixins": [
+          {
+            "config": "starbunclemania.mixins.json"
+          }
+        ],
+        "dependencies": {
+          "starbunclemania": [
+            {
+              "modId": "ars_nouveau",
+              "versionRange": "[3.17.0,)",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            }
+          ]
+        }
+      },
+      "bundled": [
+        "META-INF/jarjar/sauce-1.21.1-0.0.40.82.jar"
+      ],
+      "classes": 142,
+      "decision": "added"
+    },
+    {
+      "slug": "azurelib",
+      "filename": "azurelib-neo-1.21.1-3.2.10.jar",
+      "retained": true,
+      "url": "https://cdn.modrinth.com/data/7zlUOZvb/versions/Rle4Qf52/azurelib-neo-1.21.1-3.2.10.jar",
+      "sha256": "84fdf8cded12c61a2628e27a0513af64049c01d3af5edf90b26ed532689d4267",
+      "origin": {
+        "modrinth": "7zlUOZvb",
+        "version": "Rle4Qf52"
+      },
+      "manifest": {
+        "modLoader": "javafml",
+        "loaderVersion": "[3,)",
+        "issueTrackerURL": "https://github.com/AzureDoom/AzureLib/issues",
+        "license": "MIT",
+        "mods": [
+          {
+            "modId": "azurelib",
+            "version": "3.2.10",
+            "displayName": "AzureLib",
+            "displayURL": "https://modrinth.com/mod/azurelib",
+            "logoFile": "azurelib.png",
+            "credits": "AzureDoom, Bvanseg, DerToaster, ZigyTheBird, Gecko, Eliot, Chappie, Tslat",
+            "authors": "AzureDoom, Bvanseg, DerToaster, ZigyTheBird, Gecko, Eliot, Chappie, Tslat",
+            "description": "Java Minecraft mod using Bedrock models to create custom models and animations for items, blocks, entities"
+          }
+        ],
+        "dependencies": {
+          "azurelib": [
+            {
+              "modId": "neoforge",
+              "type": "required",
+              "versionRange": "[21,)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "minecraft",
+              "type": "required",
+              "versionRange": "[1.21.1, 1.21.2)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            }
+          ]
+        },
+        "mixins": [
+          {
+            "config": "azurelib.mixins.json"
+          },
+          {
+            "config": "azurelib.neo.mixins.json"
+          },
+          {
+            "config": "azurelib.neo2.mixins.json"
+          },
+          {
+            "config": "azurelib.compat.mixins.json"
+          }
+        ]
+      },
+      "decision": "existing3.2.10 retained"
+    },
+    {
+      "slug": "aces-spell-utils",
+      "filename": "aces_spell_utils-1.2.7.5-1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/7Jy4rK9m/versions/TqHb6wO4/aces_spell_utils-1.2.7.5-1.21.1.jar",
+      "sha256": "8fac6ed778cbb6a7f2ba8ef80e5ca7c8585dabffcdd73b9402457b75f317ff14",
+      "origin": {
+        "modrinth": "7Jy4rK9m",
+        "version": "TqHb6wO4"
+      },
+      "manifest": {
+        "modLoader": "javafml",
+        "loaderVersion": "[1,)",
+        "license": "MIT",
+        "mods": [
+          {
+            "enumExtensions": "META-INF/enumextensions.json",
+            "modId": "aces_spell_utils",
+            "version": "1.2.7.5-1.21.1",
+            "displayName": "Ace's Spell Utils",
+            "authors": "Ace The Eldritch King",
+            "description": "A util API mod for making Iron's Spells and Spellbooks addons.\nHas useful methods for making custom entities, bosses, items, and other features."
+          }
+        ],
+        "mixins": [
+          {
+            "config": "aces_spell_utils.mixins.json"
+          }
+        ],
+        "dependencies": {
+          "aces_spell_utils": [
+            {
+              "modId": "neoforge",
+              "type": "required",
+              "versionRange": "[21.1.186,)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "minecraft",
+              "type": "required",
+              "versionRange": "[1.21.1]",
+              "ordering": "NONE",
+              "side": "BOTH"
+            }
+          ]
+        }
+      },
+      "decision": "added dependency"
+    },
+    {
+      "slug": "ironsable",
+      "url": "https://cdn.modrinth.com/data/WB9oQ4EQ/versions/gJ94u27P/ironsable-1.3.0.jar",
+      "filename": "ironsable-1.3.0.jar",
+      "sha256": "7f258bc35a30763a3fd74546ac285b7155c3e22fd7c84aba61342b05bd8a38f9",
+      "origin": {
+        "modrinth": "WB9oQ4EQ",
+        "version": "gJ94u27P",
+        "number": "1.3.0",
+        "type": "release"
+      },
+      "manifest": {
+        "modLoader": "javafml",
+        "loaderVersion": "[4,)",
+        "license": "All Rights Reserved",
+        "mods": [
+          {
+            "modId": "ironsable",
+            "version": "${file.jarVersion}",
+            "displayName": "Ironsable",
+            "authors": "duble",
+            "logoFile": "ironsable.png",
+            "description": "Magic that actually moves things. Ironsable makes Iron's Spells 'n Spellbooks act on Sable's physics: spells shove, lift, spin, freeze and glue assembled ships instead of only knocking mobs back.\n\nEight new spells: Tempest's Grasp and Maelstrom haul or sweep creatures and ships; Gyroscopic Spin turns a hull on the spot; Downburst slams everything in a column to the ground; Stasis Lock freezes a ship in mid-air; Kinetic Barrier raises a force sphere around your own; Elastic Tether glues two spots together; Puppet Chains grabs a ship, a mob or a player and drags it wherever you look.\n\nFourteen spells you already own gain a grip on hulls: Telekinesis carries a whole ship in front of you like a physics staff; Gust, Sonic Boom, Shockwave, Stomp, Blizzard, Raise Hell, Black Hole, Gravity Fissure, Earthquake and Fireball shove, lift, shake or swallow them; Portal lets ships travel through. With Create Aeronautics, Fire Breath, Dragon's Breath, Fireball and Raise Hell also heat hot air balloons.\n\nEvery other Iron's Spells spell works on, from and between ships: area spells land on the deck and follow it as it moves."
+          }
+        ],
+        "mixins": [
+          {
+            "config": "ironsable.mixins.json"
+          }
+        ],
+        "dependencies": {
+          "ironsable": [
+            {
+              "modId": "neoforge",
+              "type": "required",
+              "versionRange": "[21.1.0,)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "minecraft",
+              "type": "required",
+              "versionRange": "[1.21.1,1.21.2)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "sable",
+              "type": "required",
+              "versionRange": "[2.0.3,2.0.7)",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            },
+            {
+              "modId": "irons_spellbooks",
+              "type": "required",
+              "versionRange": "[1.21.1-3.16.2,1.21.1-3.17)",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            },
+            {
+              "modId": "aeronautics",
+              "type": "optional",
+              "versionRange": "[1.3.0,)",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            }
+          ]
+        }
+      },
+      "bundled": [],
+      "classes": 119,
+      "decision": "prepared; ship portal choice pending"
+    },
+    {
+      "slug": "ars-n-spells",
+      "url": "https://mediafilez.forgecdn.net/files/10147/684/ars_n_spells-3.4.6.jar",
+      "filename": "ars_n_spells-3.4.6.jar",
+      "sha256": "e36ce06b2d1110bb2fe10b062d945b6da25b610d8abd1aa0de9ecb9891802842",
+      "origin": {
+        "curseforge": 1447914,
+        "file": 10147684
+      },
+      "manifest": {
+        "modLoader": "javafml",
+        "loaderVersion": "[4,)",
+        "license": "GNU GPLv3",
+        "issueTrackerURL": "https://github.com/otectus/ars-n-spells/issues",
+        "mods": [
+          {
+            "modId": "ars_n_spells",
+            "version": "3.4.6",
+            "displayName": "Ars 'n' Spells",
+            "displayURL": "https://github.com/otectus/ars-n-spells",
+            "updateJSONURL": "https://raw.githubusercontent.com/otectus/ars-n-spells/main/update.json",
+            "authors": "otectus",
+            "description": "Bridges Ars Nouveau and Iron's Spells 'n Spellbooks into one magic system. Five mana-unification modes decide which pool your spells actually draw from, with configurable conversion rates and dual-cost splits. Spell power scales across both mods through school affinity that grows as you cast, cross-mod progression bonuses, and a resonance multiplier tied to how full your pool is. Cooldowns are unified per spell category across both mods. Four rituals - Spell Transcription, Spellbook Binding, Mana Infusion and Mana Well - plus the Spell Loom workstation let you inscribe an Ars Nouveau spell onto an Iron's scroll and bind it into an Iron's spellbook, where it appears in the native spell wheel and casts like any other spell. Iron's Spellbooks is optional; with it absent the mod runs as an Ars Nouveau addon."
+          }
+        ],
+        "mixins": [
+          {
+            "config": "ars_n_spells.mixins.json"
+          },
+          {
+            "config": "ars_n_spells.compat.mixins.json"
+          }
+        ],
+        "dependencies": {
+          "ars_n_spells": [
+            {
+              "modId": "neoforge",
+              "type": "required",
+              "versionRange": "[21.1.0,21.2)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "minecraft",
+              "type": "required",
+              "versionRange": "[1.21.1,1.21.2)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "ars_nouveau",
+              "type": "required",
+              "versionRange": "[5.13,6.0)",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            },
+            {
+              "modId": "irons_spellbooks",
+              "type": "optional",
+              "versionRange": "[1.21.1-3.15.0,1.21.1-4.0.0)",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            },
+            {
+              "modId": "ars_elemental",
+              "type": "optional",
+              "versionRange": "[0.7.10,)",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            },
+            {
+              "modId": "ars_zero",
+              "type": "optional",
+              "versionRange": "[2.0.2,)",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            },
+            {
+              "modId": "ars_elemancy",
+              "type": "optional",
+              "versionRange": "[1.18.3,)",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            }
+          ]
+        }
+      },
+      "bundled": [
+        "META-INF/jarjar/mixinextras-neoforge-0.5.3.jar"
+      ],
+      "classes": 643,
+      "decision": "prepared; mana/progression choice pending"
+    },
+    {
+      "slug": "ars-additions",
+      "url": "https://cdn.modrinth.com/data/GYK6Gk8R/versions/aQ0r5GD2/ars_additions-1.21.1-21.3.0.jar",
+      "filename": "ars_additions-1.21.1-21.3.0.jar",
+      "sha256": "e634a3f0c39cd38007608cce1974a7c9bbad7d8202bfb6c75f17c2901f362c9b",
+      "origin": {
+        "modrinth": "GYK6Gk8R",
+        "version": "aQ0r5GD2",
+        "number": "21.3.0",
+        "type": "release"
+      },
+      "manifest": {
+        "modLoader": "javafml",
+        "loaderVersion": "[4,)",
+        "license": "LGPLv3",
+        "issueTrackerURL": "https://github.com/Jarva/Ars-Additions/issues",
+        "mods": [
+          {
+            "modId": "ars_additions",
+            "version": "1.21.1-21.3.0",
+            "displayName": "Ars Additions",
+            "credits": "Thanks to Eru for all the art, Wayoftime for structures and MerchantPug for assistance porting.",
+            "authors": "Jarva",
+            "description": "An Ars Nouveau addon focused on small tweaks and quality of life additions."
+          }
+        ],
+        "mixins": [
+          {
+            "config": "ars_additions.mixins.json"
+          }
+        ],
+        "dependencies": {
+          "ars_additions": [
+            {
+              "modId": "neoforge",
+              "type": "required",
+              "versionRange": "[21.0.0-beta,)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "minecraft",
+              "type": "required",
+              "versionRange": "[1.21,1.21.1)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "curios",
+              "mandatory": true,
+              "versionRange": "[1.21-9.0.0,)",
+              "ordering": "AFTER",
+              "side": "BOTH",
+              "mc-publish": {
+                "curseforge": "curios",
+                "modrinth": "curios"
+              }
+            },
+            {
+              "modId": "ars_nouveau",
+              "mandatory": true,
+              "versionRange": "[5.0.0,)",
+              "ordering": "AFTER",
+              "side": "BOTH",
+              "custom": {
+                "mc-publish": {
+                  "ignore": false,
+                  "curseforge": "ars-nouveau"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "bundled": [],
+      "classes": 199,
+      "decision": "excluded: declared Minecraft range rejects1.21.1"
+    }
+  ],
+  "validation": {
+    "constraints": 26,
+    "classes_java_max": 21,
+    "inspected_classes": 1618,
+    "direct_methods": 12513,
+    "direct_fields": 10238,
+    "unresolved_runtime_scope_references": 0,
+    "excluded_development_datagen_classes": 33,
+    "combined_mixins": 373,
+    "transformed_present_targets": 301,
+    "environment_plugins_omitted_in_harness": true,
+    "absent_optional_targets_excluded": true,
+    "pack_files": 582,
+    "notes": "Mixin test includes prepared IronSable; not full FML initialization, datapack reload, gameplay, shader, FPS or protection acceptance."
+  }
+}
