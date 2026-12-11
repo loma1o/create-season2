@@ -1,0 +1,281 @@
+{
+  "album_version": "2.9.0",
+  "neoforge_version": "21.1.256",
+  "mechanism": "native neoforge:add_table with explicit root-table conditions, getRandomItemsRaw in pinned implementation",
+  "groups": [
+    {
+      "id": "expedition",
+      "chance": 0.15,
+      "weights": {
+        "rare": 75,
+        "epic": 25
+      },
+      "tables": [
+        "minecraft:chests/buried_treasure",
+        "minecraft:chests/desert_pyramid",
+        "minecraft:chests/jungle_temple",
+        "minecraft:chests/stronghold_library",
+        "minecraft:chests/illager_mansion/secret_room",
+        "minecraft:chests/illager_mansion/library_chest",
+        "nova_structures:chests/desert_ruins/desert_ruin_main_temple",
+        "nova_structures:chests/jungle_ruins/jungle_ruins_main_temple"
+      ],
+      "unconditional_chances_per_root_chest": {
+        "rare": 0.1125,
+        "epic": 0.0375
+      }
+    },
+    {
+      "id": "deep_treasure",
+      "chance": 0.2,
+      "weights": {
+        "rare": 50,
+        "epic": 35,
+        "legendary": 15
+      },
+      "tables": [
+        "minecraft:chests/ancient_city",
+        "minecraft:chests/end_city_treasure",
+        "minecraft:chests/bastion_treasure",
+        "minecraft:chests/woodland_mansion",
+        "nova_structures:chests/conduit_ruin/conduit_ruin_main"
+      ],
+      "unconditional_chances_per_root_chest": {
+        "rare": 0.1,
+        "epic": 0.07,
+        "legendary": 0.03
+      }
+    },
+    {
+      "id": "relic_treasure",
+      "chance": 0.25,
+      "weights": {
+        "rare": 35,
+        "epic": 40,
+        "legendary": 22,
+        "mythical": 3
+      },
+      "tables": [
+        "cataclysm:chests/abandoned_treasure",
+        "cataclysm:chests/acropolis_treasure",
+        "cataclysm:chests/desert_treasure",
+        "cataclysm:chests/frosted_prison_treasure"
+      ],
+      "unconditional_chances_per_root_chest": {
+        "rare": 0.0875,
+        "epic": 0.1,
+        "legendary": 0.055,
+        "mythical": 0.0075
+      }
+    }
+  ],
+  "resolved_tables": {
+    "minecraft:chests/buried_treasure": {
+      "jar": "minecraft-1.21.1-client.jar",
+      "type": "minecraft:chest"
+    },
+    "minecraft:chests/desert_pyramid": {
+      "jar": "minecraft-1.21.1-client.jar",
+      "type": "minecraft:chest"
+    },
+    "minecraft:chests/jungle_temple": {
+      "jar": "minecraft-1.21.1-client.jar",
+      "type": "minecraft:chest"
+    },
+    "minecraft:chests/stronghold_library": {
+      "jar": "minecraft-1.21.1-client.jar",
+      "type": "minecraft:chest"
+    },
+    "minecraft:chests/illager_mansion/secret_room": {
+      "jar": "dungeons-and-taverns-v4.4.4.jar",
+      "type": "minecraft:chest"
+    },
+    "minecraft:chests/illager_mansion/library_chest": {
+      "jar": "dungeons-and-taverns-v4.4.4.jar",
+      "type": "minecraft:chest"
+    },
+    "nova_structures:chests/desert_ruins/desert_ruin_main_temple": {
+      "jar": "dungeons-and-taverns-v4.4.4.jar",
+      "type": "minecraft:chest"
+    },
+    "nova_structures:chests/jungle_ruins/jungle_ruins_main_temple": {
+      "jar": "dungeons-and-taverns-v4.4.4.jar",
+      "type": "minecraft:chest"
+    },
+    "minecraft:chests/ancient_city": {
+      "jar": "minecraft-1.21.1-client.jar",
+      "type": "minecraft:chest"
+    },
+    "minecraft:chests/end_city_treasure": {
+      "jar": "minecraft-1.21.1-client.jar",
+      "type": "minecraft:chest"
+    },
+    "minecraft:chests/bastion_treasure": {
+      "jar": "minecraft-1.21.1-client.jar",
+      "type": "minecraft:chest"
+    },
+    "minecraft:chests/woodland_mansion": {
+      "jar": "minecraft-1.21.1-client.jar",
+      "type": "minecraft:chest"
+    },
+    "nova_structures:chests/conduit_ruin/conduit_ruin_main": {
+      "jar": "dungeons-and-taverns-v4.4.4.jar",
+      "type": "minecraft:chest"
+    },
+    "cataclysm:chests/abandoned_treasure": {
+      "jar": "L_Ender's Cataclysm 1.21.1-3.33.jar",
+      "type": "minecraft:chest"
+    },
+    "cataclysm:chests/acropolis_treasure": {
+      "jar": "L_Ender's Cataclysm 1.21.1-3.33.jar",
+      "type": "minecraft:chest"
+    },
+    "cataclysm:chests/desert_treasure": {
+      "jar": "L_Ender's Cataclysm 1.21.1-3.33.jar",
+      "type": "minecraft:chest"
+    },
+    "cataclysm:chests/frosted_prison_treasure": {
+      "jar": "L_Ender's Cataclysm 1.21.1-3.33.jar",
+      "type": "minecraft:chest"
+    }
+  },
+  "dn_cat_source_references": {
+    "minecraft:chests/illager_mansion/secret_room": [
+      "data/minecraft/structure/illager_mansion/mansion_house_2x4_1.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_2x4_2.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_2x4_3.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_2x4_4.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_2x5_right_1.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_2x5_right_2.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_2x5_right_3.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_2xcurve_left_1.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_2xcurve_left_2.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_2xcurve_left_3.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_2xcurve_right_1.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_2xcurve_right_2.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_2xcurve_right_3.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_3x8_left_1.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_3x8_left_2.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_3x8_left_3.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_3x8_right_1.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_3x8_right_2.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_3x8_right_3.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_library_left_1.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_library_left_2.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_library_left_3.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_library_right_1.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_library_right_2.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_large_room24.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_secret_room1.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_secret_room3.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_secret_room4.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_secret_room5.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_secret_room6.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_small_room_basement10.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_small_room_basement11.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_small_room_basement12.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_small_room12.nbt"
+    ],
+    "minecraft:chests/illager_mansion/library_chest": [
+      "data/minecraft/structure/illager_mansion/mansion_house_2x4_1.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_2x4_2.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_2x4_3.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_2x4_4.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_2x5_left_1.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_2x5_left_2.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_2x5_left_3.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_2x5_right_1.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_2x5_right_2.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_2x5_right_3.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_2x6_cross_1.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_2x6_cross_2.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_2x6_cross_3.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_2xcurve_right_1.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_2xcurve_right_2.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_2xcurve_right_3.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_3x8_left_1.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_3x8_left_2.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_3x8_left_3.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_library_left_1.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_library_left_2.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_library_left_3.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_library_right_1.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_house_library_right_2.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_large_room1.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_large_room7.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_middle_room1.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_middle_room11.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_middle_room14.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_middle_room15.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_middle_room16.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_middle_room17.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_middle_room19.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_middle_room22.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_middle_room24.nbt",
+      "data/minecraft/structure/illager_mansion/mansion_small_room25.nbt"
+    ],
+    "nova_structures:chests/desert_ruins/desert_ruin_main_temple": [
+      "data/nova_structures/structure/desert_ruin/temple/desert_ruins_temple_main_lower.nbt"
+    ],
+    "nova_structures:chests/jungle_ruins/jungle_ruins_main_temple": [
+      "data/nova_structures/structure/jungle_ruin/jungle_ruins_temple_main_temple.nbt",
+      "data/nova_structures/worldgen/processor_list/jungle_ruins_degradation.json"
+    ],
+    "nova_structures:chests/conduit_ruin/conduit_ruin_main": [
+      "data/nova_structures/structure/conduit_ruin/main/conduit_ruin_starting_room.nbt"
+    ],
+    "cataclysm:chests/abandoned_treasure": [
+      "data/cataclysm/structure/abandoned_spire.nbt",
+      "data/cataclysm/structure/abandoned_temple.nbt",
+      "data/cataclysm/structure/abandoned_village.nbt"
+    ],
+    "cataclysm:chests/acropolis_treasure": [
+      "data/cataclysm/structure/acropolis_10.nbt",
+      "data/cataclysm/structure/acropolis_11.nbt",
+      "data/cataclysm/structure/acropolis_12.nbt",
+      "data/cataclysm/structure/acropolis_13.nbt",
+      "data/cataclysm/structure/acropolis_16.nbt",
+      "data/cataclysm/structure/acropolis_17.nbt",
+      "data/cataclysm/structure/acropolis_18.nbt",
+      "data/cataclysm/structure/acropolis_21.nbt",
+      "data/cataclysm/structure/acropolis_22.nbt",
+      "data/cataclysm/structure/acropolis_23.nbt",
+      "data/cataclysm/structure/acropolis_24.nbt",
+      "data/cataclysm/structure/acropolis_25.nbt",
+      "data/cataclysm/structure/acropolis_26.nbt",
+      "data/cataclysm/structure/acropolis_29.nbt",
+      "data/cataclysm/structure/acropolis_3.nbt",
+      "data/cataclysm/structure/acropolis_30.nbt",
+      "data/cataclysm/structure/acropolis_32.nbt",
+      "data/cataclysm/structure/acropolis_9.nbt"
+    ],
+    "cataclysm:chests/desert_treasure": [
+      "data/cataclysm/structure/desert_occupied_village.nbt",
+      "data/cataclysm/structure/desert_site.nbt",
+      "data/cataclysm/structure/desert_temple.nbt"
+    ],
+    "cataclysm:chests/frosted_prison_treasure": [
+      "data/cataclysm/structure/frosted_prison_bottom_10.nbt",
+      "data/cataclysm/structure/frosted_prison_bottom_2.nbt",
+      "data/cataclysm/structure/frosted_prison_bottom_6.nbt",
+      "data/cataclysm/structure/frosted_prison_bottom_7.nbt",
+      "data/cataclysm/structure/frosted_prison_mid_7.nbt"
+    ]
+  },
+  "no_source_loot_tables_overridden": true,
+  "max_extra_packs_per_eligible_root_roll": 1,
+  "native_mob_drop_unchanged": true,
+  "card_opening_odds_unchanged": true,
+  "game_launched": false,
+  "published": false,
+  "validation": {
+    "pack_files": 607,
+    "unique_source_tables": 17,
+    "verified_mod_nbt_references": 9,
+    "enumerated_weighted_slots": 300,
+    "disjoint_modifier_allowlists": true,
+    "native_add_table_raw_roll_confirmed": true,
+    "existing6_balance_files_unchanged": true,
+    "game_launched": false
+  }
+}

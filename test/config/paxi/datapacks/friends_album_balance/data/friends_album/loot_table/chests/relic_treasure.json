@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "collectorsalbum:rare_card_pack",
+          "weight": 35,
+          "quality": 0
+        },
+        {
+          "type": "minecraft:item",
+          "name": "collectorsalbum:epic_card_pack",
+          "weight": 40,
+          "quality": 0
+        },
+        {
+          "type": "minecraft:item",
+          "name": "collectorsalbum:legendary_card_pack",
+          "weight": 22,
+          "quality": 0
+        },
+        {
+          "type": "minecraft:item",
+          "name": "collectorsalbum:mythical_card_pack",
+          "weight": 3,
+          "quality": 0
+        }
+      ]
+    }
+  ]
+}

@@ -2774,4 +2774,32 @@ hash = "888130d9ddb57356c5bcbf5fc385db48ff204762964d0ff293380c541537418e"
 
 [[files]]
 file = "config/paxi/datapacks/friends_album_balance/pack.mcmeta"
-hash = "90f912b7a1bddc9dad3684d168a563c2fb7405d7c379e9cd5fb76073a683938d"
+hash = "3be818fb799c58ce80fd10fb149e9be38c620c2ea7f187ad8ee449bc8f6bfd85"
+
+[[files]]
+file = "config/paxi/datapacks/friends_album_balance/data/friends_album/loot_modifiers/expedition.json"
+hash = "4fbf9c186958b8018f2a0141f23805a41a129d749f4ba31234c101bd730fa86b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_album_balance/data/friends_album/loot_table/chests/expedition.json"
+hash = "7499ad944c82ee7ef9b2af0c67fac47b6dae6256df956f272eedebd845359a9b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_album_balance/data/friends_album/loot_modifiers/deep_treasure.json"
+hash = "ede49c81e8f9db664e8cdd468d1c441bee8d47064f7a65503c6bf7a75a0f7243"
+
+[[files]]
+file = "config/paxi/datapacks/friends_album_balance/data/friends_album/loot_table/chests/deep_treasure.json"
+hash = "b97b5a0a8c6bf5dc9e018a26e476e23ccf5158b8ab738fc9fa56d65da726ae58"
+
+[[files]]
+file = "config/paxi/datapacks/friends_album_balance/data/friends_album/loot_modifiers/relic_treasure.json"
+hash = "78b89b4261718f2c258d4f576e6e506bc40119c17d2de2e55ff43c916184dce9"
+
+[[files]]
+file = "config/paxi/datapacks/friends_album_balance/data/friends_album/loot_table/chests/relic_treasure.json"
+hash = "7ad401a9442bbd74354bf3820577b547964c7daa22c8e539d273a801de2a5a2f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_album_balance/data/neoforge/loot_modifiers/global_loot_modifiers.json"
+hash = "aa12a3d4f7f8da1e08940af3fe8c6391e8da286d6b4ee472bc859c1eacdc4027"
