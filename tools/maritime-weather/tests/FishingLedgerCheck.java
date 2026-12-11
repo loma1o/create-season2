@@ -58,6 +58,26 @@ public class FishingLedgerCheck {
             for(int i=0;i<n;i++)check(counts[i]==(n-i)*(n-i)*(n-i)-(n-i-1)*(n-i-1)*(n-i-1),"actual shipped min-of3 sampler follows exact distribution");
         }
         check(FishingSpecies.NAMES.size()==31,"31 unique species, including3 UA");
+        var records=new FishingLedger();var species=new ArrayList<>(FishingSpecies.NAMES.keySet());
+        check(records.recordHolders(false).isEmpty(),"no invented holders for uncaught species");
+        for(int i=0;i<species.size();i++)records.caught(i<13?a:i<22?b:c,i<13?"Sasha":i<22?"Misha":"Lena",species.get(i),1000);
+        var leaders=records.recordHolders(false);
+        check(leaders.getFirst().player().equals(a)&&leaders.getFirst().records()==13,"13 currently held species records, not weight/catch count");
+        check(leaders.stream().mapToInt(FishingLedger.RecordHolder::records).sum()==31,"one unique holder for each of31 species");
+        check(FishingService.holderLines(records,false).get(1).getString().equals("1. Sasha · 13/31"),"screen denominator comes from species catalog");
+        records.caught(b,"Misha",species.getFirst(),1001);
+        check(records.recordHolders(false).getFirst().records()==12&&records.recordHolders(false).stream().filter(h->h.player().equals(b)).findFirst().orElseThrow().records()==10,"beaten record transfers one count and refreshes cached board");
+        records.caught(c,"Lena",species.getFirst(),1001);
+        check(records.recordHolders(false).stream().filter(h->h.player().equals(c)).findFirst().orElseThrow().records()==9,"equal later catch does not duplicate or steal record");
+        records.caught(a,"Sasha",species.getFirst(),1002);
+        check(records.recordHolders(false).getFirst().records()==13,"record can be reclaimed");
+        records.caught(a,"Sasha",species.get(1),2000);
+        check(records.recordHolders(false).getFirst().records()==13,"improving own record does not increment species count");
+        check(FishingLedger.load(records.save(new CompoundTag(),null),null).recordHolders(true).equals(records.recordHolders(true)),"offline UUID counts recomputed identically after persistence");
+        records.nextSeason();
+        check(records.recordHolders(false).isEmpty()&&records.recordHolders(true).getFirst().records()==13,"season clears only seasonal holder counts");
+        records.caught(d,"Fourth",species.getFirst(),100);
+        check(records.recordHolders(false).getFirst().records()==1&&records.recordHolders(true).stream().noneMatch(h->h.player().equals(d)),"current-season record can differ from lifetime owner");
         System.out.println("PASS "+checks+" ledger/identity/period/NBT/grams/legacy-sale/fraction-credit/bounty/actual-sampler assertions; no world launched");
     }
 }

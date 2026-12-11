@@ -9,9 +9,13 @@ import net.minecraft.world.level.saveddata.SavedData;
 /** World-owned records: UUID identity, one personal best per species and period. */
 public final class FishingLedger extends SavedData {
     public record Catch(UUID player, String name, String species, int grams, long order) {}
+    public record RecordHolder(UUID player,String name,int records) {}
+    private static final Comparator<Catch> CATCH_ORDER=Comparator.comparingInt(Catch::grams).reversed()
+        .thenComparingLong(Catch::order).thenComparing(c->c.player().toString());
     private final Map<String,Catch> season=new HashMap<>(), alltime=new HashMap<>();
     private final Map<UUID,Long> credit=new HashMap<>();
     private final Map<String,List<Catch>> cachedTop=new HashMap<>();
+    private final Map<Boolean,List<RecordHolder>> cachedHolders=new HashMap<>();
     public final Map<String,Integer> legacyRecords=new TreeMap<>();
     public int seasonNumber=1;
     public boolean migrated;
@@ -26,6 +30,7 @@ public final class FishingLedger extends SavedData {
         Catch value=new Catch(player,name,species,grams,++sequence);
         update(season,value);update(alltime,value);
         for(boolean lifetime:List.of(false,true)) {cachedTop.remove(lifetime+":"+species);cachedTop.remove(lifetime+":");}
+        cachedHolders.clear();
         setDirty();
     }
     private static void update(Map<String,Catch> map,Catch value) {
@@ -38,8 +43,7 @@ public final class FishingLedger extends SavedData {
     public List<Catch> top(boolean lifetime,String species) {
         String key=lifetime+":"+species;var cached=cachedTop.get(key);if(cached!=null)return cached;
         Map<UUID,Catch> players=new HashMap<>();
-        Comparator<Catch> ranking=Comparator.comparingInt(Catch::grams).reversed()
-            .thenComparingLong(Catch::order).thenComparing(c->c.player().toString());
+        Comparator<Catch> ranking=CATCH_ORDER;
         for(var value:(lifetime?alltime:season).values()) {
             if(!species.isEmpty()&&!species.equals(value.species()))continue;
             var old=players.get(value.player());
@@ -47,12 +51,28 @@ public final class FishingLedger extends SavedData {
         }
         var result=players.values().stream().sorted(ranking).limit(3).toList();cachedTop.put(key,result);return result;
     }
+    /** One active record holder per species, using the same tie rule as species boards. */
+    public List<RecordHolder> recordHolders(boolean lifetime) {
+        var cached=cachedHolders.get(lifetime);if(cached!=null)return cached;
+        Map<String,Catch> winners=new HashMap<>();
+        for(var value:(lifetime?alltime:season).values())winners.merge(value.species(),value,
+            (a,b)->CATCH_ORDER.compare(a,b)<=0?a:b);
+        Map<UUID,Integer> counts=new HashMap<>();Map<UUID,Catch> names=new HashMap<>();
+        for(var winner:winners.values()) {
+            counts.merge(winner.player(),1,Integer::sum);
+            names.merge(winner.player(),winner,(a,b)->a.order()>=b.order()?a:b);
+        }
+        var result=counts.entrySet().stream().map(e->new RecordHolder(e.getKey(),names.get(e.getKey()).name(),e.getValue()))
+            .sorted(Comparator.comparingInt(RecordHolder::records).reversed()
+                .thenComparing(RecordHolder::name,String.CASE_INSENSITIVE_ORDER).thenComparing(c->c.player().toString())).toList();
+        cachedHolders.put(lifetime,result);return result;
+    }
     public long addCredit(UUID player,long grams) {
         long total=Math.addExact(credit.getOrDefault(player,0L),grams);
         credit.put(player,total%1000);setDirty();return total/1000;
     }
     public long credit(UUID player) {return credit.getOrDefault(player,0L);}
-    public void nextSeason() {season.clear();cachedTop.keySet().removeIf(key->key.startsWith("false:"));seasonNumber++;setDirty();}
+    public void nextSeason() {season.clear();cachedTop.keySet().removeIf(key->key.startsWith("false:"));cachedHolders.remove(false);seasonNumber++;setDirty();}
     @Override public CompoundTag save(CompoundTag tag,HolderLookup.Provider lookup) {
         tag.putInt("schema",1);tag.putBoolean("migrated",migrated);tag.putInt("season",seasonNumber);tag.putLong("sequence",sequence);
         tag.put("current",write(season));tag.put("alltime",write(alltime));

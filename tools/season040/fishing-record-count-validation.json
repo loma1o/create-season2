@@ -1,0 +1,20 @@
+{
+  "mod": "friends-maritime-weather-1.1.74.jar",
+  "sha256": "51f86bc8bfb90ce1790158e5d25f6ee436b951dd2d5128c3d07e844ca334c954",
+  "bytes": 452098,
+  "pack_files": 593,
+  "species": 31,
+  "ledger_assertions": 6467,
+  "command_checks": 25,
+  "balance_checks": 56,
+  "ua_checks": 31,
+  "delta_from": "1.1.73",
+  "changed_entries": [
+    "META-INF/neoforge.mods.toml",
+    "friends/maritime/FishingDisplay.class",
+    "friends/maritime/FishingLedger.class",
+    "friends/maritime/FishingService.class"
+  ],
+  "no_game_launch": true,
+  "published": false
+}

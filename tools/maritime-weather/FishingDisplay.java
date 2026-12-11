@@ -24,6 +24,8 @@ public final class FishingDisplay extends DisplaySource {
     @Override public List<MutableComponent> provideText(DisplayLinkContext context,DisplayTargetStats stats) {
         if(!(context.level() instanceof ServerLevel level))return EMPTY;
         var config=context.sourceConfig();int index=config.getInt("FishSpecies");
+        if(index==FishingSpecies.NAMES.size()+1)return FishingService.holderLines(FishingLedger.get(level.getServer()),config.getInt("FishPeriod")==1).stream()
+            .limit(stats.maxRows()).map(Component::copy).toList();
         var species=new ArrayList<>(FishingSpecies.NAMES.keySet());String selected=index>=1&&index<=species.size()?species.get(index-1):"";
         return FishingService.lines(level.getServer(),config.getInt("FishPeriod")==1,selected).stream()
             .limit(stats.maxRows()).map(Component::copy).toList();
@@ -34,6 +36,7 @@ public final class FishingDisplay extends DisplaySource {
         } else {
             var options=new ArrayList<Component>();options.add(Component.literal("Общий топ у пирса"));
             FishingSpecies.NAMES.values().forEach(name->options.add(Component.literal(name)));
+            options.add(Component.literal("По числу рекордов"));
             builder.addSelectionScrollInput(0,137,(input,label)->input.forOptions(options),"FishSpecies");
         }
     }

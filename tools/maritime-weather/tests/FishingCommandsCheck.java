@@ -35,7 +35,7 @@ public class FishingCommandsCheck {
             }
         }
         check(adapted==16,"exact scope:16 adapted native functions, got "+adapted);
-        for(String command:List.of("friends_fishing records season ua_pike","friends_fishing records alltime king_sturgeon","friends_fishing sell","friends_fishing sellall","friends_fishing stats","friends_fishing legacy")) {
+        for(String command:List.of("friends_fishing holders","friends_fishing holders season","friends_fishing holders alltime","friends_fishing records season ua_pike","friends_fishing records alltime king_sturgeon","friends_fishing sell","friends_fishing sellall","friends_fishing stats","friends_fishing legacy")) {
             var parsed=dispatcher.parse(command,source.withPermission(0));check(parsed.getExceptions().isEmpty()&&!parsed.getReader().canRead(),"ordinary player command "+command);
         }
         check(dispatcher.parse("friends_fishing next_season",source.withPermission(0)).getReader().canRead(),"ordinary player cannot reset season");

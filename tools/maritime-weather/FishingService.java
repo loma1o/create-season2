@@ -97,6 +97,19 @@ public final class FishingService {
     private static int records(CommandSourceStack source,boolean lifetime,String species) {
         for(var line:lines(source.getServer(),lifetime,species))source.sendSuccess(()->line,false);return 1;
     }
+    public static List<Component> holderLines(FishingLedger data,boolean lifetime) {
+        var rows=new ArrayList<Component>();
+        rows.add(Component.literal((lifetime?"Все сезоны":"Сезон "+data.seasonNumber)+" · Владельцы рекордов"));
+        var holders=data.recordHolders(lifetime);
+        for(int i=0;i<3;i++) {
+            if(i>=holders.size())rows.add(Component.literal((i+1)+". —"));
+            else {var h=holders.get(i);rows.add(Component.literal((i+1)+". "+h.name()+" · "+h.records()+"/"+FishingSpecies.NAMES.size()));}
+        }
+        return rows;
+    }
+    private static int holders(CommandSourceStack source,boolean lifetime) {
+        for(var line:holderLines(FishingLedger.get(source.getServer()),lifetime))source.sendSuccess(()->line,false);return 1;
+    }
     /** Legacy tenths remain recognizable forever; sale converts numerically without rescanning containers. */
     public static int grams(CompoundTag reel) {
         int w=reel.getInt("w");if(w<=0)return 0;return reel.getBoolean("grams")?w:scaled(w);
@@ -183,6 +196,9 @@ public final class FishingService {
             .then(Commands.literal("sellall").executes(c->sell(c.getSource(),true)))
             .then(Commands.literal("stats").executes(c->stats(c.getSource())))
             .then(Commands.literal("legacy").executes(c->legacy(c.getSource())))
+            .then(Commands.literal("holders").executes(c->holders(c.getSource(),false))
+                .then(Commands.argument("period",StringArgumentType.word()).suggests((c,b)->SharedSuggestionProvider.suggest(List.of("season","alltime"),b))
+                    .executes(c->holders(c.getSource(),StringArgumentType.getString(c,"period").equals("alltime")))))
             .then(Commands.literal("records").executes(c->records(c.getSource(),false,""))
                 .then(Commands.argument("period",StringArgumentType.word()).suggests((c,b)->SharedSuggestionProvider.suggest(List.of("season","alltime"),b))
                     .executes(c->records(c.getSource(),StringArgumentType.getString(c,"period").equals("alltime"),""))
