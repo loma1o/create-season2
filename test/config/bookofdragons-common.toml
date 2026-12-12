@@ -1,0 +1,8 @@
+# Create Friends: native defaults are retained for omitted settings.
+# Both client and server receive this COMMON configuration.
+[griefing]
+dragonsSetFire = false
+dragonsBreakBlocks = false
+
+[grabbing]
+grabPlayers = false

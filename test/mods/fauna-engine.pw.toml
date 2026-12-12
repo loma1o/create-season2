@@ -1,0 +1,12 @@
+name = "FAUNA Engine"
+filename = "faunaengine-1.3+1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/94WRYNtT/versions/jSD5oqK8/faunaengine-1.3%2B1.21.1-neoforge.jar"
+hash-format = "sha256"
+hash = "d134031b2ba63c443e2cc5849a292331c99a392c90db72ceecf05fe3ea3583cb"
+
+[update.modrinth]
+mod-id = "94WRYNtT"
+version = "jSD5oqK8"

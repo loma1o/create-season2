@@ -90,7 +90,7 @@ hash = "c8f7e755df1ee5a9cb19d846ae61baac0a17ec08eac77e8ca7ad8391e7bfe663"
 
 [[files]]
 file = "config/paxi/datapack_load_order.json"
-hash = "0fe41b2b535d0bc2ec091dbbc6b5d2b4a8ad0e02ebb9067ee8d05f02bb62c6ae"
+hash = "81957544a3af48d6bd70e987f8ed0565d725f689a4f57cf6122f159dc7d0f6fd"
 
 [[files]]
 file = "config/paxi/datapacks/amplified-nether-height.pw.toml"
@@ -4508,4 +4508,26 @@ metafile = true
 [[files]]
 file = "mods/friends-enchantment-rules.pw.toml"
 hash = "5519cf0f79bbdd87ddc6470aad64ebeee8d6664ab2545813f7797c87eb2a20e8"
+metafile = true
+
+[[files]]
+file = "config/bookofdragons-common.toml"
+hash = "ea0bb2223575a1a89df811c5375a1feccc4e5bff595fe7590b7fef0dd6717ead"
+
+[[files]]
+file = "config/paxi/datapacks/friends_dragons_balance/data/bookofdragons/spawn_settings.json"
+hash = "523b9f5bc33e64a0dcb26f8cba7ca11a639246fb47c984906462247a21354271"
+
+[[files]]
+file = "config/paxi/datapacks/friends_dragons_balance/pack.mcmeta"
+hash = "38f5b12d7f7597ef7d3192b87af3de17486f9e2006674b98418295d39b18e4e9"
+
+[[files]]
+file = "mods/book-of-dragons.pw.toml"
+hash = "2f5ba6ad77cb54c9f760033037d66e63b5cb9f98cc5ad1116809ccde0d3a54ac"
+metafile = true
+
+[[files]]
+file = "mods/fauna-engine.pw.toml"
+hash = "0e8739e21fe59e57befd966350f9566f057e9df67c596a1acbb49c73f939fa4a"
 metafile = true

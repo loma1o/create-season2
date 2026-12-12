@@ -1,0 +1,37 @@
+{
+  "version": "0.4.4",
+  "officialJars": 2,
+  "officialJarClasses": 2039,
+  "javaMaximumMajor": 65,
+  "newRequiredDependencies": 5,
+  "directMethodReferences": 57291,
+  "directFieldReferences": 45257,
+  "unresolvedDirectReferences": 0,
+  "excludedDataClasses": 78,
+  "combinedMixins": 512,
+  "combinedPinnedTargets": 326,
+  "nativeAssertions": 106,
+  "packEntries": 1033,
+  "indexSha256": "1eb9d3424cc2ccecf1bdcac35c9f7c448966fe4951f5a4d2617df76bd007324c",
+  "previousIndexedFilesChanged": [
+    "config/paxi/datapack_load_order.json"
+  ],
+  "newIndexedFiles": [
+    "config/bookofdragons-common.toml",
+    "config/paxi/datapacks/friends_dragons_balance/data/bookofdragons/spawn_settings.json",
+    "config/paxi/datapacks/friends_dragons_balance/pack.mcmeta",
+    "mods/book-of-dragons.pw.toml",
+    "mods/fauna-engine.pw.toml"
+  ],
+  "originalModJarsModified": false,
+  "minecraftStarted": false,
+  "serverStarted": false,
+  "worldsModified": false,
+  "limitations": [
+    "Offline tests do not establish FML startup, networking, visual correctness or FPS/TPS",
+    "Combined mixin configs omit environment plugins and absent optional Pseudo targets",
+    "Direct member audit excludes 78 classes under data/datagen directories",
+    "No Advanced Weather wind adapter; Living Wind not installed",
+    "Spawn budgets exclude pets; roost residents excluded only from wandering budget; not a hard world population cap"
+  ]
+}
