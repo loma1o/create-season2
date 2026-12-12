@@ -4504,3 +4504,8 @@ metafile = true
 file = "mods/smartbrainlib.pw.toml"
 hash = "2e05318840f16d309bb2003992b14959e34d632f5604cb4990cd800b598da962"
 metafile = true
+
+[[files]]
+file = "mods/friends-enchantment-rules.pw.toml"
+hash = "5519cf0f79bbdd87ddc6470aad64ebeee8d6664ab2545813f7797c87eb2a20e8"
+metafile = true

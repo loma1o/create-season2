@@ -1,0 +1,8 @@
+name = "Create Friends Enchantment Rules"
+filename = "friends-enchantment-rules-1.0.0.jar"
+side = "both"
+
+[download]
+url = "https://loma1o.github.io/create-season2/artifacts/friends-enchantment-rules-1.0.0.jar"
+hash-format = "sha256"
+hash = "5569d1447b6261796c07c80b017e41a55ca51d4ba48b01c9abbfd1b60261d184"

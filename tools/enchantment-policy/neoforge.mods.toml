@@ -1,0 +1,35 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="friends_enchantment_rules"
+version="1.0.0"
+displayName="Create Friends Enchantment and Taint Rules"
+description="Conserves rare enchantments and contains taint in natural locations."
+
+[[dependencies.friends_enchantment_rules]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+side="BOTH"
+[[dependencies.friends_enchantment_rules]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.256,21.2)"
+side="BOTH"
+[[dependencies.friends_enchantment_rules]]
+modId="create_enchantment_industry"
+type="required"
+versionRange="[2.4.2]"
+side="BOTH"
+[[dependencies.friends_enchantment_rules]]
+modId="apothic_enchanting"
+type="required"
+versionRange="[1.6.4]"
+side="BOTH"
+[[dependencies.friends_enchantment_rules]]
+modId="thaumaturge"
+type="required"
+versionRange="[1.1.1]"
+ordering="AFTER"
+side="BOTH"

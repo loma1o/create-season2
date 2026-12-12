@@ -1,0 +1,22 @@
+{
+  "version": "0.4.3",
+  "artifact": "friends-enchantment-rules-1.0.0.jar",
+  "sha256": "5569d1447b6261796c07c80b017e41a55ca51d4ba48b01c9abbfd1b60261d184",
+  "packEntries": 1028,
+  "indexSha256": "b8c91c1b7a2572647e9aaeec2b1fad9468bb6361955a5915cb5c93ed9c30f943",
+  "nativeCoremodTargets": 10,
+  "combinedMixins": 478,
+  "combinedPinnedTargets": 313,
+  "ruleAssertions": 897,
+  "directMethodReferences": 140,
+  "directFieldReferences": 15,
+  "unresolved": 0,
+  "nativeNewRequiredEdges": 5,
+  "nativeConfigCheck": "Actual sealed FML LoadedConfig and Thaumaturge spec in memory; no fake implementation; two outbreak flags false, native natural generation and WussMode unchanged, repeat idempotent",
+  "javaClasses": 5,
+  "javaMaximumMajor": 65,
+  "worldsModified": false,
+  "originalModJarsModified": false,
+  "minecraftStarted": false,
+  "gameplayAcceptance": "Pending UI/network/world test; offline mixin configs omit environment plugins and absent optional Pseudo targets"
+}
