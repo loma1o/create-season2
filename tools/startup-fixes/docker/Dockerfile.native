@@ -1,0 +1,36 @@
+# Optional Linux/amd64 native7 repair for the published thin PowerGrid 0.6.2 JAR.
+# No game/server process is run during this build. Docker build is not verified
+# on the author's current Windows machine (no Docker/WSL installation).
+FROM eclipse-temurin:21-jdk-jammy AS powergrid-build
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates git build-essential cmake ninja-build
+RUN test "$(uname -m)" = x86_64
+RUN git init /src && \
+    git -C /src remote add origin https://github.com/patryk3211/PowerGrid.git && \
+    git -C /src fetch --depth 1 origin d681ac986adb92553ed4177c57e2e02bedb01672 && \
+    git -C /src checkout --detach FETCH_HEAD && \
+    git -C /src submodule update --init --recursive --depth 1
+RUN cmake -S /src/native -B /build -G Ninja \
+    "-DJVM_INCLUDE=/opt/java/openjdk/include;/opt/java/openjdk/include/linux" \
+    -DCMAKE_BUILD_TYPE=Release -DPG_NATIVE_VERSION=7 \
+    -DPG_MULTITARGET=ON -DPG_STATIC_LIBS=OFF && \
+    cmake --build /build --parallel 4
+COPY NativeProbe.java /probe/NativeMNA.java
+RUN javac -d /probe/classes /probe/NativeMNA.java && \
+    java -cp /probe/classes org.patryk3211.powergrid.electricity.sim.solver.NativeMNA \
+    /build/libpowergridNative7.so
+RUN mkdir -p /native-out/licenses && \
+    cp /build/libpowergridNative7.so /native-out/ && \
+    cp /src/LICENSE /native-out/licenses/PowerGrid-LICENSE && \
+    if [ -f /src/NOTICE ]; then cp /src/NOTICE /native-out/licenses/PowerGrid-NOTICE; fi
+RUN blas_license="$(find /src/native/OpenBLAS -maxdepth 1 -type f -iname '*license*' | head -n 1)" && \
+    lu_license="$(find /src/native/superlu -maxdepth 1 -type f -iname '*license*' | head -n 1)" && \
+    test -n "$blas_license" && test -n "$lu_license" && \
+    cp "$blas_license" /native-out/licenses/OpenBLAS-LICENSE && \
+    cp "$lu_license" /native-out/licenses/SuperLU-LICENSE
+
+FROM itzg/minecraft-server:java21
+COPY --from=powergrid-build /native-out/ /opt/friends-native/
+COPY --from=powergrid-build /native-out/libpowergridNative7.so /usr/lib/libpowergridNative7.so
+RUN ldd /usr/lib/libpowergridNative7.so && \
+    ! ldd /usr/lib/libpowergridNative7.so | grep -q 'not found'

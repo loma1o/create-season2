@@ -1,0 +1,7 @@
+[
+  {
+    "op": "replace",
+    "path": "/ingredients/0/item",
+    "value": "farmersdelight:wheat_dough"
+  }
+]

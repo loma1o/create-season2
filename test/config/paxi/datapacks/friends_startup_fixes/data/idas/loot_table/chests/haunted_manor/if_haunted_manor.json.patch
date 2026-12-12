@@ -1,0 +1,16 @@
+[
+  {
+    "op": "add",
+    "path": "/neoforge:conditions",
+    "value": [
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:ectoplasm"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:silver_nugget"
+      }
+    ]
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "op": "remove",
+    "path": "/transitionalItem"
+  },
+  {
+    "op": "remove",
+    "path": "/results/0/item"
+  },
+  {
+    "op": "add",
+    "path": "/results/0/id",
+    "value": "createsprings:portative_steam_engine"
+  },
+  {
+    "op": "remove",
+    "path": "/results/1/item"
+  },
+  {
+    "op": "add",
+    "path": "/results/1/id",
+    "value": "create:copper_sheet"
+  },
+  {
+    "op": "remove",
+    "path": "/sequence/0/results/0/item"
+  },
+  {
+    "op": "add",
+    "path": "/sequence/0/results/0/id",
+    "value": "createsprings:broken_portative_steam_engine"
+  },
+  {
+    "op": "remove",
+    "path": "/sequence/1/results/0/item"
+  },
+  {
+    "op": "add",
+    "path": "/sequence/1/results/0/id",
+    "value": "createsprings:broken_portative_steam_engine"
+  },
+  {
+    "op": "remove",
+    "path": "/sequence/2/results/0/item"
+  },
+  {
+    "op": "add",
+    "path": "/sequence/2/results/0/id",
+    "value": "createsprings:broken_portative_steam_engine"
+  },
+  {
+    "op": "remove",
+    "path": "/sequence/3/results/0/item"
+  },
+  {
+    "op": "add",
+    "path": "/sequence/3/results/0/id",
+    "value": "createsprings:incomplete_punchcard"
+  },
+  {
+    "op": "add",
+    "path": "/transitional_item",
+    "value": {
+      "id": "createsprings:broken_portative_steam_engine"
+    }
+  }
+]

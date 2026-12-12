@@ -1,0 +1,16 @@
+[
+  {
+    "op": "replace",
+    "path": "/neoforge:conditions",
+    "value": [
+      {
+        "type": "neoforge:mod_loaded",
+        "modid": "createcafe"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "createcafe:coffee_seeds"
+      }
+    ]
+  }
+]

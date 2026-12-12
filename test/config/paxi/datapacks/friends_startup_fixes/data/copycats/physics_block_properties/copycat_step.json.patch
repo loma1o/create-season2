@@ -1,0 +1,7 @@
+[
+  {
+    "op": "replace",
+    "path": "/selector",
+    "value": "create:copycat_step"
+  }
+]

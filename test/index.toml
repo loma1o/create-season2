@@ -90,7 +90,7 @@ hash = "c8f7e755df1ee5a9cb19d846ae61baac0a17ec08eac77e8ca7ad8391e7bfe663"
 
 [[files]]
 file = "config/paxi/datapack_load_order.json"
-hash = "ad14ab0bc914a92ddadd39ec62427dab3070696e39e7cc75ee83437d09255348"
+hash = "8d7dd59b6bc31f2998de98004e8e0c8ee5478d0a589a06bd5f36c441207819f1"
 
 [[files]]
 file = "config/paxi/datapacks/amplified-nether-height.pw.toml"
@@ -2803,3 +2803,1339 @@ hash = "7ad401a9442bbd74354bf3820577b547964c7daa22c8e539d273a801de2a5a2f"
 [[files]]
 file = "config/paxi/datapacks/friends_album_balance/data/neoforge/loot_modifiers/global_loot_modifiers.json"
 hash = "aa12a3d4f7f8da1e08940af3fe8c6391e8da286d6b4ee472bc859c1eacdc4027"
+
+[[files]]
+file = "config/friends/server-runner.sh"
+hash = "c50a0f6a7518252610fdbb1a9d00c40cb459fe5dd7ae7d6bfddf7b39313c6ec6"
+
+[[files]]
+file = "config/friends/server-startup-fixes.jar"
+hash = "07c19f422820c951be076cfaeed78fe24483c6a92e92daa7917517db9d871c75"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/blueprint/data_maps/dimension/modded_biome_slice_sizes.json"
+hash = "55bb9afcd39132d2ebba75c152e8f9f499dae1ac3978e9a8b9eb10b51849a82a"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/brewinandchewin/recipe/pizza_from_dough.json.patch"
+hash = "03edefc29c51ae39d5d47de7fa6d08a5d5fa9b43b8be7b900d31b26d3b6523aa"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/cataclysm_spellbooks/recipe/engineers_power_glove.json.patch"
+hash = "888050d105e9669818bc3a81efcca40226c6119f0af8abae3ea749e984153ce9"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/cataclysm_spellbooks/recipe/excel_upgrade_cooldown.json.patch"
+hash = "1b9ed3d366f5410bf9e6e704af20712ba12ed11aaf73e8cf0deb1638a1a4830d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/cataclysm_spellbooks/recipe/excel_upgrade_mana.json.patch"
+hash = "60e9e28d1a77e9a51b8cc5fdbb796590d9a7dbd7d25e7483cc4192d61a9f3c36"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/cataclysm_spellbooks/recipe/excel_upgrade_resistence.json.patch"
+hash = "1d62185658f94bf6b23555366c14975551b5dfb50d770d87fedc801a63f0d460"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/cataclysm_spellbooks/recipe/mechanical_brace.json.patch"
+hash = "18d69c5a167664c044af8ff8436e20615b69bf057a04a1b98e7e7c622a3f488f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/cataclysm_spellbooks/recipe/murasama.json.patch"
+hash = "93cfd1fd6ab777146d725102f18a31746b33be576beac8f87237bb545e5f1418"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/cataclysm_spellbooks/recipe/the_berserker_upgrade.json.patch"
+hash = "562a15bbf8d42358334baf2602b253b8e09b2eed9462789a9d9255f7b73254e1"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/cataclysm_spellbooks/recipe/the_combuster_upgrade.json.patch"
+hash = "8348672762b72607fda82c4fc9175167170b1b7917c52ed97dbd39c2080494ac"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/cataclysm_spellbooks/recipe/the_nightstalker_upgrade.json.patch"
+hash = "3e07a500c0a9e4a4110e9d24db556846f07d4c06725df383bff4f383d3dce804"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/cataclysm_spellbooks/recipe/the_ordeal_upgrade.json.patch"
+hash = "b6e90fd5ab10acb7799467b09d3006b35f5b51c5b8f9e3e35b0820eb8464cab9"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/cataclysm_spellbooks/recipe/the_subjugator_upgrade.json.patch"
+hash = "140dfc0ff7d2a9482b2b6e36774037423fdc3e361066810259f53f4deb1ae6ef"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/cmpackagecouriers/recipe/deploying/jar_plane.json.patch"
+hash = "73ef82e289ab36ac749a18a7e0b486d47500acb58d0db387164ab966be907bd9"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/cmpackagecouriers/recipe/portable_stock_ticker.json.patch"
+hash = "461cfe32452bdc207058185a25b2b198ae0128234d12bc5224032822a491da11"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/cmpackagecouriers/recipe/portable_stock_ticker_clear.json.patch"
+hash = "461cfe32452bdc207058185a25b2b198ae0128234d12bc5224032822a491da11"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/copycats/physics_block_properties/copycat_catwalk.json.patch"
+hash = "89866156a7bef810e3db7032881d0a01de0a3de9c39137995a97703e35c17865"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/copycats/physics_block_properties/copycat_step.json.patch"
+hash = "85444e7574cf54b633adf1df4e7738ddd2af512a3e84e6a845d8739f6428cb3b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/create_connected/loot_table/blocks/dye_depot_amber_fan_dyeing_catalyst.json.patch"
+hash = "cdd554e852ccbf5a8ea87de35f39fc49643856c7a08dcc7da587c5fd6b391591"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/create_connected/loot_table/blocks/dye_depot_aqua_fan_dyeing_catalyst.json.patch"
+hash = "a2c829a60482a881caacd4b418edcff7ab7fac3ea838152e6cd63d14075df2db"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/create_connected/loot_table/blocks/dye_depot_beige_fan_dyeing_catalyst.json.patch"
+hash = "5b363e3891a95d6f4cbc33f890fc39da6e2c24861e12bd82212ed13691ad6257"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/create_connected/loot_table/blocks/dye_depot_coral_fan_dyeing_catalyst.json.patch"
+hash = "44152563c89fed7a95162a41208b94ee39bdff8f7aa7d14c771af9d6da72f7a8"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/create_connected/loot_table/blocks/dye_depot_forest_fan_dyeing_catalyst.json.patch"
+hash = "aff92b6821456bc4f6360ccad19f43fef129306ed89dd706ef99bd5ad2ef784c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/create_connected/loot_table/blocks/dye_depot_ginger_fan_dyeing_catalyst.json.patch"
+hash = "e82085c06a6d7eeda6a911a1d7702931809ee8fa53d496be38a6a8877b9ac0d5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/create_connected/loot_table/blocks/dye_depot_indigo_fan_dyeing_catalyst.json.patch"
+hash = "1edeed63aa212a97812cd2689ed3811b1b9d86caa6b9adcf5ca17dca884ce536"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/create_connected/loot_table/blocks/dye_depot_maroon_fan_dyeing_catalyst.json.patch"
+hash = "71a56099da96af699d2d537683efd3b2d4b65bad78e35c66c95b49ff36a7f33f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/create_connected/loot_table/blocks/dye_depot_mint_fan_dyeing_catalyst.json.patch"
+hash = "7f7e2120ce37fcbdf684c0b0d7f7c9f5c1cb73955e12031a181f0854cd098056"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/create_connected/loot_table/blocks/dye_depot_navy_fan_dyeing_catalyst.json.patch"
+hash = "20793bd0e01e0356ea901388bc338b6b4cac71565eaabc3fcf968c23b6050a27"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/create_connected/loot_table/blocks/dye_depot_olive_fan_dyeing_catalyst.json.patch"
+hash = "6150576ecdb98d1af814af68ff543425da0848fa2422ddec0d01544614734309"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/create_connected/loot_table/blocks/dye_depot_rose_fan_dyeing_catalyst.json.patch"
+hash = "e12ca8b877c50f2c586ce5a72963b90ca0c29af3d5fd33d77d6094f42869e46a"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/create_connected/loot_table/blocks/dye_depot_slate_fan_dyeing_catalyst.json.patch"
+hash = "2455bdca96c4219d0555e3a103024f722cf4864ae818e7a735a529c839e53d0c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/create_connected/loot_table/blocks/dye_depot_tan_fan_dyeing_catalyst.json.patch"
+hash = "4d993d34767b07f7fcdf13a250140af38281003931bd8ac5522a529e23ca3bac"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/create_connected/loot_table/blocks/dye_depot_teal_fan_dyeing_catalyst.json.patch"
+hash = "155675332bd51e02624ea212b73b54e11c8e4f24c17273b9b2a77f8198742217"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/create_connected/loot_table/blocks/dye_depot_verdant_fan_dyeing_catalyst.json.patch"
+hash = "88d68424043679652ef7cd7874c1db20f2306502e0837f8a31446b37f3ae595c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/create_enchantment_industry/loot_table/blocks/affix_augmentor.json.patch"
+hash = "19a53d243e457923d39c10d7929ec585b7554f81baf1774aeeac1b011aeee64f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/create_enchantment_industry/loot_table/blocks/gem_cutter.json.patch"
+hash = "7dc55a8fbc6dbff76ab935f9583df127c4f707fc71394e8992c89ebec66d92cb"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/create_things_and_misc/recipe/chorus_sail_craft.json.patch"
+hash = "9fdbea2670b697648ae1b1dc3040bfe39a9f1fa25da78186cc756a8a2f14a604"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/create_things_and_misc/recipe/copper_scaffolding_craft.json.patch"
+hash = "a6cd2f97449ef191f886725be54a88e2085b976455c81b1b0d746083eae45dc7"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/create_things_and_misc/recipe/jaboticaba_sail_craft.json.patch"
+hash = "1d55a327328cf6f1adfb3a67d8d45a8e06a79fe0f54b39db681873f83c94df83"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/create_things_and_misc/recipe/mangrove_sail_craft_backport.json.patch"
+hash = "a6dd7038a949556dc616856e0aad0a142de1c98c8a27f272e70ee38a56e40bdd"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/create_things_and_misc/recipe/raboutan_sail_c_raft.json.patch"
+hash = "00c68642962827ba274a8ed77e34ab7501c54a828a1a2b2a2865711d6c9a7703"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/create_things_and_misc/recipe/schematic_chair.json.patch"
+hash = "a6cd2f97449ef191f886725be54a88e2085b976455c81b1b0d746083eae45dc7"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/createcafe/recipe/compat/altar/blood_orange.json.patch"
+hash = "97ad77a01a8373045af3b811a5918c9655c4d87a5d56b1fe93f15b48b81e17d9"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/createcafe/recipe/compat/altar/blood_orange2.json.patch"
+hash = "97ad77a01a8373045af3b811a5918c9655c4d87a5d56b1fe93f15b48b81e17d9"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/createcafe/recipe/compat/mana_infusion/mana_berries.json.patch"
+hash = "c618877129be58e834d62e5fa2fa0f149b1191d4a6d68a2824db9bbb33ce5b32"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/createcafe/recipe/mixing/blood_tea_mixing.json.patch"
+hash = "69306f0f21f2283ef5bc90d10613aa11be12b6e1f2e745c9ea9c84bf44f4c1fb"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/createdeco/recipe/placard.json.patch"
+hash = "4c889c3719ff130d838f17f72096ca168b445e55a78a105702ebeba4784bd592"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/createfood/recipe/brewinandchewin/fermenting/vinegar_from_fermenting.json.patch"
+hash = "275132c62c4a2251085e46ae06d2b0042861438798f4b9125930e7a7e862662b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/createsprings/recipe/sequenced_assembly/pse.json.patch"
+hash = "d81741caa500ec896484d2cc71e6312e4a903434f97346a3a6e83b989856824f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/createsprings/recipe/sequenced_assembly/punchcard.json.patch"
+hash = "d154e28d3412bbbbaac7a1f82f72e0243a7db27cf425f6cb7e5d93ee28b56fae"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/amber_cogwheel.json.patch"
+hash = "aeaa959171de0c745ef7ae15de6e5622675632168936eed57a766acb1dfb4ef2"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/amber_container.json.patch"
+hash = "6b04407cc0f7194b4a6b4dd966de11a97319be3fc928d9047001240887221d30"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/amber_dark_metal_block.json.patch"
+hash = "18125cf3805f9997da3b591f4acdde58cac840e73495041b5927b77ab5d5e5ac"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/amber_dark_metal_plating.json.patch"
+hash = "5720612b352ca20ada61c25aefb8cc8ac8e94399e176ae5e33e077a2d0972c9c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/amber_display_board.json.patch"
+hash = "6626ce945381c8aedb8048fa1f1104d71c8a9b21c8df4530796c98740b5fe6c5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/amber_flywheel.json.patch"
+hash = "fead12a6ad3b934bda642e99996a7053455d4f8fb3e99097abd5c38f2925e1f3"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/amber_industrial_cogwheel.json.patch"
+hash = "f5a54d4c022e2a0a0d592665f06c45e4184e5e628789a5941b95af46ce5d31f8"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/amber_large_cogwheel.json.patch"
+hash = "afa39b8cb6c14ab1d9c132722172e3e5c602f86d65d50fdb10126af2bdeb3034"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/amber_large_fan.json.patch"
+hash = "1a56b95096e8c5fb17e915267eb72e9d51959df9238af0a2994e3a7d04deee25"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/amber_large_industrial_cogwheel.json.patch"
+hash = "4e245a0f80e4ba522656a02a79ef4fd5b9555e42f59ebad9008adbc8bfcb3ed4"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/amber_large_metal_girder.json.patch"
+hash = "adfbd7150d199140a7984309f1ee9cf56eb6e6816490418cd8ab9b8ca5e29466"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/amber_sheet_metal.json.patch"
+hash = "a2d2d59a691eb0a0544db592ce2fd4191b6e70d213c9b5332fb33642cc56cfea"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/amber_small_deepslate_tiles.json.patch"
+hash = "f6622f594e83a9b55bbb83e41c39c69fc77bb9ed91cdd7271e5656c29da2d76a"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/amber_stone_metal.json.patch"
+hash = "45e96148d485cc15edd82a0d839effd6b5ad5dfc61dfffbf5b4acdaee2f78cd9"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/amber_velvet_block.json.patch"
+hash = "26b221bee4168dff0bbd2ad95890ab32810add6786e1950f77bc51e893b02383"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/aqua_cogwheel.json.patch"
+hash = "851d0cdb5c74d295f0bf405d54e780f21472f1dfd9c17394c61cc812cbfa9fc7"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/aqua_container.json.patch"
+hash = "8087bcff5a27497f9a7f2a59cb98c057d64cea09f2c5a26cefeaadbb198be55e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/aqua_dark_metal_block.json.patch"
+hash = "80f937d7d75f4984c68393c3fb547f56e15b78b19aed58750d6ad82be5d94e1c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/aqua_dark_metal_plating.json.patch"
+hash = "64a23b735c4f79a6903b81e57cc902f904f1b1ad1e8e7d6e3479de1e61911a10"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/aqua_display_board.json.patch"
+hash = "ff19f84a2c936e65a0708f0536a69cad9299cb05da474fa9ca692299c1fa0236"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/aqua_flywheel.json.patch"
+hash = "1f072fa50a9610ddb50d8e13f3d14b039d49a5a363b18e322e5c9eb6a91b6a7a"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/aqua_industrial_cogwheel.json.patch"
+hash = "5e634c3995e4dfbeeab62365cffd1a25c44b5de38504a83a086b4c015939548f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/aqua_large_cogwheel.json.patch"
+hash = "b4264401ecbedead2aa83681efaeeb220b4766f5cae7020f1c375f5f272aa2b0"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/aqua_large_fan.json.patch"
+hash = "226f36fefa8d25ccfdcbfd8b4e63ecee14662e2587dfafc08fd717d300a1d7fd"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/aqua_large_industrial_cogwheel.json.patch"
+hash = "4972d7d9524f4d088f3b158e1c4ac66fbd7252de2139dc8e8e0d3204bc19c102"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/aqua_large_metal_girder.json.patch"
+hash = "7f617d2f968080dc2909318f9daedb0fcbb142cfd70d4adb72668d8527df1f6f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/aqua_sheet_metal.json.patch"
+hash = "da7fdf0d3182bc23581e3da7de13ebe7e078e789f4e19987cafbca5ae9bba843"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/aqua_small_deepslate_tiles.json.patch"
+hash = "b7bdeb3582f69d840b7808f336bff7484acfd22c73fc8f94f35d51f21f489014"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/aqua_stone_metal.json.patch"
+hash = "411c2df1ee37698613788526d0c44c01a6c2eb37dd377cbd6ac6ca9c7d0267ed"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/aqua_velvet_block.json.patch"
+hash = "fa6341691c0ee134f15c74af0d6225e0a2a0a0cd46146847f57cd2efd3cb5715"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/beige_cogwheel.json.patch"
+hash = "2dc691b132355c1ece8b36521a63e9f1753ea0ef6b5061c375f70d41f042e7db"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/beige_container.json.patch"
+hash = "20fdecc7eca9df0f51a69cefc2f35f0e1d4378e5fdbc856fdf905c09b21f9973"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/beige_dark_metal_block.json.patch"
+hash = "8cdaa9fd895365c4d387569aac80eafd45befb7d846139691c4fa374ab2f7c69"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/beige_dark_metal_plating.json.patch"
+hash = "9019641e90f221a51a5ef4f855be76952478de88c74d2620cf1719a69ace7262"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/beige_display_board.json.patch"
+hash = "96fd9e7c23aa706b8b09b83c8cb4e75535d545eb102817547e1afa8307f2d51c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/beige_flywheel.json.patch"
+hash = "4294165ae6b5e48edda12be6a7052bcaa30e96ba0bff0f28ddb0f77e36b96631"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/beige_industrial_cogwheel.json.patch"
+hash = "a80737779e99b83315685e1504b3a5f114fcdbce2f6b209145172dabe1d202c9"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/beige_large_cogwheel.json.patch"
+hash = "d3270dd932bc02c0289df231f423c2249000ca124d7e7861b15b8936f919aa92"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/beige_large_fan.json.patch"
+hash = "36fd759326967f54fd297f57f7a6e98ffad60f284584b3df38a2790250b836ba"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/beige_large_industrial_cogwheel.json.patch"
+hash = "158e211b30677a01b12ee29879ae9092f799f067c21202cc310270ae6ae0f27f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/beige_large_metal_girder.json.patch"
+hash = "2007345268975607983f0b91c0539cadf8c0850a48cbd56a5a0f677b76c5ccf1"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/beige_sheet_metal.json.patch"
+hash = "ca55350425de57dc155a80021f022a398cb825d6663fdc9035614eb6e8c32572"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/beige_small_deepslate_tiles.json.patch"
+hash = "c783c204d7f8b2e8278b33a2f49ad5192412b9409a82a6935cf3a9e9fecb0eb4"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/beige_stone_metal.json.patch"
+hash = "5501216d60ee774e960e450c2a5ee71ac88e335c7de6495dbc867dc7443c67af"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/beige_velvet_block.json.patch"
+hash = "5a4a17b0d777cfcaed9e0e6f8be4ada59f1ad8c9aa45ab569246cdcaa0f5de9d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/coral_cogwheel.json.patch"
+hash = "6fb7caf3d928d4242f962d14b3c4a5819c5882f1f2c0a04ce44872dd5117493e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/coral_container.json.patch"
+hash = "3d83a06375081406eae4ea585020c876c33418825535f9260d237ed00e14e30f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/coral_dark_metal_block.json.patch"
+hash = "32e3b5b2e208b66836ae234be525c04d9119b6702ee938eb4c86ce3cb95a5f5f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/coral_dark_metal_plating.json.patch"
+hash = "8694b12a49fba004cedf51527b075993fdf9c192cebd1441469b68b74fff04ed"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/coral_display_board.json.patch"
+hash = "50b61dac8549843988653a2f0de03c9e6d47a799bbff4e79e22fe12964d3a8e4"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/coral_flywheel.json.patch"
+hash = "165f63a9f378f414b29fb9cce82f19d4c1ae8e2ec04f6cd9d8116a8c5882f57f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/coral_industrial_cogwheel.json.patch"
+hash = "e5f030002bc13b0dbe13210e5402786cad1b193ebd6bc2915554690f7e82da3f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/coral_large_cogwheel.json.patch"
+hash = "52ebfc5e27acaeadcf4a60a261b250ae7f45d78cd5186b65f5478ad9749061b8"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/coral_large_fan.json.patch"
+hash = "be85178a74235b11158a3d13418a90b1278c72a67cd2e65d1463f6e6e8eaa741"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/coral_large_industrial_cogwheel.json.patch"
+hash = "89a9891907480dd72f1fbf650620b723a74b22faba62a62f98ad5da1769cebb1"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/coral_large_metal_girder.json.patch"
+hash = "7440d76cd0c1c2c8591197b82e38a255494edc47e117bb7cf5ecf64229cef1dd"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/coral_sheet_metal.json.patch"
+hash = "faef09ce272c64739037b22e134a0ad44d9e5747e8079f41f6986dfc3c8f1d67"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/coral_small_deepslate_tiles.json.patch"
+hash = "f02b8b2dfd60b20ea272f79cf65bc3890bda66c0329605d3544a1410e04b8296"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/coral_stone_metal.json.patch"
+hash = "ae02e290025490fb1d4f700f7a5ac28390bb5eb137d7663d4d560751f1066882"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/coral_velvet_block.json.patch"
+hash = "7e3d073b66886b7ce028d64ef03ea3cbe0c6f07fd4b1c4e6b78f9c05301af361"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/forest_cogwheel.json.patch"
+hash = "43dccefc1f71114d984cc6fcd68de5d7ee9b1f1beed01c4ac415d3b36e886af1"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/forest_container.json.patch"
+hash = "2bbaded81ac6b0b8025d666ec78a483802a8c283b08e36f2f2c7a38e98e5c604"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/forest_dark_metal_block.json.patch"
+hash = "0c1c403c2123481d50ec604a69edb7064ba3a3258b280ccf72a938e1a3da747a"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/forest_dark_metal_plating.json.patch"
+hash = "a3d7f366e8998799fc46e53a95e398c0ffd300ccb5906c7d7495257c798455e6"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/forest_display_board.json.patch"
+hash = "acca6d67df11834e80b153ce91371bcbe39866ce619054410c1c15a778e7486e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/forest_flywheel.json.patch"
+hash = "404fde3827de325bc6d0c6c89e5cba249e60c3c2feaee511ba843b7d1c0096f4"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/forest_industrial_cogwheel.json.patch"
+hash = "4dfb712c41c340ee727d9f30c3789a6c7e154075d0052f6da26937f006ab5e96"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/forest_large_cogwheel.json.patch"
+hash = "655edd51a1ea035e07f28b272f1443f5943a3f7f56d7a99085a2ee6907ff0c58"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/forest_large_fan.json.patch"
+hash = "5e1bf517427ae0dfed6ceb6c6a7d04593d5c5ea4af41f70e27cdf27a8f95f657"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/forest_large_industrial_cogwheel.json.patch"
+hash = "0dc2c0797abfbdb15f5fe3f97dbf9ede0fe4544ae9c5ceaba523907d81c4523c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/forest_large_metal_girder.json.patch"
+hash = "c06086c2e84deef763eed5945836b6adc21901ce8d335d73e87ab09c1c586a48"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/forest_sheet_metal.json.patch"
+hash = "7bd5ca5e078ba4cc6444ef78a4350844b3bc6f953072041d0c70c428a971e5df"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/forest_small_deepslate_tiles.json.patch"
+hash = "c880757c09488d7cf68a6b93d694e0d211913e8d50b1d40e9b67019426d39518"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/forest_stone_metal.json.patch"
+hash = "b36d87fa1cb78817275a7ff2b6de5aca851487857be84cf954c0671f2a1fec85"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/forest_velvet_block.json.patch"
+hash = "49ffd76b970e2e3c0226394e4bb8382272b1217dd0921c6d3b4ad38c928bcf2f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/ginger_cogwheel.json.patch"
+hash = "e70364cb10e1068a64170a7ea8ecca3d2a8a24b1497a7481721123012160dae9"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/ginger_container.json.patch"
+hash = "5ce820d1e82c9818098ff9ebca793f7bb56ccc7f35efbd439c94cd4cbd683fa5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/ginger_dark_metal_block.json.patch"
+hash = "cfa62ed4c9b0adbe724abde14fb4fa64fab511395624c735e5f76f5bcf3871d0"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/ginger_dark_metal_plating.json.patch"
+hash = "11cb5827405a85273b55a50dbc931f2eb7d46a106eb354991eda65cc1e9b1d50"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/ginger_display_board.json.patch"
+hash = "2f64f4f413d190b1c75d2d877464c70a00d2f63eea040a0c99f23fca2e929d2a"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/ginger_flywheel.json.patch"
+hash = "6facb6efd422d5f3bd363fcda48f1f65d089aba931762485d83b7c312456edbb"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/ginger_industrial_cogwheel.json.patch"
+hash = "9face9e800f877447714c0506a7b08810cb4f5dcfca5425c65d782b74f059ef7"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/ginger_large_cogwheel.json.patch"
+hash = "cd1961c292a77b696a0fe5b9e6044d70aee8ac8343618d7cf84e972d7bf277e7"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/ginger_large_fan.json.patch"
+hash = "e85673520a224ac3af87e059f73ba43296639ea332776a593f9c52d96d75ddf1"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/ginger_large_industrial_cogwheel.json.patch"
+hash = "a9adf1413fea2958b0e7920dc5dfc0eeff913cc2c1e9857f646bf35ec7c679ec"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/ginger_large_metal_girder.json.patch"
+hash = "67c41baadf1a9ce2a931ae0b5d3d8e2612c80ed893c2452dd07619c7e971e438"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/ginger_sheet_metal.json.patch"
+hash = "8398fa1535eb7b3c6e2d319387a6e35a6e377f75e81fe7ae9bc343635af3bce2"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/ginger_small_deepslate_tiles.json.patch"
+hash = "1908be15cd39798bab0eb0f45da6b365ab670aeda93c1635d0d618e67892db1c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/ginger_stone_metal.json.patch"
+hash = "eb5fdd4b125b776c834a7476e8ceb0fa6d775688c9f78fe2f32729a48fb94966"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/ginger_velvet_block.json.patch"
+hash = "e143a1bb382d7e0dbc587557a196455d11a1076970dae2c2c5701dc7de47a94c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/indigo_cogwheel.json.patch"
+hash = "1e096a0f6bcff9bae57162b33a565f4f32b78f94ee4e18bb6b43de3c12806e92"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/indigo_container.json.patch"
+hash = "42953a1bec5135a88b59a71424e22e227677c943104970912b470a8e3b04a234"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/indigo_dark_metal_block.json.patch"
+hash = "ec324131e94487afdd8fa977b3f4a6a6c596a9410e2a6f3716f69f263f599d94"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/indigo_dark_metal_plating.json.patch"
+hash = "cb1acdd24fe6af8d1c7ec57bc1dcba613e5bd46e773074fa0330bbc34c0e7df3"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/indigo_display_board.json.patch"
+hash = "f98c4df5bfe9c1dcaa1d686ee29576ae5c12f30dd4bfaed0303455f797468543"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/indigo_flywheel.json.patch"
+hash = "0615fdb69f0cc7249face235a5a848eed7ff1e310b3d923bc1942881c45ec67d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/indigo_industrial_cogwheel.json.patch"
+hash = "d5b828d7b2a9c910af5570fcbe890d71da034f12d963c70d9bde78af54eff302"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/indigo_large_cogwheel.json.patch"
+hash = "32c63df06946de574173030faeed9836831432423fb0336d9297c3487ba45e87"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/indigo_large_fan.json.patch"
+hash = "5aedf078648ece6502d05772f363d9427b2c18e1ebc1abd7ccd1277d13c1aaef"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/indigo_large_industrial_cogwheel.json.patch"
+hash = "a8a22d656b670d6764be155bfcbbb198f1a2440267065dd9076f38a85743c8af"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/indigo_large_metal_girder.json.patch"
+hash = "670aa9d3d2984a4a449ad635c12712ba690b7bf246bc4aba97a609c1e58c7aef"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/indigo_sheet_metal.json.patch"
+hash = "1af4a10bbaa01516ac182710ff1cce0d1eee51060a834fb164b81e9078d990ca"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/indigo_small_deepslate_tiles.json.patch"
+hash = "9b8eaef68358c19d09e4940363ee651588771a244895ec1a1b0b486b4a4593e4"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/indigo_stone_metal.json.patch"
+hash = "54b71aac1c52c688f831ae144ddbd9d181907e31ccada31c937be9c53c7b30f7"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/indigo_velvet_block.json.patch"
+hash = "19900895dc09847037cbd267acb0fec7a736c45e3e2bb4b26c83afe2abf22ede"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/maroon_cogwheel.json.patch"
+hash = "9ae3df45bbc9f9044d037da6d5c1a084aeb28fa100506645d82710e229c442cf"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/maroon_container.json.patch"
+hash = "b6e2ed80368faae9f5d0f0d69ac333c4238ee8def295de695af40b63e86b45e4"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/maroon_dark_metal_block.json.patch"
+hash = "7191d80331fa1973c44ae6e23d08642ef1979d9013612540f7ff9b9a3b8c4b68"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/maroon_dark_metal_plating.json.patch"
+hash = "69c6cfb7d44000fac5325694c5f4ebb1fcb00f09801ea9e13d1ee30ed4efb32d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/maroon_display_board.json.patch"
+hash = "421a1d48e5197ea065a874e77869ee8221c5a66926b1b5af0ea8c4f48f6d1216"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/maroon_flywheel.json.patch"
+hash = "f188741cd49a80071a4193d45aa5cb98c831c86232cdfccec64cd6ba6dc6df76"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/maroon_industrial_cogwheel.json.patch"
+hash = "93588cf16fa76bc889532743ef5c8e31c61cfbcb32e60c89b80edb5577e9f66c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/maroon_large_cogwheel.json.patch"
+hash = "55f8f6973d0205de70e030cd0f263382db34a27902c3a5ab7e78b9a18b4f79ef"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/maroon_large_fan.json.patch"
+hash = "3ef32253c985de0713f59ac6ad56aff5bdcb5ced93e5666d670f3877d251e1ff"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/maroon_large_industrial_cogwheel.json.patch"
+hash = "00b07105b5e22f47f84a69bf3b0f1ff91df7a74a0b8b6c9363d7f228a6bfc2cc"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/maroon_large_metal_girder.json.patch"
+hash = "25f68856ae987e503359466174a9a4f87c9945a13bd114a7df0d38cf1c634d34"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/maroon_sheet_metal.json.patch"
+hash = "59b0ffaabfc0c3a77c99937b520d7c34f62c22025ede8a446ed281bbf0c9822c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/maroon_small_deepslate_tiles.json.patch"
+hash = "292254bd60ab8685a8d52a3df9e829024be0051597a15e9b350e1275b3e58722"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/maroon_stone_metal.json.patch"
+hash = "1d5de55bb94fce80f9669c0713856d7ffa0c0563e8aaf0b0347515027dca0b75"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/maroon_velvet_block.json.patch"
+hash = "b104d99f3f300518d19e8cce500399e6a66e3de133b94b35c4dfabec7eeefcea"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/mint_cogwheel.json.patch"
+hash = "b68456fb905b0e20673af92e8c7534220d540c72ea474d145743cb0df136b8b5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/mint_container.json.patch"
+hash = "d9beebae0fa2ce0a1c64e605a517d97e23315bf7084697b2d00746b6e9a2bf68"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/mint_dark_metal_block.json.patch"
+hash = "7313e99e0df4eb976ac867993ed48cc740c331cd4df450c7e8dbac6e62d75095"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/mint_dark_metal_plating.json.patch"
+hash = "b06228086286a3a6fe587f1035d85c0e4ff5f383dc65aefde3838e988d66453d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/mint_display_board.json.patch"
+hash = "a9c6bdddba088b2116e6d8474cc2018533d8f72f9387ba7485795ce7e36f53d5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/mint_flywheel.json.patch"
+hash = "8d289b5e5871407618fbfd1416fffabddd8c836a94fcd5bc64974d52d0c8000a"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/mint_industrial_cogwheel.json.patch"
+hash = "46a22c7b5121fb980d24183c4f8ce120e719af5a10bb445c8594ea379656daa7"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/mint_large_cogwheel.json.patch"
+hash = "0025e7c239ef66d5adcab392c08a793a8932bdf58b21f0470d1957914482206b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/mint_large_fan.json.patch"
+hash = "1a061dc02b216dc47a3599ac180353e38786cf328babe97c5f7738969c3cf750"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/mint_large_industrial_cogwheel.json.patch"
+hash = "99e9a6ed0edc1c4cf17f4e334835eb5964001914d7d31037a1d91acce6751c89"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/mint_large_metal_girder.json.patch"
+hash = "136f67f4739536e3585c53cea86f21759d210db6cd4e92da50126ee12225a03d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/mint_sheet_metal.json.patch"
+hash = "18281863d2744664d6a2b48f6a2bdddf0d5d7442a52a7ae23ac06a9dff5c2699"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/mint_small_deepslate_tiles.json.patch"
+hash = "bc73435779665740ae039f1efe3349a3b25a5ea3d29c592b5cc05b75f6a0e32d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/mint_stone_metal.json.patch"
+hash = "0b0d19644a98c1f25a070a2348b87e615a6233951e9c34f87140540060072cbc"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/mint_velvet_block.json.patch"
+hash = "4449f2dfc40264d2294a4ed6dd87d115cd78d68ebb983191e060bccb65d06acc"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/navy_cogwheel.json.patch"
+hash = "47d31da70a0531fba7fe49c5f1ac5bf4d5a88e21028219bbca49f6b12f36309a"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/navy_container.json.patch"
+hash = "5afbb1fb513a02ee3553c5b58369f155729c6740a71ea56bda37852d900c30e5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/navy_dark_metal_block.json.patch"
+hash = "e79387e8750d84aef7e04771d1f9774ee391259553ab6a4db6800dac072f6eb1"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/navy_dark_metal_plating.json.patch"
+hash = "924aff6d7da014b2078e6ad464d4b08cdee48eb2f32889a280d6c97e2d219f7f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/navy_display_board.json.patch"
+hash = "39a8184fbd718517c690bac055ad4343f456a27223e7dfa5cfef8239f9ef9ad9"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/navy_flywheel.json.patch"
+hash = "98ce24a40712874cf2ca8736b2ecceac5d18c5fb7c4964c8565e64115551fd2e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/navy_industrial_cogwheel.json.patch"
+hash = "d3a4512141d9b2d6d132177c06b5ea9449713de3963c5fa5eb0c566bcc1e1f9a"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/navy_large_cogwheel.json.patch"
+hash = "2cd1417a473174c248db309dcdbf4f22a3d7a1a3cb3b8dde7c47f2b7705dd140"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/navy_large_fan.json.patch"
+hash = "2ba8d9b1b6d3e1a78e833b39bacbeb67d4cbaf9914794e7abcee00ab0406e67e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/navy_large_industrial_cogwheel.json.patch"
+hash = "5e121f5f5be2a1b0297986e098f793ae5417bdf8d58a2a8489dd2d7046688f7c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/navy_large_metal_girder.json.patch"
+hash = "cf047c7b5c095b96e0a8a32786bb903af7a8626657ce6492579a67be9c043c4a"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/navy_sheet_metal.json.patch"
+hash = "22f2e3d8cf43b3210f02344acf7903f9f61f6d9b729cd2b03dea658f9f80ab06"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/navy_small_deepslate_tiles.json.patch"
+hash = "50d19013035ab531dc3c5a976809b7e0217253ca312d7f3abc48c3dcccf48e9f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/navy_stone_metal.json.patch"
+hash = "9f57aeca915bfc3cad1369c903a565ed787958649af5b2011d5b63c7d9011f01"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/navy_velvet_block.json.patch"
+hash = "d44c313e70691572764500a58bf663e98973642c298363b0bd7f8d2058ee6667"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/olive_cogwheel.json.patch"
+hash = "b36003dc2e4fc0d2f8fe272d058dd7607e9733d72056c9005a33b05b264a5b9e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/olive_container.json.patch"
+hash = "56dfa5f79e1242e29fb04ee5631f2ade80a53020b55a13c166927b75e1efbf0e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/olive_dark_metal_block.json.patch"
+hash = "e566cccf15811208ee6e74df75065fd457f2b7eb808f0b63c2cacd5dfa3961f4"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/olive_dark_metal_plating.json.patch"
+hash = "58ee409628caa1d581292aa656b642c01ba9e744f90451942c8e9f8fcd704b63"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/olive_display_board.json.patch"
+hash = "3c650009c9756f449c38a9451cf6323591b330b8162581b1875bc0247f219e44"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/olive_flywheel.json.patch"
+hash = "44a158a2e9d9bd14531f5d1954a0c0d179a7622a7105fa73c50f4a33636c2008"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/olive_industrial_cogwheel.json.patch"
+hash = "0ba4d59a53d117ecc863ac1696d7c1130bb4b77228ebd4180b74b5d844f95fbe"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/olive_large_cogwheel.json.patch"
+hash = "185afb92a6043622ce664fcb533c10a39d3c4648cf5b1f1ac88c203d68650374"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/olive_large_fan.json.patch"
+hash = "8d05f8f3e442499c87751a503f356e3f03fe4da42b4c1e7a60e31e26d6ba869f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/olive_large_industrial_cogwheel.json.patch"
+hash = "ff27443f4db23b57e1a8cb8c5fedadd8b688ffb82ed4b6a693cddbda6024da1d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/olive_large_metal_girder.json.patch"
+hash = "78783f76e6d275aa1d3ee80930efb1adce78562a391f2ff3f88a046e43e3ca9f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/olive_sheet_metal.json.patch"
+hash = "7181aba60318e685d8fb13bf451582d0026aeaf98ce6b82dcb5bc832c05094a7"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/olive_small_deepslate_tiles.json.patch"
+hash = "5b3afc17df601ad871ba81a5e02fea91bbdaf9506ab4def409fd2ae5bc946b03"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/olive_stone_metal.json.patch"
+hash = "b8599b8bbe275b9bc38a145b292d7556be33c9363a55028c6b33eed2a3f190bd"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/olive_velvet_block.json.patch"
+hash = "eb4cec8817a961949a58ec4ea351153ed60f875af320240dee3473483416e41c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/rose_cogwheel.json.patch"
+hash = "bce48647e444bd472cd5927ac48a38741ed7978b4b1d61da76188e03b1f928a8"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/rose_container.json.patch"
+hash = "5f3147664a0cd9f4e4110e5c3fda3086f386d87b3f68827abe77fac14086f51e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/rose_dark_metal_block.json.patch"
+hash = "97b290e68f819a2a7183703d219b00bb0fc292f21f61a456f15ca4f1a7cd43a1"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/rose_dark_metal_plating.json.patch"
+hash = "4c39200ee5a1002b7dad863f022ec59652832b2e70f20fec30c23e0248c937af"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/rose_display_board.json.patch"
+hash = "ab21ce15f0f0e08d5ccc566862d2e0f2b71ff5fdaf98d6af23d4ab93eaa9ea89"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/rose_flywheel.json.patch"
+hash = "286c2282e92fc4dc8fdbe1946504e716ccbe30c32f3d442de82fda16c7b943a4"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/rose_industrial_cogwheel.json.patch"
+hash = "0c72d3ab5ae17aaf97e0603b0c75f0bbe7d2e3e2e6c48cb3a2dd9b0500a8271c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/rose_large_cogwheel.json.patch"
+hash = "69c3e0f59199990aadab2d745814c0ca5962db93b18426380815d124b0f8b6d3"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/rose_large_fan.json.patch"
+hash = "09ba37ab0be7522ff7a94e75ffe17a9923cf48e2539c1b68de4597b38f1b83bd"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/rose_large_industrial_cogwheel.json.patch"
+hash = "cd5afc3f36d062ea972f0bd4f4f06f3fd328fdcd336fed71e243fb3c682d5a8b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/rose_large_metal_girder.json.patch"
+hash = "396116426d9c1e171f867d2c43056806cd101558b028b5654252343d6db61bab"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/rose_sheet_metal.json.patch"
+hash = "3493b10d273386dfdbabe6dc235aded8a99ab12d2d0998c09d3f12c7e1cf69c3"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/rose_small_deepslate_tiles.json.patch"
+hash = "7ee59a7618bf6d43311b1a3925238929e780404376c862f77515c3d61e3c5c4b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/rose_stone_metal.json.patch"
+hash = "142feb3b0f727b0a1417b009698cecf1396fa44a1661c3a50418d02f2ec76e4a"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/rose_velvet_block.json.patch"
+hash = "246014deee4ffef70b52c1cabc217a5800ef05a4c3b52a19138ca342c0b8c663"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/slate_cogwheel.json.patch"
+hash = "5502b6e1c8a289b5a7e6e9a4f785dd3fbdc014a1fa35a6777e90e2f6628b0157"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/slate_container.json.patch"
+hash = "86f22ad4fd52fe3f2e4645cb46e37095b6a8d37ad2f9a45b4e5c2e423fa62097"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/slate_dark_metal_block.json.patch"
+hash = "dcb14fbaef84319cefff986e62eb645afaaa5ce18e86d1c69e2296fa680f4a6d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/slate_dark_metal_plating.json.patch"
+hash = "39ca1533903b2d1bc9eede9eb492a8d38ebd5e8817f9d3140ee519fec761d3b1"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/slate_display_board.json.patch"
+hash = "6ddc21384400121caa29b14128b579b6a76ee6a57bbc99ef1215eda95d213501"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/slate_flywheel.json.patch"
+hash = "36a7464362cde459643b4692b4c6e6e4bbd83175dc790f957343170f87a0b550"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/slate_industrial_cogwheel.json.patch"
+hash = "d3bac980d78592dc0cae903b7adce0fffae046f38164b0a5d3f5ffea5ca9d3a9"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/slate_large_cogwheel.json.patch"
+hash = "a3929b4795319d19a45a450af93ee41298b3d763002f6c01ad6056e754cdb082"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/slate_large_fan.json.patch"
+hash = "6ff79f3599972922356df71cf31a236a05080eebcb88800ee20046b977bc7550"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/slate_large_industrial_cogwheel.json.patch"
+hash = "e269487c564d1c23cadd886682a28095e090cd227031fd603d5d34a32a898eef"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/slate_large_metal_girder.json.patch"
+hash = "2206f2ea2e2c13fbd2c8f25a5dd69b4dfe1c694dbe93bf33a490e8debda43722"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/slate_sheet_metal.json.patch"
+hash = "a51386d087d4819b642a3f17ef9d47c38505d3d52eae0a9acb6a8271e9c127f8"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/slate_small_deepslate_tiles.json.patch"
+hash = "4ee22ecfe1eccae548017db364f4df1dbff2a9c4489a3f241e16d6aa1238fa36"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/slate_stone_metal.json.patch"
+hash = "a3bea09655bf1ce3af31f217b7e103b99dd28342c55e49f50200ec943a35ccdb"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/slate_velvet_block.json.patch"
+hash = "2ea2f2a626660475e657899e1e923226eb5df623da77e750d25abd3fdfa5bb32"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/solid_amber_container.json.patch"
+hash = "769af0ad3890ea5ca38e57758b29f1153d9909629fdaf2098215c5de1ebaf383"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/solid_aqua_container.json.patch"
+hash = "fd3e7bfa5a16c96f74dce5925c42bf67b9e0191fac345bbf35ebe23812567422"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/solid_beige_container.json.patch"
+hash = "a7bd930d670d0581bdd787389d8d1d801fc3d1f8f6cd0602a46a0d0e711e2f84"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/solid_coral_container.json.patch"
+hash = "670ef819e437a8a23b6e6464ee1983be6eedaa41627f6c0acf5a89a3acd8d98c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/solid_forest_container.json.patch"
+hash = "a02e96b4c12da55e77734301abe75fde1ce3363ed9f5c8837e60ae6bf8320eb7"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/solid_ginger_container.json.patch"
+hash = "49885ab08859fd90e322ae9b243eeb6d47ccd2253dab7589b4a85b7b006ca380"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/solid_indigo_container.json.patch"
+hash = "251b199445cfcca638f95bee4b0b5ee748c74521b5ff56d79b22a953bd1b4096"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/solid_maroon_container.json.patch"
+hash = "fd75678f8e2e82ad863759e088b7c901a6afa077a04df8c6fc12cc5a617b481e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/solid_mint_container.json.patch"
+hash = "393a23bdbc50de4f67e6ee4148bb809707c4736df70733183fbcffd975218f0c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/solid_navy_container.json.patch"
+hash = "77626e79b74e9384c1daf1c83a503425cea5341e9ab8a86cc1fdb6b94b44b7d0"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/solid_olive_container.json.patch"
+hash = "41c1c8bcd79c4c92a9806819dedd6e1dc8667beffaf184863aaa2136eec001f8"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/solid_rose_container.json.patch"
+hash = "95c22ba1a5f20b90e6305b96ac01fae6f17bc4db8117c88e9e32bf10ae47208f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/solid_slate_container.json.patch"
+hash = "cdaf5ab7c3ad76369a89f0d5623dbb604875369a8968f6700ef8ec8e6b16a528"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/solid_tan_container.json.patch"
+hash = "76abeb3d358130eafce562e9e84237c59e740c823f7c0ebdf89847fc4f02ad1c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/solid_teal_container.json.patch"
+hash = "08ac301932f3c7aff4b13d62644b069d34d9058ac032f4f2c562fbf565a87d64"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/solid_verdant_container.json.patch"
+hash = "ba06fbb5d4ef96221f01cf362abb520249662096633396bcd84df45701be2a09"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/tan_cogwheel.json.patch"
+hash = "c3b0cfc7fcbd7403ecce1045f20568d1429b081d9e98a7562e27fac3d1fe0ba8"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/tan_container.json.patch"
+hash = "b69b7a4c878381c0ff4bb59d8ec12d015754d634596ed9cce33bc07baa575619"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/tan_dark_metal_block.json.patch"
+hash = "7fda0a6bcf155e12286c790c18b7587d2f5d5175f1823001e8c0469ebbd70516"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/tan_dark_metal_plating.json.patch"
+hash = "3a7dcf89c7ee90cae70a492678818b4560560225adab5c010c88e9c98e40380b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/tan_display_board.json.patch"
+hash = "920b9f857dab15b2399b5aeb8ca37a0b3460bda35d57c9c37c56833e46703b42"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/tan_flywheel.json.patch"
+hash = "3f1d731399eec3c46866d2240659cb11aa0fe5f1b9e4eab1c38dab9435215fc3"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/tan_industrial_cogwheel.json.patch"
+hash = "70188c4d1b0289621fa223f63a1e94033261f99c9007053da462acdb06cf3a8e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/tan_large_cogwheel.json.patch"
+hash = "a19caeac47304e1a5959a0cd647a0aaf7e00de41d71f5d923111c708ecce76aa"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/tan_large_fan.json.patch"
+hash = "b117a0066e93a93bdfdea39d1ae3d7bb54a20b306dcc349209b36cab18ea238d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/tan_large_industrial_cogwheel.json.patch"
+hash = "606ba1ca241413c5112de5058d6ada90cf808c615d22c75ded21fc04fd168c4b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/tan_large_metal_girder.json.patch"
+hash = "f7d2a143b7a8c982494f1bad5a5aef5185e56c5a5e6486215775abc7c2692979"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/tan_sheet_metal.json.patch"
+hash = "041dd22c3c10870c7b33770831db9bf1b1fd7902881c28c1be212fe1ac67bbaa"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/tan_small_deepslate_tiles.json.patch"
+hash = "3ff9654929f01366c4934032a1760710828554320f5034a845e8f224cfc89b39"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/tan_stone_metal.json.patch"
+hash = "356b0a648e09a951ea4064e88bfbea4743d954c4229c89b9e0a1af2c990667a8"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/tan_velvet_block.json.patch"
+hash = "7145eb14e7cb093b9ee16ef78973f7f08dba155e9b786855d7ad02635ab7d414"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/teal_cogwheel.json.patch"
+hash = "1fb2f89a95aa73c0b621aa81b27daf214d58fd185825100a4d03d088673a5813"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/teal_container.json.patch"
+hash = "bcd2845a8e1f2d12d920b4e555005567426cfb390460ec8abf0cf1ee6a22d696"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/teal_dark_metal_block.json.patch"
+hash = "31907162bc65241d31c9818b98f2f8b667898797f92a9bbc20505f54ef2ae467"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/teal_dark_metal_plating.json.patch"
+hash = "a7dccadd1044d95ca6dd5b1c8f0abfc1814c67f5c0b1b6387790c9a0730dad10"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/teal_display_board.json.patch"
+hash = "689c467be6d236956119edfccd6c3b558bb0ab107818255740385abc5580c6ed"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/teal_flywheel.json.patch"
+hash = "9b33a8041bf73f431a5d1606badd3cce98c3cc2cc06e941d7c7f38cd23bc2b64"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/teal_industrial_cogwheel.json.patch"
+hash = "b91f03e6e42253b27c77aca54b8c52cd32fd9cbb483edb1d9a7f161bdbac40a4"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/teal_large_cogwheel.json.patch"
+hash = "b22356567ac151c56b0e247f92463474a789a6ae167a056ea2c30dcd8cdfd0ba"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/teal_large_fan.json.patch"
+hash = "20c5b3ff510cda92aadc08c40fbf85c376fb5e2cafc8dac5a611ff7ac7257eed"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/teal_large_industrial_cogwheel.json.patch"
+hash = "477c18c10a4aa9628d2cd5948818a9706ff39fac56ea13f07636b37d46febc54"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/teal_large_metal_girder.json.patch"
+hash = "672dd64aa189426820fc2bda13b5c80c7d10ff3435f42e9295ad198c2716a5c1"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/teal_sheet_metal.json.patch"
+hash = "deb10ce2eb1f6d864fde6de0ad12aa4583542b362c50c99d5a0f22d7f9e623bd"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/teal_small_deepslate_tiles.json.patch"
+hash = "c156ff52c3b01d91e2b3de6616f927a63b4e5436f87019deab20b3a3a332972b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/teal_stone_metal.json.patch"
+hash = "e8153707389940183de87a37227e35a69b2ac0b3db9914e7dd7a3e0b7d7c2527"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/teal_velvet_block.json.patch"
+hash = "7efcd2c06957fa74fff56170b84d07aaae901db9a632c1086d58dc7939ec17e5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/verdant_cogwheel.json.patch"
+hash = "0acd9d0929041cfd103cf264dc8da2bf6e8ae7251169b61c6f9ce436f83a2bca"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/verdant_container.json.patch"
+hash = "a2632898d082145af066aea767a2965f4b919b1392d18880dc915872df707b91"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/verdant_dark_metal_block.json.patch"
+hash = "f6c6734c478cd2d50879520718f0c032ba9a7e24fc211ac3caf6d514ab612bd1"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/verdant_dark_metal_plating.json.patch"
+hash = "3fe4bc1c74b81f15dd31b2ee330dacd1d717f6d5aaa76690cf2613b2073fb5fa"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/verdant_display_board.json.patch"
+hash = "9c95b321afe1f609a2586093ddd7ee46c20828fddc272e3cc948a6f121d8f61b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/verdant_flywheel.json.patch"
+hash = "ea4f4cd1267f842f48603540fdb7c04af772545006f5d6e05905f6fea81ba614"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/verdant_industrial_cogwheel.json.patch"
+hash = "f9c363a81f1922ec278c6c1e1a90e9ff5d047af254beb50e756b55f9dfaba6b8"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/verdant_large_cogwheel.json.patch"
+hash = "d1193e6030bc38dff94e4f5c3d9d237b6127d844bc6377db89982ed170ce284f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/verdant_large_fan.json.patch"
+hash = "9af883168b0a87254d334fe17f8ccebf422e28e7f82c967e563baf0698d4cfeb"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/verdant_large_industrial_cogwheel.json.patch"
+hash = "e2b88943c2851514de9b8b3d08292792b47916682aac5b1aaad99f386c7f5ca6"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/verdant_large_metal_girder.json.patch"
+hash = "e9f72e94d1643e2bae35deef77733c3f5e2a89e0775cd690b8b4246dc5a518e7"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/verdant_sheet_metal.json.patch"
+hash = "553c901f128ec936a04e02210f70b805a64a926081666a5ac692f7b5d9880a47"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/verdant_small_deepslate_tiles.json.patch"
+hash = "343a4c12ec9ba5c61f23215fc75fa751431b2910f0d1ee998f8e5432cd12677b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/verdant_stone_metal.json.patch"
+hash = "0bbb51f880c8ffc60cc2fbf80b53e2c710dd25accf26791a969830d8c3793d3c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/dndecor/loot_table/blocks/verdant_velvet_block.json.patch"
+hash = "a144e3501c7b85299dcdc395b77e546cc44356e2d1ce7e419798ae3a85c7bfa4"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/friends/tags/block/optional_copycat_catwalk.json"
+hash = "b60320c61d9b19c421029b1f3c84f1c4f5dbc8d00dfa312bf412c37fb99e44ed"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/gearbox/recipe/centrifuging/test.json.patch"
+hash = "886a36b6e6b38fbd4a87fda2cc10734ac389b39f3dd6646ba83a0f5231f4f7ad"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/gearbox/recipe/centrifuging/test2.json.patch"
+hash = "886a36b6e6b38fbd4a87fda2cc10734ac389b39f3dd6646ba83a0f5231f4f7ad"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/gearbox/recipe/compressing/obsidian.json.patch"
+hash = "886a36b6e6b38fbd4a87fda2cc10734ac389b39f3dd6646ba83a0f5231f4f7ad"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/gearbox/recipe/compressing/test.json.patch"
+hash = "886a36b6e6b38fbd4a87fda2cc10734ac389b39f3dd6646ba83a0f5231f4f7ad"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/gearbox/recipe/compressing/test2.json.patch"
+hash = "886a36b6e6b38fbd4a87fda2cc10734ac389b39f3dd6646ba83a0f5231f4f7ad"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/gearbox/recipe/distilling/test.json.patch"
+hash = "886a36b6e6b38fbd4a87fda2cc10734ac389b39f3dd6646ba83a0f5231f4f7ad"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/gearbox/recipe/electrolyzing/test.json.patch"
+hash = "886a36b6e6b38fbd4a87fda2cc10734ac389b39f3dd6646ba83a0f5231f4f7ad"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/gearbox/recipe/irradiating/test01.json.patch"
+hash = "886a36b6e6b38fbd4a87fda2cc10734ac389b39f3dd6646ba83a0f5231f4f7ad"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/gearbox/recipe/laser_drilling/test.json.patch"
+hash = "886a36b6e6b38fbd4a87fda2cc10734ac389b39f3dd6646ba83a0f5231f4f7ad"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/gearbox/recipe/mechanizing/test.json.patch"
+hash = "886a36b6e6b38fbd4a87fda2cc10734ac389b39f3dd6646ba83a0f5231f4f7ad"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/gearbox/recipe/pumpjack/test.json.patch"
+hash = "886a36b6e6b38fbd4a87fda2cc10734ac389b39f3dd6646ba83a0f5231f4f7ad"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/gearbox/recipe/pyroprocessing/test.json.patch"
+hash = "886a36b6e6b38fbd4a87fda2cc10734ac389b39f3dd6646ba83a0f5231f4f7ad"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/gearbox/recipe/reacting/test.json.patch"
+hash = "886a36b6e6b38fbd4a87fda2cc10734ac389b39f3dd6646ba83a0f5231f4f7ad"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/gearbox/recipe/sapping/test.json.patch"
+hash = "886a36b6e6b38fbd4a87fda2cc10734ac389b39f3dd6646ba83a0f5231f4f7ad"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/gearbox/recipe/sequenced_assembly/test_assembly.json.patch"
+hash = "886a36b6e6b38fbd4a87fda2cc10734ac389b39f3dd6646ba83a0f5231f4f7ad"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/gearbox/recipe/transmuting/test01.json.patch"
+hash = "886a36b6e6b38fbd4a87fda2cc10734ac389b39f3dd6646ba83a0f5231f4f7ad"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/idas/loot_table/chests/dread_citadel/dread_citadel.json.patch"
+hash = "d0ebbb1b62215862eb7ae11e040d6ca814dc2539a2bdd133bdaf2370a4517a0e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/idas/loot_table/chests/dread_citadel/dread_citadel_library.json.patch"
+hash = "5d0067f32acf196c8de6c8b9a5e4674c9f824abbfdb9275f5396026a46413693"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/idas/loot_table/chests/dread_citadel/dread_citadel_throne.json.patch"
+hash = "1edcab3d10c1d2834ad66469dd48fb2b32e2a25ef46dae595cb460a4a9ad5fde"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/idas/loot_table/chests/haunted_manor/if_haunted_manor.json.patch"
+hash = "5d7783e60957bbe494e84ea00968827e9c9b4cb829e5d5165919159b5a775e4b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/idas/loot_table/chests/labyrinth/if_labyrinth_tomb.json.patch"
+hash = "be9c71c006f665cb36ae015baf9b87d6c518cf8c5517727c85b5016779fe8558"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/mechanical_botany/recipe/insolating/integration/createcafe/coffee.json.patch"
+hash = "bdda0588cb0bc2c6bba89b061c0b000f43a2cd282c565f5dc60563035141010e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/minecraft/advancement/give_quest_trader_trade.json.patch"
+hash = "af496603ccb4abdc485fce410edebc8a89dfb5774d6a60b9b81154558e99aa79"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/minecraft/advancement/wander_add_map.json.patch"
+hash = "af496603ccb4abdc485fce410edebc8a89dfb5774d6a60b9b81154558e99aa79"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/pack.mcmeta"
+hash = "e04e9ce76506d88d86a073b11976375aa9344454339d49baa871efea1cb2fdd0"

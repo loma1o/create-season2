@@ -1,0 +1,96 @@
+[
+  {
+    "op": "add",
+    "path": "/neoforge:conditions",
+    "value": [
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:ash"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:dragon_flute"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:dragon_ice"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:dragonarmor_iron_body"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:dragonarmor_iron_head"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:dragonarmor_iron_neck"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:dragonarmor_iron_tail"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:dragonbone"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:dread_key"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:dread_knight_sword"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:dread_shard"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:dread_sword"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:dread_torch"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:ice_dragon_blood"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:ice_dragon_flesh"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:ice_dragon_heart"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:manuscript"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:sapphire_gem"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:silver_ingot"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:troll_leather_frost"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:troll_tusk"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:witherbone"
+      }
+    ]
+  }
+]

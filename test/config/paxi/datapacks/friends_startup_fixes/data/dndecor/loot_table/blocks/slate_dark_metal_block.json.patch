@@ -1,0 +1,12 @@
+[
+  {
+    "op": "add",
+    "path": "/neoforge:conditions",
+    "value": [
+      {
+        "type": "neoforge:item_exists",
+        "item": "dndecor:slate_dark_metal_block"
+      }
+    ]
+  }
+]

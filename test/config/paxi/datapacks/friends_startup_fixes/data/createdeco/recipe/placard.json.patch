@@ -1,0 +1,11 @@
+[
+  {
+    "op": "remove",
+    "path": "/ingredients/1/id"
+  },
+  {
+    "op": "add",
+    "path": "/ingredients/1/item",
+    "value": "minecraft:white_dye"
+  }
+]

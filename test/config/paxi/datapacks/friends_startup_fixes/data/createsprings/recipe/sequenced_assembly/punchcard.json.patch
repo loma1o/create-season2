@@ -1,0 +1,121 @@
+[
+  {
+    "op": "remove",
+    "path": "/transitionalItem"
+  },
+  {
+    "op": "remove",
+    "path": "/results/0/item"
+  },
+  {
+    "op": "add",
+    "path": "/results/0/id",
+    "value": "createsprings:punchcard"
+  },
+  {
+    "op": "remove",
+    "path": "/results/1/item"
+  },
+  {
+    "op": "add",
+    "path": "/results/1/id",
+    "value": "create:cardboard"
+  },
+  {
+    "op": "remove",
+    "path": "/results/2/item"
+  },
+  {
+    "op": "add",
+    "path": "/results/2/id",
+    "value": "minecraft:map"
+  },
+  {
+    "op": "remove",
+    "path": "/results/3/item"
+  },
+  {
+    "op": "add",
+    "path": "/results/3/id",
+    "value": "minecraft:paper"
+  },
+  {
+    "op": "remove",
+    "path": "/results/4/item"
+  },
+  {
+    "op": "add",
+    "path": "/results/4/id",
+    "value": "create:clipboard"
+  },
+  {
+    "op": "remove",
+    "path": "/results/5/item"
+  },
+  {
+    "op": "add",
+    "path": "/results/5/id",
+    "value": "create:sand_paper"
+  },
+  {
+    "op": "remove",
+    "path": "/results/6/item"
+  },
+  {
+    "op": "add",
+    "path": "/results/6/id",
+    "value": "create:attribute_filter"
+  },
+  {
+    "op": "remove",
+    "path": "/results/7/item"
+  },
+  {
+    "op": "add",
+    "path": "/results/7/id",
+    "value": "create:empty_schematic"
+  },
+  {
+    "op": "remove",
+    "path": "/results/8/item"
+  },
+  {
+    "op": "add",
+    "path": "/results/8/id",
+    "value": "minecraft:painting"
+  },
+  {
+    "op": "remove",
+    "path": "/sequence/0/results/0/item"
+  },
+  {
+    "op": "add",
+    "path": "/sequence/0/results/0/id",
+    "value": "createsprings:incomplete_punchcard"
+  },
+  {
+    "op": "remove",
+    "path": "/sequence/1/results/0/item"
+  },
+  {
+    "op": "add",
+    "path": "/sequence/1/results/0/id",
+    "value": "createsprings:incomplete_punchcard"
+  },
+  {
+    "op": "remove",
+    "path": "/sequence/2/results/0/item"
+  },
+  {
+    "op": "add",
+    "path": "/sequence/2/results/0/id",
+    "value": "createsprings:incomplete_punchcard"
+  },
+  {
+    "op": "add",
+    "path": "/transitional_item",
+    "value": {
+      "id": "createsprings:incomplete_punchcard"
+    }
+  }
+]

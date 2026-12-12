@@ -1,0 +1,20 @@
+[
+  {
+    "op": "add",
+    "path": "/neoforge:conditions",
+    "value": [
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:dragon_ice"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:dread_shard"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:manuscript"
+      }
+    ]
+  }
+]

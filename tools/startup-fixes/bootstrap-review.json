@@ -1,0 +1,82 @@
+{
+  "patches": [
+    {
+      "file": "open-parties-and-claims-neoforge-1.21.1-0.34.1.jar",
+      "sha256": "55891dca028337ede5ac540aff8362ecf946c3e00ca39818485eed7636298f96",
+      "mode": "",
+      "replacementEntries": [
+        "openpartiesandclaims.mixins.json"
+      ]
+    },
+    {
+      "file": "create_simulated_additions-0.2.3-neoforge-1.21.1.jar",
+      "sha256": "a0179bf55a2b2f33956663a85a37461bf861add7144a69e066d2b005bb1ca956",
+      "mode": "",
+      "replacementEntries": [
+        "create_simulated_additions.mixins.json"
+      ]
+    },
+    {
+      "file": "createornithopterglider-1.2.1-1.21.1.jar",
+      "sha256": "de84f20bc680dbb7bbc18460cf87bd67382c80f74434fac61699070872f3860f",
+      "mode": "",
+      "replacementEntries": [
+        "createornithopterglider.mixins.json"
+      ]
+    },
+    {
+      "file": "struts-1.3.1.jar",
+      "sha256": "21002a8b6881a3d08da74f03f29ab23551db50d755d7e75b8b94847511d9a863",
+      "mode": "",
+      "replacementEntries": [
+        "struts.mixins.json"
+      ]
+    },
+    {
+      "file": "create-stuff-additions1.21.1_v2.1.4b.jar",
+      "sha256": "4aee9a1af2754609ab31bfebf13dc0d7d648e61e440232dbf9bb3459941e23d5",
+      "mode": "",
+      "replacementEntries": [
+        "mixins.create_sa.json"
+      ]
+    },
+    {
+      "file": "BetterEnd-21.0.40.jar",
+      "sha256": "eac11ac3da2a0ada321e12d72329aef6d69c4d8305820fbe131842ef09f669f8",
+      "mode": "book",
+      "replacementEntries": [
+        "data/betterend/patchouli_books/guidebook/book.json"
+      ]
+    },
+    {
+      "file": "CloudWorksAPI-1.0.4-1.21.1.jar",
+      "sha256": "71f232e0fec4f682b73bbc47c9a0565d6b7115f0ee5d6210c4518ce86da9477b",
+      "mode": "cloud",
+      "replacementEntries": []
+    },
+    {
+      "file": "bclib-21.0.31.jar",
+      "sha256": "1314f4ac0be4e3419c04882509477695b2808f2e192a42d3cb0c1e24865d3de3",
+      "mode": "bclib",
+      "replacementEntries": []
+    },
+    {
+      "file": "dashpanels-2.1+neoforge1.21.1.jar",
+      "sha256": "2598d248c4820d58c5fb7e19ddf2106960d758b6ff7c419aa4bc57e176b2540b",
+      "mode": "wdutils",
+      "replacementEntries": [
+        "META-INF/jarjar/fancytabsections-6.0-NEOFORGE-1.21.1.jar!META-INF/jarjar/wdUtils-1.2-NEOFORGE-1.21.1.jar!META-INF/neoforge.mods.toml"
+      ]
+    },
+    {
+      "file": "cataclysm_spellbooks-1.1.15-1.21.jar",
+      "sha256": "46e66d47204a5e4d68e146b23920255d6958a22b10371f7365716b427c75d290",
+      "mode": "catglm",
+      "replacementEntries": [
+        "data/neoforge/loot_modifiers/global_loot_modifiers.json"
+      ]
+    }
+  ],
+  "sha256": "07c19f422820c951be076cfaeed78fe24483c6a92e92daa7917517db9d871c75",
+  "minecraftStarted": false
+}

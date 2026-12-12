@@ -1,0 +1,16 @@
+[
+  {
+    "op": "add",
+    "path": "/neoforge:conditions",
+    "value": [
+      {
+        "type": "neoforge:item_exists",
+        "item": "cataclysm_spellbooks:engineers_power_glove"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "cataclysm_spellbooks:gauntlet_of_power"
+      }
+    ]
+  }
+]

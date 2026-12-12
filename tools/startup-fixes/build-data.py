@@ -1,0 +1,184 @@
+"""Build precise startup resource repairs from the supplied error inventory and pinned JARs.
+No Minecraft/FML/server/world is launched. The input inventory is stored outside Git.
+"""
+import argparse
+import copy
+import hashlib
+import json
+from pathlib import Path
+import re
+import tomllib
+import zipfile
+
+REPO = Path(__file__).resolve().parents[2]
+OUT = REPO / 'test/config/paxi/datapacks/friends_startup_fixes'
+
+
+def build(fixture):
+    jars = json.loads((fixture / 'jars.json').read_text('utf-8'))
+    errors = json.loads((fixture / 'errors.json').read_text('utf-8'))
+    raw = {}
+    wanted = {f'data/{kind_id.split(":")[0]}/{kind}/{kind_id.split(":")[1]}.json'
+              for kind, values in [('recipe', errors['recipes']), ('loot_table', errors['loot_tables'])]
+              for kind_id in values}
+    extras = {'data/minecraft/advancement/wander_add_map.json', 'data/minecraft/advancement/give_quest_trader_trade.json',
+              'data/blueprint/data_maps/dimension/modded_biome_slice_sizes.json'}
+    for metafile in (REPO / 'test/mods').glob('*.toml'):
+        meta = tomllib.loads(metafile.read_text('utf-8'))
+        path = Path(jars[meta['filename']])
+        data = path.read_bytes()
+        assert hashlib.new(meta['download']['hash-format'], data).hexdigest() == meta['download']['hash'], path.name
+        with zipfile.ZipFile(path) as jar:
+            for name in set(jar.namelist()) & (wanted | extras):
+                value = json.loads(jar.read(name).decode('utf-8-sig'))
+                raw[name] = value
+            if path.name.startswith('aerocopycats-'):
+                for block in ('copycat_step', 'copycat_catwalk'):
+                    name = f'data/copycats/physics_block_properties/{block}.json'
+                    raw[name] = json.loads(jar.read(name))
+    assert wanted <= raw.keys(), wanted - raw.keys()
+    report = {'repaired_recipes': [], 'conditional_recipes': [], 'unimplemented_test_recipes': [],
+              'conditional_loot_tables': [], 'other_repairs': [], 'runtime_verified': False}
+
+    def diff(old, new, path=''):
+        operations = []
+        if isinstance(old, dict) and isinstance(new, dict):
+            escape = lambda key: key.replace('~', '~0').replace('/', '~1')
+            for key in old.keys() - new.keys():
+                operations.append({'op': 'remove', 'path': path + '/' + escape(key)})
+            for key, value in new.items():
+                target = path + '/' + escape(key)
+                if key not in old:
+                    operations.append({'op': 'add', 'path': target, 'value': value})
+                else:
+                    operations.extend(diff(old[key], value, target))
+        elif isinstance(old, list) and isinstance(new, list) and len(old) == len(new):
+            for index, (before, after) in enumerate(zip(old, new)):
+                operations.extend(diff(before, after, path + '/' + str(index)))
+        elif old != new:
+            operations.append({'op': 'replace', 'path': path, 'value': new})
+        return operations
+
+    def write(name, value):
+        if name in raw and '/data_maps/' not in name:
+            operations = diff(raw[name], value)
+            assert operations, name
+            previous = OUT / name
+            if previous.is_file():
+                # Only this task's earlier generated full-resource counterpart.
+                assert previous.resolve().is_relative_to(OUT.resolve())
+                previous.unlink()
+            name += '.patch'
+            value = operations
+        path = OUT / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
+
+    def condition(value, missing):
+        existing = value.setdefault('neoforge:conditions', [])
+        for item in sorted(set(missing)):
+            existing.append({'type': 'neoforge:item_exists', 'item': item})
+
+    for rid, message in errors['recipes'].items():
+        ns, key = rid.split(':')
+        path = f'data/{ns}/recipe/{key}.json'
+        value = copy.deepcopy(raw[path])
+        missing = re.findall(r'Unknown registry key in ResourceKey\[minecraft:root / minecraft:item\]: ([\w:./-]+)', message)
+        if ns == 'gearbox':
+            # Leftover development recipes for serializers this pinned gearbox
+            # does not register; these are not functional transmission recipes.
+            value['neoforge:conditions'] = [{'type': 'neoforge:false'}]
+            report['unimplemented_test_recipes'].append(rid)
+        elif rid == 'createdeco:placard':
+            value['ingredients'][1] = {'item': 'minecraft:white_dye'}
+            report['repaired_recipes'].append(rid)
+        elif ns == 'createsprings':
+            value['transitional_item'] = value.pop('transitionalItem')
+            def stacks(node):
+                if isinstance(node, dict):
+                    for output in node.get('results', []):
+                        if 'item' in output:
+                            output['id'] = output.pop('item')
+                    for child in node.values():
+                        stacks(child)
+                elif isinstance(node, list):
+                    for child in node:
+                        stacks(child)
+            stacks(value)
+            value['transitional_item']['id'] = value['transitional_item'].pop('item')
+            report['repaired_recipes'].append(rid)
+        elif rid == 'createcafe:mixing/blood_tea_mixing':
+            for ingredient in value['ingredients']:
+                if ingredient.get('item') == 'c:foods/blood_orange':
+                    ingredient['tag'] = ingredient.pop('item')
+            report['repaired_recipes'].append(rid)
+        elif rid == 'brewinandchewin:pizza_from_dough':
+            for ingredient in value['ingredients']:
+                if ingredient.get('item') == 'farmersdelight:dough':
+                    ingredient['item'] = 'farmersdelight:wheat_dough'
+            report['repaired_recipes'].append(rid)
+        elif rid == 'createfood:brewinandchewin/fermenting/vinegar_from_fermenting':
+            # The actual keg has four ingredient slots; the fifth duplicate
+            # fruit made this recipe impossible to load. Keep 2 sugar+2 fruit.
+            assert value['ingredients'] == [{'tag': 'c:sugar'}] * 2 + [{'tag': 'c:fruits'}] * 3
+            value['ingredients'].pop()
+            report['repaired_recipes'].append(rid)
+        else:
+            if missing:
+                condition(value, missing)
+            serializer = re.search(r'Unknown registry key in ResourceKey\[minecraft:root / minecraft:recipe_serializer\]: ([\w:./-]+)', message)
+            if serializer:
+                value.setdefault('neoforge:conditions', []).append({'type': 'neoforge:mod_loaded', 'modid': serializer[1].split(':')[0]})
+            assert missing or serializer, rid
+            report['conditional_recipes'].append(rid)
+        write(path, value)
+
+    for rid, message in errors['loot_tables'].items():
+        ns, key = rid.split(':')
+        path = f'data/{ns}/loot_table/{key}.json'
+        value = copy.deepcopy(raw[path])
+        missing = re.findall(r'Unknown registry key in ResourceKey\[minecraft:root / minecraft:item\]: ([\w:./-]+)', message)
+        assert missing, rid
+        condition(value, missing)
+        write(path, value)
+        report['conditional_loot_tables'].append(rid)
+
+    for key in ('wander_add_map', 'give_quest_trader_trade'):
+        path = f'data/minecraft/advancement/{key}.json'
+        value = copy.deepcopy(raw[path])
+        assert value['parent'] == 'minecraft:root'
+        value['parent'] = 'minecraft:adventure/root'
+        write(path, value)
+        report['other_repairs'].append(path)
+    path = 'data/blueprint/data_maps/dimension/modded_biome_slice_sizes.json'
+    value = copy.deepcopy(raw[path])
+    assert value['values'] == {'modid:example': 8}
+    value['values'] = {}
+    value['replace'] = True
+    write(path, value)
+    report['other_repairs'].append(path)
+    for block, selector in [('copycat_step', 'create:copycat_step'), ('copycat_catwalk', '#friends:optional_copycat_catwalk')]:
+        path = f'data/copycats/physics_block_properties/{block}.json'
+        value = copy.deepcopy(raw[path])
+        value['selector'] = selector
+        write(path, value)
+        report['other_repairs'].append(path)
+    write('data/friends/tags/block/optional_copycat_catwalk.json',
+          {'replace': False, 'values': [{'id': 'copycats:copycat_catwalk', 'required': False}]})
+    # This optional structure already requires absent Ice and Fire. Its custom
+    # spawner listener does not implement NeoForge conditions, so filter that
+    # exact unused integration resource instead of inventing replacement mobs.
+    assert not any('iceandfire' in name.lower() for name in jars)
+    write('pack.mcmeta', {'pack': {'pack_format': 48, 'description': 'Create Friends: pinned startup data repairs'},
+                         'patched': {'format_version': 1},
+                         'filter': {'block': [
+                             {'namespace': '^idas$', 'path': '^integrated_structure_spawners/dread_citadel\\.json$'},
+                             {'namespace': '^blueprint$', 'path': '^data_maps/dimension/modded_biome_slice_sizes\\.json$'}]}})
+    (Path(__file__).parent / 'data-review.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8', newline='\n')
+    print(json.dumps({key: len(value) for key, value in report.items() if isinstance(value, list)}))
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('fixture', type=Path)
+    build(parser.parse_args().fixture)

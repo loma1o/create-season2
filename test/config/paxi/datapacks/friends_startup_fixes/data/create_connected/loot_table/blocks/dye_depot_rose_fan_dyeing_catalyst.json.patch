@@ -1,0 +1,12 @@
+[
+  {
+    "op": "add",
+    "path": "/neoforge:conditions",
+    "value": [
+      {
+        "type": "neoforge:item_exists",
+        "item": "create_connected:dye_depot_rose_fan_dyeing_catalyst"
+      }
+    ]
+  }
+]

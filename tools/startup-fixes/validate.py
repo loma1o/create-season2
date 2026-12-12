@@ -1,0 +1,136 @@
+"""Offline pinned-input/resource/repair checks; no game/FML startup."""
+import argparse
+import copy
+import hashlib
+import io
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import zipfile
+
+REPO = Path(__file__).resolve().parents[2]
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def apply(value, operations):
+    value = copy.deepcopy(value)
+    for operation in operations:
+        parts = [part.replace('~1', '/').replace('~0', '~') for part in operation['path'].split('/')[1:]]
+        target = value
+        for key in parts[:-1]:
+            target = target[int(key)] if isinstance(target, list) else target[key]
+        key = int(parts[-1]) if isinstance(target, list) else parts[-1]
+        if operation['op'] == 'remove':
+            del target[key]
+        elif operation['op'] in ('add', 'replace'):
+            if operation['op'] == 'replace':
+                assert key in target if isinstance(target, dict) else key < len(target)
+            target[key] = operation['value']
+        else:
+            raise AssertionError(operation)
+    return value
+
+
+def validate(fixture, java):
+    jars = json.loads((fixture / 'jars.json').read_text('utf-8'))
+    output = REPO / 'test/config/paxi/datapacks/friends_startup_fixes'
+    inputs = {}
+    for path in jars.values():
+        with zipfile.ZipFile(path) as jar:
+            for name in jar.namelist():
+                if (output / (name + '.patch')).is_file():
+                    inputs.setdefault(name, []).append(json.loads(jar.read(name).decode('utf-8-sig')))
+    count = 0
+    decoded = {}
+    for patch in output.rglob('*.json.patch'):
+        name = patch.relative_to(output).as_posix().removesuffix('.patch')
+        operations = json.loads(patch.read_text('utf-8'))
+        assert name in inputs, name
+        for value in inputs[name]:
+            result = apply(value, operations)
+            assert result != value, name
+            decoded[name] = result
+            count += 1
+    assert len(list(output.rglob('*.json.patch'))) == 329
+    prefix = 'data/createsprings/recipe/sequenced_assembly/'
+    for key in ('pse', 'punchcard'):
+        value = decoded[prefix + key + '.json']
+        assert 'transitionalItem' not in value and 'id' in value['transitional_item']
+        for node in [value, *value['sequence']]:
+            assert all('id' in result and 'item' not in result for result in node['results'])
+    value = decoded['data/createfood/recipe/brewinandchewin/fermenting/vinegar_from_fermenting.json']
+    assert value['ingredients'] == [{'tag': 'c:sugar'}] * 2 + [{'tag': 'c:fruits'}] * 2
+    # Keep the upstream hashed tag encoding used by Brewin's fluid codec.
+    assert value['base_fluid']['ingredient']['tag'] == '#c:water'
+    assert decoded['data/createdeco/recipe/placard.json']['ingredients'][1] == {'item': 'minecraft:white_dye'}
+    assert decoded['data/brewinandchewin/recipe/pizza_from_dough.json']['ingredients'][0]['item'] == 'farmersdelight:wheat_dough'
+    assert json.loads((output / 'data/friends/tags/block/optional_copycat_catwalk.json').read_text())['values'][0]['required'] is False
+
+    review = json.loads((REPO / 'tools/startup-fixes/bootstrap-review.json').read_text())
+    root = fixture / 'repair-fixture-final'
+    assert (root / 'mods').is_dir()
+    names = [entry['file'] for entry in review['patches']]
+    before = {name: sha(root / 'mods' / name) for name in names}
+    command = [str(java), '--add-exports', 'java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED',
+               '-jar', str(REPO / 'test/config/friends/server-startup-fixes.jar'), str(root)]
+    run = subprocess.run(command, capture_output=True, text=True, check=True)
+    assert run.stdout.count('Already verified:') == 10
+    assert before == {name: sha(root / 'mods' / name) for name in names}
+    allowed_counts = {}
+    for entry in review['patches']:
+        name = entry['file']
+        with zipfile.ZipFile(jars[name]) as old, zipfile.ZipFile(root / 'mods' / name) as new:
+            allowed = {key.split('!')[0] for key in entry['replacementEntries']}
+            if entry['mode'] == 'bclib': allowed.add('org/betterx/bclib/api/v2/datafixer/DataFixerAPI.class')
+            if entry['mode'] == 'cloud': allowed.add('cloudworks/recipe_parser/templates/avaritia_no_consume_catalyst_shaped.rpml')
+            differences = []
+            for key in old.namelist():
+                if key.endswith('/'): continue
+                assert key in new.namelist(), (name, key)
+                if old.read(key) != new.read(key):
+                    assert key in allowed, (name, key)
+                    differences.append(key)
+            if entry['mode'] != 'book': assert set(new.namelist()) <= set(old.namelist()), name
+            else:
+                assert json.loads(new.read('data/betterend/patchouli_books/guidebook/book.json'))['use_resource_pack'] is True
+                for key in set(new.namelist()) - set(old.namelist()):
+                    assert key.startswith('assets/betterend/patchouli_books/guidebook/')
+                    original = key.replace('assets/', 'data/', 1)
+                    assert old.read(original) == new.read(key)
+            allowed_counts[name] = len(differences)
+        backup = root / '.friends-startup-repair' / (entry['sha256'] + '.jar')
+        assert sha(backup) == entry['sha256']
+    # A new packwiz run may restore source bytes: the hook must safely reapply.
+    first = names[0]
+    shutil.copyfile(jars[first], root / 'mods' / first)
+    run = subprocess.run(command, capture_output=True, text=True, check=True)
+    assert run.stdout.count('Repaired and backed up:') == 1 and run.stdout.count('Already verified:') == 9
+    assert before == {name: sha(root / 'mods' / name) for name in names}
+    # Unknown edits stop the hook; the edited file is preserved for diagnosis.
+    path = root / 'mods' / first
+    saved = path.read_bytes()
+    path.write_bytes(saved + b'UNEXPECTED-LOCAL-EDIT')
+    run = subprocess.run(command, capture_output=True, text=True)
+    assert run.returncode != 0 and 'Unexpected JAR version/local edits' in run.stderr
+    assert path.read_bytes() == saved + b'UNEXPECTED-LOCAL-EDIT'
+    path.write_bytes(saved)
+    result = {'jsonPatchFiles': 329, 'pinnedResourcesPatched': count, 'pinnedJarsPatched': 10,
+              'onlyDeclaredJarEntriesChanged': allowed_counts, 'originalJarBackupsVerified': True,
+              'repeatRunIdempotent': True, 'packwizRestorationRepaired': True, 'unknownEditsPreservedAndRejected': True,
+              'nativeBclibAsmAndExecutableGuardCheck': 'passed separately by GuardCheck.java',
+              'nativeCloudworksParserCheck': 'passed separately by ParserCheck.java',
+              'minecraftStarted': False, 'dockerBuildOrServerAcceptance': 'not performed'}
+    (REPO / 'tools/startup-fixes/validation.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8', newline='\n')
+    print(json.dumps(result))
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('fixture', type=Path)
+    parser.add_argument('--java', type=Path, required=True)
+    args = parser.parse_args()
+    validate(args.fixture, args.java)

@@ -1,0 +1,20 @@
+[
+  {
+    "op": "add",
+    "path": "/neoforge:conditions",
+    "value": [
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:dragonbone"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:sapphire_gem"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "iceandfire:witherbone"
+      }
+    ]
+  }
+]

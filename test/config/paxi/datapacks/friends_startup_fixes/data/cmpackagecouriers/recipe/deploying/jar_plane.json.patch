@@ -1,0 +1,12 @@
+[
+  {
+    "op": "add",
+    "path": "/neoforge:conditions",
+    "value": [
+      {
+        "type": "neoforge:item_exists",
+        "item": "create_factory_logistics:copper_jar_package_8x8"
+      }
+    ]
+  }
+]

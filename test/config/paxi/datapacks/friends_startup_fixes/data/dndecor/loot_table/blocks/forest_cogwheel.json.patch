@@ -1,0 +1,12 @@
+[
+  {
+    "op": "add",
+    "path": "/neoforge:conditions",
+    "value": [
+      {
+        "type": "neoforge:item_exists",
+        "item": "dndecor:forest_cogwheel"
+      }
+    ]
+  }
+]

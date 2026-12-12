@@ -1,0 +1,11 @@
+[
+  {
+    "op": "remove",
+    "path": "/ingredients/0/item"
+  },
+  {
+    "op": "add",
+    "path": "/ingredients/0/tag",
+    "value": "c:foods/blood_orange"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "description": "Create Friends: pinned startup data repairs"
+  },
+  "patched": {
+    "format_version": 1
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "^idas$",
+        "path": "^integrated_structure_spawners/dread_citadel\\.json$"
+      },
+      {
+        "namespace": "^blueprint$",
+        "path": "^data_maps/dimension/modded_biome_slice_sizes\\.json$"
+      }
+    ]
+  }
+}

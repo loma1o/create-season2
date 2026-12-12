@@ -2,3 +2,4 @@ test/** -text
 tools/server-kit/** text eol=lf
 tools/server-kit/template/*.cmd text eol=crlf
 tools/server-kit/template/*.zip -text
+tools/startup-fixes/** text eol=lf

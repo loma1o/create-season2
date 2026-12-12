@@ -1,0 +1,12 @@
+# MERGE these entries into the EXISTING Minecraft service, not a new service.
+# Preserve its original /data volume, ports, whitelist, EULA and other settings.
+environment:
+  SERVER_RUNNER: "/bin/sh /data/config/friends/server-runner.sh"
+
+# Optional native7 build: merge into that same service after placing the two
+# build files in ./friends-native beside your existing compose file.
+# build:
+#   context: ./friends-native
+#   dockerfile: Dockerfile.native
+# image: create-friends-server:java21-native7
+# platform: linux/amd64

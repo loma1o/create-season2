@@ -1,0 +1,12 @@
+[
+  {
+    "op": "add",
+    "path": "/neoforge:conditions",
+    "value": [
+      {
+        "type": "neoforge:item_exists",
+        "item": "create_things_and_misc:deleted_mod_element"
+      }
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "op": "add",
+    "path": "/neoforge:conditions",
+    "value": [
+      {
+        "type": "neoforge:item_exists",
+        "item": "cataclysm_spellbooks:excel_upgrade_resistence"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "cataclysm_spellbooks:mechanical_scrap"
+      }
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+[
+  {
+    "op": "replace",
+    "path": "/selector",
+    "value": "#friends:optional_copycat_catwalk"
+  }
+]

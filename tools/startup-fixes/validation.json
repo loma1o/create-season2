@@ -1,0 +1,25 @@
+{
+  "jsonPatchFiles": 329,
+  "pinnedResourcesPatched": 330,
+  "pinnedJarsPatched": 10,
+  "onlyDeclaredJarEntriesChanged": {
+    "open-parties-and-claims-neoforge-1.21.1-0.34.1.jar": 1,
+    "create_simulated_additions-0.2.3-neoforge-1.21.1.jar": 1,
+    "createornithopterglider-1.2.1-1.21.1.jar": 1,
+    "struts-1.3.1.jar": 1,
+    "create-stuff-additions1.21.1_v2.1.4b.jar": 1,
+    "BetterEnd-21.0.40.jar": 1,
+    "CloudWorksAPI-1.0.4-1.21.1.jar": 1,
+    "bclib-21.0.31.jar": 1,
+    "dashpanels-2.1+neoforge1.21.1.jar": 1,
+    "cataclysm_spellbooks-1.1.15-1.21.jar": 1
+  },
+  "originalJarBackupsVerified": true,
+  "repeatRunIdempotent": true,
+  "packwizRestorationRepaired": true,
+  "unknownEditsPreservedAndRejected": true,
+  "nativeBclibAsmAndExecutableGuardCheck": "passed separately by GuardCheck.java",
+  "nativeCloudworksParserCheck": "passed separately by ParserCheck.java",
+  "minecraftStarted": false,
+  "dockerBuildOrServerAcceptance": "not performed"
+}
