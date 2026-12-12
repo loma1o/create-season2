@@ -1,0 +1,10 @@
+{
+  "target": "minecraft:dragon_breath",
+  "essences": {
+    "elixirum:strength": 35,
+    "elixirum:haste": 40,
+    "elixirum:absorption": 60,
+    "elixirum:health_boost": 30,
+    "elixirum:regeneration": 60
+  }
+}

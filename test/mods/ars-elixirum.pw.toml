@@ -1,0 +1,12 @@
+name = "Ars Elixirum"
+filename = "elixirum-neoforge-1.21.1-0.2.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/oYe4cXFm/versions/BWFdlSBY/elixirum-neoforge-1.21.1-0.2.2.jar"
+hash-format = "sha256"
+hash = "6ab1261c0dc4059330684abd1766c9716daca2d2bb4555b9c171c25c1612da14"
+
+[update.modrinth]
+mod-id = "oYe4cXFm"
+version = "BWFdlSBY"

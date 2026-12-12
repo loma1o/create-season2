@@ -1,0 +1,15 @@
+{
+  "replace": true,
+  "values": [
+    "minecraft:blaze_powder",
+    "minecraft:ghast_tear",
+    "minecraft:ender_pearl",
+    "minecraft:magma_cream",
+    "minecraft:chorus_fruit",
+    "minecraft:phantom_membrane",
+    "minecraft:echo_shard",
+    "minecraft:shulker_shell",
+    "minecraft:nautilus_shell",
+    "minecraft:breeze_rod"
+  ]
+}

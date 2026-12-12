@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X S",
+    "G G",
+    "   "
+  ],
+  "key": {
+    "S": [
+      {
+        "item": "minecraft:piston"
+      }
+    ],
+    "G": [
+      {
+        "item": "minecraft:gold_ingot"
+      }
+    ],
+    "X": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "result": {
+    "id": "immersive_armors:steampunk_boots"
+  }
+}

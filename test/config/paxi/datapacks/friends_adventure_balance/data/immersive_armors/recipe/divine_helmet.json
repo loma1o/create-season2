@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XEI",
+    "IRI",
+    "   "
+  ],
+  "key": {
+    "R": [
+      {
+        "item": "immersive_armors:robe_helmet"
+      }
+    ],
+    "E": [
+      {
+        "item": "minecraft:emerald"
+      }
+    ],
+    "I": [
+      {
+        "item": "minecraft:gold_ingot"
+      }
+    ],
+    "X": {
+      "item": "ars_nouveau:wilden_tribute"
+    }
+  },
+  "result": {
+    "id": "immersive_armors:divine_helmet"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XRI",
+    "   ",
+    "   "
+  ],
+  "key": {
+    "R": [
+      {
+        "item": "immersive_armors:robe_boots"
+      }
+    ],
+    "I": [
+      {
+        "item": "minecraft:gold_ingot"
+      }
+    ],
+    "X": {
+      "item": "ars_nouveau:wilden_tribute"
+    }
+  },
+  "result": {
+    "id": "immersive_armors:divine_boots"
+  }
+}

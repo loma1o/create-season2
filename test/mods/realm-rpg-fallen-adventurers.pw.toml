@@ -1,0 +1,12 @@
+name = "Realm RPG: Fallen Adventurers"
+filename = "realmrpg_skeletons-1.1.0-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/tu54PMAb/versions/x1Blh0Gt/realmrpg_skeletons-1.1.0-neoforge-1.21.1.jar"
+hash-format = "sha256"
+hash = "8a688c2dbd03abd51b48fd09e1ec29de3afe54511cef8046a58c3396c6227388"
+
+[update.modrinth]
+mod-id = "tu54PMAb"
+version = "x1Blh0Gt"

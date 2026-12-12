@@ -1,0 +1,8 @@
+{
+  "target": "minecraft:echo_shard",
+  "essences": {
+    "elixirum:strength": 10,
+    "elixirum:resistance": 25,
+    "elixirum:night_vision": 20
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "category": "diminishing",
+  "max_amplifier": 1,
+  "max_duration": 60,
+  "mob_effect": "elixirum:shrink",
+  "required_ingredients": 3,
+  "required_quality": 10
+}

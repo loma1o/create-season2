@@ -1,0 +1,8 @@
+{
+  "category": "enhancing",
+  "max_amplifier": 2,
+  "max_duration": 300,
+  "mob_effect": "minecraft:haste",
+  "required_ingredients": 3,
+  "required_quality": 10
+}

@@ -1,0 +1,8 @@
+{
+  "target": "minecraft:nether_star",
+  "essences": {
+    "elixirum:strength": 40,
+    "elixirum:resistance": 40,
+    "elixirum:health_boost": 50
+  }
+}

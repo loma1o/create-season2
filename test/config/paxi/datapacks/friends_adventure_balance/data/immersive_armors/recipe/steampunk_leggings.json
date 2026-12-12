@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XGG",
+    "P P",
+    "G G"
+  ],
+  "key": {
+    "G": [
+      {
+        "item": "minecraft:gold_ingot"
+      }
+    ],
+    "P": [
+      {
+        "item": "minecraft:piston"
+      }
+    ],
+    "X": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "result": {
+    "id": "immersive_armors:steampunk_leggings"
+  }
+}

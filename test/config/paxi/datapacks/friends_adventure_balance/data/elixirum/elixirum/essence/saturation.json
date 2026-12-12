@@ -1,0 +1,8 @@
+{
+  "category": "enhancing",
+  "max_amplifier": 0,
+  "max_duration": 1,
+  "mob_effect": "minecraft:saturation",
+  "required_ingredients": 3,
+  "required_quality": 10
+}

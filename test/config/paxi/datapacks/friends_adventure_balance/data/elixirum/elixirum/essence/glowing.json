@@ -1,0 +1,7 @@
+{
+  "max_amplifier": 1,
+  "max_duration": 90,
+  "mob_effect": "minecraft:glowing",
+  "required_ingredients": 3,
+  "required_quality": 10
+}

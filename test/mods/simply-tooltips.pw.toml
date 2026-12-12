@@ -1,0 +1,12 @@
+name = "Simply Tooltips"
+filename = "SimplyTooltips-neoforge-0.1.5.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/6avVoBVB/versions/Zb6dytvm/SimplyTooltips-neoforge-0.1.5.jar"
+hash-format = "sha256"
+hash = "fdac367da1c5243ac5225f00f831b786817452ee9fa6a7f4acd99ec819b0f2b7"
+
+[update.modrinth]
+mod-id = "6avVoBVB"
+version = "Zb6dytvm"

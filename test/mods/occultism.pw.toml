@@ -1,0 +1,12 @@
+name = "Occultism"
+filename = "occultism-1.21.1-neoforge-1.228.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/sbJh4AZw/versions/fIdAPPpW/occultism-1.21.1-neoforge-1.228.0.jar"
+hash-format = "sha256"
+hash = "0cc4497dee91a3371230247f54b016034d29bae1be1ccfb8800cf4af0e9221d8"
+
+[update.modrinth]
+mod-id = "sbJh4AZw"
+version = "fIdAPPpW"

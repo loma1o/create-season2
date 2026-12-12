@@ -1,0 +1,8 @@
+{
+  "category": "enhancing",
+  "max_amplifier": 1,
+  "max_duration": 180,
+  "mob_effect": "minecraft:luck",
+  "required_ingredients": 3,
+  "required_quality": 10
+}

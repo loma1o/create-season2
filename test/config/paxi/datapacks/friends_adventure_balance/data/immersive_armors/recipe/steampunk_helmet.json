@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X  ",
+    "HGH",
+    "   "
+  ],
+  "key": {
+    "G": [
+      {
+        "item": "minecraft:gold_ingot"
+      }
+    ],
+    "H": [
+      {
+        "item": "minecraft:white_stained_glass"
+      }
+    ],
+    "X": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "result": {
+    "id": "immersive_armors:steampunk_helmet"
+  }
+}

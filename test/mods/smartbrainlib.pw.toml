@@ -1,0 +1,12 @@
+name = "SmartBrainLib"
+filename = "SmartBrainLib-neoforge-1.21.1-1.16.11.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/PuyPazRT/versions/O5EpeqI3/SmartBrainLib-neoforge-1.21.1-1.16.11.jar"
+hash-format = "sha256"
+hash = "68036561cc5511766d54cc0deabc3fc3a5e68f9e3db2478f2574ec82b494374b"
+
+[update.modrinth]
+mod-id = "PuyPazRT"
+version = "O5EpeqI3"

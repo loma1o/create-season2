@@ -1,0 +1,46 @@
+{
+  "version": "0.4.2",
+  "packEntries": 1027,
+  "indexSha256": "b19cca58b143c44269831fd40bc3017d3c9bc48c088e4ba562867a334a3bdc5b",
+  "officialPinnedFiles": 20,
+  "newGameplayMods": 13,
+  "newLibraries": 6,
+  "officialAeronauticsAdapter": 1,
+  "independentCompatibilityArtifact": {
+    "filename": "friends-adventure-compat-0.1.0.jar",
+    "sha256": "e24ac19f8ba5257d4dd32225b911f8e176a0dfdb255ac4e140e168fe5603a905"
+  },
+  "newRequiredDependencies": 69,
+  "javaClassesChecked": 11640,
+  "maximumJavaMajor": 65,
+  "coreModTargets": 47,
+  "coreModAlchemyReturnSites": 5,
+  "coreModChecks": "Actual NeoForge scripting engine, CheckClassAdapter and BasicVerifier for changed methods; three weather, one cooldown and native no-pity sites asserted",
+  "combinedMixinDeclarations": 456,
+  "presentMixinTargets": 296,
+  "mixinLimit": "Environment plugins omitted in offline configs; absent optional Pseudo targets excluded",
+  "helperAssertions": 97724,
+  "dataAssertions": 163,
+  "dataJsonResources": 58,
+  "apiAudit": {
+    "directReferenceScan": "Inspected 6338 classes; 195821 direct integration method and 135808 field references; unresolved 193; excluded 322 development-only datagen classes (no initialization)",
+    "requiredUnresolved": 0,
+    "absentOptionalReferences": 193,
+    "optionalModules": [
+      "Mythic Metals",
+      "EMI",
+      "REI",
+      "Accessories",
+      "Spell Engine",
+      "Spell Power",
+      "Oracle Index",
+      "Theurgy"
+    ],
+    "runtimeNotStarted": true,
+    "limitation": "Direct method/field linkage plus explicit optional-source audit; does not initialize FML or validate all execution paths."
+  },
+  "minecraftStarted": false,
+  "serverStarted": false,
+  "originalThirdPartyJarsModified": false,
+  "gameplayAcceptance": "Pending owner testing; alpha Elixirum and Simply More; full FML startup not performed"
+}

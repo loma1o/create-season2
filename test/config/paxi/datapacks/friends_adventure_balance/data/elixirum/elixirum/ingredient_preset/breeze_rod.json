@@ -1,0 +1,8 @@
+{
+  "target": "minecraft:breeze_rod",
+  "essences": {
+    "elixirum:speed": 30,
+    "elixirum:haste": 30,
+    "elixirum:slow_falling": 25
+  }
+}

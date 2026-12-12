@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "hideSecondLayerUnderArmor": true,
+  "enableEffects": true,
+  "enableEnchantmentGlint": true,
+  "hudClockX": -111,
+  "hudClockXOffhand": -140,
+  "hudClockY": -20,
+  "hudCompassX": 95,
+  "hudCompassXOffhand": 124,
+  "hudCompassY": -20,
+  "lootChance": 0.005,
+  "mobEntityUseImmersiveArmorChance": 0.0,
+  "overwriteValues": {}
+}

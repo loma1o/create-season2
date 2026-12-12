@@ -1,0 +1,8 @@
+{
+  "target": "minecraft:shulker_shell",
+  "essences": {
+    "elixirum:resistance": 25,
+    "elixirum:health_boost": 25,
+    "elixirum:absorption": 40
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "category": "enhancing",
+  "max_amplifier": 0,
+  "max_duration": 600,
+  "mob_effect": "minecraft:slow_falling",
+  "required_ingredients": 3,
+  "required_quality": 10
+}

@@ -1,0 +1,1258 @@
+[
+  {
+    "slug": "aquamirae",
+    "name": "Aquamirae",
+    "version": "7.2.13",
+    "version_type": "release",
+    "modrinth_project": "k23mNPhZ",
+    "modrinth_version": "lKu7coya",
+    "filename": "aquamirae-neoforge-1.21.1-7.2.13.jar",
+    "url": "https://cdn.modrinth.com/data/k23mNPhZ/versions/lKu7coya/aquamirae-neoforge-1.21.1-7.2.13.jar",
+    "sha512": "90fe46c41a0f44b1cdc64cf59e4000b7e20af3edbde8695b5c1350fe044123f02f6ba1f2b50f435bd1e12c5587a21be3cf77f078060a2029a943f8da6d9f9395",
+    "sha256": "665927e1edf73101f2014682659a756d2972f6fbff0f54b3db4fdebba288c8e2",
+    "side": "both",
+    "manifest": {
+      "modLoader": "javafml",
+      "loaderVersion": "[4,)",
+      "license": "Obscuria Modding License (OML)",
+      "issueTrackerURL": "https://github.com/ObscuriaLithium/aquamirae/issues",
+      "mods": [
+        {
+          "modId": "aquamirae",
+          "version": "7.2.13",
+          "displayName": "Aquamirae",
+          "displayURL": "https://www.curseforge.com/minecraft/mc-mods/aquamirae",
+          "logoFile": "aquamirae.png",
+          "authors": "Obscuria",
+          "credits": "Anthony, Austin H., azi, Cool Bug Games, Happenstance__14, TexPoeExpo, T sripipat, keresvod, avectus_l, Artem Vinnichenko, Squarzy",
+          "description": "Ship graveyard with terrible deep-sea creatures!",
+          "updateJSONURL": "https://raw.githubusercontent.com/ObscuriaLithium/modding/main/versions/aquamirae.json"
+        }
+      ],
+      "mixins": [
+        {
+          "config": "aquamirae.mixins.json"
+        },
+        {
+          "config": "aquamirae.neoforge.mixins.json"
+        }
+      ],
+      "dependencies": {
+        "aquamirae": [
+          {
+            "modId": "minecraft",
+            "mandatory": true,
+            "versionRange": "[1.21.1, 1.22)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "neoforge",
+            "mandatory": true,
+            "versionRange": "[21.1.150,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "fragmentum",
+            "mandatory": true,
+            "versionRange": "[5.3.0,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "geckolib",
+            "mandatory": true,
+            "versionRange": "[4.8.0,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "mowzies-mobs",
+    "name": "Mowzie's Mobs",
+    "version": "1.8.2",
+    "version_type": "release",
+    "modrinth_project": "BFbX9xcm",
+    "modrinth_version": "xgAXTl17",
+    "filename": "mowziesmobs-1.21.1-1.8.2.jar",
+    "url": "https://cdn.modrinth.com/data/BFbX9xcm/versions/xgAXTl17/mowziesmobs-1.21.1-1.8.2.jar",
+    "sha512": "ab10d2f759df613d5094bac26c5a8bbe144786699018f7e4ae027fc4a86632aa7f96206f2c8be9970338eadef42539614a19b41d0d70b6216c3ed1c4c4421f0a",
+    "sha256": "b8e7e39fb6430326de7fbb193db56588ee8bd04d0054527924fe588f37131e4f",
+    "side": "both",
+    "manifest": {
+      "modLoader": "javafml",
+      "loaderVersion": "[4,)",
+      "license": "custom",
+      "issueTrackerURL": "https://github.com/BobMowzie/MowziesMobs/issues",
+      "mods": [
+        {
+          "modId": "mowziesmobs",
+          "version": "1.8.2",
+          "displayName": "Mowzie's Mobs",
+          "authors": "BobMowzie, Wadoo, Vakypanda, Noonyez, pau101",
+          "description": "Mowzie's Mobs adds a variety of high-quality fantasy creatures to your Minecraft world."
+        }
+      ],
+      "dependencies": {
+        "mowziesmobs": [
+          {
+            "modId": "neoforge",
+            "type": "required",
+            "versionRange": "[21.1.1,21.2)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "minecraft",
+            "type": "required",
+            "versionRange": "[1.21, 1.21.2)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "geckolib",
+            "mandatory": true,
+            "versionRange": "[4.8.3,)",
+            "ordering": "BEFORE",
+            "side": "BOTH"
+          }
+        ]
+      },
+      "mixins": [
+        {
+          "config": "mowziesmobs.mixins.json"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "realm-rpg-fallen-adventurers",
+    "name": "Realm RPG: Fallen Adventurers",
+    "version": "1.1.0",
+    "version_type": "release",
+    "modrinth_project": "tu54PMAb",
+    "modrinth_version": "x1Blh0Gt",
+    "filename": "realmrpg_skeletons-1.1.0-neoforge-1.21.1.jar",
+    "url": "https://cdn.modrinth.com/data/tu54PMAb/versions/x1Blh0Gt/realmrpg_skeletons-1.1.0-neoforge-1.21.1.jar",
+    "sha512": "92c1ae32f93102251503f223a7780636c84e142a0de52cbd5aa62eadf39d452b0270b57166d429e8f00f9693c45e3b81d42598d0b0a3859f88ae15324784c286",
+    "sha256": "8a688c2dbd03abd51b48fd09e1ec29de3afe54511cef8046a58c3396c6227388",
+    "side": "both",
+    "manifest": {
+      "modLoader": "javafml",
+      "loaderVersion": "[4,)",
+      "license": "All Rights Reserved",
+      "mods": [
+        {
+          "modId": "realmrpg_skeletons",
+          "version": "1.1.0",
+          "displayName": "Realm RPG: Fallen Adventurers",
+          "displayURL": "https://www.curseforge.com/minecraft/mc-mods/realm-rpg-fallen-adventurers",
+          "credits": "https://www.youtube.com/@nocubemc",
+          "authors": "NoCube",
+          "description": "Adds skeletons wtih treasures around the world"
+        }
+      ],
+      "dependencies": {
+        "realmrpg_skeletons": [
+          {
+            "modId": "neoforge",
+            "type": "required",
+            "versionRange": "[21.1.65,)",
+            "ordering": "AFTER",
+            "side": "BOTH"
+          },
+          {
+            "modId": "minecraft",
+            "type": "required",
+            "versionRange": "[1.21.1]",
+            "ordering": "AFTER",
+            "side": "BOTH"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "better-combat",
+    "name": "Better Combat",
+    "version": "2.4.0+1.21.1-neoforge",
+    "version_type": "release",
+    "modrinth_project": "5sy6g3kz",
+    "modrinth_version": "VhIOvcXP",
+    "filename": "bettercombat-neoforge-2.4.0+1.21.1.jar",
+    "url": "https://cdn.modrinth.com/data/5sy6g3kz/versions/VhIOvcXP/bettercombat-neoforge-2.4.0%2B1.21.1.jar",
+    "sha512": "db24730a42ae7e2dd546ee031d2f5e0dd6f9896418417a529fa21a44121761ebb29c8b8299db8f20500f7497f7b60a7d793b66c93abf37a8ea0aa3edafd80eb6",
+    "sha256": "0446e9faa98b764ba010ac31e337d14ac96bbb2fbfeff9b599e1efd510dfde5a",
+    "side": "both",
+    "manifest": {
+      "modLoader": "javafml",
+      "loaderVersion": "[2,)",
+      "license": "All Rights Reserved",
+      "mods": [
+        {
+          "modId": "bettercombat",
+          "version": "2.4.0+1.21.1",
+          "displayName": "Better Combat",
+          "authors": "Daedelus",
+          "credits": "Malfu, KosmX, Gecko",
+          "description": "Easy, spectacular and fun melee combat system from Minecraft Dungeons.\n",
+          "logoFile": "logo.png"
+        }
+      ],
+      "dependencies": {
+        "bettercombat": [
+          {
+            "modId": "neoforge",
+            "type": "required",
+            "versionRange": "[21.0,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "minecraft",
+            "type": "required",
+            "versionRange": "[1.21,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "playeranimator",
+            "type": "required",
+            "versionRange": "[1,)",
+            "ordering": "AFTER",
+            "side": "BOTH"
+          },
+          {
+            "modId": "cloth_config",
+            "type": "required",
+            "versionRange": "[15.0.0,)",
+            "ordering": "AFTER",
+            "side": "BOTH"
+          }
+        ]
+      },
+      "mixins": [
+        {
+          "config": "bettercombat.mixins.json"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "simply-swords",
+    "name": "Simply Swords",
+    "version": "1.70.2-1.21.1",
+    "version_type": "release",
+    "modrinth_project": "bK3Ubu9p",
+    "modrinth_version": "nS0Yahr5",
+    "filename": "simplyswords-neoforge-1.70.2-1.21.1.jar",
+    "url": "https://cdn.modrinth.com/data/bK3Ubu9p/versions/nS0Yahr5/simplyswords-neoforge-1.70.2-1.21.1.jar",
+    "sha512": "9a231c0068318e7f62e3d5dfd81660b3f8efdcae9bcf83cfc3637c897fed29aac1941ef8007e8b29f0badfdce0c8047cfb73cd1ea486f25c69197384adfc8dcd",
+    "sha256": "5e75bd66ea489079d60c9c1ed98762550fbc0bee88cd7af399f17bbeb56608c3",
+    "side": "both",
+    "manifest": {
+      "modLoader": "javafml",
+      "loaderVersion": "[4,)",
+      "issueTrackerURL": "https://github.com/Sweenus/SimplySwords/issues",
+      "license": "Timefall Development License",
+      "mixins": [
+        {
+          "config": "simplyswords.mixins.json"
+        },
+        {
+          "config": "simplyswords-common.mixins.json"
+        }
+      ],
+      "mods": [
+        {
+          "modId": "simplyswords",
+          "version": "1.70.2-1.21.1",
+          "displayName": "Simply Swords",
+          "authors": "Sweenus",
+          "credits": "Hootea (Art), Konsyliarz42 (Art), KreloX (Contributor), Fzzyhmstrs (Contributor), RosemaryThyme (Contributor), DestrSpirit (Contributor)",
+          "description": "A variety of unique weapons to add to your minecraft repertoire\n",
+          "logoFile": "icon.png",
+          "modProperties": {
+            "fzzy_config": "simplyswords:loot"
+          }
+        }
+      ],
+      "dependencies": {
+        "simplyswords": [
+          {
+            "modId": "neoforge",
+            "mandatory": true,
+            "versionRange": "[4,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "minecraft",
+            "mandatory": true,
+            "versionRange": "[1.21, 1.22)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "architectury",
+            "mandatory": true,
+            "versionRange": "[13.0.11,)",
+            "ordering": "AFTER",
+            "side": "BOTH"
+          },
+          {
+            "modId": "fzzy_config",
+            "mandatory": true,
+            "versionRange": "[0.6.6,)",
+            "ordering": "AFTER",
+            "side": "BOTH"
+          },
+          {
+            "modId": "simplytooltips",
+            "mandatory": true,
+            "versionRange": "[0.1,)",
+            "ordering": "NONE",
+            "side": "CLIENT"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "immersive-armor-hud",
+    "name": "Immersive Armor HUD",
+    "version": "neoforge-1.21.1-1.0.1",
+    "version_type": "release",
+    "modrinth_project": "EyJFr6Vw",
+    "modrinth_version": "mRwKN5DQ",
+    "filename": "immersivearmorhud-neoforge-1.0.1-1.21.1.jar",
+    "url": "https://cdn.modrinth.com/data/EyJFr6Vw/versions/mRwKN5DQ/immersivearmorhud-neoforge-1.0.1-1.21.1.jar",
+    "sha512": "5da0e3ec10e994fcbae67f281b6c2b996440bd25dc755273007101ee8267c9abc9926c3211648d92ba486d8b841391aae91dca3a4d31ace054c245bc569d45b5",
+    "sha256": "f8bd0b562ae39336cb21df600f2ccf3d7be55fccd1740575175539c998cd19ac",
+    "side": "client",
+    "manifest": {
+      "modLoader": "javafml",
+      "loaderVersion": "[1,)",
+      "license": "Tonis MMC License",
+      "showAsResourcePack": false,
+      "issueTrackerURL": "https://github.com/txnimc/ImmersiveArmorHUD/issues",
+      "mods": [
+        {
+          "modId": "immersivearmorhud",
+          "version": "1.0.1",
+          "displayName": "Immersive Armor HUD",
+          "authors": "Toni",
+          "description": "Adds information about your armor's durability to the hotbar in a vanilla friendly way.",
+          "logoFile": "assets/immersivearmorhud/textures/mod_logo.png",
+          "displayURL": "https://github.com/txnimc/ImmersiveArmorHUD/"
+        }
+      ],
+      "mixins": [
+        {
+          "config": "mixins.immersivearmorhud.json"
+        }
+      ],
+      "dependencies": {
+        "immersivearmorhud": [
+          {
+            "modId": "minecraft",
+            "mandatory": true,
+            "versionRange": "[1.21.1,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "txnilib",
+            "mandatory": true,
+            "versionRange": "*",
+            "ordering": "NONE",
+            "side": "BOTH"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "occultism",
+    "name": "Occultism",
+    "version": "1.21.1-neoforge-1.228.0",
+    "version_type": "release",
+    "modrinth_project": "sbJh4AZw",
+    "modrinth_version": "fIdAPPpW",
+    "filename": "occultism-1.21.1-neoforge-1.228.0.jar",
+    "url": "https://cdn.modrinth.com/data/sbJh4AZw/versions/fIdAPPpW/occultism-1.21.1-neoforge-1.228.0.jar",
+    "sha512": "6ac69af2ba5d2cb4699d0127eeb10199aa7479c3c2ecc30057c0d0ff10a44f40c4a82faac6606a4423aa6d67ed1960b15d13ad04d7a83053215239b53b91fc48",
+    "sha256": "0cc4497dee91a3371230247f54b016034d29bae1be1ccfb8800cf4af0e9221d8",
+    "side": "both",
+    "manifest": {
+      "modLoader": "javafml",
+      "loaderVersion": "[3,)",
+      "license": "MIT",
+      "issueTrackerURL": "https://github.com/klikli-dev/occultism/issues",
+      "mods": [
+        {
+          "modId": "occultism",
+          "version": "1.228.0",
+          "displayName": "Occultism",
+          "displayURL": "https://www.curseforge.com/minecraft/mc-mods/occultism",
+          "logoFile": "occultism.png",
+          "credits": "See https://github.com/klikli-dev/occultism#licensing",
+          "authors": "Kli Kli",
+          "description": "A magic mod inspired by the world of Jonathan Stroud's Bartimaeus. With the help of occult rituals players can summon entities from the \"Other Side\" to perform magic."
+        }
+      ],
+      "dependencies": {
+        "occultism": [
+          {
+            "modId": "neoforge",
+            "type": "required",
+            "versionRange": "[21.0.110-beta,)",
+            "side": "BOTH"
+          },
+          {
+            "modId": "modonomicon",
+            "type": "required",
+            "versionRange": "[1.117.2,)",
+            "side": "BOTH"
+          },
+          {
+            "modId": "theurgy",
+            "type": "optional",
+            "versionRange": "[1.58.5,)",
+            "side": "BOTH"
+          },
+          {
+            "modId": "curios",
+            "type": "required",
+            "versionRange": "[9.5.1,)",
+            "side": "BOTH"
+          },
+          {
+            "modId": "geckolib",
+            "type": "required",
+            "versionRange": "[4.5.5,)",
+            "side": "BOTH"
+          },
+          {
+            "modId": "smartbrainlib",
+            "type": "required",
+            "versionRange": "[1.14.5,)",
+            "side": "BOTH"
+          },
+          {
+            "modId": "almostunified",
+            "type": "optional",
+            "versionRange": "[0.5.0,)",
+            "side": "BOTH"
+          },
+          {
+            "modId": "per_viam_invenire",
+            "type": "optional",
+            "versionRange": "[0.1.57,)",
+            "side": "BOTH"
+          },
+          {
+            "modId": "jei",
+            "type": "optional",
+            "versionRange": "[19.8.2.0,)",
+            "side": "BOTH"
+          },
+          {
+            "modId": "emi",
+            "type": "optional",
+            "versionRange": "[1.1.7+1.21,)",
+            "side": "BOTH"
+          },
+          {
+            "modId": "apothic_enchanting",
+            "type": "optional",
+            "versionRange": "[1.2.5,)",
+            "side": "BOTH"
+          },
+          {
+            "modId": "create",
+            "type": "optional",
+            "versionRange": "[6.0.0,)",
+            "side": "BOTH"
+          },
+          {
+            "modId": "immersiveengineering",
+            "type": "optional",
+            "versionRange": "[12.1.0-185,)",
+            "side": "BOTH"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "ars-ocultas",
+    "name": "Ars Ocultas",
+    "version": "1.21.1-2.6.2",
+    "version_type": "release",
+    "modrinth_project": "Tsw8vbks",
+    "modrinth_version": "qLGJRyji",
+    "filename": "ars_ocultas-1.21.1-2.6.2.jar",
+    "url": "https://cdn.modrinth.com/data/Tsw8vbks/versions/qLGJRyji/ars_ocultas-1.21.1-2.6.2.jar",
+    "sha512": "4a673096a2d0b9a5a83aca2747a8a08211205ed40875b4c22061f774146d9d4fff9c872e2c1b6b59e5fef2d1bf3b3a08732f22743ade4e0a82ba08636dc701a5",
+    "sha256": "7c5bba278d785334601f7a348136c19802d90edfaced707d3a80f54f121d6a30",
+    "side": "both",
+    "manifest": {
+      "modLoader": "javafml",
+      "loaderVersion": "[4,)",
+      "issueTrackerURL": "https://github.com/dphaldes/Ars-Ocultas/issues",
+      "license": "GNU Lesser General Public License v3.0",
+      "mods": [
+        {
+          "modId": "ars_ocultas",
+          "version": "2.6.2",
+          "displayName": "Ars Ocultas",
+          "logoFile": "logo.png",
+          "authors": "mystchonky",
+          "description": "Ars Nouveau empowered by Occultism"
+        }
+      ],
+      "dependencies": {
+        "ars_ocultas": [
+          {
+            "modId": "minecraft",
+            "type": "required",
+            "versionRange": "[1.21,1.21.1)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "ars_nouveau",
+            "type": "required",
+            "versionRange": "[5.3,6)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "occultism",
+            "type": "required",
+            "versionRange": "[1.220.4,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "immersive-armors",
+    "name": "Immersive Armors",
+    "version": "1.7.7+1.21.1",
+    "version_type": "release",
+    "modrinth_project": "eE2Db4YU",
+    "modrinth_version": "LSCebAiM",
+    "filename": "immersive_armors-1.7.7+1.21.1-neoforge.jar",
+    "url": "https://cdn.modrinth.com/data/eE2Db4YU/versions/LSCebAiM/immersive_armors-1.7.7%2B1.21.1-neoforge.jar",
+    "sha512": "90ac9c31ea024e9573e20207f2c9474ac6e13ea303e2d0d21be24442b763e0ff28a45bbd04b3dc260c6b427968d98469f33f49193cd60cb3c7595f67f2fde73e",
+    "sha256": "d25d373e1d3708dad9b2a20497793ec88699379cbd148a371e70f3ff588410b9",
+    "side": "both",
+    "manifest": {
+      "modLoader": "javafml",
+      "loaderVersion": "[1.21.1,)",
+      "issueTrackerURL": "https://github.com/Luke100000/ImmersiveArmors/issues",
+      "license": "GPL-3.0-only",
+      "mixins": [
+        {
+          "config": "immersive_armors.mixins.json"
+        }
+      ],
+      "mods": [
+        {
+          "modId": "immersive_armors",
+          "version": "1.7.7+1.21.1",
+          "displayName": "Immersive Armors",
+          "displayURL": "https://www.curseforge.com/minecraft/mc-mods/immersive-armors",
+          "authors": "Luke100000",
+          "description": "    A lot of unique and vanilla-faithful armor sets.\n    ",
+          "logoFile": "icon.png",
+          "itemIcon": "immersive_armors:divine_chestplate"
+        }
+      ],
+      "dependencies": {
+        "immersive_armors": [
+          {
+            "modId": "minecraft",
+            "mandatory": true,
+            "versionRange": "[1.21.1,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "neoforge",
+            "mandatory": true,
+            "versionRange": "[1.21.1,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "obscure-tooltips",
+    "name": "Obscure Tooltips",
+    "version": "4.2.5",
+    "version_type": "release",
+    "modrinth_project": "5vetjDBY",
+    "modrinth_version": "Yo2oNdw1",
+    "filename": "obscure_tooltips-neoforge-1.21.1-4.2.5.jar",
+    "url": "https://cdn.modrinth.com/data/5vetjDBY/versions/Yo2oNdw1/obscure_tooltips-neoforge-1.21.1-4.2.5.jar",
+    "sha512": "08c4259ff4ad3af1d146581f9cd30ac403c5e2cc410ed685f0a32227062a40363986b9c8af46423dce3240d417b9d8e139cbee1117d8eb50b1da7e0877815fa5",
+    "sha256": "2109a6678cf89141dc88f3fed671631cc7401148f605c1cb796c2e780537e8b3",
+    "side": "client",
+    "manifest": {
+      "modLoader": "javafml",
+      "loaderVersion": "[4,)",
+      "license": "Obscuria Modding License (OML)",
+      "issueTrackerURL": "https://github.com/ObscuriaLithium/obscure-tooltips/issues",
+      "mods": [
+        {
+          "modId": "obscure_tooltips",
+          "version": "4.2.5",
+          "displayName": "Obscure Tooltips",
+          "displayURL": "https://www.curseforge.com/minecraft/mc-mods/obscure-tooltips",
+          "logoFile": "obscure_tooltips.png",
+          "credits": "",
+          "authors": "Obscuria",
+          "description": "Stylized tooltips with beautiful effects and smooth animations!",
+          "updateJSONURL": "https://raw.githubusercontent.com/ObscuriaLithium/modding/main/versions/obscure-tooltips.json"
+        }
+      ],
+      "mixins": [
+        {
+          "config": "obscure_tooltips.mixins.json"
+        },
+        {
+          "config": "obscure_tooltips.neoforge.mixins.json"
+        }
+      ],
+      "dependencies": {
+        "obscure_tooltips": [
+          {
+            "modId": "minecraft",
+            "mandatory": true,
+            "versionRange": "[1.21.1, 1.22)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "neoforge",
+            "mandatory": true,
+            "versionRange": "[21.1.80,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "fragmentum",
+            "mandatory": true,
+            "versionRange": "[5.0.0,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "sable-ragdolls",
+    "name": "Sable: Ragdolls",
+    "version": "0.8.1",
+    "version_type": "release",
+    "modrinth_project": "I3mWDgfy",
+    "modrinth_version": "7VQ9pGev",
+    "filename": "sable_player_ragdoll-1.21.1-0.8.1.jar",
+    "url": "https://cdn.modrinth.com/data/I3mWDgfy/versions/7VQ9pGev/sable_player_ragdoll-1.21.1-0.8.1.jar",
+    "sha512": "3cb14194cd5fac318cd0933a059442463a6a620926bdccb04d44d81e7c9fb0578f7a95f494f37f9b70ee32fac1e2f18e81203a2acc52f4d264897f1a691f8b85",
+    "sha256": "52231de8cf20713040e948ec41c0813d8b1eab2e7ec327c1ff5da8bdc3ba33fd",
+    "side": "both",
+    "manifest": {
+      "modLoader": "javafml",
+      "loaderVersion": "[4,)",
+      "license": "Apache-2.0",
+      "mods": [
+        {
+          "modId": "sable_player_ragdoll",
+          "version": "0.8.1",
+          "displayName": "Sable Ragdolls",
+          "logoFile": "sable_player_ragdoll_icon.png",
+          "authors": "Leonardoinc22",
+          "description": "Ragdoll physics API for Sable. Provides the core ragdoll system and API for addon mods."
+        }
+      ],
+      "mixins": [
+        {
+          "config": "sable_player_ragdoll.mixins.json"
+        },
+        {
+          "config": "sable_player_ragdoll.neoforge.mixins.json"
+        }
+      ],
+      "dependencies": {
+        "sable_player_ragdoll": [
+          {
+            "modId": "neoforge",
+            "type": "required",
+            "versionRange": "[21.1.219,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "minecraft",
+            "type": "required",
+            "versionRange": "[1.21.1]",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "sable",
+            "type": "required",
+            "versionRange": "[1.1.0,)",
+            "ordering": "AFTER",
+            "side": "BOTH"
+          },
+          {
+            "modId": "jade",
+            "type": "optional",
+            "versionRange": "[15,)",
+            "ordering": "AFTER",
+            "side": "CLIENT"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "simplymore",
+    "name": "Simply More",
+    "version": "1.3.0_alpha5",
+    "version_type": "alpha",
+    "modrinth_project": "zhpyD8Y0",
+    "modrinth_version": "ZPX1C3yg",
+    "filename": "simplymore-neoforge-1.3.0_alpha5+1.21.1.jar",
+    "url": "https://cdn.modrinth.com/data/zhpyD8Y0/versions/ZPX1C3yg/simplymore-neoforge-1.3.0_alpha5%2B1.21.1.jar",
+    "sha512": "45a6611c0b88c7e0c6473121dfc801acbd7c264a636c97281a323b86e2d2a5292839edfd485384d5cf7231db3585f2331f666ce611aaf83979185ae50f0557ca",
+    "sha256": "20137c315970e9cc9d1181985363605aafd61682809c04d7769bfd0d8e2cb313",
+    "side": "both",
+    "manifest": {
+      "modLoader": "javafml",
+      "loaderVersion": "[4,)",
+      "license": "All Rights Reserved",
+      "mixins": [
+        {
+          "config": "simplymore.mixins.json"
+        }
+      ],
+      "mods": [
+        {
+          "modId": "simplymore",
+          "version": "1.3.0_alpha",
+          "displayName": "Simply More",
+          "authors": "RosemaryThyme",
+          "credits": "NotSaneAshley (Art), ScootifyZ (Art), chronosacaria (Code Review)",
+          "description": "An addon to Simply Swords which adds even more weapons variety and new uniques!\n",
+          "logoFile": "assets/icon.png"
+        }
+      ],
+      "dependencies": {
+        "simplymore": [
+          {
+            "modId": "neoforge",
+            "mandatory": true,
+            "versionRange": "[4,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "minecraft",
+            "mandatory": true,
+            "versionRange": "[1.21, 1.22)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "architectury",
+            "mandatory": true,
+            "versionRange": "[5.12.42,)",
+            "ordering": "AFTER",
+            "side": "BOTH"
+          },
+          {
+            "modId": "fzzy_config",
+            "mandatory": true,
+            "versionRange": "[0.6.6,)",
+            "ordering": "AFTER",
+            "side": "BOTH"
+          },
+          {
+            "modId": "simplyswords",
+            "mandatory": true,
+            "versionRange": "[1.62.0,)",
+            "ordering": "AFTER",
+            "side": "BOTH"
+          },
+          {
+            "modId": "simplytooltips",
+            "mandatory": true,
+            "versionRange": "[0.1.3,)",
+            "ordering": "AFTER",
+            "side": "BOTH"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "ars-elixirum",
+    "name": "Ars Elixirum",
+    "version": "0.2.2",
+    "version_type": "alpha",
+    "modrinth_project": "oYe4cXFm",
+    "modrinth_version": "BWFdlSBY",
+    "filename": "elixirum-neoforge-1.21.1-0.2.2.jar",
+    "url": "https://cdn.modrinth.com/data/oYe4cXFm/versions/BWFdlSBY/elixirum-neoforge-1.21.1-0.2.2.jar",
+    "sha512": "0a20deba725570ea683b200e36e7e1dceca2c481914164683b82a484366b0faa443b1461eeca77531241f8a8ecbf75c688f1778264083647b7083130621d72f7",
+    "sha256": "6ab1261c0dc4059330684abd1766c9716daca2d2bb4555b9c171c25c1612da14",
+    "side": "both",
+    "manifest": {
+      "modLoader": "javafml",
+      "loaderVersion": "[4,)",
+      "license": "All-Rights-Reserved",
+      "mods": [
+        {
+          "modId": "elixirum",
+          "version": "0.2.2",
+          "displayName": "Ars Elixirum",
+          "logoFile": "elixirum.png",
+          "credits": "Pluvia for care and love, NizorFox for some styles",
+          "authors": "Obscuria",
+          "description": "Ars Elixirum is the ultimate extension of potion crafting, applications, and diversity. Through exploration and experimentation, you can create your own recipes to craft Elixirs - powerful replacements for potions - and save and customize them!"
+        }
+      ],
+      "mixins": [
+        {
+          "config": "elixirum.mixins.json"
+        },
+        {
+          "config": "elixirum.neoforge.mixins.json"
+        }
+      ],
+      "dependencies": {
+        "elixirum": [
+          {
+            "modId": "fragmentum",
+            "type": "required",
+            "versionRange": "0.0.12,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "neoforge",
+            "type": "required",
+            "versionRange": "[21.1.64,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "minecraft",
+            "type": "required",
+            "versionRange": "[1.21.1, 1.22)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "fragmentum",
+    "name": "Fragmentum",
+    "version": "5.6.0",
+    "version_type": "release",
+    "modrinth_project": "49C5QgTK",
+    "modrinth_version": "7eF6sqOL",
+    "filename": "fragmentum-5.6.0+1.21.1-neoforge.jar",
+    "url": "https://cdn.modrinth.com/data/49C5QgTK/versions/7eF6sqOL/fragmentum-5.6.0%2B1.21.1-neoforge.jar",
+    "sha512": "08705dad6f71a55b6d87dc16894c8400b7c7a8435cd12cd91581360c49d9657ef2b65f67d65380147d6312ed03ce8875c91f70d06caafe4fd7879c9d6d0d29d6",
+    "sha256": "080d495f0e6a7c6802a123db55eef2d9fee0b6087de8e6289bbc4a9b9ac7541c",
+    "side": "both",
+    "manifest": {
+      "modLoader": "javafml",
+      "loaderVersion": "[1,)",
+      "license": "Obscuria Modding License (OML)",
+      "issueTrackerURL": "https://github.com/ObscuriaLithium/fragmentum/issues",
+      "updateJSONURL": "https://raw.githubusercontent.com/ObscuriaLithium/modding/main/versions/fragmentum.json",
+      "displayURL": "https://modrinth.com/mod/fragmentum",
+      "clientSideOnly": false,
+      "dependencies": {
+        "fragmentum": [
+          {
+            "modId": "minecraft",
+            "side": "BOTH",
+            "versionRange": "1.21.1",
+            "mandatory": true,
+            "type": "required"
+          },
+          {
+            "modId": "neoforge",
+            "side": "BOTH",
+            "versionRange": "[1,)",
+            "mandatory": true,
+            "type": "required"
+          }
+        ]
+      },
+      "mods": [
+        {
+          "modId": "fragmentum",
+          "displayName": "Fragmentum",
+          "version": "5.6.0",
+          "updateJSONURL": "https://raw.githubusercontent.com/ObscuriaLithium/modding/main/versions/fragmentum.json",
+          "displayURL": "https://modrinth.com/mod/fragmentum",
+          "modUrl": "https://modrinth.com/mod/fragmentum",
+          "logoFile": "assets/icon.png",
+          "authors": "Obscuria",
+          "logoBlur": false,
+          "credits": "Obscuria Contributors: ",
+          "description": "The lightweight framework for the Obscuria Collection multi-loader mods."
+        }
+      ],
+      "mixins": [
+        {
+          "config": "fragmentum.mixins.json"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "modonomicon",
+    "name": "Modonomicon",
+    "version": "1.21.1-1.123.3",
+    "version_type": "release",
+    "modrinth_project": "692GClaE",
+    "modrinth_version": "xX1jwjiI",
+    "filename": "modonomicon-1.21.1-neoforge-1.123.3.jar",
+    "url": "https://cdn.modrinth.com/data/692GClaE/versions/xX1jwjiI/modonomicon-1.21.1-neoforge-1.123.3.jar",
+    "sha512": "50385b0f48082c2d6739bea46129f312a5f3467290f43e38160e5d7bcd32b0f13018a1dbcc7f85593de8a1aff3897acc282b5ba162dbbf7858780cd44d0adf60",
+    "sha256": "5017f648dae2af191d1495bb0dda91d55141c28beebcbd667a71967bbea23507",
+    "side": "both",
+    "manifest": {
+      "modLoader": "javafml",
+      "loaderVersion": "[3,)",
+      "license": "MIT AND CC-BY-4.0",
+      "issueTrackerURL": "https://github.com/klikli-dev/modonomicon/issues",
+      "mods": [
+        {
+          "modId": "modonomicon",
+          "version": "1.123.3",
+          "displayName": "Modonomicon",
+          "displayURL": "https://www.curseforge.com/minecraft/mc-mods/modonomicon",
+          "logoFile": "modonomicon.png",
+          "credits": "See https://github.com/klikli-dev/modonomicon#licensing",
+          "authors": "Kli Kli",
+          "description": "Data-driven minecraft in-game documentation with progress visualization."
+        }
+      ],
+      "dependencies": {
+        "modonomicon": [
+          {
+            "modId": "neoforge",
+            "type": "required",
+            "versionRange": "[21.1.0,)",
+            "side": "BOTH"
+          },
+          {
+            "modId": "jei",
+            "type": "optional",
+            "versionRange": "[19.8.2.0,)",
+            "side": "BOTH"
+          },
+          {
+            "modId": "patchouli",
+            "type": "optional",
+            "versionRange": "TODO",
+            "side": "BOTH"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "smartbrainlib",
+    "name": "SmartBrainLib",
+    "version": "1.16.11",
+    "version_type": "release",
+    "modrinth_project": "PuyPazRT",
+    "modrinth_version": "O5EpeqI3",
+    "filename": "SmartBrainLib-neoforge-1.21.1-1.16.11.jar",
+    "url": "https://cdn.modrinth.com/data/PuyPazRT/versions/O5EpeqI3/SmartBrainLib-neoforge-1.21.1-1.16.11.jar",
+    "sha512": "bfc76f6fd8c388d01b80601ad1b826f6b3f5ec5ea915e5725af129561e6bc4a10890975e6f6d2a0348d842c13042dcf1a9d0a1574fba76bce60119bee76e2dc2",
+    "sha256": "68036561cc5511766d54cc0deabc3fc3a5e68f9e3db2478f2574ec82b494374b",
+    "side": "both",
+    "manifest": {
+      "modLoader": "javafml",
+      "loaderVersion": "[4,)",
+      "license": "MPL-2.0",
+      "issueTrackerURL": "https://github.com/Tslat/SmartBrainLib/issues",
+      "mods": [
+        {
+          "modId": "smartbrainlib",
+          "version": "1.16.11",
+          "displayName": "SmartBrainLib",
+          "logoFile": "logo.png",
+          "authors": "Tslat",
+          "displayTest": "IGNORE_SERVER_VERSION",
+          "description": "A library mod for smarter Brains and easier usage of the Brain system.\n"
+        }
+      ],
+      "dependencies": {
+        "smartbrainlib": [
+          {
+            "modId": "neoforge",
+            "type": "required",
+            "versionRange": "[21.1.0,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "minecraft",
+            "type": "required",
+            "versionRange": "[1.21.1,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "fzzy-config",
+    "name": "Fzzy Config",
+    "version": "0.7.7+fix1+1.21+neoforge",
+    "version_type": "release",
+    "modrinth_project": "hYykXjDp",
+    "modrinth_version": "jRuOkBAG",
+    "filename": "fzzy_config-0.7.7+fix1+1.21+neoforge.jar",
+    "url": "https://cdn.modrinth.com/data/hYykXjDp/versions/jRuOkBAG/fzzy_config-0.7.7%2Bfix1%2B1.21%2Bneoforge.jar",
+    "sha512": "7ea074ac2bee3471a213ed6e55d3beafded16631ea517ecbc6711324f6af82b697c9d391aaadcefff67eda13d5dcc2bfb5011373c73a7015761060b6d89cf15c",
+    "sha256": "414782aba00502349da192c1affcd4cbaf653119ec26605453f1b0690b3f8cc5",
+    "side": "both",
+    "manifest": {
+      "modLoader": "javafml",
+      "loaderVersion": "[1,)",
+      "issueTrackerURL": "https://github.com/fzzyhmstrs/fconfig/issues",
+      "license": "TDL-M (https://github.com/fzzyhmstrs/Timefall-Development-Licence-Modified)",
+      "mods": [
+        {
+          "modId": "fzzy_config",
+          "version": "0.7.7+fix1+1.21+neoforge",
+          "displayName": "Fzzy Config",
+          "authors": "fzzyhmstrs",
+          "description": "Configuration engine with automatic GUI generation, client-server syncing, powerful validation and error handling, and much more.\n",
+          "logoFile": "icon.png"
+        }
+      ],
+      "dependencies": {
+        "fzzy_config": [
+          {
+            "modId": "neoforge",
+            "type": "REQUIRED",
+            "versionRange": "[21.0.0-beta,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "minecraft",
+            "type": "REQUIRED",
+            "versionRange": "[1.21,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "kotlinforforge",
+            "type": "REQUIRED",
+            "versionRange": "[5.3.0,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "simply-tooltips",
+    "name": "Simply Tooltips",
+    "version": "0.1.5",
+    "version_type": "release",
+    "modrinth_project": "6avVoBVB",
+    "modrinth_version": "Zb6dytvm",
+    "filename": "SimplyTooltips-neoforge-0.1.5.jar",
+    "url": "https://cdn.modrinth.com/data/6avVoBVB/versions/Zb6dytvm/SimplyTooltips-neoforge-0.1.5.jar",
+    "sha512": "7be6beb5f72c03b7c9f44568c11577f2ba50aec8d16af34d860294718cd2ab550691a8e82756d96c6f0bdd1111e2de8aa68db970c5762be659ad4aec69940ebd",
+    "sha256": "fdac367da1c5243ac5225f00f831b786817452ee9fa6a7f4acd99ec819b0f2b7",
+    "side": "both",
+    "manifest": {
+      "modLoader": "javafml",
+      "loaderVersion": "[2,)",
+      "license": "Timefall Development License 1.2",
+      "mods": [
+        {
+          "modId": "simplytooltips",
+          "version": "0.1.5",
+          "displayName": "Simply Tooltips",
+          "authors": "Sweenus",
+          "description": "Modern data driven tooltip renderer for Simply mods. Optionally available for other vanilla and modded items.\n",
+          "logoFile": "assets/simplytooltips/icon.png"
+        }
+      ],
+      "dependencies": {
+        "simplytooltips": [
+          {
+            "modId": "neoforge",
+            "type": "required",
+            "versionRange": "[21,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "minecraft",
+            "type": "required",
+            "versionRange": "[1.21.1,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "architectury",
+            "type": "required",
+            "versionRange": "[13.0.8,)",
+            "ordering": "AFTER",
+            "side": "BOTH"
+          },
+          {
+            "modId": "fzzy_config",
+            "mandatory": true,
+            "versionRange": "[0.6.6,)",
+            "ordering": "AFTER",
+            "side": "BOTH"
+          }
+        ]
+      },
+      "mixins": [
+        {
+          "config": "simplytooltips.mixins.json"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "necronomicon",
+    "name": "Necronomicon API",
+    "version": "1.6.0+1.21",
+    "version_type": "release",
+    "modrinth_project": "P1Kv5EAO",
+    "modrinth_version": "4iO8Tbfj",
+    "filename": "Necronomicon-NeoForge-1.6.0+1.21.jar",
+    "url": "https://cdn.modrinth.com/data/P1Kv5EAO/versions/4iO8Tbfj/Necronomicon-NeoForge-1.6.0%2B1.21.jar",
+    "sha512": "fc564e55e8cc2050261db9540afbdbab9ebf6559c1c5cae58ab4a3d4d1b7f1b0842459e5ea1bc780e03fed620a0a2af6bbe1eace037d6a1411ae853dc5e77dae",
+    "sha256": "63c3057fd28bf9e4a94ffe84f53dd20d9e7172b3e4afdf1b989213935d4aaf14",
+    "side": "both",
+    "manifest": {
+      "modLoader": "javafml",
+      "loaderVersion": "*",
+      "license": "MIT",
+      "mods": [
+        {
+          "modId": "necronomicon",
+          "version": "1.6.0",
+          "displayName": "Necronomicon",
+          "credits": "Joespeph, RXJpaw",
+          "authors": "ElocinDev",
+          "description": "    An utility library for my mods!\n    "
+        }
+      ],
+      "dependencies": {
+        "necronomicon": [
+          {
+            "modId": "neoforge",
+            "mandatory": true,
+            "versionRange": "*",
+            "ordering": "NONE",
+            "side": "BOTH"
+          }
+        ]
+      },
+      "mixins": [
+        {
+          "config": "necronomicon-common.mixins.json"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "better-combat-aeronautics-compat",
+    "name": "Better Combat Aeronautics Compatibility",
+    "version": "1.0.0",
+    "version_type": "release",
+    "filename": "bettercombat-aeronautics-compat-1.0.0.jar",
+    "url": "https://mediafilez.forgecdn.net/files/9786/816/bettercombat-aeronautics-compat-1.0.0.jar",
+    "sha256": "3486f2cae8ea7177d0a2e7a2b116586958b2c0a1500bdb7d3ce3b1545c10aa8b",
+    "side": "both",
+    "curseforge_project": 1827708,
+    "curseforge_file": 9786816,
+    "manifest": {
+      "modLoader": "lowcodefml",
+      "loaderVersion": "[4,)",
+      "license": "All Rights Reserved",
+      "mods": [
+        {
+          "modId": "bettercombat_aeronautics",
+          "version": "1.0.0",
+          "displayName": "Better Combat Aeronautics Compatibility",
+          "authors": "Tiyun Sol",
+          "description": "Resolves Better Combat weapon swings against crew on moving Create Aeronautics ships."
+        }
+      ],
+      "mixins": [
+        {
+          "config": "bettercombat_aeronautics.mixins.json"
+        }
+      ],
+      "dependencies": {
+        "bettercombat_aeronautics": [
+          {
+            "modId": "minecraft",
+            "type": "required",
+            "versionRange": "[1.21.1]",
+            "side": "BOTH"
+          },
+          {
+            "modId": "bettercombat",
+            "type": "required",
+            "versionRange": "[2.4.0+1.21.1]",
+            "side": "BOTH"
+          },
+          {
+            "modId": "sable",
+            "type": "required",
+            "versionRange": "[2.0.6]",
+            "side": "BOTH"
+          },
+          {
+            "modId": "aeronautics",
+            "type": "required",
+            "versionRange": "[1.3.3]",
+            "side": "BOTH"
+          }
+        ]
+      }
+    }
+  }
+]

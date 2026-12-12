@@ -1,0 +1,8 @@
+{
+  "category": "offensive",
+  "max_amplifier": 1,
+  "max_duration": 90,
+  "mob_effect": "minecraft:poison",
+  "required_ingredients": 3,
+  "required_quality": 10
+}

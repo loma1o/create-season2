@@ -1,0 +1,4 @@
+difficulty = "BALANCED"
+ice_maze_biomes = ["minecraft:deep_frozen_ocean"]
+blizzard_biomes = []
+shipbreaker_griefing = false

@@ -1,0 +1,7 @@
+{
+  "target": "minecraft:nautilus_shell",
+  "essences": {
+    "elixirum:resistance": 15,
+    "elixirum:water_breathing": 25
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "target": "minecraft:phantom_membrane",
+  "essences": {
+    "elixirum:speed": 25,
+    "elixirum:haste": 15,
+    "elixirum:slow_falling": 30
+  }
+}

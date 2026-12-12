@@ -1,0 +1,12 @@
+name = "Obscure Tooltips"
+filename = "obscure_tooltips-neoforge-1.21.1-4.2.5.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/5vetjDBY/versions/Yo2oNdw1/obscure_tooltips-neoforge-1.21.1-4.2.5.jar"
+hash-format = "sha256"
+hash = "2109a6678cf89141dc88f3fed671631cc7401148f605c1cb796c2e780537e8b3"
+
+[update.modrinth]
+mod-id = "5vetjDBY"
+version = "Yo2oNdw1"

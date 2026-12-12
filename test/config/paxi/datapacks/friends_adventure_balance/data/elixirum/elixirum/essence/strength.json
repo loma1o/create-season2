@@ -1,0 +1,8 @@
+{
+  "category": "offensive",
+  "max_amplifier": 2,
+  "max_duration": 180,
+  "mob_effect": "minecraft:strength",
+  "required_ingredients": 3,
+  "required_quality": 10
+}

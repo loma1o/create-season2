@@ -1,0 +1,12 @@
+name = "Immersive Armor HUD"
+filename = "immersivearmorhud-neoforge-1.0.1-1.21.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/EyJFr6Vw/versions/mRwKN5DQ/immersivearmorhud-neoforge-1.0.1-1.21.1.jar"
+hash-format = "sha256"
+hash = "f8bd0b562ae39336cb21df600f2ccf3d7be55fccd1740575175539c998cd19ac"
+
+[update.modrinth]
+mod-id = "EyJFr6Vw"
+version = "mRwKN5DQ"

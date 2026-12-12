@@ -1,0 +1,8 @@
+{
+  "category": "defensive",
+  "max_amplifier": 1,
+  "max_duration": 60,
+  "mob_effect": "minecraft:regeneration",
+  "required_ingredients": 3,
+  "required_quality": 10
+}

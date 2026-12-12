@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X G",
+    "CGS",
+    "GPG"
+  ],
+  "key": {
+    "S": [
+      {
+        "item": "minecraft:clock"
+      }
+    ],
+    "C": [
+      {
+        "item": "minecraft:compass"
+      }
+    ],
+    "G": [
+      {
+        "item": "minecraft:gold_ingot"
+      }
+    ],
+    "P": [
+      {
+        "item": "minecraft:piston"
+      }
+    ],
+    "X": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "result": {
+    "id": "immersive_armors:steampunk_chestplate"
+  }
+}

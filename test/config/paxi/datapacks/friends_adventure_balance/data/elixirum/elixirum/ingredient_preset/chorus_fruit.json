@@ -1,0 +1,8 @@
+{
+  "target": "minecraft:chorus_fruit",
+  "essences": {
+    "elixirum:speed": 25,
+    "elixirum:haste": 25,
+    "elixirum:invisibility": 15
+  }
+}

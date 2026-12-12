@@ -1,0 +1,12 @@
+name = "Better Combat Aeronautics Compatibility"
+filename = "bettercombat-aeronautics-compat-1.0.0.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/9786/816/bettercombat-aeronautics-compat-1.0.0.jar"
+hash-format = "sha256"
+hash = "3486f2cae8ea7177d0a2e7a2b116586958b2c0a1500bdb7d3ce3b1545c10aa8b"
+
+[update.curseforge]
+project-id = 1827708
+file-id = 9786816

@@ -1,0 +1,9 @@
+{
+  "type": "immersive_armors:armor_modifier_serializer",
+  "conditions": [
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.0
+    }
+  ]
+}

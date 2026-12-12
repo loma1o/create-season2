@@ -90,7 +90,7 @@ hash = "c8f7e755df1ee5a9cb19d846ae61baac0a17ec08eac77e8ca7ad8391e7bfe663"
 
 [[files]]
 file = "config/paxi/datapack_load_order.json"
-hash = "8d7dd59b6bc31f2998de98004e8e0c8ee5478d0a589a06bd5f36c441207819f1"
+hash = "0fe41b2b535d0bc2ec091dbbc6b5d2b4a8ad0e02ebb9067ee8d05f02bb62c6ae"
 
 [[files]]
 file = "config/paxi/datapacks/amplified-nether-height.pw.toml"
@@ -4139,3 +4139,368 @@ hash = "af496603ccb4abdc485fce410edebc8a89dfb5774d6a60b9b81154558e99aa79"
 [[files]]
 file = "config/paxi/datapacks/friends_startup_fixes/pack.mcmeta"
 hash = "e04e9ce76506d88d86a073b11976375aa9344454339d49baa871efea1cb2fdd0"
+
+[[files]]
+file = "config/immersive_armors.json"
+hash = "ab667f255e6763cb12143337b36e640ea6d8ab93ce5cace81f8c0ab0beae734e"
+
+[[files]]
+file = "config/obscuria/aquamirae-common.toml"
+hash = "2a8334716e136e5f7fc521f9c4ed02b7d714ed9f371c4a32768976f4bba4a6c4"
+
+[[files]]
+file = "config/obscuria/obscure_tooltips-client.toml"
+hash = "003253b8e4bf7d5e3fcf8f0f24b88aacc5e627d61ff842a79f4f4693c93ed272"
+
+[[files]]
+file = "config/occultism-startup.toml"
+hash = "8357bc073267712d9681907b8b774ac2b3c3a340e87928ef389cd7813e1eea69"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/ars_ocultas/recipe/altar.json"
+hash = "3926e5a01b3a108545ed1b3c3c612bf1c24f8d419dfafdec4d6a5c731f8167ac"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/absorption.json"
+hash = "9d9f7ed61a6800775c87748dc3da079c3c3f69773dca2197d2c59f67e06f7184"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/blindness.json"
+hash = "9de5c3d8a401d5e9bc85c7053249e32c426eae257350ca8e448a18b76efa1735"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/fire_resistance.json"
+hash = "a73ff8c6627430e81f9479aa4501bd88befdfca128f7bc127ea88c388d2a6020"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/glowing.json"
+hash = "b533d91ca0a74dea320035ac7e53d7f735712a6d9225518d0fc7b06cf90bdd95"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/grow.json"
+hash = "9f0cae2152157b08915f595bcf752fac673b94662d8813a78532def4aa5d5dfb"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/haste.json"
+hash = "0ffba5c4c6efb269bfa1ff67860982cf130b79989a2f512ee2e6dbf42816cb78"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/health_boost.json"
+hash = "a737c942bb51098c3176a871ad650f625932408f7179f6b7b499cd6c881bd7f4"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/hunger.json"
+hash = "0d19dc17e13f23f6cf2f4dd79dd4e47814b5167e6a967f11d30262691d012e0a"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/instant_damage.json"
+hash = "a4f7f9bec249a0f834a2d29fdf2a6584342e7b06861df1588e0f713eb29cee15"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/instant_health.json"
+hash = "8504bb8e6ff0d6748cb0efeb3caeab426eaee378d17ae9e049525e7f9fd40b0e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/invisibility.json"
+hash = "704e29e66e6d6e55a719b363a25b6872c6ba58bd9d08fa9ef54eef86bcaea9e7"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/jump_boost.json"
+hash = "30c84be78a5714d074f9770ae8ac3265b56aaa05528d93ffe7c88d09415a0b54"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/levitation.json"
+hash = "651588826a65deb5e18b4b3aa92babf7860468d16787cc6094549f7e2edcfbed"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/luck.json"
+hash = "f3de183193bdc014d22787b36ff899f0a3b7c9cbb44e0710419e8cbb08c0c4ff"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/mining_fatigue.json"
+hash = "abd97b355f167bed1eb49afb081f04ffc8d560cfa42ace0964bfc79a521976dd"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/nausea.json"
+hash = "31668068e7089c615b6348dbfd777c714c19ad24f9969c84ff1e5bbea579406d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/night_vision.json"
+hash = "95998db84df511bc434b019533f4b43a083a605a45d9435d876aed7fc8f2df7f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/poison.json"
+hash = "db3827445a1ae69cb94d36b6228c8c51c036bc94feaac1eb8a7406db8ccd0ab3"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/regeneration.json"
+hash = "261c35cc2ef9d708b48780c8925febee25352811365cc7da295c6c4ed81c215f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/resistance.json"
+hash = "efddae4ee74a47c632d78ba36994336f3120e1488b8877b3642f0a418f8b24a3"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/saturation.json"
+hash = "8a65895c94f4e2dff5e46460f5bc6281b8841d8b807c4fbb08cbbe9c4e9cbd96"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/shrink.json"
+hash = "a748653758c93f0c621e6a8509b84235e1fa06181a3735ea7e3e0c37897670c1"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/slow_falling.json"
+hash = "1ef49f69a09a9f6832be787bd3fc814bd1b00b4b0ad16487913567aae11ed998"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/slowness.json"
+hash = "c9f4bf606b04cf458f2da3116c2f137292ae376ec491ded9324fcfdb332756e9"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/speed.json"
+hash = "e2abdcdc10a29bbce0338957e1726cf0f6bbbd31ef6ede58973cbd197829f692"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/strength.json"
+hash = "cd765894d173c95175e7ba88affa6ce19c745f70b549ccc86104aba8ef69b383"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/unluck.json"
+hash = "adcdc9eac9077e76074d09877b686efc116fdbcdee5092e1ff5dee926c10cff2"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/water_breathing.json"
+hash = "ea4ada956a6ceae418660f349294fbdcf2e64a5e416f5c91b41e181a78d725b9"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/weakness.json"
+hash = "3db7336645a115040e63e1757eb0a10ead241fd83e4239a2b9aa9d11dce6fd52"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/essence/wither.json"
+hash = "e2da64377d26aaff26b5ad4970a1aee0b91aacfac8be67877c797746bc3baa0d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/ingredient_preset/breeze_rod.json"
+hash = "ff0db5b6aa9134170011b44833fda8cc233474f2d4110a7fc08e5f55164c7dbd"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/ingredient_preset/chorus_fruit.json"
+hash = "00c09be1844beeb1fabf165ad4e919050e5bd56a21c35462c1966b12cd4c5855"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/ingredient_preset/dragon_breath.json"
+hash = "91caa0d55c103dcba5c27bbccabb1f718dd4fd001539ee8ce1c679d38c29bf7c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/ingredient_preset/echo_shard.json"
+hash = "3de141ef5ffafdcfe237feebda62e1d6bcc195d7a7d3bd369c328f7d0dafd9cb"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/ingredient_preset/nautilus_shell.json"
+hash = "a0c4d17bb83020c3f432f8ef9ba3bbf65bd2f136cb077b9b86457dd6459160d6"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/ingredient_preset/nether_star.json"
+hash = "a468e826b070ee2b81faf10e74f602055f46d6a0587238e686f73fef4331f005"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/ingredient_preset/phantom_membrane.json"
+hash = "0368f90f94bab5a6691b303308652717f35871afcbc40ed975682e4584c98d64"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/elixirum/elixirum/ingredient_preset/shulker_shell.json"
+hash = "3bcf524e57cfd2df9398996d32fa562eea6fb65f46bf68e8935ad897cef7438b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/friends_adventure/tags/item/alchemy/ingredients.json"
+hash = "752cc15bb3cad212d8d3e637db744adeb83e1b1818498f0b1f5756e46ff927d3"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/friends_adventure/tags/item/alchemy/legendary_ingredients.json"
+hash = "8a516b543d4376a9cd3e542004102f2110f1f3cd4c080bf4e94c5b5151a21823"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/friends_adventure/tags/item/alchemy/rare_ingredients.json"
+hash = "d597a7cbcad68e9e4876456ea50773f10362be01e822cd97b2d1b9a72e1d1643"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/immersive_armors/loot_modifiers/armor_modifier_serializer.json"
+hash = "5faa44fc2e66ff5a5c8b3405314f7d09c355f5188fc0e90a33c29e5db365b577"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/immersive_armors/recipe/divine_boots.json"
+hash = "24d971bfe1d00af8996f246d92af6f16d9f1502ef5d2b6183305562c4489358f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/immersive_armors/recipe/divine_chestplate.json"
+hash = "fc138c47c888d03862475dbabdf5523dbf27a10dab58088b409d47cdfcc12e88"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/immersive_armors/recipe/divine_helmet.json"
+hash = "35476483dbe57616a566e2cdde3d847fe6b958a0a9c88f8bf97d04bf60838411"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/immersive_armors/recipe/divine_leggings.json"
+hash = "a51ffbbfc9cd817ae5ff5bd51f411cd50fc4a65e321dd8e7a02edb7f70eb2bb9"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/immersive_armors/recipe/steampunk_boots.json"
+hash = "aff3ca2fa2d5f5f90c18cafd5e15eac70fc05ed99c55938112daeb7eaf1fa821"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/immersive_armors/recipe/steampunk_chestplate.json"
+hash = "7cd4c831636bb18afea8d257b6300bc8ead0bd1596191c851afef6f6a92cd345"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/immersive_armors/recipe/steampunk_helmet.json"
+hash = "dd412785b2b399842c5d32546b97ee755807e6f668c3b471e8f63fa7bd52b9f7"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/immersive_armors/recipe/steampunk_leggings.json"
+hash = "9b3dd2c54577e8a5e897fc6693d27be7e85eccb8f24007f2cf0df553c832f3f8"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/occultism/recipe/ritual/craft_stabilizer_tier3.json"
+hash = "a047e1136e787f89083a12b2b04b7ee754e97e4b8079a596d1410e350545afd0"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/occultism/recipe/ritual/craft_stabilizer_tier3_dark.json"
+hash = "fc048f073f5f74ee96682a948cd7c4f82b11d6802922b8a359f98cf25a772bdf"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/occultism/recipe/ritual/craft_stabilizer_tier4.json"
+hash = "d87e2861e281a771a7fdc90f41881e5518aaf2d547ecc85567178329d1ea43f3"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/occultism/recipe/ritual/craft_stabilizer_tier4_dark.json"
+hash = "bb56d9a9d6c33267712aa218bf3137b268cbaf7ea37ae43943783d7f496186c6"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/occultism/recipe/ritual/craft_storage_remote.json"
+hash = "62cd939ba9e956b7a82764df7ece1b005a7483e448a44c7a4cd14c3c1f5fd7e5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/occultism/recipe/ritual/misc_stabilizer_tier5.json"
+hash = "10cd7ea310f847d74033b49fe46d7ad5d0598c65b6a14e89fea13e469315c4bc"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/data/occultism/recipe/ritual/misc_stabilizer_tier5_dark.json"
+hash = "7e225933f4563235a4f2768c260647095b217851e993ef3719800dd61637bc96"
+
+[[files]]
+file = "config/paxi/datapacks/friends_adventure_balance/pack.mcmeta"
+hash = "68bd13b0adb1d710dd9210cf239677cf1dcd52e251d1f14adf8bac6a14efbd0c"
+
+[[files]]
+file = "defaultconfigs/occultism-server.toml"
+hash = "943b0103b08bbcdfc68c50bd083da04d41ad09678e13d0f1ad04ad1e5233036a"
+
+[[files]]
+file = "defaultconfigs/sable_player_ragdoll-server.toml"
+hash = "eef51f86401ea8c8cf081ac9ae5784b1b46c79886a295bb35864f015fb3e1a06"
+
+[[files]]
+file = "mods/aquamirae.pw.toml"
+hash = "487305d20ac7b4b1a86b439b8e07d4ee268f9b27f66c9c87ffe4196a4d28e28b"
+metafile = true
+
+[[files]]
+file = "mods/ars-elixirum.pw.toml"
+hash = "d0c5a1cd2d5b2bf78d0e075e815a8bc4006b25fa1f0ef7a29bbcfc0a7d27e93e"
+metafile = true
+
+[[files]]
+file = "mods/ars-ocultas.pw.toml"
+hash = "39f0fd291d733bfa4974be0b5b1a05431d4c702075be6aa508f8f2d2812a3c76"
+metafile = true
+
+[[files]]
+file = "mods/better-combat-aeronautics-compat.pw.toml"
+hash = "3ce8a37d4b92427536c4473ee889a9feb7140727fd15cf7c2329992ee74e8f50"
+metafile = true
+
+[[files]]
+file = "mods/better-combat.pw.toml"
+hash = "f2c37dc223cfd51f5baacf3456e5fe230e3e741f2919c1aec36e1e92137d0e00"
+metafile = true
+
+[[files]]
+file = "mods/fragmentum.pw.toml"
+hash = "af1f5e0053c825f9ca397308f5958b552f2e7330e7fad11710c1ddac8d1947d3"
+metafile = true
+
+[[files]]
+file = "mods/friends-adventure-compat.pw.toml"
+hash = "6c2fa011f79bd9861072fcd30328a3b8a580d3040b023b5ff1bd01e44392a811"
+metafile = true
+
+[[files]]
+file = "mods/fzzy-config.pw.toml"
+hash = "4cb561a3c099bfc492beb881fa85c5ebd18c665c335c61b0c6c86d766163bdd8"
+metafile = true
+
+[[files]]
+file = "mods/immersive-armor-hud.pw.toml"
+hash = "1ea8066cdf06b7c8491187f0e1487fc3a9f8f8589187238adb2c814c50df68a7"
+metafile = true
+
+[[files]]
+file = "mods/immersive-armors.pw.toml"
+hash = "8b87fcef2da50038b2d5bf2247b260bb08d5d0035971fb444adc7ace4cd3b874"
+metafile = true
+
+[[files]]
+file = "mods/modonomicon.pw.toml"
+hash = "dc478bbd0dbe409c8b8b5614f330e855027f818e3f4562833dbce248f37889fa"
+metafile = true
+
+[[files]]
+file = "mods/mowzies-mobs.pw.toml"
+hash = "ef1d5d8ed1a8dc7ee03dfb4dc8bf8ea3544e83133aad7284092013b274c2ab5b"
+metafile = true
+
+[[files]]
+file = "mods/necronomicon.pw.toml"
+hash = "e1613e6e72a24d2d81e2ecf9cd9a87ce833416fe48bf658ca86d2e439bd243dd"
+metafile = true
+
+[[files]]
+file = "mods/obscure-tooltips.pw.toml"
+hash = "6c30f84b9efece41f9d53179eb878715289ad6de88133413706e920397bb1e14"
+metafile = true
+
+[[files]]
+file = "mods/occultism.pw.toml"
+hash = "7aadd0563ac6d043da43c04911b0d753930bd1b6e18b9dd8715405aed183a05b"
+metafile = true
+
+[[files]]
+file = "mods/realm-rpg-fallen-adventurers.pw.toml"
+hash = "1e08567eeaf155abc32d77d837d61101a3692e2f5bfd2ffda1ac2a1f62821a9d"
+metafile = true
+
+[[files]]
+file = "mods/sable-ragdolls.pw.toml"
+hash = "91bf4da25ad6ff927311a6f749cf1e0e902f919b0625ff92625ed716efb7644e"
+metafile = true
+
+[[files]]
+file = "mods/simply-swords.pw.toml"
+hash = "5940d29d2bb3322251ab456c31f2a8acab4fbd767306d84c7e735c77831f336f"
+metafile = true
+
+[[files]]
+file = "mods/simply-tooltips.pw.toml"
+hash = "85c837f9d39cb365c98594bb23fc01a91c74f6824216ab94229ae63f56b62538"
+metafile = true
+
+[[files]]
+file = "mods/simplymore.pw.toml"
+hash = "af0d74fbf4f1703c2774663f46b0dc6cfc99c6efc09a9ee89ceef0b55ec0162f"
+metafile = true
+
+[[files]]
+file = "mods/smartbrainlib.pw.toml"
+hash = "2e05318840f16d309bb2003992b14959e34d632f5604cb4990cd800b598da962"
+metafile = true

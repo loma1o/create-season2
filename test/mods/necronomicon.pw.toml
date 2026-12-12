@@ -1,0 +1,12 @@
+name = "Necronomicon API"
+filename = "Necronomicon-NeoForge-1.6.0+1.21.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/P1Kv5EAO/versions/4iO8Tbfj/Necronomicon-NeoForge-1.6.0%2B1.21.jar"
+hash-format = "sha256"
+hash = "63c3057fd28bf9e4a94ffe84f53dd20d9e7172b3e4afdf1b989213935d4aaf14"
+
+[update.modrinth]
+mod-id = "P1Kv5EAO"
+version = "4iO8Tbfj"

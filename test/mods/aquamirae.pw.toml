@@ -1,0 +1,12 @@
+name = "Aquamirae"
+filename = "aquamirae-neoforge-1.21.1-7.2.13.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/k23mNPhZ/versions/lKu7coya/aquamirae-neoforge-1.21.1-7.2.13.jar"
+hash-format = "sha256"
+hash = "665927e1edf73101f2014682659a756d2972f6fbff0f54b3db4fdebba288c8e2"
+
+[update.modrinth]
+mod-id = "k23mNPhZ"
+version = "lKu7coya"
