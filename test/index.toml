@@ -4512,7 +4512,7 @@ metafile = true
 
 [[files]]
 file = "config/bookofdragons-common.toml"
-hash = "ea0bb2223575a1a89df811c5375a1feccc4e5bff595fe7590b7fef0dd6717ead"
+hash = "0e995f16933e0bf4c5ad02057986e4c461a207a006b84f66d18cf3947b2074cb"
 
 [[files]]
 file = "config/paxi/datapacks/friends_dragons_balance/data/bookofdragons/spawn_settings.json"
@@ -4530,4 +4530,9 @@ metafile = true
 [[files]]
 file = "mods/fauna-engine.pw.toml"
 hash = "0e8739e21fe59e57befd966350f9566f057e9df67c596a1acbb49c73f939fa4a"
+metafile = true
+
+[[files]]
+file = "mods/friends-dragon-control.pw.toml"
+hash = "dc3e7c4b8d7be7e360742bbd5bdc293d0dceb8c4497a3a4f13e27b4e04e112b5"
 metafile = true

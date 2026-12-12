@@ -1,0 +1,33 @@
+{
+  "version": "0.4.5",
+  "artifact": "friends-dragon-control-1.0.0.jar",
+  "artifactSha256": "ad1d3e61d84db3d5268e75366ec6438173da01807ca7e02a9ac876fcc4beec78",
+  "originalPinnedTargets": 4,
+  "insertedHooks": {
+    "stamp": 1,
+    "fire": 3,
+    "breaks": 1
+  },
+  "nativeCoremodEngine": true,
+  "asmVerified": true,
+  "nativeRequiredEdges": 4,
+  "directMethodsResolved": 457,
+  "directFieldsResolved": 212,
+  "unresolved": 0,
+  "combinedMixins": 512,
+  "combinedPinnedTargets": 326,
+  "policyAndCompressedNbtAssertions": 12,
+  "nativeCommonSpawnCensusAssertions": 106,
+  "packEntries": 1034,
+  "indexSha256": "dc9ef3c0f87ba1974d54c80ae9393b6a214ccf0dc698600d7420ff99e70e0166",
+  "originalJarsModified": false,
+  "minecraftStarted": false,
+  "serverStarted": false,
+  "limitations": [
+    "Owner-steered terrain action is recorded at projectile creation, not reassessed at impact",
+    "Ongoing player-ignited vanilla fire is not extinguished on dismount",
+    "Native rescue/admin grip paths retained, ordinary player grip retains PvP checks",
+    "Offline mixin tests omit environment plugins and absent optional Pseudo targets",
+    "World interactions with other explosion mods and actual multiplayer acceptance pending"
+  ]
+}

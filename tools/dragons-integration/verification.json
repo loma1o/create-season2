@@ -1,5 +1,5 @@
 {
-  "version": "0.4.4",
+  "version": "0.4.5",
   "officialJars": 2,
   "officialJarClasses": 2039,
   "javaMaximumMajor": 65,
@@ -11,17 +11,13 @@
   "combinedMixins": 512,
   "combinedPinnedTargets": 326,
   "nativeAssertions": 106,
-  "packEntries": 1033,
-  "indexSha256": "1eb9d3424cc2ccecf1bdcac35c9f7c448966fe4951f5a4d2617df76bd007324c",
+  "packEntries": 1034,
+  "indexSha256": "dc9ef3c0f87ba1974d54c80ae9393b6a214ccf0dc698600d7420ff99e70e0166",
   "previousIndexedFilesChanged": [
-    "config/paxi/datapack_load_order.json"
+    "config/bookofdragons-common.toml"
   ],
   "newIndexedFiles": [
-    "config/bookofdragons-common.toml",
-    "config/paxi/datapacks/friends_dragons_balance/data/bookofdragons/spawn_settings.json",
-    "config/paxi/datapacks/friends_dragons_balance/pack.mcmeta",
-    "mods/book-of-dragons.pw.toml",
-    "mods/fauna-engine.pw.toml"
+    "mods/friends-dragon-control.pw.toml"
   ],
   "originalModJarsModified": false,
   "minecraftStarted": false,
@@ -33,5 +29,6 @@
     "Direct member audit excludes 78 classes under data/datagen directories",
     "No Advanced Weather wind adapter; Living Wind not installed",
     "Spawn budgets exclude pets; roost residents excluded only from wandering budget; not a hard world population cap"
-  ]
+  ],
+  "playerControlAdapter": "tools/dragon-control/verification.json"
 }

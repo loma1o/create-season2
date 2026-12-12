@@ -37,7 +37,7 @@ public final class NativeCheck {
             UnmodifiableConfig section = overrides.get(entry.getKey());
             check(section.valueMap().keySet().equals(new HashSet<>(entry.getValue())), "Unexpected override keys");
             for (String key : entry.getValue()) {
-                check(Boolean.FALSE.equals(section.get(key)), "Protection must be false: " + key);
+                check(Boolean.TRUE.equals(section.get(key)), "Native capability must be enabled: " + key);
                 config.set(List.of(entry.getKey(), key), section.get(key));
             }
         }
@@ -48,9 +48,9 @@ public final class NativeCheck {
         var constructor = Class.forName("net.neoforged.fml.config.LoadedConfig").getDeclaredConstructors()[0];
         constructor.setAccessible(true);
         spec.acceptConfig((IConfigSpec.ILoadedConfig) constructor.newInstance(config, null, null));
-        check(!ModCommonConfig.dragonsMaySetFire(), "Terrain ignition enabled");
-        check(!ModCommonConfig.dragonsMayBreakBlocks(), "Block destruction enabled");
-        check(!ModCommonConfig.dragonsMayGrabPlayers(), "Player grabbing enabled");
+        check(ModCommonConfig.dragonsMaySetFire(), "Native ignition unavailable");
+        check(ModCommonConfig.dragonsMayBreakBlocks(), "Native block destruction unavailable");
+        check(ModCommonConfig.dragonsMayGrabPlayers(), "Native player grabbing unavailable");
         check(ModCommonConfig.incapacitationOn(), "Native pet recovery changed");
         check(ModCommonConfig.strangerReactionShare() == 1.0f, "Native reactions changed");
         check(ModCommonConfig.windOn(), "Optional native wind setting changed");

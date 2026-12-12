@@ -4,7 +4,8 @@ Official original JARs are downloaded by packwiz on both sides. `locked.json`
 records exact SHA256/SHA512 and release identities. No library upgrades or
 modified third-party JARs are distributed.
 
-`test/config/bookofdragons-common.toml` pins the three native protection flags;
+Since Test0.4.5 `test/config/bookofdragons-common.toml` enables all three native
+capabilities together with the required [player-control adapter](../dragon-control/README.md);
 omitted settings retain native defaults. The original constructor registers
 COMMON with this exact filename. COMMON is not automatically network-synced,
 so both sides receive the same authored file through the pack.

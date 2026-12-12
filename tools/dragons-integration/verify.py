@@ -48,13 +48,13 @@ for row in locked:
             assert {'world_age': {'min_days': 40}} in fury['deviants']['albino']['when']
             assert species == 10
 config = tomllib.loads((test / 'config/bookofdragons-common.toml').read_text('utf-8'))
-assert config == {'griefing': {'dragonsSetFire': False, 'dragonsBreakBlocks': False}, 'grabbing': {'grabPlayers': False}}
+assert config == {'griefing': {'dragonsSetFire': True, 'dragonsBreakBlocks': True}, 'grabbing': {'grabPlayers': True}}
 assert sorted(p.relative_to(data).as_posix() for p in data.rglob('*') if p.is_file()) == ['data/bookofdragons/spawn_settings.json', 'pack.mcmeta']
 assert json.loads((data / 'pack.mcmeta').read_text('utf-8'))['pack']['pack_format'] == 48
 order = json.loads((test / 'config/paxi/datapack_load_order.json').read_text('utf-8'))['loadOrder']
 assert order.count(data.name) == 1 and order[-1] == data.name
 manifest = tomllib.loads((test / 'pack.toml').read_text('utf-8'))
-assert manifest['version'] == '0.4.4'
+assert manifest['version'] == '0.4.5'
 assert manifest['index']['hash'] == sha(test / manifest['index']['file'])
 index = tomllib.loads((test / 'index.toml').read_text('utf-8'))['files']
 assert len({r['file'] for r in index}) == len(index)
@@ -63,5 +63,10 @@ for row in index:
 paths = {r['file'] for r in index}
 for path in list(data.rglob('*')) + [test / 'config/bookofdragons-common.toml', test / 'mods/book-of-dragons.pw.toml', test / 'mods/fauna-engine.pw.toml']:
     if path.is_file(): assert path.relative_to(test).as_posix() in paths
+assert 'mods/friends-dragon-control.pw.toml' in paths
+control = tomllib.loads((test / 'mods/friends-dragon-control.pw.toml').read_text('utf-8'))
+assert control['side'] == 'both'
+assert control['filename'] == 'friends-dragon-control-1.0.0.jar'
+assert control['download']['hash'] == sha(root / 'artifacts' / control['filename'])
 print(json.dumps({'officialJars': len(locked), 'java21Classes': classes, 'speciesProfilesRetained': species,
                   'packEntries': len(index), 'indexSha256': sha(test / 'index.toml'), 'gameStarted': False}))

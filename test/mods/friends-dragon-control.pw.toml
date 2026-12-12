@@ -1,0 +1,8 @@
+name = "Create Friends Dragon Control"
+filename = "friends-dragon-control-1.0.0.jar"
+side = "both"
+
+[download]
+url = "https://loma1o.github.io/create-season2/artifacts/friends-dragon-control-1.0.0.jar"
+hash-format = "sha256"
+hash = "ad1d3e61d84db3d5268e75366ec6438173da01807ca7e02a9ac876fcc4beec78"
