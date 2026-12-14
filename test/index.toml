@@ -4539,7 +4539,7 @@ metafile = true
 
 [[files]]
 file = "mods/birdlink.pw.toml"
-hash = "55d747b08760a71f59abd89054790c18daa059c7135ecad21900afd0d1630e2a"
+hash = "a662d349457066267991695d536c264fab1066ff6b75b58dee004f0dbda7c1db"
 metafile = true
 
 [[files]]

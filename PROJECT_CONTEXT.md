@@ -158,3 +158,5 @@ Minecraft Java 1.21.1 / NeoForge 21.1.256 / JDK 21. Packwiz Test distribution is
 - Direct Codex user approval on 2026-12-14 authorizes Test 0.5.7 to main and future ordinary Test publications, including authenticated linked-Telegram commands. Standing authorization recorded in AGENTS.md. System approval review remains in force.
 
 - Test 0.5.8 · BirdLink 1.2.0 только на клиенте. Автовыбор NetBird в форме добавления и редактирования для 100.64.0.0/10 на 25565 с сохранением выбора по IP. Исправлена проверка прав старых и новых профилей Windows, уточнены ошибки. Проверены 1051 запись, packwiz обеих сторон и 4 mixin без запуска игры и NetBird Cloud.
+
+- Test 0.5.9 · BirdLink 2.0.0-alpha.1 Java 21 заменяет 1.2.0 на клиенте. Профиль отдельный, нужен новый Setup Key. Не распространять birdlink-v2.key. Один IPv4 на 25565 через общий Relay. Проверены замена JAR packwiz, 1051 запись, локальный gRPC и публичный GetServerKey. Облачный вход и Minecraft пока не проверены.
