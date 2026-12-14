@@ -154,3 +154,5 @@ Minecraft Java 1.21.1 / NeoForge 21.1.256 / JDK 21. Packwiz Test distribution is
 - Test 0.5.6 updates client-only BirdLink to 1.1.0. EditServerScreen shows a masked one-time key for netbird://. Wait for successful enrollment before saving name/address. An existing peer profile permits a blank field. Three mixins transformed offline, mock form handlers and isolated packwiz side checks passed. No live game or Cloud login test.
 
 - Test 0.5.7 updates friends-village-presentation to 1.0.1. InteractScreen gene tooltip iterator filtered only for Genetics.BREAST, without mutating genetics. Editor slider and geometry disable retained. Offline mixin/link checks work/destiny456/check464.py. Concurrent Test 0.5.6 BirdLink changes preserved. No game/server launch.
+
+- Direct Codex user approval on 2026-12-14 authorizes Test 0.5.7 to main and future ordinary Test publications, including authenticated linked-Telegram commands. Standing authorization recorded in AGENTS.md. System approval review remains in force.
