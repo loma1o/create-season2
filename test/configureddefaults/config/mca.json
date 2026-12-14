@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "configDefaultsVersion": 1,
+  "launchIntoDestiny": false,
+  "allowDestinyCommandOnce": true,
+  "allowDestinyTeleportation": false,
+  "villagerRestockNotification": false,
+  "enableVillagerChatAI": false
+}

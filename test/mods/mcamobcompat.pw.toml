@@ -1,0 +1,12 @@
+name = "MCA: Mob Compat"
+filename = "mcamobcompat-neoforge-0.3.8-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1691620/files/10195736/download"
+hash-format = "sha256"
+hash = "7fcf1482744be102330f9522b76e28928f30ca41c1e44cf7cc902a5c8913ca68"
+
+[update.curseforge]
+project-id = 1691620
+file-id = 10195736

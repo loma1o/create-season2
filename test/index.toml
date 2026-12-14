@@ -4541,3 +4541,17 @@ metafile = true
 file = "mods/birdlink.pw.toml"
 hash = "d2d134414a95624c6e9a9c23adbf2d57c40137e04f83bcfaaf90749e323b35df"
 metafile = true
+
+[[files]]
+file = "configureddefaults/config/mca.json"
+hash = "1fd47f4601705cf089bd24a6dba872cc2d008b3b4648b1b816b199ac233e7854"
+
+[[files]]
+file = "mods/mca.pw.toml"
+hash = "8b33d023e66e0edd401863be8a1c7adea5d2d8f9166d80f98d179cef69562aff"
+metafile = true
+
+[[files]]
+file = "mods/mcamobcompat.pw.toml"
+hash = "d66bf31c3e5634dfe65f69c4e298380ec27b70a4745d267baaf01e8f74cc51e0"
+metafile = true
