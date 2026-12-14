@@ -4582,3 +4582,12 @@ hash = "7ae3730434ef5816a5b9e8946a5d1d4c806aa952075510ccc5b6af92bef4c672"
 [[files]]
 file = "config/paxi/datapacks/friends_village_jobs/data/mcabuilders/recipe/blank_blueprint.json"
 hash = "a684dda5d2149a07d695e69f2ddd71a3085baa09850a971ef04ee9090ae23eec"
+
+[[files]]
+file = "mods/mcaquests.pw.toml"
+hash = "b9c9005106ca02ffa61df7405763fcd6fbdf512eeb8b7abc2622f23ce9589ae7"
+metafile = true
+
+[[files]]
+file = "config/mcaquests-common.toml"
+hash = "f0a55915c4a35ef79c72e0780392e0da786107f2dacce689dc04365ba6ef08e7"

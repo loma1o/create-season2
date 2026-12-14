@@ -1,0 +1,12 @@
+name = "MCA: Quests"
+filename = "mcaquests-2.0.0.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1579993/files/10293202/download"
+hash-format = "sha256"
+hash = "5e7f406e6951c4837113fe263062a47f850d8f8150d482a2579dca352d3fe8fb"
+
+[update.curseforge]
+project-id = 1579993
+file-id = 10293202
