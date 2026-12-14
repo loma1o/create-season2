@@ -4,6 +4,6 @@
  "package": "dev.createfriends.village.mixin",
  "compatibilityLevel": "JAVA_21",
  "mixins": ["ConfigMixin", "DestinyMixin"],
- "client": ["EditorMixin"],
+ "client": ["EditorMixin", "GeneTooltipMixin"],
  "injectors": {"defaultRequire": 1}
 }

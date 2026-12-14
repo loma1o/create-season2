@@ -8,7 +8,7 @@ src=sorted(root.glob('src/**/*.java'))
 args=work/'compile.args'
 args.write_text('-proc:none -cp "'+cp+'" -d "'+classes.as_posix()+'" '+' '.join('"'+p.as_posix()+'"' for p in src))
 subprocess.run(['D:/tool/prism/java/java-runtime-delta/bin/javac.exe','@'+str(args)],check=True)
-out=root.parents[1]/'artifacts/friends-village-presentation-1.0.0.jar'
+out=root.parents[1]/'artifacts/friends-village-presentation-1.0.1.jar'
 with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
  for base in [classes,root/'resources']:
   for p in sorted(base.rglob('*')):

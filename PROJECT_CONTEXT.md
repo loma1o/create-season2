@@ -152,3 +152,5 @@ Minecraft Java 1.21.1 / NeoForge 21.1.256 / JDK 21. Packwiz Test distribution is
 - Test 0.5.5 also includes server-only spark 1.10.124-neoforge (Modrinth v5qtqRQi), SHA-256 verified official JAR. Existing Docker/server kits reference the live pack manifest. Commands /spark tps, /spark health and optional timed profiler documented. No game/server launch. Owner explicitly approved deployment in Telegram request 475923458. Verify remote publication separately.
 
 - Test 0.5.6 updates client-only BirdLink to 1.1.0. EditServerScreen shows a masked one-time key for netbird://. Wait for successful enrollment before saving name/address. An existing peer profile permits a blank field. Three mixins transformed offline, mock form handlers and isolated packwiz side checks passed. No live game or Cloud login test.
+
+- Test 0.5.7 updates friends-village-presentation to 1.0.1. InteractScreen gene tooltip iterator filtered only for Genetics.BREAST, without mutating genetics. Editor slider and geometry disable retained. Offline mixin/link checks work/destiny456/check464.py. Concurrent Test 0.5.6 BirdLink changes preserved. No game/server launch.

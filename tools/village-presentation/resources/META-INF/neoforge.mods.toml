@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="MIT"
 [[mods]]
 modId="friends_village_presentation"
-version="1.0.0"
+version="1.0.1"
 displayName="Create Friends Village Presentation"
 description="Disable MCA Destiny and breast geometry and its gene slider."
 [[mixins]]
