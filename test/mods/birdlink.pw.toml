@@ -1,8 +1,8 @@
 name = "BirdLink"
-filename = "birdlink-2.0.0-alpha.1-client.jar"
+filename = "birdlink-2.0.0-alpha.2-client.jar"
 side = "client"
 
 [download]
-url = "https://loma1o.github.io/create-season2/artifacts/birdlink-2.0.0-alpha.1-client.jar"
+url = "https://loma1o.github.io/create-season2/artifacts/birdlink-2.0.0-alpha.2-client.jar"
 hash-format = "sha256"
-hash = "bf60cf4174bffb8e8eeb0cefad2256572a61446a73e3a43d10d3b11290e0052d"
+hash = "6c9924fc23a9564402e4c4ce4ccbcec5d126b545eec8c1a570ee9382a3da688e"
