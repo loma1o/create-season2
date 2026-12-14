@@ -4609,3 +4609,8 @@ hash = "9f1898ff8dda0a04c19d9069739b97c084bd8563d5f7bfb412019b44522843e0"
 file = "mods/friends-village-presentation.pw.toml"
 hash = "7bffbd0d6e21403bd46fa2e74ba0905d6844ddd31238f4d1cb674296ed4974c5"
 metafile = true
+
+[[files]]
+file = "mods/spark.pw.toml"
+hash = "ae6b4cb2fcdaa5322095d7562eed77398e8fbd1c7b3e0639a6773d90d0687d65"
+metafile = true

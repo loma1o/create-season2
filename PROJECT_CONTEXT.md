@@ -148,3 +148,5 @@ Minecraft Java 1.21.1 / NeoForge 21.1.256 / JDK 21. Packwiz Test distribution is
 - Test 0.5.4 keeps villages optional. No extra politics, needs or reputation mod. MCA Village Jobs uses a 300 s repeat timer while loaded, retaining the early first trip and original drops. Village Builders fees x1.5 (6-30 emeralds for 24 presets). Offline config and price checks in work/balance449. No game/server launch. See VILLAGES-051-RU.md.
 
 - Test 0.5.5 disables MCA Destiny at server launch entry, including operators, and hides Genetics.BREAST sliders. Native enableBoobs and Destiny flags forced false through a small independent compatibility mod without replacing local config/AI credentials. Existing genes retained. Source tools/village-presentation, offline mixins work/destiny456. No game/server launch.
+
+- Pending Test 0.5.5 also includes server-only spark 1.10.124-neoforge (Modrinth v5qtqRQi), SHA-256 verified official JAR. Existing Docker/server kits reference the live pack manifest. Commands /spark tps, /spark health and optional timed profiler documented. No game/server launch. Publication awaits approval after prior auto-review rejection.
