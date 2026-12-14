@@ -1,0 +1,595 @@
+#Conversation memory (MCA keeps ~768 characters for 45 minutes, lost on restart).
+[memory]
+	#In-game days without talking before a villager forgets a conversation.
+	# Default: 7
+	# Range: 1 ~ 3650
+	forgetAfterDays = 7
+	#Lasting memories: spouses, family and people a villager talks with a lot get a few lines that last for good (key moments,
+	#promises, what they told each other). The AI rewrites them now and then (one small extra request).
+	lastingMemories = true
+	#Characters of conversation each villager remembers.
+	# Default: 4000
+	# Range: 256 ~ 32000
+	characters = 4000
+	#Exchanges with someone (not family) before the villager starts keeping lasting memories of them.
+	# Default: 20
+	# Range: 1 ~ 1000
+	lastingAfterTalks = 20
+	#Size of the lasting memories per person, in characters.
+	# Default: 700
+	# Range: 100 ~ 4000
+	lastingCharacters = 700
+	#Rewrite the lasting memories every this many exchanges.
+	# Default: 10
+	# Range: 2 ~ 200
+	lastingEvery = 10
+	#Save conversation memory with the world so it survives restarts.
+	persist = true
+
+#Villager mood (MCA range -15..15).
+[mood]
+	#Villagers below this mood slowly drift up to it on their own.
+	# Default: 5
+	# Range: -15 ~ 15
+	recoveryTarget = 5
+	#Lowest mood a newly generated villager starts with (MCA default rolls -15..15).
+	# Default: 2
+	# Range: -15 ~ 15
+	startMin = 2
+	#Highest mood a newly generated villager starts with.
+	# Default: 12
+	# Range: -15 ~ 15
+	startMax = 12
+	#Minutes per +1 mood of recovery. 0 turns recovery off.
+	# Default: 5
+	# Range: 0 ~ 1440
+	recoveryMinutes = 5
+
+#Other MCA addons (MCA Capitals, Townstead, MCA Quests...). None of them is needed; what is installed is used.
+[addons]
+	#Villagers know what other addons say about them and the player: titles, houses, the crown's view of the player,
+	#news, needs, careers, shifts, the date, quests and reputation.
+	awareness = true
+	#Village options: the choices other addons add to MCA's Talk dialogue (Capitals' petitions, pardons, fines...) can be asked
+	#for in normal chat. The AI decides whether to go ahead; the addon decides what happens, exactly as if the player had clicked it.
+	villageOptions = true
+	#Village options so serious that the player must say yes to them in a second message before they happen
+	#(the option's id, as in the addon's dialogue files).
+	confirmOptions = ["mcacapitals_seize_throne", "mcacapitals_declare_for_capital", "mcacapitals_declare_capital_accept", "mcacapitals_surrender_warrant", "mcacapitals_pay_warrant_fine", "mcacapitals_petition_throne", "mcacapitals_accuse_enemy"]
+
+#A villager's own work.
+[work]
+	#Jobs that know about sickness (MCA's zombie infection and its cure) and can recognise it in others:
+	#a job counts if its id contains one of these words (minecraft:cleric is the priest and potion maker).
+	healerJobs = ["cleric", "priest", "doctor", "nurse", "medic", "physician", "healer", "apothecary", "alchemist", "herbalist", "brewer", "druid", "shaman"]
+	#Loot from mobs a villager kills goes into its inventory. Players' drops are never taken.
+	keepLoot = true
+	#What a villager harvests or breaks (MCA's natural farming, chores, any mod crop) goes straight into its inventory and is its own.
+	#Whatever doesn't fit drops as before.
+	keepHarvest = true
+
+#Trades in the AI prompt.
+[trades]
+	#Most trades listed.
+	# Default: 12
+	# Range: 1 ~ 64
+	max = 12
+	#Tell the AI the villager's real trades (and that nitwits, jobless villagers and children cannot trade).
+	inPrompt = true
+
+#Standing orders: rules the AI sets for a villager ("if anything attacks me, fight it") that run on their own.
+[rules]
+	#How long a standing order lasts unless the AI sets another time (real minutes).
+	# Default: 60
+	# Range: 1 ~ 10080
+	defaultMinutes = 60
+	#Seconds between AI requests a villager's own standing orders can trigger ("think about it" orders).
+	# Default: 15
+	# Range: 1 ~ 3600
+	wakeCooldownSeconds = 15
+	#Most standing orders per villager.
+	# Default: 8
+	# Range: 1 ~ 64
+	maxPerVillager = 8
+	#Let villagers keep standing orders.
+	enabled = false
+
+#The smart villager brain: replaces MCA's chat AI answer with a tool-calling conversation.
+#Uses MCA's chat AI settings (endpoint, model, token from /mca chatAI) unless overridden here.
+#Any OpenAI-compatible /chat/completions endpoint that supports tools works (Anthropic, OpenAI, OpenRouter, local Ollama...).
+[brain]
+	#The opening of every villager prompt ($villager = its name). Empty = the built-in one. MCA's own villagerChatAISystemPrompt
+	#is not used while the smart brain is on.
+	systemPrompt = ""
+	#Override the endpoint (blank = MCA's villagerChatAIEndpoint).
+	endpoint = ""
+	#Most tool-call rounds per answer (each round is one more request).
+	# Default: 4
+	# Range: 0 ~ 10
+	maxToolRounds = 4
+	#max_tokens sent with each request, also the most background lines (thoughts, memories) may use. 0 = endpoint default (background: 1200). A slow local model: about 400.
+	# Default: 0
+	# Range: 0 ~ 8192
+	maxTokens = 0
+	#HTTP timeout per request.
+	# Default: 30
+	# Range: 5 ~ 300
+	timeoutSeconds = 30
+	#Override the model (blank = MCA's villagerChatAIModel).
+	model = ""
+	#Debugging: write each villager's latest full prompt (system text, conversation, tools sent, rough token counts) to
+	#logs/mca_ai_expansion_prompts/<villager>.txt, overwritten every reply. Contains players' chat: leave off normally.
+	dumpPrompts = false
+	#Use the smart brain. false = MCA's own chat AI answers (with this mod's memory, trades and colour fixes).
+	enabled = true
+	#Log every tool call and its result to the server log.
+	logTools = false
+	#Wording of the instructions sent to the AI: full (plain sentences) or condensed (short keyword lists, fewer tokens; may answer a bit worse).
+	#Both sets are text files in config/mca_ai_expansion/prompts/ (full/ and condensed/), read at server start; a line missing from condensed uses the full one.
+	promptStyle = "full"
+	#Override the API key sent with endpoint (blank = MCA's villagerChatAIToken). For a local server such as LM Studio
+	#or Ollama set any text (e.g. local), so MCA's real key is never sent to it.
+	token = ""
+
+#Villagers feeling alive: doing what they say they will, and sometimes speaking first.
+[life]
+	#Each villager gets its own quirks, rolled once: favourite colour, animal, food, flower, gem, music, time and weather, a hobby, a fear,
+	#maybe an allergy, a dream, a pet peeve, how it likes to be loved, its humour and more. Background in its talk, and real where the game can tell:
+	#gifts it loves or hates, foods it will not eat, walks, and fears, allergies and loves it notices around it.
+	quirks = true
+	#MCA has happy villagers laugh now and then for no reason. Share of those idle laughs kept (0 = none, 1 = all as MCA). Villagers still laugh out loud when they laugh at something in conversation.
+	# Default: 0.25
+	# Range: 0.0 ~ 1.0
+	idleLaughShare = 0.25
+	#With Apotheosis installed, what villagers make sometimes comes out as an affix item, more often and better the higher their trade level
+	#(novice 30% .. master 80%); mostly common or uncommon, rare from journeymen up, epic only now and then from experts and masters, never beyond epic.
+	craftAffixes = true
+	#Asterisk actions really happen when the game can do them: shoves, slaps, handing over or throwing their own food, eating, coming closer, backing away, storming off, hearts and anger.
+	actionEffects = true
+	#A badly hurt villager eats its own food if it has any, and otherwise asks a player within 20 blocks for help or food in chat (at most every 5 minutes).
+	askForHelp = false
+	#Villagers make what they are asked for at their own workstation: they walk there, work for a while (longer for better things:
+	#bread in seconds, diamond tools about half a minute each), then bring it over and hand it to whoever asked. false = made on the spot at once.
+	craftAtWorkstation = true
+	#Craftspeople make a few goods of their trade on their own while at their workstation (a weaponsmith a weapon now and then, a fisherman a catch,
+	#a fletcher arrows...): better with trade level, with Apotheosis sometimes affix gear. Theirs to barter or use; only a few at a time, more once some are gone.
+	#Farmers make nothing (they harvest real crops). Steps aside while Townstead's "Work and worksites" system is on (its villagers make real goods).
+	ownGoods = false
+	#Better things need a better hand: each item has a grade from novice to master, from its material (by durability, so modded gear
+	#counts too), how heavily it is enchanted (6+ levels one step up, 15+ two) and its rarity. Apotheosis rare needs a journeyman, epic an expert,
+	#mythic or ancient a master. A villager below the item's grade turns it down. Off: any craftsperson of the right trade mends anything.
+	repairSkill = true
+	#Villagers who know a player well sometimes speak first in chat when that player arrives nearby (one short AI request each).
+	greetings = false
+	#A slap or punch in an action costs the player half a heart (never below 2 hearts). false = it only pushes them.
+	actionHits = true
+	#Hearts a cured villager gains with the player who gave it the cure (within the day's limit).
+	# Default: 8
+	# Range: 0 ~ 50
+	cureHearts = 8
+	#Least minutes between one villager speaking first to the same player.
+	# Default: 30
+	# Range: 1 ~ 1440
+	greetMinutes = 30
+	#Villagers that are turning into a zombie, or are hurt and have no food, go and rest in their village's infirmary, if it has one they can walk to.
+	useInfirmary = true
+	#A villager following someone for a reason ("to get my new bed") that has heard nothing from them for this many minutes
+	#asks itself once whether to carry on (one AI request). 0 = off; it still decides whenever they talk.
+	# Default: 10
+	# Range: 0 ~ 120
+	followCheckMinutes = 0
+	#Share of health at or below which a villager counts as badly hurt.
+	# Default: 0.35
+	# Range: 0.05 ~ 0.9
+	helpHealth = 0.35
+	#Two single villagers who fancy each other, and married villager couples, sometimes go on a date (no AI requests), and the village gossips about how it went.
+	villagerDates = true
+	#Builders make missing blocks themselves from what they carry and the materials chest, by crafting-table and stonecutter recipes:
+	#planks, stairs, slabs, doors, fences, trapdoors and buttons from logs; stone bricks, walls and slabs from stone. What the build still needs as it is never gets used up.
+	buildersCraft = true
+	#A villager farther than this from its home village (taken away by a player, in a mob-catching backpack, on a ship...)
+	#counts as moved away: it does not head home, and it is never teleported more than this far (rescues included). Give it a bed where it is
+	#to make that its home. 0 = no limit.
+	# Default: 500
+	# Range: 0 ~ 1000000
+	homeMaxBlocks = 500
+	#Least minutes between any villager speaking first to a player.
+	# Default: 6
+	# Range: 1 ~ 1440
+	greetPlayerMinutes = 6
+	#Villagers keep what they promise: tell you when work is done, meet you at dusk, bring food, pick a flower, show you somewhere. One short AI request when each is kept.
+	promises = true
+	#Villagers keep a short diary of real things that happened to them (frights, rescues, gifts, things they made, promises kept, dates),
+	#and once per in-game day the AI writes a few thoughts of their own from it, so talk moves on to new things. One small request a day,
+	#only for villagers someone talks to or knows well.
+	thoughts = false
+	#Killing a monster that was after a villager counts as saving them: hearts (within the daily limit) and thanks, on a date or not.
+	rescues = true
+	#Asked if they need anything, villagers can give a task of their own choosing that the game checks: bring something, keep them safe a while,
+	#hunt monsters, or clear out a dangerous place they know of. Done = hearts, thanks and any reward they promised. One per villager per player a day.
+	quests = false
+	#Married and engaged villagers have a loyalty score from personality, the match and what happens in their marriage. It decides how far they will go with someone else.
+	loyalty = true
+	#Adult villagers may show actions in asterisks in conversation, good or bad, cheeky or cross (*winks*, *shoves you away*). Never sexual or graphic. false = spoken words only.
+	roleplayActions = true
+	#With romance on: dates with a villager. It follows you, reacts to where you go, and the date can go wonderfully or badly from what really happens.
+	dates = true
+	#Least minutes between any villager's own ideas aimed at the same player.
+	# Default: 20
+	# Range: 1 ~ 1440
+	ownIdeaPlayerMinutes = 20
+	#Hearts before a villager who is not family or a partner may speak first.
+	# Default: 50
+	# Range: -1000 ~ 1000
+	greetHearts = 50
+	#Resting in the infirmary heals half a heart every this many seconds (0 = no healing). It never cures the infection.
+	# Default: 10
+	# Range: 0 ~ 600
+	infirmaryHealSeconds = 10
+	#If the walk home has not got it there in this many minutes, it is brought home. Only with rescueTeleports on.
+	# Default: 10
+	# Range: 1 ~ 120
+	homecomingTeleportMinutes = 10
+	#Inn visitors (adventurers, cultists) leave when their stay is over by the world clock, even if they spent it somewhere
+	#the game was not updating (a force-loaded village with no player near). Off: MCA's own timer, which stops in those places, so
+	#visitors can pile up at an inn that is kept loaded.
+	visitorsLeaveOnTime = true
+	#Craftspeople mend worn things of their trade for a price they name, or as a favour: weaponsmiths weapons, toolsmiths tools, armourers
+	#armour and shields, leatherworkers leather armour and elytra, fletchers bows, fishermen rods. Done at their workstation, brought back whole.
+	repairs = true
+	#A villager seen around noon within 4 blocks of the same spot this many days running, with no player keeping it there
+	#(staying, posted, working, patrol...), may be stuck: if it really is closed in, it is rescued (see rescueTeleports, which has to be on). 0 = off.
+	# Default: 3
+	# Range: 0 ~ 30
+	unstickDays = 3
+	#A villager turning into a zombie always takes and eats any golden apple it gets (a gift, thrown to it, from another villager,
+	#or one it already has), is cured and says thank you. Off: only MCA's own cure, a plain golden apple given with the Gift button.
+	#The item tag mca_ai_expansion:infection_cures adds other items.
+	goldenAppleCures = true
+	#When a villager says it will go and do something first ("after breakfast I'll find you") it really does, shows it beside its name, and comes back to say so.
+	plans = true
+	#A villager far from its home village (over 112 blocks) that no player asked to be there (following, staying, posted, marching,
+	#working, on a date...) heads home on its this-many-th night away, guards too. 0 = off.
+	# Default: 2
+	# Range: 0 ~ 30
+	homecomingNights = 2
+	#Share of health at or below which a villager with no food goes to the infirmary.
+	# Default: 0.5
+	# Range: 0.05 ~ 0.85
+	infirmaryHealth = 0.5
+	#When a build is finished, cancelled or left, its builders put the blocks left over back in the chests or village storage it used.
+	returnLeftovers = true
+	#Teleport villagers that are really stuck: closed in with no way out for three minutes (or unable to walk home for homecomingTeleportMinutes),
+	#at most once a Minecraft day each. Only to a checked safe place, found by itself: the ground by the village bell, else a village building,
+	#else beside their bed. No safe place: they are not moved. On by default.
+	#WARNING: the checks are thorough but can't know every build or modded block. A villager could still be put somewhere bad,
+	#or be taken out of a closed room you keep it in (unless it was told to stay).
+	#Off: stuck villagers stay where they are until they find a way or a player helps them. Builders still use their scaffolding, and a villager
+	#stuck inside a block still steps out of it.
+	rescueTeleports = true
+	#In-game days between promises a villager makes on its own idea (half for family and secret partners). What a player asks for has no such limit.
+	# Default: 2
+	# Range: 1 ~ 60
+	ownIdeaDays = 2
+
+#Villagers building houses and Create schematics from real materials.
+[building]
+	#Jobs that build fast (profession ids without namespace).
+	fastJobs = ["mason"]
+	#Show a progress bar to players near a running build.
+	progressBar = true
+	#Ticks per block for fast jobs (20 = 1 block a second).
+	# Default: 20
+	# Range: 1 ~ 1200
+	fastTicksPerBlock = 20
+	#Ticks per block for everyone else (60 = 1 block every 3 seconds).
+	# Default: 60
+	# Range: 1 ~ 1200
+	ticksPerBlock = 60
+	#Let a build's owner tell builders to clear anything in the way, built blocks too (never containers).
+	#Turn off on servers where players could use it to have villagers break other people's builds.
+	allowClearEverything = false
+	#Let villagers build.
+	enabled = true
+	#Builders dig out ground and plants where the design has empty space (rooms, doorways, round the outside), unless the owner says otherwise for a build.
+	#Off: they only clear what is where a block goes, so on a hillside ground stays in rooms and doorways until the owner asks for it to be dug out.
+	#Either way the outside is never dug where it would leave a pit nobody can walk out of.
+	digOutEmptySpace = false
+
+#Talking to villagers through normal chat.
+[chat]
+	#Most hearts one nice message can earn (personality bonus included), about what MCA gives for a good chat or joke.
+	#Gifts, rescues and tasks are separate.
+	# Default: 5
+	# Range: 1 ~ 20
+	heartsTalkMax = 5
+	#The villager's AI may change its hearts with you from what you say or do in conversation, through MCA's own hearts
+	#(particles, mood, interaction fatigue).
+	heartsFromTalk = true
+	#Debugging: show the notes kept for the AI in the talk window, in brackets: which tools a villager used after each reply
+	#("(actions: follow)"), and its private notes about deals. false = only what villagers say, and gifts you gave.
+	showActionNotes = false
+	#MCA's own villager lines in chat (a guard's battle cry, answers to interactions, baby noises) also go into the
+	#villager's conversation, so the talk menu shows the same as chat and the AI knows what it said.
+	mirrorVillagerLines = true
+	#MCA's battle cries ("For honor!"): at most one per villager this often, in seconds. 0 = as often as MCA likes.
+	# Default: 45
+	# Range: 0 ~ 3600
+	battleCrySeconds = 45
+	#With slowMcaHearts on: MCA's own Interact actions give half their usual hearts, at most this many,
+	#and count in the daily limit. Losses are unchanged.
+	# Default: 4
+	# Range: 1 ~ 50
+	heartsInteractionMax = 4
+	#Group orders: "everyone ...", "all of you ...", "guards, ..." go to every villager within range in one AI request.
+	groupOrders = false
+	#Range in blocks for nearbyOnly.
+	# Default: 20.0
+	# Range: 1.0 ~ 256.0
+	range = 20.0
+	#MCA's Talk button opens a typed conversation with the villager's AI (the same conversation as in chat), shown in the menu.
+	#false = MCA's scripted dialogue.
+	menuTalk = true
+	#MCA's mourning lines at the graveyard: at most one per villager this often, in seconds. 0 = as often as MCA likes.
+	# Default: 300
+	# Range: 0 ~ 3600
+	mourningLineSeconds = 300
+	#Villagers answer AI chat at once. MCA's own way makes them walk up to the player first, which can take a long time.
+	instantReplies = true
+	#Most villagers in one group order.
+	# Default: 10
+	# Range: 2 ~ 32
+	groupMax = 10
+	#Daily warmth: most hearts a player can gain with one villager per Minecraft day from conversation with the AI
+	#(losses are not capped). With slowMcaHearts on, gifts and MCA's own interactions count toward it too. Gains never add MCA's
+	#interaction fatigue; losses do. Finished tasks go past it but count toward it.
+	#Past half of it gains are at most 1 at a time, and near it the villager softly has to get on with its day.
+	# Default: 20
+	# Range: 0 ~ 1000
+	heartsDailyGain = 20
+	#Off (default): MCA's own hearts are left as MCA (and other MCA addons) made them: gifts and Interact actions
+	#(chat, joke, hug, flirt, kiss...) give their usual hearts. On: slower relationships everywhere: gifts give hearts on a curve
+	#(heartsGiftMax), Interact actions give half (heartsInteractionMax), and both count in the daily limit.
+	slowMcaHearts = false
+	#MCA's screams, cries for help and "ow" lines: at most one per villager this often, in seconds. 0 = as often as MCA likes.
+	# Default: 30
+	# Range: 0 ~ 3600
+	panicLineSeconds = 30
+	#Work out which villager a message is for: a villager addressed by name, the one you are looking at, the one
+	#you are already talking to, then any villager named. MCA's own way sends it to any villager whose name appears.
+	smartRouting = false
+	#Opening a fresh conversation in the menu (10 minutes since the last one), the villager greets you in its own words (one AI request).
+	menuGreeting = false
+	#With slowMcaHearts on: most hearts one gift can give. MCA's gift value is turned into hearts on a curve
+	#(value^0.6: 1 -> 1, 10 -> 4, 31 -> 8), then capped here, then counted in the daily limit.
+	# Default: 5
+	# Range: 1 ~ 50
+	heartsGiftMax = 5
+	#Babies never use the AI: chat or the talk menu gets MCA's baby words, the same as interacting with them. Toddlers and
+	#children talk like children and can only play, follow, eat and ask for food.
+	ageSpeech = true
+	#Show a player's message to a villager only to players nearby, like MCA does for the villager's reply.
+	nearbyOnly = true
+	#After answering, a villager walks over and stays near you, looking at you, for this many seconds after
+	#your last message in game chat (not the talk menu), unless following, staying, or the conversation ended (a goodbye from either side). 0 = off.
+	# Default: 30
+	# Range: 0 ~ 600
+	lingerSeconds = 30
+	#Most hearts one change can move (MCA's joke or hug is about 5).
+	# Default: 5
+	# Range: 1 ~ 20
+	heartsMaxStep = 5
+
+#Idle villagers explore their town now and then: a walk to a spot 12-40 blocks away at street level (never a roof or wall top),
+#in the day, only when they have nothing else to do, without teleporting. Stops jobless villagers all gathering in one place. At night, villagers with no bed each keep to their own spot.
+[roam]
+	#Least time between walks, in minutes (each villager waits between this and twice this).
+	# Default: 10
+	# Range: 1 ~ 240
+	minutes = 10
+	#Debugging: write each walk to the server log, and each villager with no bed choosing a spot for the night.
+	logWalks = false
+	enabled = true
+
+#Villagers throw out junk now and then so their own harvest and loot don't fill their inventory.
+#Never touched: gifts, what they hold or wear, materials their build uses, named items, anything worth more than cheapEach.
+[tidy]
+	#How often each villager tidies, in minutes.
+	# Default: 10
+	# Range: 1 ~ 1440
+	minutes = 10
+	#Only stackables worth at most this many emeralds each are trimmed (crops, seeds, common blocks ~0.05).
+	# Default: 0.2
+	# Range: 0.0 ~ 100.0
+	cheapEach = 0.2
+	#Spare tools, weapons and armour (beyond the best of each kind) are thrown out unless they have more durability
+	#left than this (250 = a new iron tool), are enchanted and not worn out, or are named.
+	# Default: 250
+	# Range: 0 ~ 100000
+	sturdyDurability = 250
+	enabled = false
+	#Cheap stackable items kept of each kind (300 seeds -> 64).
+	# Default: 64
+	# Range: 1 ~ 6400
+	keepStack = 64
+
+#What a villager will do for whom. The AI decides whether it wants to; these are hard limits it cannot be
+#talked past. Hearts are MCA hearts with the player asking (0 = stranger, 100 = marriage level).
+[policy]
+	#Villagers may flirt, court, have crushes and be loving partners (never explicit). false = no romance in their talk:
+	#a spouse is a close, caring partner; marriage (MCA's rings) and having children still work.
+	romance = false
+	#Village weddings stop when one more would leave less than this share of the village's adults single (0.4 = 40%).
+	#Crushes and heartache carry on; players can still marry whoever they like.
+	# Default: 0.4
+	# Range: 0.0 ~ 1.0
+	minSingleShare = 0.4
+	#A villager married to a player can start a secret affair with another villager, more likely the lower their hearts with that player
+	#(one roll per in-game day). Villagers not married to a player never do.
+	spouseAffairs = true
+	#A single villager with no crush can slowly come to like someone whose crush on them has run its course (a small chance per in-game day,
+	#by compatibility and personality). Weddings need a mutual crush, so without this few couples form.
+	crushReturn = true
+	#Shortest time, in in-game days, a crush lasts before MCA's village weddings may marry that villager:
+	#for two bold people who like each other a lot. The real wait is between this and crushCourtMaxDays, by personalities, fondness and chance.
+	# Default: 4
+	# Range: 0 ~ 120
+	crushCourtMinDays = 4
+	#Players can give, switch or take away a villager's job by talking to them. Needs the work hearts (guards and archers: the patrol rank or hearts);
+	#a trade needs a free workstation nearby, and a villager with experience asks first, since it is lost.
+	jobChanges = false
+	#Longest chore a villager does as a favour, in minutes (village leaders and hired mercenaries: up to 240).
+	# Default: 20
+	# Range: 5 ~ 240
+	favourMinutes = 20
+	#At or below this mood (-15..15) a villager refuses orders from anyone below mayor rank.
+	# Default: -12
+	# Range: -16 ~ 15
+	sulkMood = -12
+	#At or below these hearts a villager hates a player enough to attack them on its own.
+	# Default: -50
+	# Range: -1000 ~ 1000
+	hateHearts = -50
+	#Hearts needed to make a villager put on or take off armour.
+	# Default: 30
+	# Range: -1000 ~ 1000
+	armorHearts = 30
+	#Some of a villager's idle walks go to stand near its crush: more often and closer for bold personalities, rarely and from a distance for shy ones.
+	crushDrift = true
+	#Villagers refuse every order from outlaws of their home village.
+	outlawsRefused = true
+	#How good a match has to be before a single villager gets a crush (an average match is about 10; lower = more crushes).
+	# Default: 12.0
+	# Range: 0.0 ~ 40.0
+	crushMatch = 12.0
+	#Hearts needed before a villager will fight monsters or animals because a player asked.
+	# Default: 0
+	# Range: -1000 ~ 1000
+	fightMobsHearts = 0
+	#In-game days before the same villager does another favour for the same player (0 = no wait).
+	# Default: 3
+	# Range: 0 ~ 30
+	favourDays = 3
+	#Hearts before a villager starts a secret relationship (10 more for shy personalities and for anyone taken, 10 fewer for flirty ones).
+	# Default: 40
+	# Range: 0 ~ 1000
+	secretHearts = 40
+	#Mayors and monarchs of the villager's home village skip the hearts checks.
+	mayorOverrides = true
+	#Hearts needed to open a villager's inventory from MCA's menu, for anyone who is not family or the player's own
+	#mercenary (what a villager carries is its own: gifts, earnings, things held for deals). Other addons that show the button to everyone
+	#(Townstead) still need this.
+	# Default: 75
+	# Range: -1000 ~ 1000
+	inventoryHearts = 75
+	#Everything a villager holds is its own (harvest, loot, what it was given). Hearts with the asker needed before it
+	#gives something away for nothing, plus sharePerEmerald for every emerald it is worth (its own trade price, else an estimate).
+	#Greedy villagers want half as much again. Gifts need more on top, see giftBackHearts.
+	# Default: 5
+	# Range: -1000 ~ 1000
+	shareHearts = 5
+	#Hearts before a villager would leave their villager spouse for a player.
+	# Default: 90
+	# Range: 0 ~ 1000
+	leaveSpouseHearts = 90
+	#With romance on: about half of single villagers have a crush, on their best match in the village (or, rarely, a player
+	#they like), worked out from their data when needed; village weddings only happen between mutual crushes.
+	crushes = true
+	#Percent of single villagers of the crushing type who fall for someone at random instead of their best match
+	#(never family, nor a truly bad match; crushMatch does not apply). Fixed per villager. More = more one-sided crushes and love triangles.
+	# Default: 40
+	# Range: 0 ~ 100
+	crushWildChance = 40
+	#Village rank whose word is enough instead of the hearts, by worth in emeralds: up to the 1st number a peasant,
+	#up to the 2nd a merchant, up to the 3rd a noble; above that only mayors and monarchs.
+	shareRankWorth = [0.5, 4.0, 16.0]
+	#Hearts needed before a villager will do a chore for a player as a favour (unpaid; see favourMinutes and favourDays).
+	#Paid work (hired with a price) only needs the villager not to dislike the player.
+	#For free work like other addons' villagers (Townstead's Order Sheets): favourHearts -1000, favourMinutes 240, favourDays 0.
+	# Default: 75
+	# Range: -1000 ~ 1000
+	favourHearts = 75
+	#A mob going for any villager calls out that village's guards and archers from all over the village, shared out between
+	#the mobs (swordsmen and archers each on their own, closest first). Mobs are chased until killed, gone or out of reach.
+	#They get out of bed for it, and marches, posts, patrols and work wait until the village has been safe for 30 seconds.
+	villageDefence = true
+	#The village's own players are defended the same way: a mob going for a player of at least this rank in the village
+	#(peasant, merchant, noble, mayor, monarch; MCA's ranks from the town planner) calls out the guards and archers too.
+	#The village's mayor and monarch get twice the defenders when the guards are shared out. "none" = villagers only.
+	defendPlayersFromRank = "peasant"
+	#Hearts with a guard needed to set or change its patrol route without that rank (directing the village's guards should take real trust).
+	# Default: 75
+	# Range: -1000 ~ 1000
+	patrolHearts = 75
+	#Work stops at night (except for guards). Hearts needed before a villager may agree to keep working through the night.
+	# Default: 75
+	# Range: -1000 ~ 1000
+	nightWorkHearts = 75
+	#Villagers may attack a player because another player ordered it ("attack MrWhacker on sight", marching on a
+	#player). Also needs the server's pvp on. false = they still defend themselves and act on their own hatred, but never fight players for someone else.
+	orderedPlayerAttacks = false
+	#Minutes a guard or archer follows or guards for a player as a favour; after that its personality decides:
+	#carry on for free, ask for payment, or go back to duty. Mayors and monarchs command guards for free.
+	# Default: 10
+	# Range: 1 ~ 1440
+	guardFreeMinutes = 10
+	#Extra hearts needed per heart the gift was worth.
+	# Default: 5
+	# Range: 0 ~ 100
+	giftBackPerValue = 5
+	#Gifts become the villager's own. Hearts needed to get a gifted item back = this base
+	#+ giftBackPerValue for every heart the gift earned when it was given (how much MCA judged the villager valued it),
+	#+20 for greedy villagers, capped at 100. A loaf of bread comes back easily, a prized sword does not.
+	# Default: 10
+	# Range: -1000 ~ 1000
+	giftBackHearts = 10
+	#Hearts before a secret couple can have a child.
+	# Default: 80
+	# Range: 0 ~ 1000
+	secretChildHearts = 80
+	#Longest time a crush lasts before a wedding: for two shy people with a mild liking.
+	# Default: 24
+	# Range: 0 ~ 120
+	crushCourtMaxDays = 24
+	#Villagers may attack players: when they hate them (hateHearts) and their personality fits, in self-defence,
+	#or when someone they are very loyal to (loyalHearts, or a mayor) asks. false = never.
+	attackPlayers = false
+	#A barter only goes through if what the player handed over is worth at least this share of what they get
+	#(greedy villagers want full worth). Above that, the villager's personality decides if the deal is fair.
+	# Default: 0.5
+	# Range: 0.0 ~ 10.0
+	exchangeRatio = 0.5
+	#Hearts needed before a villager will follow a player.
+	# Default: 10
+	# Range: -1000 ~ 1000
+	followHearts = 10
+	#Hearts needed before a villager will do a chore (chop, harvest, fish, hunt, mine) or guard a spot for a player.
+	# Default: 50
+	# Range: -1000 ~ 1000
+	workHearts = 50
+	#Extra hearts per emerald of worth (a stack of wheat ~3 emeralds, an iron sword ~3, a diamond sword ~11).
+	# Default: 4.0
+	# Range: 0.0 ~ 100.0
+	sharePerEmerald = 4.0
+	#Hard hearts limits below: true = following, small orders, armour and work are refused under those hearts whatever the villager
+	#thinks. false (default) = the villager decides for itself from how close you are, its personality and mood. Outlaws, sulking and the attack rules apply either way.
+	heartsLimits = true
+	#Village rank that may give a villager a bed that already belongs to someone else (that villager loses it).
+	bedReplaceRank = "noble"
+	#Hearts with the asker needed before a villager attacks another player or villager for them.
+	# Default: 75
+	# Range: -1000 ~ 1000
+	loyalHearts = 75
+	#Village rank that may set or change a guard's patrol route without enough hearts (outlaw, peasant, merchant, noble, mayor, monarch).
+	patrolRank = "noble"
+	#With romance on: a player and an adult villager can have a secret relationship by talking, even alongside a marriage. It can become official,
+	#spouses can find out and turn cold, and a found-out secret becomes a village scandal. Never explicit, never with family.
+	secretRomance = true
+	#Also against players: someone hitting one of the village's own players (above) is chased like a mob until they
+	#have not hit one for 30 seconds. Never against the village's mayor or monarch, nor by a guard against its own family.
+	#Only where PvP is on.
+	defendAgainstPlayers = true
+	#Hearts needed for small requests: stay here, move along, go home.
+	# Default: -10
+	# Range: -1000 ~ 1000
+	smallOrderHearts = -10

@@ -4591,3 +4591,12 @@ metafile = true
 [[files]]
 file = "config/mcaquests-common.toml"
 hash = "f0a55915c4a35ef79c72e0780392e0da786107f2dacce689dc04365ba6ef08e7"
+
+[[files]]
+file = "mods/mca-ai-expansion.pw.toml"
+hash = "4fe9ac61ad75504967d528326d3ceaf3fd9d23c067c5d8699ce860c102adf8e7"
+metafile = true
+
+[[files]]
+file = "configureddefaults/config/mca_ai_expansion-common.toml"
+hash = "1571dc88988438c10fad2d92eafac02f13d97b609c62b208249df94bb7770dd1"
