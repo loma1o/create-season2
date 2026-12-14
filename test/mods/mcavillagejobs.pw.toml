@@ -1,0 +1,12 @@
+name = "MCA Village Jobs"
+filename = "mcavillagejobs-neoforge-1.21.1-1.0.3.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1841387/files/10048852/download"
+hash-format = "sha256"
+hash = "b5cae45f1debea2746c74b7e0ebb31642f89c17901b9a021747a4dcbd0b0e1fc"
+
+[update.curseforge]
+project-id = 1841387
+file-id = 10048852

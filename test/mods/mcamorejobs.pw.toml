@@ -1,0 +1,12 @@
+name = "MCA More Jobs"
+filename = "mcamorejobs-neoforge-1.21.1-1.1.0.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1843840/files/10048772/download"
+hash-format = "sha256"
+hash = "7bbe53a26c0a2972d6a3a54487bac487dcb607a82a214712a6a28397e05425be"
+
+[update.curseforge]
+project-id = 1843840
+file-id = 10048772

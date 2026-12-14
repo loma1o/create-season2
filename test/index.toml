@@ -90,7 +90,7 @@ hash = "c8f7e755df1ee5a9cb19d846ae61baac0a17ec08eac77e8ca7ad8391e7bfe663"
 
 [[files]]
 file = "config/paxi/datapack_load_order.json"
-hash = "81957544a3af48d6bd70e987f8ed0565d725f689a4f57cf6122f159dc7d0f6fd"
+hash = "e4b407551f6fd6dde4d2dcbd1cc042c4f1a23d21f0d1901db035e648c4016434"
 
 [[files]]
 file = "config/paxi/datapacks/amplified-nether-height.pw.toml"
@@ -4555,3 +4555,30 @@ metafile = true
 file = "mods/mcamobcompat.pw.toml"
 hash = "d66bf31c3e5634dfe65f69c4e298380ec27b70a4745d267baaf01e8f74cc51e0"
 metafile = true
+
+[[files]]
+file = "mods/mcavillagejobs.pw.toml"
+hash = "4d65fae3b4b570aaeccf13af800a92387c3259fa3c1c49cfdbced1615ff6daf4"
+metafile = true
+
+[[files]]
+file = "mods/mcamorejobs.pw.toml"
+hash = "d3cb7ed66277e33b244d306e5f5920ce906385d440055348e4bdea37dd91b99c"
+metafile = true
+
+[[files]]
+file = "mods/mcabuilders.pw.toml"
+hash = "09b060e0637ad368059a4854c36fc42cda6bd35adab92c7e25dba439e7ad9d62"
+metafile = true
+
+[[files]]
+file = "config/mcabuilders-common.toml"
+hash = "db263956447f77d12bf249650af7a5e1e12bba65e74e141c1ce61df5b13457dd"
+
+[[files]]
+file = "config/paxi/datapacks/friends_village_jobs/pack.mcmeta"
+hash = "7ae3730434ef5816a5b9e8946a5d1d4c806aa952075510ccc5b6af92bef4c672"
+
+[[files]]
+file = "config/paxi/datapacks/friends_village_jobs/data/mcabuilders/recipe/blank_blueprint.json"
+hash = "a684dda5d2149a07d695e69f2ddd71a3085baa09850a971ef04ee9090ae23eec"
