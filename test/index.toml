@@ -4544,7 +4544,7 @@ metafile = true
 
 [[files]]
 file = "configureddefaults/config/mca.json"
-hash = "1fd47f4601705cf089bd24a6dba872cc2d008b3b4648b1b816b199ac233e7854"
+hash = "42e06cc5987a541b5da5c7692de45ffde551be81de7f98090f9b6ebcf57757bc"
 
 [[files]]
 file = "mods/mca.pw.toml"
@@ -4604,3 +4604,8 @@ hash = "1571dc88988438c10fad2d92eafac02f13d97b609c62b208249df94bb7770dd1"
 [[files]]
 file = "config/mcavillagejobs-common.toml"
 hash = "9f1898ff8dda0a04c19d9069739b97c084bd8563d5f7bfb412019b44522843e0"
+
+[[files]]
+file = "mods/friends-village-presentation.pw.toml"
+hash = "7bffbd0d6e21403bd46fa2e74ba0905d6844ddd31238f4d1cb674296ed4974c5"
+metafile = true

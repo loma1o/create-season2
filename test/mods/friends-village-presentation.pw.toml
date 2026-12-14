@@ -1,0 +1,8 @@
+name = "Create Friends Village Presentation"
+filename = "friends-village-presentation-1.0.0.jar"
+side = "both"
+
+[download]
+url = "https://loma1o.github.io/create-season2/artifacts/friends-village-presentation-1.0.0.jar"
+hash-format = "sha256"
+hash = "cd9a38a952a0dbb56d40242a9c011a459204eac98b4502ab24b2ec62d8e5ff91"

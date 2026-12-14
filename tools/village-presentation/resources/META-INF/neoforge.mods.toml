@@ -1,0 +1,22 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="friends_village_presentation"
+version="1.0.0"
+displayName="Create Friends Village Presentation"
+description="Disable MCA Destiny and breast geometry and its gene slider."
+[[mixins]]
+config="friends_village_presentation.mixins.json"
+[[dependencies.friends_village_presentation]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,21.2)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.friends_village_presentation]]
+modId="mca"
+type="required"
+versionRange="[7.8.3,7.9)"
+ordering="AFTER"
+side="BOTH"

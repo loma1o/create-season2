@@ -2,8 +2,10 @@
   "version": 2,
   "configDefaultsVersion": 1,
   "launchIntoDestiny": false,
-  "allowDestinyCommandOnce": true,
+  "allowDestinyCommandOnce": false,
   "allowDestinyTeleportation": false,
   "villagerRestockNotification": false,
-  "enableVillagerChatAI": false
+  "enableVillagerChatAI": false,
+  "allowDestinyCommandMoreThanOnce": false,
+  "enableBoobs": false
 }
