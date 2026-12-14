@@ -135,4 +135,4 @@ Minecraft Java 1.21.1 / NeoForge 21.1.256 / JDK 21. Packwiz Test distribution is
 
 - Test 0.4.6 adds BirdLink 1.0.0 as a client-only packwiz metafile. Artifact SHA-256 ea29970915cc8cb3c41f48962ab45b3080f3b863e04025fc07834e806d07e63f. A loopback fixture using the actual installer downloaded identical bytes on client and skipped on server. All 1035 index hashes checked. Keep the private birdlink/ peer profile and setup keys out of packwiz. No game or live NetBird test.
 
-- Test 0.4.7 adds WebDisplays Fork/MCEF and JourneyMap/MapFrontiers both sides, BlueMap and BlueMapFrontiers server only. See MAP-047-RU.md for host consent, private HTTP reachability and pending WebGL acceptance. Native dependency check passed. No runtime test.
+- 2026-12-14 Test 0.4.8 restores the exact Test 0.4.6 index (1035 files), including Xaero and client-only BirdLink. The 0.4.7 screen and map integration was withdrawn. Back up worlds before updating both sides. No game or server launched.
