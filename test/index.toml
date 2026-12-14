@@ -4573,7 +4573,7 @@ metafile = true
 
 [[files]]
 file = "config/mcabuilders-common.toml"
-hash = "db263956447f77d12bf249650af7a5e1e12bba65e74e141c1ce61df5b13457dd"
+hash = "5ec0df06b45d9bb280968d4d8665fed9fa7439f0fe45c5e17b5cfa5aaace48a8"
 
 [[files]]
 file = "config/paxi/datapacks/friends_village_jobs/pack.mcmeta"
@@ -4600,3 +4600,7 @@ metafile = true
 [[files]]
 file = "configureddefaults/config/mca_ai_expansion-common.toml"
 hash = "1571dc88988438c10fad2d92eafac02f13d97b609c62b208249df94bb7770dd1"
+
+[[files]]
+file = "config/mcavillagejobs-common.toml"
+hash = "9f1898ff8dda0a04c19d9069739b97c084bd8563d5f7bfb412019b44522843e0"

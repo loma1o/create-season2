@@ -1,0 +1,9 @@
+# Daytime trips after the initial visit. Keep all jobs and the original loot rolls.
+minerTripSeconds = 300
+workRadius = 16
+animalCap = 10
+torchesPerNight = 6
+lumberjackWorks = true
+minerWorks = true
+rancherWorks = true
+nightWatchWorks = true

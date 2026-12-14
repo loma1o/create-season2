@@ -1,5 +1,5 @@
 # Builders charge emeralds only. Keep the 24 supplied designs and disable arbitrary block copying.
-priceMultiplier = 1.0
+priceMultiplier = 1.5
 ticksPerBlock = 3
 allowCustomBlueprints = false
 customBlocksPerEmerald = 16
