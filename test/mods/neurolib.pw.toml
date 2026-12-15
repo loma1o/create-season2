@@ -1,0 +1,12 @@
+name = "NeuroLib"
+filename = "neurolib-0.3.0.1-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1484243/files/7809543/download"
+hash-format = "sha256"
+hash = "680fb62568589f15a722d3bed0970f9d203ae492484a75ab582f3f14b28e1c01"
+
+[update.curseforge]
+project-id = 1484243
+file-id = 7809543

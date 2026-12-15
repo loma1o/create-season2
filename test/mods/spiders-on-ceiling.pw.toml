@@ -1,0 +1,12 @@
+name = "Spiders On Ceiling"
+filename = "spidersonceiling-1.2.1-1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1552139/files/8191195/download"
+hash-format = "sha256"
+hash = "ae765301344aa1e6274fbcbc42b64fb189562c5f897bb1e7ac1385bcfd5b23c8"
+
+[update.curseforge]
+project-id = 1552139
+file-id = 8191195

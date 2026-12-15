@@ -1,0 +1,12 @@
+name = "Vein Keepers"
+filename = "veinkeepers-0.1.0.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1764868/files/9319298/download"
+hash-format = "sha256"
+hash = "79cd84d36f816a8207b740a17e0aa825ff8a0a991741a17f27cde4493714c550"
+
+[update.curseforge]
+project-id = 1764868
+file-id = 9319298

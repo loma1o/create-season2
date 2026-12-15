@@ -18,12 +18,15 @@
     "TroughMixin",
     "TroughTemptMixin",
     "RancherMixin",
-    "LavaCatchMixin"
+    "LavaCatchMixin",
+    "MimicDefaultsMixin",
+    "LootrAmbushMixin"
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "client": [
-    "LivestockCoatMixin"
+    "LivestockCoatMixin",
+    "SpiderFilterMixin"
   ]
 }

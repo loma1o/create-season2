@@ -180,3 +180,5 @@ Minecraft Java 1.21.1 / NeoForge 21.1.256 / JDK 21. Packwiz Test distribution is
 Test 0.6.7 · Animal Husbandry 0.8.0 + Nature Compat 1.3.0. Shared Quark satiety and MCA rancher guard for domesticated livestock, care 100–200% after trait. FARM-067-RU.md. 1208 entries, offline checks only. Private note 0c99ae9.
 
 Test 0.6.8 · NETHER-068-RU.md. YUNG fortresses, Piglin Proliferation, Nether Depths Upgrade, 93 categories with Nature Compat 1.4.0 protocol 3. Removed MCA AI Expansion from Test. Keep dragon fight and central island unchanged. Offline checks only. Private note 625301e.
+
+Test 0.6.9 · CAVES-069-RU.md. Nature Compat 1.5.0, Modern Mimicry with Lootr ambush, Vein Keepers, Spiders On Ceiling + NeuroLib 0.3.0.1. Spider filter on by default (F8). Phantom rest threshold 144000. Offline checks only. Private note 055b6a6.

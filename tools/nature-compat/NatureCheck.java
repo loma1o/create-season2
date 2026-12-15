@@ -98,6 +98,9 @@ var old=ledger.save(new CompoundTag(),null);
    book.caught(player,"Alex",entry.getValue(),1855);
    check(FishingLedger.load(book.save(new CompoundTag(),null),null).top(false,entry.getValue()).get(0).grams()==1855,"lava reload");
   }
+  for(int ticks:new int[]{0,24000,72000,143999,144000,240000,Integer.MAX_VALUE}) for(int roll=0;roll<4;roll++) check(friends.nature.CaveRules.allowNight(ticks,roll)==(ticks>=144000&&roll==0),"phantoms");
+  check(friends.nature.CaveRules.defaultChance("mimic_chance",10)==3 && friends.nature.CaveRules.defaultChance("primed_mimic_chance",10)==0,"odds");
+  check(friends.nature.CaveRules.eligible("chests/simple_dungeon")&&!friends.nature.CaveRules.eligible("chests/village/village_house")&&!friends.nature.CaveRules.eligible("chests/spawn_bonus_chest"),"chests");
   System.out.println("PASS "+checks+" native transformed catalog, provenance marker and command SNBT checks; no game/world launched");
  }
 }

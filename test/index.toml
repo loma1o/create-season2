@@ -4853,7 +4853,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "265cda2dd860c3f5ea6e021cf96f288dfc86d98e5f700f60f9d624b34d3939f2"
+hash = "45778a1c1545c5d1e819f99b6c5480782275f8a861e4e34daebb45c7cc52b718"
 metafile = true
 
 [[files]]
@@ -5326,4 +5326,24 @@ metafile = true
 [[files]]
 file = "mods/yungs-better-nether-fortresses.pw.toml"
 hash = "64bb04d8cb4f961fa43a0e223632aca21f8ae5ef69f9241226c2d1b8780ee3a4"
+metafile = true
+
+[[files]]
+file = "mods/modern-mimicry.pw.toml"
+hash = "7bf5b13839218b6ec1bdec57b2c7668563c597969a6c4a6b82899d3ca58d4b28"
+metafile = true
+
+[[files]]
+file = "mods/neurolib.pw.toml"
+hash = "9c295898409d238f3d7cf4989d07d2b051033b6f22e306ca3ae7caccd20ab68c"
+metafile = true
+
+[[files]]
+file = "mods/spiders-on-ceiling.pw.toml"
+hash = "e0997c89d7514583118f5f18b70ca45fc49ee2c6595a5ea4b63983fa6fe3a586"
+metafile = true
+
+[[files]]
+file = "mods/vein-keepers.pw.toml"
+hash = "0478c36cdd1012f501a5b717d0fcaa60e9887aa6d3955b8afea0168d549c0a15"
 metafile = true

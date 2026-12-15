@@ -1,0 +1,12 @@
+name = "Modern Mimicry"
+filename = "mimicry-neoforge-1.0.0+1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1711911/files/8976262/download"
+hash-format = "sha256"
+hash = "7177ac18aafaa4317a123df2d4f1daf7970dd7cee3d6b3e8f6addf857c115f46"
+
+[update.curseforge]
+project-id = 1711911
+file-id = 8976262
