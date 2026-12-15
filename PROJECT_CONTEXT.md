@@ -190,3 +190,5 @@ Test 0.6.11 · REEL-0611-RU.md. Nature Compat 1.6.1 protocol 5. Exact thirds, ra
 Test 0.6.12 · Nature Compat 1.6.2. FireRingMixin adds Northstar OXYGEN_DEPRIVED to Piglin Proliferation 2.0.16. Recheck if the subclass starts calling super. Verified both transformed classes offline, dedicated server startup pending. Private note a2ccfa2.
 
 Test 0.6.13 · STARTUP-0613-RU.md. Startup data fixes for silver, mana berries, villager diet, MCA skins and loot context. 337 JSON patches tested offline. No Docker or network changes. Private note 34a6c82.
+
+Test 0.6.14 · DEBUG-0614-RU.md. New debug worlds. EveryCompat disables Chipped module on both sides. No e4mc. PowerGrid 0.6.2 with optional native7 probe from pinned official archive via Docker SERVER_RUNNER. Check live JNI confirmation after restart. Private note 713113d.

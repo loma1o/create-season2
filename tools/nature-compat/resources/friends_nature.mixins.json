@@ -23,7 +23,8 @@
     "LootrAmbushMixin",
     "RetrieveMixin",
     "BaitMixin",
-    "FireRingMixin"
+    "FireRingMixin",
+    "EveryCompatMixin"
   ],
   "injectors": {
     "defaultRequire": 1

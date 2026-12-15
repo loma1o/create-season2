@@ -1868,11 +1868,6 @@ hash = "33a732c300c395720ce549808a2855184bf1bf6f34e146e4eae9d8561b4513a7"
 metafile = true
 
 [[files]]
-file = "mods/e4mc.pw.toml"
-hash = "ada1005378e75a2ef6b655ba02b965c093b2109c52fb4131dbbe90c5d5754749"
-metafile = true
-
-[[files]]
 file = "mods/easy-anvils.pw.toml"
 hash = "0287b0cf19b700e2740b8f5c315973919b963aa99082cf20ad69b093b67b6ec4"
 metafile = true
@@ -2806,7 +2801,7 @@ hash = "aa12a3d4f7f8da1e08940af3fe8c6391e8da286d6b4ee472bc859c1eacdc4027"
 
 [[files]]
 file = "config/friends/server-runner.sh"
-hash = "c50a0f6a7518252610fdbb1a9d00c40cb459fe5dd7ae7d6bfddf7b39313c6ec6"
+hash = "d1406c93e18b00c4e867650200b3ff35d3e2e413460b0703838ac29176f34941"
 
 [[files]]
 file = "config/friends/server-startup-fixes.jar"
@@ -4853,7 +4848,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "771047f6f9c3367b85a9ad96afbc65aacd9b024082432f7e3092ff994af4463a"
+hash = "4d117e4d460de1ea8cf13a3f68eb487b3402723bed88ab3c291d1b0a5ae41506"
 metafile = true
 
 [[files]]
@@ -5391,3 +5386,12 @@ hash = "6a6812304713f0f32b38850a7a5f374fbc542c8511f8ad34ef47247b3d221547"
 [[files]]
 file = "config/paxi/datapacks/friends_startup_fixes/data/smarterfarmers/tags/item/villagers_cant_eat.json"
 hash = "1c89c4aeabff469a90b08a34cc80ebd565db60723e54dae67610749356549449"
+
+[[files]]
+file = "config/friends/powergrid-helper.jar"
+hash = "27211a0895bebe24f53ea32276b2c5227464f2030ada8e536a1e01e5d2080561"
+
+[[files]]
+file = "config/friends/powergrid-native7.pw.toml"
+hash = "e9cf50ac6ad4ff7442463e61b0841a0d677ce2610feee6ce6354499ca1ecd448"
+metafile = true

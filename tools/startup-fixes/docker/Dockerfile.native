@@ -10,9 +10,10 @@ RUN git init /src && \
     git -C /src fetch --depth 1 origin d681ac986adb92553ed4177c57e2e02bedb01672 && \
     git -C /src checkout --detach FETCH_HEAD && \
     git -C /src submodule update --init --recursive --depth 1
+RUN sed -i '1i#include <assert.h>' /src/native/src/powergridNative/c/mna.c
 RUN cmake -S /src/native -B /build -G Ninja \
     "-DJVM_INCLUDE=/opt/java/openjdk/include;/opt/java/openjdk/include/linux" \
-    -DCMAKE_BUILD_TYPE=Release -DPG_NATIVE_VERSION=7 \
+    -DCMAKE_BUILD_TYPE=Release -DPG_NATIVE_VERSION:STRING=7 \
     -DPG_MULTITARGET=ON -DPG_STATIC_LIBS=OFF && \
     cmake --build /build --parallel 4
 COPY NativeProbe.java /probe/NativeMNA.java

@@ -59,11 +59,14 @@ https://loma1o.github.io/create-season2/test/pack.toml
 
 3. НАТИВНЫЙ УСКОРИТЕЛЬ POWERGRID В LINUX
 
-Официальный установленный powergrid-mc1.21.1-0.6.2.jar не содержит
-ни Linux .so, ни Windows DLL. Ошибка no powergridNative7 означает
-недоступность ускоренного решателя, а не остановку игры: Java-вариант
-остаётся доступен. Исправление данных и SERVER_RUNNER само по себе
-не создаёт нативную библиотеку.
+С Test 0.6.14 используется автоматическая установка при старте через
+SERVER_RUNNER. Если он уже настроен, оставьте обычный образ java21.
+Архив с проверенной native7 загружается через Packwiz только на сервер.
+Мод остаётся версии 0.6.2. Проверка Linux x86_64 и AVX2 выполняется
+отдельным процессом перед первой установкой в /data/.pg-native.
+Проверьте строку Native backend loaded successfully в логе PowerGrid.
+Если загрузка не удалась, сохраните строки Friends native7 и PowerGrid.
+Подробности в DEBUG-0614-RU.md. Следующий вариант нужен только как резерв.
 
 Dockerfile.native и NativeProbe.java готовят отдельный образ для
 Linux/amd64 (под ваш Ryzen5800X). Исходники PowerGrid закреплены
