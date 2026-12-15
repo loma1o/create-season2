@@ -25,11 +25,11 @@ public final class AtlasScreen extends Screen {
     public static final class Entry {
         @SubscribeEvent public static void add(ScreenEvent.Init.Post event) {
             if(!(event.getScreen() instanceof InventoryScreen inv))return;
-            var button=new Button(inv.getGuiLeft()+149,inv.getGuiTop()+61,20,18,Component.empty(),
+            var button=new Button(inv.getGuiLeft()+149,inv.getGuiTop()+5,20,18,Component.empty(),
                     b->Minecraft.getInstance().setScreen(new AtlasScreen(inv)),supplier->Component.literal("Рыболовный атлас")) {
                 final ItemStack icon=new ItemStack(Items.TROPICAL_FISH);
                 @Override public void renderWidget(GuiGraphics g,int mx,int my,float dt) {
-                    setPosition(inv.getGuiLeft()+149,inv.getGuiTop()+61);
+                    setPosition(inv.getGuiLeft()+149,inv.getGuiTop()+5);
                     super.renderWidget(g,mx,my,dt);
                     g.renderItem(icon,getX()+2,getY()+1);
                 }

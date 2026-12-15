@@ -1,0 +1,12 @@
+{
+  "icon": "minecraft:cooked_beef",
+  "color": "#a35f39",
+  "order": 3,
+  "default_value": 0.0,
+  "gain_multiplier": 1.0,
+  "decay_multiplier": 1.0,
+  "beneficial": true,
+  "ignore_saturation": false,
+  "translation_key": "diet.group.proteins",
+  "effects": []
+}

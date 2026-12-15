@@ -4862,7 +4862,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "4c9af2883e93cbf544951b7f1e3c875f05c06959e2451ce8aec6c9e5f57b2e16"
+hash = "9251de5f24e2c0d4b95c5004faf784a702452bbb014e7d33552db45f0e0ebb9d"
 metafile = true
 
 [[files]]
@@ -5008,3 +5008,31 @@ hash = "a4b249649517100402cd7d38ac67fae8bf50c9fbdb8bf5c1322c0768f6967ac2"
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/naturalist/tags/worldgen/biome/has_great_white_shark.json"
 hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "config/appleseed-common.toml"
+hash = "1a2d7b6eefeb38a91071f39984efb04c7b8abf4a602c763bd9a4ef13c03a64a8"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/appleseed/diet/groups/fruits.json"
+hash = "e884c2eb15f01e5d269675645b99269fc7e9be96c7357673366c347dbdb2d981"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/appleseed/diet/groups/grains.json"
+hash = "f519bae1a84fbd4fa24d2c4e979d5d9b37f7a7c63eb59492d4bf0017262d681b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/appleseed/diet/groups/proteins.json"
+hash = "2594976e2f75c6af36c5e61ad7199ba8ffe0c3d08bff97321366cceaf78e6747"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/appleseed/diet/groups/sugars.json"
+hash = "9072a1ef43e76050bdc09c5df3ef7881a6f9dae95553b74b487777a48cb12fb0"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/appleseed/diet/groups/vegetables.json"
+hash = "f0276b01e17d7ac345ae5bb1d95fd746fc5f92697b5918ef1a2ac64e841771a3"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/hybrid_aquatic/hybrid_aquatic/density_function_wrapper/ocean_depth_modifier.json"
+hash = "d9877da4378f1c8c9dbe2b868de055a57efedd3d06df804d34ff40411333afa7"
