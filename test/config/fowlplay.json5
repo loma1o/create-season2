@@ -1,0 +1,10 @@
+{
+  "duckMinGroupSize": 2,
+  "duckMaxGroupSize": 4,
+  "gooseMinGroupSize": 2,
+  "gooseMaxGroupSize": 4,
+  "gullMinGroupSize": 3,
+  "gullMaxGroupSize": 6,
+  "penguinMinGroupSize": 6,
+  "penguinMaxGroupSize": 10
+}

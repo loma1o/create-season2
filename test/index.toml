@@ -4908,3 +4908,103 @@ hash = "f6ae1b68f58638d1c43215d54b6b3a8683bf19da3c9bf7ebbfd419e950430626"
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/reelrivals/tags/worldgen/biome/warm_ocean.json"
 hash = "a5afd3dad313047cdcfcc65f0ac82e91ab8002a96fcab638dcca84e8c1d2fc2e"
+
+[[files]]
+file = "config/fowlplay.json5"
+hash = "2bbb6ccc7867064feddf9ec77e8a2e8c91ecb5fd76393d28d8c583b87ce1af71"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/ecologics/neoforge/biome_modifier/spawn_penguin.json"
+hash = "51010cef0a7e4cba16448acadb9cff1697d1bdd5ba8e205aa0caf23e9649e14d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/ecologics/neoforge/biome_modifier/spawn_squirrel.json"
+hash = "f554bb057070c5f277547ca6cf4bae6616544d12637b000de21fd997de91860d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/fowlplay/tags/worldgen/biome/spawns_ducks.json"
+hash = "a2e969dca28ad715f64dde3a09fc9634cf4d1457ea84a7dd4ffbb036a6b6b44f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature/neoforge/biome_modifier/coastal_white_shark.json"
+hash = "31281d4535a782c63b9ea6c0085d668134f2a3e208ddd326ff2275087dead63b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/hybrid_aquatic/neoforge/biome_modifier/damselfish_coral_reef.json"
+hash = "a8ef10f13a02868c06acd09d7e3f8215102e098b7a6d9c06108e67708a7f23cb"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/hybrid_aquatic/neoforge/biome_modifier/damselfish_lukewarm_oceans.json"
+hash = "0a81e1aaa4a4c2a2f1f0df9cfd41acd02f0c6b9299ccff0c5afe7b46c4f83e99"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/hybrid_aquatic/neoforge/biome_modifier/damselfish_shallow_warm_oceans.json"
+hash = "dae6c2c72891f5e6365019e7b394f1e707e85a1d664c2bca6592ad3de6d217cf"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/hybrid_aquatic/neoforge/biome_modifier/flashlight_fish_coral_reef.json"
+hash = "d8e50944be42df7685296e5176dc6b084935cd6d78fe017145c6d0204fa982d7"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/hybrid_aquatic/neoforge/biome_modifier/flashlight_fish_deep_reef.json"
+hash = "b390360ef045322ea32f07eb6dc48dcd9381a03f403f2be759186f333160057e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/hybrid_aquatic/neoforge/biome_modifier/flashlight_fish_lukewarm_oceans.json"
+hash = "bf3649ea831c227b999a54fb71dfb24f3f33ddf6866303f3f937c15cf602ccb4"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/hybrid_aquatic/neoforge/biome_modifier/flashlight_fish_shallow_warm_oceans.json"
+hash = "ec8dd60f0e00a9f149a37e7f11268db1f1f9cc148ba261485298a7eff390dd15"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/hybrid_aquatic/neoforge/biome_modifier/flying_fish_lukewarm_oceans.json"
+hash = "1782144d02060a8471c1a0708e52b4c8a16f4210f3520c8ab1bc9c5f2f52f532"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/hybrid_aquatic/neoforge/biome_modifier/flying_fish_shallow_warm_oceans.json"
+hash = "c61e8751b79594dfffcc3111e0bc73f04429c4b870087a8fcf030292703444b1"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/hybrid_aquatic/neoforge/biome_modifier/herring_shallow_cold_oceans.json"
+hash = "4e7306dbd29512eb39ea49b8dad4c349f221dfb044db491a5b9f03746b2b86c6"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/hybrid_aquatic/neoforge/biome_modifier/herring_shallow_temperate_oceans.json"
+hash = "817faead9b631e4356d2b8af0c72d3dc3f49d8f95d132fffe23bb1577603e859"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/hybrid_aquatic/neoforge/biome_modifier/mackerel_cold_oceans.json"
+hash = "ed091dd30e0bb701b4e16c56e7a8c6c34d32ce8e1b29771914eb74a5b18c2b02"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/hybrid_aquatic/neoforge/biome_modifier/mackerel_temperate_oceans.json"
+hash = "31e605165ec0b8d739e59026209628ae48c67df8c831dcce7cfa94628eab2956"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/hybrid_aquatic/neoforge/biome_modifier/squirrelfish_coral_reef.json"
+hash = "87c55e55c98d12b2138456c2e81f2a6706488f8916b65800ebe3230f8a0d72b8"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/hybrid_aquatic/neoforge/biome_modifier/squirrelfish_deep_reef.json"
+hash = "10ffb01ad705971c396cb27a6acc88f24b6bb88b31a4f0e7c2118884af022f4f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/hybrid_aquatic/neoforge/biome_modifier/squirrelfish_lukewarm_oceans.json"
+hash = "8d8786fd55ddc68446c055db114044f622c44a5da50cae78b2c4cbe10355ee39"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/hybrid_aquatic/neoforge/biome_modifier/squirrelfish_red_meadow.json"
+hash = "fdfece5b24a1998c7c4629617a4fd409f3a43c9a07fd57b90480a03e9b17fc3d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/hybrid_aquatic/neoforge/biome_modifier/squirrelfish_shallow_warm_oceans.json"
+hash = "5d34fd34085015902a802d02757339089bbbdd470d95a8a6bdf912e239699947"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/naturalist/tags/worldgen/biome/has_duck.json"
+hash = "a4b249649517100402cd7d38ac67fae8bf50c9fbdb8bf5c1322c0768f6967ac2"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/naturalist/tags/worldgen/biome/has_great_white_shark.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"

@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:warm_ocean",
+    "minecraft:lukewarm_ocean"
+  ],
+  "spawners": {
+    "type": "naturalist:great_white_shark",
+    "weight": 2,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}
