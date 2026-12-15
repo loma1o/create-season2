@@ -24,12 +24,14 @@ public final class NatureCompat {
     private final Map<ServerPlayer,Integer> last=new WeakHashMap<>();
     public NatureCompat(IEventBus bus){bus.addListener(this::register);}
     private void register(RegisterPayloadHandlersEvent event) {
-        var registrar=event.registrar("3");
+        var registrar=event.registrar("4");
+        Reel.register(registrar);
         registrar.playToServer(Request.ID,StreamCodec.composite(ByteBufCodecs.VAR_INT,Request::period,Request::new),(packet,ctx)->{
             if(!(ctx.player() instanceof ServerPlayer player))return;
             int tick=player.tickCount;
             if(tick-last.getOrDefault(player,-100)<4)return;
             last.put(player,tick);
+            Reel.stats(player);
             var ledger=FishingLedger.get(player.server);
             String data=((Journal.Source)(Object)ledger).friends$snapshot(player.getUUID(),packet.period());
             if(packet.period()==-1){

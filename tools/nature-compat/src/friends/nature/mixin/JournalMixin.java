@@ -21,7 +21,7 @@ abstract class JournalMixin implements Journal.Source {
     }
     @Inject(method="caught",at=@At("TAIL"))
     private void friends$record(UUID id,String name,String species,int grams,CallbackInfo ci){
-        if(grams>0&&FishingSpecies.NAMES.containsKey(species))friends$journal.add(id,grams);
+        if(grams>0&&FishingSpecies.NAMES.containsKey(species)){friends$journal.add(id,grams);friends.nature.Reel.caught(id,species,seasonNumber);}
     }
     @Inject(method="nextSeason",at=@At("HEAD"))
     private void friends$close(CallbackInfo ci){friends$journal.close(seasonNumber,season.values());}

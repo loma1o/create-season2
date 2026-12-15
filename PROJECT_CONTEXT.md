@@ -182,3 +182,5 @@ Test 0.6.7 · Animal Husbandry 0.8.0 + Nature Compat 1.3.0. Shared Quark satiety
 Test 0.6.8 · NETHER-068-RU.md. YUNG fortresses, Piglin Proliferation, Nether Depths Upgrade, 93 categories with Nature Compat 1.4.0 protocol 3. Removed MCA AI Expansion from Test. Keep dragon fight and central island unchanged. Offline checks only. Private note 625301e.
 
 Test 0.6.9 · CAVES-069-RU.md. Nature Compat 1.5.0, Modern Mimicry with Lootr ambush, Vein Keepers, Spiders On Ceiling + NeuroLib 0.3.0.1. Spider filter on by default (F8). Phantom rest threshold 144000. Offline checks only. Private note 055b6a6.
+
+Test 0.6.10 · REEL-0610-RU.md. Nature Compat 1.6.0 protocol 4. Optional tension after recorded catch, personal seasonal best and lifetime cosmetic tiers. Verify latency and actual RR lure consumption in multiplayer. Offline checks only. Private note 5d3c80e.

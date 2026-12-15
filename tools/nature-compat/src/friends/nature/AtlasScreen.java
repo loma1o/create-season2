@@ -49,7 +49,7 @@ public final class AtlasScreen extends Screen {
     private int x,y,selected,age,period,current,first,weather,zone,metric,delay;
     private String query="";
     private EditBox search;
-    private boolean stats,waiting=true,missing,historic;
+    private boolean reel,stats,waiting=true,missing,historic;
     private long count,grams;
     private int anglers,species;
     private final Set<String> caught=new HashSet<>();
@@ -95,7 +95,7 @@ static void receive(String data) {
         search.setHint(Component.literal("Поиск рыбы…"));
         search.setValue(query);
         search.setResponder(q->{query=q;filter();});
-        search.visible=!stats;
+        search.visible=!stats&&!reel;
         addWidget(search);
         request();
     }
@@ -132,9 +132,12 @@ static void receive(String data) {
         if(btn!=0&&btn!=1)return false;
         int step=btn==0?1:-1;
         if(hit(a,b,287,4,19,17)){onClose();return true;}
+        if(hit(a,b,219,4,66,17)){reel=true;search.visible=false;setFocused(null);return true;}
         if(hit(a,b,5,4,212,17)){
-            stats=a>=x+110;search.visible=!stats;setFocused(null);return true;
+            reel=false;
+            stats=a>=x+110;search.visible=!stats&&!reel;setFocused(null);return true;
         }
+        if(reel)return true;
         int sy=stats?29:134;
         if(hit(a,b,137,sy,19,17)){shift(-1);return true;}
         if(hit(a,b,215,sy,18,17)){shift(1);return true;}
@@ -194,7 +197,7 @@ private static String kg(long g){return String.format(Locale.ROOT,"%d.%03d кг"
             var row=top.get(i);
             String value=stats&&(metric==0||metric==2||metric==3)?""+row.value():kg(row.value());
             int space=Math.min(w/2,font.width(value));
-            fit(g,row.name(),l+17,y0+(gap-10)/2,w-26-space,WHITE);
+            fit(g,row.name(),l+17,y0+(gap-10)/2,w-26-space,row.name().equals(minecraft.player.getGameProfile().getName())&&ReelHud.total>=10?ReelHud.tint():WHITE);
             fit(g,value,l+w-space-4,y0+(gap-10)/2,space,i==0?GOLD:MINT);
         }
     }
@@ -232,9 +235,30 @@ private static String kg(long g){return String.format(Locale.ROOT,"%d.%03d кг"
         super.render(g,mx,my,dt);
         box(g,2,3,310,220,0x66000000);box(g,0,0,310,220,SEA);box(g,1,1,308,218,INK);
         g.fillGradient(x+2,y+2,x+308,y+23,0xff215358,0xff153742);
-        tab(g,"Атлас рыб",5,4,103,!stats);
-        tab(g,"Лига рыбаков",110,4,107,stats);
-        center(g,caught.size()+"/"+Atlas.ALL.size(),252,8,MINT);
+        tab(g,"Атлас рыб",5,4,58,!stats&&!reel);
+        tab(g,"Лига рыбаков",110,4,107,stats&&!reel);
+        tab(g,"Серия",219,4,66,reel);
+        if(!reel&&!stats)center(g,caught.size()+"/"+Atlas.ALL.size(),88,8,MINT);
+        if(reel){
+            center(g,"Вываживание  ·  Сезон "+ReelHud.season,155,35,MINT);
+            for(int i=0;i<3;i++){
+                int l=9+i*98;
+                box(g,l,53,95,40,0xff153742);
+                center(g,new String[]{"Подряд","Рекорд","Всего идеальных"}[i],l+47,59,WHITE);
+                center(g,""+new int[]{ReelHud.run,ReelHud.best,ReelHud.total}[i],l+47,76,ReelHud.tint());
+            }
+            center(g,"Отделка снасти  ·  за всё время",155,105,WHITE);
+            for(int i=1;i<=3;i++){
+                int l=9+(i-1)*98,need=new int[]{0,10,30,100}[i];
+                box(g,l,120,95,26,0xff153742);
+                center(g,new String[]{"","Нефрит","Янтарь","Аметист"}[i]+" "+need,l+47,129,ReelHud.total>=need?ReelHud.colors[i]:MUTED);
+            }
+            center(g,"Держи ПКМ при подсечке, затем меняй натяжение.",155,157,WHITE);
+            center(g,"50% времени в зоне — хорошо, 80% — идеально.",155,171,MINT);
+            center(g,"Пропуск и любой результат ниже идеала",155,188,WHITE);
+            center(g,"прерывают серию. Улов остаётся у тебя.",155,200,WHITE);
+            return;
+        }
         center(g,"×",296,8,hit(mx,my,287,4,19,17)?GOLD:WHITE);
         String tip=null;
         if(stats)statistics(g);

@@ -20,13 +20,16 @@
     "RancherMixin",
     "LavaCatchMixin",
     "MimicDefaultsMixin",
-    "LootrAmbushMixin"
+    "LootrAmbushMixin",
+    "RetrieveMixin",
+    "BaitMixin"
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "client": [
     "LivestockCoatMixin",
-    "SpiderFilterMixin"
+    "SpiderFilterMixin",
+    "BobberMixin"
   ]
 }

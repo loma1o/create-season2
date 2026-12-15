@@ -101,6 +101,22 @@ var old=ledger.save(new CompoundTag(),null);
   for(int ticks:new int[]{0,24000,72000,143999,144000,240000,Integer.MAX_VALUE}) for(int roll=0;roll<4;roll++) check(friends.nature.CaveRules.allowNight(ticks,roll)==(ticks>=144000&&roll==0),"phantoms");
   check(friends.nature.CaveRules.defaultChance("mimic_chance",10)==3 && friends.nature.CaveRules.defaultChance("primed_mimic_chance",10)==0,"odds");
   check(friends.nature.CaveRules.eligible("chests/simple_dungeon")&&!friends.nature.CaveRules.eligible("chests/village/village_house")&&!friends.nature.CaveRules.eligible("chests/spawn_bonus_chest"),"chests");
+  for(int kind=0;kind<5;kind++) for(int seed=-100;seed<=100;seed++){
+   var f=new friends.nature.Tension(kind,seed);
+   var still=new friends.nature.Tension(kind,seed);
+   while(f.age<f.length){
+    f.step(f.pos<f.center());still.step(true);
+    check(f.center()>=13&&f.center()<=87&&f.pos>=0&&f.pos<=100,"reel bounds");
+   }
+   check(friends.nature.Tension.grade(f.good,f.length)==2,"reachable perfect "+kind+" "+seed);
+   check(friends.nature.Tension.grade(still.good,still.length)==0,"no AFK perfect");
+  }
+  for(int i=0;i<=100;i++){
+   int grade=friends.nature.Tension.grade(i,100);
+   check(grade==(i>=80?2:i>=50?1:0),"threshold");
+   check(friends.nature.Tension.streak(7,grade)==(i>=80?8:0),"streak reset");
+   check(friends.nature.Tension.skin(i)==(i>=100?3:i>=30?2:i>=10?1:0),"cosmetics");
+  }
   System.out.println("PASS "+checks+" native transformed catalog, provenance marker and command SNBT checks; no game/world launched");
  }
 }
