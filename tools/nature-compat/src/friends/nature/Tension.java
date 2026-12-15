@@ -1,5 +1,8 @@
 package friends.nature;
 public final class Tension {
+ public static final int RADIUS=9;
+ public static int need(int tier){return switch(tier){case 1->100;case 2->300;case 3->1000;default->0;};}
+ public static int frame(int best){return best>=100?6:best>=50?5:best>=30?4:best>=20?3:best>=10?2:best>=5?1:0;}
  public int age,good,pos=50;
  public final int kind,seed,length;
  public Tension(int kind,int seed){this.kind=kind;this.seed=seed;length=48+Math.floorMod(seed,29);}
@@ -17,9 +20,9 @@ public final class Tension {
  public void step(boolean hold){
   pos=Math.max(0,Math.min(100,pos+(hold?5:-4)-(kind==2?2:0)));
   age++;
-  if(Math.abs(pos-center())<=13)good++;
+  if(Math.abs(pos-center())<=RADIUS)good++;
  }
- public static int grade(int hits,int ticks){return hits*5>=ticks*4?2:hits*2>=ticks?1:0;}
+ public static int grade(int hits,int ticks){return hits*3>=ticks*2?2:hits*3>=ticks?1:0;}
  public static int streak(int old,int grade){return grade==2?old+1:0;}
- public static int skin(int count){return count>=100?3:count>=30?2:count>=10?1:0;}
+ public static int skin(int count){return count>=need(3)?3:count>=need(2)?2:count>=need(1)?1:0;}
 }

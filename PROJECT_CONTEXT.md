@@ -184,3 +184,5 @@ Test 0.6.8 · NETHER-068-RU.md. YUNG fortresses, Piglin Proliferation, Nether De
 Test 0.6.9 · CAVES-069-RU.md. Nature Compat 1.5.0, Modern Mimicry with Lootr ambush, Vein Keepers, Spiders On Ceiling + NeuroLib 0.3.0.1. Spider filter on by default (F8). Phantom rest threshold 144000. Offline checks only. Private note 055b6a6.
 
 Test 0.6.10 · REEL-0610-RU.md. Nature Compat 1.6.0 protocol 4. Optional tension after recorded catch, personal seasonal best and lifetime cosmetic tiers. Verify latency and actual RR lure consumption in multiplayer. Offline checks only. Private note 5d3c80e.
+
+Test 0.6.11 · REEL-0611-RU.md. Nature Compat 1.6.1 protocol 5. Exact thirds, radius 9. Lifetime frames from saved seasonal best. Gear thresholds 100/300/1000. Offline checks only. Private note 525635c.

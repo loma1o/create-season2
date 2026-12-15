@@ -113,9 +113,15 @@ var old=ledger.save(new CompoundTag(),null);
   }
   for(int i=0;i<=100;i++){
    int grade=friends.nature.Tension.grade(i,100);
-   check(grade==(i>=80?2:i>=50?1:0),"threshold");
-   check(friends.nature.Tension.streak(7,grade)==(i>=80?8:0),"streak reset");
-   check(friends.nature.Tension.skin(i)==(i>=100?3:i>=30?2:i>=10?1:0),"cosmetics");
+   check(grade==(i>=67?2:i>=34?1:0),"threshold");
+   check(friends.nature.Tension.streak(7,grade)==(i>=67?8:0),"streak reset");
+   check(friends.nature.Tension.skin(i)==(i==100?1:0),"cosmetics");
+  }
+  for(int t=48;t<=76;t++)for(int h=0;h<=t;h++)
+   check(friends.nature.Tension.grade(h,t)==(h>=Math.ceil(2*t/3.0)?2:h>=Math.ceil(t/3.0)?1:0),"exact thirds");
+  for(int i=0;i<=1001;i++){
+   check(friends.nature.Tension.skin(i)==(i>=1000?3:i>=300?2:i>=100?1:0),"gear");
+   check(friends.nature.Tension.frame(i)==(i>=100?6:i>=50?5:i>=30?4:i>=20?3:i>=10?2:i>=5?1:0),"frames");
   }
   System.out.println("PASS "+checks+" native transformed catalog, provenance marker and command SNBT checks; no game/world launched");
  }

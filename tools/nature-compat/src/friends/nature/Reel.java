@@ -83,6 +83,7 @@ public final class Reel {
  }
  static CompoundTag season(ServerPlayer p,int number){
   var d=data(p);
+  if(d.getInt("best")>d.getInt("lifetimeRun"))d.putInt("lifetimeRun",d.getInt("best"));
   if(d.getInt("season")!=number){d.putInt("season",number);d.putInt("run",0);d.putInt("best",0);}
   return d;
  }
@@ -104,6 +105,7 @@ public final class Reel {
  static void send(ServerPlayer p,View v){PacketDistributor.sendToPlayer(p,v);}
  static void stats(ServerPlayer p){
   var d=season(p,FishingLedger.get(p.server).seasonNumber);
+  send(p,new View(0,-3,d.getInt("lifetimeRun"),0,0));
   send(p,new View(d.getInt("season"),-2,d.getInt("run"),d.getInt("best"),d.getInt("total")));
  }
  @SubscribeEvent public static void join(PlayerEvent.PlayerLoggedInEvent e){if(e.getEntity() instanceof ServerPlayer p)stats(p);}
@@ -127,6 +129,7 @@ public final class Reel {
    d.putInt("total",d.getInt("total")+1);
    if(r.season==FishingLedger.get(p.server).seasonNumber){
     int run=Tension.streak(r.old,grade);
+    d.putInt("lifetimeRun",Math.max(run,d.getInt("lifetimeRun")));
     d.putInt("run",run);d.putInt("best",Math.max(run,d.getInt("best")));
    }
   }
