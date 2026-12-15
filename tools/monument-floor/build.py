@@ -10,11 +10,14 @@ import zipfile
 source = Path(__file__).resolve().parent
 repo = source.parents[1]
 classpath = Path(sys.argv[1]).read_text().strip()
-filename = "friends-monument-floor-1.1.0.jar"
+filename = "friends-monument-floor-1.2.0.jar"
 artifact = repo / "artifacts" / filename
 with tempfile.TemporaryDirectory() as output:
-    subprocess.run(["javac", "--release", "21", "-proc:none", "-cp", classpath,
-                    "-d", output, *map(str, sorted(source.glob("*.java")))], check=True)
+    args = Path(output) / "compile.args"
+    args.write_text('-encoding UTF-8 --release 21 -proc:none -cp "' + classpath.replace(chr(92), '/') +
+                    '" -d "' + Path(output).as_posix() + '" ' +
+                    ' '.join('"' + p.as_posix() + '"' for p in sorted(source.glob("*.java"))), encoding="utf-8")
+    subprocess.run(["javac", "@" + str(args)], check=True)
     classes = Path(output)
     entries = {p.relative_to(classes).as_posix(): p.read_bytes() for p in classes.rglob("*.class")}
     entries["META-INF/neoforge.mods.toml"] = (source / "neoforge.mods.toml").read_bytes()

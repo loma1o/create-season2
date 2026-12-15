@@ -1,0 +1,48 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:nautilus_shell",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": "{\"text\": \"Раковина прилива\", \"italic\": false, \"color\": \"aqua\"}",
+                "minecraft:lore": [
+                  "{\"text\": \"Коллекция «Затонувшие города»\", \"italic\": false, \"color\": \"gray\"}"
+                ],
+                "minecraft:custom_data": {
+                  "friends_relic": "tide"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:prismarine_crystals",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": "{\"text\": \"Осколок маяка\", \"italic\": false, \"color\": \"aqua\"}",
+                "minecraft:lore": [
+                  "{\"text\": \"Коллекция «Затонувшие города»\", \"italic\": false, \"color\": \"gray\"}"
+                ],
+                "minecraft:custom_data": {
+                  "friends_relic": "beacon"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

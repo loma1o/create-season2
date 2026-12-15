@@ -3,6 +3,13 @@
   "minVersion": "0.8",
   "package": "friends.monumentfloor.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["MonumentBuildingAccess", "MonumentFloorMixin", "OverworldSeaLevelMixin"],
-  "injectors": {"defaultRequire": 1}
+  "mixins": [
+    "MonumentBuildingAccess",
+    "MonumentFloorMixin",
+    "OverworldSeaLevelMixin",
+    "SunkenCityFloorMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
 }

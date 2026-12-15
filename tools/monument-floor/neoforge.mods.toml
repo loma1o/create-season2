@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="friends_monument_floor"
-version="1.1.0"
+version="1.2.0"
 displayName="Create Friends Monument Floor"
 description="Use the Overworld generator sea level and anchor ocean monuments to their seabed."
 

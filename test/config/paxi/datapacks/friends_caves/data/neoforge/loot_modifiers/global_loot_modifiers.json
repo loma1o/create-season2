@@ -5,6 +5,11 @@
     "friends_caves:supplies",
     "friends_caves:relics",
     "friends_caves:album",
-    "friends_caves:directions"
+    "friends_caves:directions",
+    "friends_caves:sea_charts",
+    "friends_caves:city_chart",
+    "friends_caves:sea_relics",
+    "friends_caves:deep_archive",
+    "friends_caves:deep_cache"
   ]
 }

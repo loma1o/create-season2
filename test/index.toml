@@ -1988,7 +1988,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-monument-floor.pw.toml"
-hash = "ff0ae1343fc39687eaad33695656286d71db6f99b41ed3a90bb488d647bfd23a"
+hash = "5e0a74647d1d377a4217b8ea6139cfc09b5353d133af300b851ab8d731511709"
 metafile = true
 
 [[files]]
@@ -5155,11 +5155,11 @@ hash = "c7bab393a7afefda1436a19f1983711824bcedffefd3cffb75d9a8aa2d10f642"
 
 [[files]]
 file = "config/paxi/datapacks/friends_caves/data/minecraft/worldgen/multi_noise_biome_source_parameter_list/overworld.json.patch"
-hash = "6881c7fb90d8caa11e01d1a6e64c8bafcbca9da9eae93f7b6cc10739435f9b8c"
+hash = "6c93b1a08f6479f00d3b6ec069c71af65486cd9e03f1cdffdea4647dfb219a98"
 
 [[files]]
 file = "config/paxi/datapacks/friends_caves/data/neoforge/loot_modifiers/global_loot_modifiers.json"
-hash = "20a18c08681854c7bb9cecd34830ea71066d09c83368db506e5f3d9c7e17467c"
+hash = "b2ebcc3612c2f108ee01240e7477165f5c410cc9f35290c7a00ac89eb8491bd2"
 
 [[files]]
 file = "config/paxi/datapacks/friends_caves/data/nova_structures/tags/worldgen/biome/illager_hideout.json"
@@ -5198,4 +5198,53 @@ metafile = true
 [[files]]
 file = "mods/yungs-better-mineshafts.pw.toml"
 hash = "33d037de0950b6cd652e7abe074a0b07e722e7a3955716b64bd30711820e1cbf"
+metafile = true
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/friends_caves/loot_modifiers/city_chart.json"
+hash = "9d7f045b0899a155890cc0606d0db2cf8dc8d52fbe1c6ead70a699ee16a22c1f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/friends_caves/loot_modifiers/deep_archive.json"
+hash = "aab9180d2b8d9aa237bf775fbdd8dfc9991bdeaabf12cab9399923c23b22f065"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/friends_caves/loot_modifiers/deep_cache.json"
+hash = "cdcb2dbdf4072f0bba11bd8a141a6269ad37301d2e42ffcde54b4f74d2bdc495"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/friends_caves/loot_modifiers/sea_charts.json"
+hash = "a4730dfed30165bed81155b41c6dd1038147c2b0a924bfc21c3536c04cf63a8c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/friends_caves/loot_modifiers/sea_relics.json"
+hash = "9ea299e87dda59e855558edfca5834303f51979d9fbc0046d11183c8c72192cc"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/friends_caves/loot_table/chests/city_chart.json"
+hash = "a5a4ba2de5bfb4f2f5784a696e64c9cc3ed9a3363d0b3ecbdda908df0fda9e30"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/friends_caves/loot_table/chests/deep_archive.json"
+hash = "ce0dc5144c5ed7d65cfa92cc38bec1dbc843c6f00baa5fafa90bc135b6c8da71"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/friends_caves/loot_table/chests/deep_cache.json"
+hash = "4a038d567257354d5ac3017739395a0e1125b5b3e591299aa6d248d559f11543"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/friends_caves/loot_table/chests/sea_charts.json"
+hash = "1363bfa5877904223afbe29e4dcaad6c01d0cea04af86146adea725134e98c52"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/friends_caves/loot_table/chests/sea_relics.json"
+hash = "9250bdbd45e979bcc250a0d7e494a5b0d8b2d521da3b037782a14b09f8adf956"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/nova_structures/worldgen/structure/trident_trial_monument.json.patch"
+hash = "af394dd57b5fa163392ce4e389faed3f620079c6f74c2f45ade646c373e29018"
+
+[[files]]
+file = "mods/yungs-cave-biomes.pw.toml"
+hash = "76908e21a3d5fd9b415b8ff844f96f3a023f18917160aaddfdf1cfb3f9467a93"
 metafile = true

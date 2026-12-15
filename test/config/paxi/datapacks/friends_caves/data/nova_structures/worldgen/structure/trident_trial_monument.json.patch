@@ -1,0 +1,14 @@
+[
+  {
+    "op": "replace",
+    "path": "/start_height",
+    "value": {
+      "absolute": -2
+    }
+  },
+  {
+    "op": "add",
+    "path": "/project_start_to_heightmap",
+    "value": "OCEAN_FLOOR_WG"
+  }
+]
