@@ -1,0 +1,53 @@
+package friends.nature;
+
+import java.util.Locale;
+import friends.maritime.FishingSpecies;
+
+public final class Guide {
+    public static final String[] HABITATS={"Все биомы","Реки","Пруды","Болота","Джунгли","Океан","Тёплый океан","Глубокий океан","Холодные воды","Край"};
+    public static final String[] WEATHER={"Любая погода","Ясно","Дождь","Гроза","Любят дождь","Любят грозу"};
+    public static final String[] RARITY={"Обычная","Необычная","Редкая","Легендарная"};
+    public static final int[] COLORS={0xff91b7bf,0xff64e2a6,0xffb7a0ff,0xffffbf59};
+    public static int rarity(Atlas.Fish f){
+        if(f.weight()>0)return f.weight()<=3?3:f.weight()<=9?2:f.weight()<=19?1:0;
+        return switch(f.id()){
+            case "ancient_coelacanth","king_sturgeon" -> 3;
+            case "abyssal_angler","emperor_arowana","coral_empress","thunderfin","glacier_pike" -> 2;
+            case "cod","salmon","tropical","puffer","ua_pike","ua_perch" -> 0;
+            default -> 1;
+        };
+    }
+    public static boolean matches(Atlas.Fish f,int zone,int weather,String query){
+        boolean rain=f.id().equals("storm_marlin"),storm=f.id().equals("thunderfin");
+        if(!switch(weather){
+            case 1 -> !rain&&!storm;
+            case 2 -> !storm;
+            case 4 -> rain||f.bonus().equals("R");
+            case 5 -> rain||storm||f.bonus().equals("S")||f.bonus().equals("R");
+            default -> true;
+        })return false;
+        String id=f.id();
+        if(zone>0&&!switch(f.zone()){
+            case "F" -> zone<=4||zone==8;
+            case "B" -> zone==7;
+            case "W" -> zone==6;
+            case "O" -> zone>=5&&zone<=7;
+            case "R" -> zone==1;
+            default -> switch(id){
+                case "golden_bass","copper_trout","whiskered_catfish","mudskip_gar" -> zone==1;
+                case "lake_perch","mirror_carp","moonlit_koi" -> zone==2;
+                case "swamp_lurker","ua_perch" -> zone==3;
+                case "ua_pike" -> zone==1||zone==3;
+                case "jungle_piranha","emperor_arowana" -> zone==4;
+                case "silver_herring","sunfin_tuna","storm_marlin","thunderfin" -> zone>=5&&zone<=7;
+                case "coral_empress","ember_snapper" -> zone==6;
+                case "deep_grouper","abyssal_angler","ancient_coelacanth" -> zone==7;
+                case "glacier_pike","frostfin_char" -> zone==8;
+                case "void_skate" -> zone==9;
+                default -> true;
+            };
+        })return false;
+        return (FishingSpecies.name(id)+" "+id+" "+f.place()).toLowerCase(Locale.ROOT).replace('ё','е')
+            .contains(query.trim().toLowerCase(Locale.ROOT).replace('ё','е'));
+    }
+}

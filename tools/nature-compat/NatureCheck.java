@@ -54,6 +54,41 @@ var ids=new HashSet<String>();
   ledger.caught(player,"Alex","ha_carp",15000);
   ledger.caught(player,"Alex","ha_carp",5000);
   check(ledger.top(false,"ha_carp").get(0).grams()==15000&&ledger.top(true,"ha_carp").size()==1,"legacy record above new maximum preserved");
+var old=ledger.save(new CompoundTag(),null);
+  old.remove("friends_journal");
+  var book=FishingLedger.load(old,null);
+  var journal=(Journal.Source)(Object)book;
+  String first=journal.friends$snapshot(player,0);
+  check(first.startsWith("1\t1\t1\t0\t0\t1\t1\tha_carp\n"),"old best, no fabricated totals");
+  UUID other=UUID.randomUUID();
+  book.caught(player,"Alex","cod",1234);
+  book.caught(player,"Alex","cod",200);
+  book.caught(other,"Sam","cod",1234);
+  book.caught(other,"Sam","absent",500);
+  book.caught(other,"Sam","cod",-1);
+  String live=journal.friends$snapshot(player,0);
+  check(live.startsWith("1\t1\t1\t3\t2668\t2\t2\tcod,ha_carp\n"),"counts include repeat catch, exclude invalid");
+  check(live.contains("cod\tAlex\t1234\ncod\tSam\t1234"),"tie order");
+  check(live.contains("#0\tAlex\t2")&&live.contains("#1\tAlex\t1434")&&live.contains("#2\tAlex\t2")
+    &&live.contains("#3\tAlex\t2")&&live.contains("#4\tAlex\t15000")&&live.contains("#5\tAlex\t717"),"six stats");
+  book.nextSeason();
+  book.caught(other,"Sam","ha_tuna",5600);
+  var copy=FishingLedger.load(book.save(new CompoundTag(),null),null);
+  var fresh=(Journal.Source)(Object)copy;
+  check(fresh.friends$snapshot(player,1).equals(live.replaceFirst("^1\t1","1\t2")),"archive survives restart");
+  check(fresh.friends$snapshot(player,0).startsWith("2\t2\t1\t1\t5600\t1\t1\tcod,ha_carp\n"),"season reset and permanent collection");
+  check(fresh.friends$snapshot(other,-1).startsWith("-1\t2\t1\t4\t8268\t2\t3\tcod,ha_tuna\n"),"alltime after restart, private collection");
+  for(var f:Atlas.ALL){
+   check(Guide.matches(f,0,0,"")&&Guide.matches(f,0,3,""),"eligible in storm filter");
+   check(Guide.rarity(f)>=0&&Guide.rarity(f)<4,"valid color");
+   check(Guide.matches(f,0,1,"")==!Set.of("storm_marlin","thunderfin").contains(f.id()),"clear");
+   check(Guide.matches(f,0,2,"")==!f.id().equals("thunderfin"),"rain");
+  }
+  check(Atlas.ALL.stream().filter(f->Guide.matches(f,7,5,"тунец")).anyMatch(f->f.id().equals("ha_tuna")),"combined filter");
+  check(Atlas.ALL.stream().noneMatch(f->Guide.matches(f,1,0,"тунец")),"no ocean tuna in rivers");
+  var historical=Journal.historicCounts(fresh.friends$snapshot(player,-1),Map.of("Alex",88,"Sam",20,"#sys",99));
+  check(historical.startsWith("-1\t2\t1\t108\t8268")&&historical.contains("#0\tAlex\t88")&&!historical.contains("#0\tAlex\t2")&&historical.contains("#1\tSam\t6834"),"RR counts replace partial count without changing grams");
+  check(Journal.historicCounts(live,Map.of("Alex",88)).equals(live),"season count untouched");
   System.out.println("PASS "+checks+" native transformed catalog, provenance marker and command SNBT checks; no game/world launched");
  }
 }

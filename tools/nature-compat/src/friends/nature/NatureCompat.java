@@ -13,7 +13,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 @Mod("friends_nature_compat")
 public final class NatureCompat {
-    public record Request() implements CustomPacketPayload {
+    public record Request(int period) implements CustomPacketPayload {
         static final Type<Request> ID=new Type<>(ResourceLocation.parse("friends_nature_compat:request"));
         public Type<Request> type(){return ID;}
     }
@@ -24,19 +24,24 @@ public final class NatureCompat {
     private final Map<ServerPlayer,Integer> last=new WeakHashMap<>();
     public NatureCompat(IEventBus bus){bus.addListener(this::register);}
     private void register(RegisterPayloadHandlersEvent event) {
-        var registrar=event.registrar("1");
-        registrar.playToServer(Request.ID,StreamCodec.unit(new Request()),(packet,ctx)->{
+        var registrar=event.registrar("2");
+        registrar.playToServer(Request.ID,StreamCodec.composite(ByteBufCodecs.VAR_INT,Request::period,Request::new),(packet,ctx)->{
             if(!(ctx.player() instanceof ServerPlayer player))return;
             int tick=player.tickCount;
-            if(tick-last.getOrDefault(player,-100)<10)return;
+            if(tick-last.getOrDefault(player,-100)<4)return;
             last.put(player,tick);
             var ledger=FishingLedger.get(player.server);
-            var data=new StringBuilder().append(ledger.seasonNumber);
-            for(boolean all:List.of(false,true))for(var fish:Atlas.ALL)
-                for(var entry:ledger.top(all,fish.id()))
-                    data.append('\n').append(all?"A":"S").append(fish.id()).append('\t')
-                        .append(entry.name().replaceAll("\\p{Cntrl}","")).append('\t').append(entry.grams());
-            PacketDistributor.sendToPlayer(player,new Results(data.toString()));
+            String data=((Journal.Source)(Object)ledger).friends$snapshot(player.getUUID(),packet.period());
+            if(packet.period()==-1){
+                var board=player.server.getScoreboard();
+                var objective=board.getObjective("rr.caught");
+                if(objective!=null){
+                    var scores=new HashMap<String,Integer>();
+                    for(var row:board.listPlayerScores(objective))scores.put(row.owner(),row.value());
+                    data=Journal.historicCounts(data,scores);
+                }
+            }
+            PacketDistributor.sendToPlayer(player,new Results(data));
         });
         registrar.playToClient(Results.ID,StreamCodec.composite(ByteBufCodecs.stringUtf8(60000),
             Results::text,Results::new),(packet,ctx)->AtlasScreen.receive(packet.text()));

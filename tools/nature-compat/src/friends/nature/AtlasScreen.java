@@ -25,14 +25,13 @@ public final class AtlasScreen extends Screen {
     public static final class Entry {
         @SubscribeEvent public static void add(ScreenEvent.Init.Post event) {
             if(!(event.getScreen() instanceof InventoryScreen inv))return;
-            var button=new Button(inv.getGuiLeft()+150,inv.getGuiTop()+61,18,18,Component.literal("Атлас рыбалки"),
-                    b->Minecraft.getInstance().setScreen(new AtlasScreen(inv)),supplier->supplier.get()) {
+            var button=new Button(inv.getGuiLeft()+149,inv.getGuiTop()+61,20,18,Component.empty(),
+                    b->Minecraft.getInstance().setScreen(new AtlasScreen(inv)),supplier->Component.literal("Рыболовный атлас")) {
                 final ItemStack icon=new ItemStack(Items.TROPICAL_FISH);
                 @Override public void renderWidget(GuiGraphics g,int mx,int my,float dt) {
-                    setPosition(inv.getGuiLeft()+150,inv.getGuiTop()+61);
-                    g.fill(getX(),getY(),getX()+18,getY()+18,isHovered()?GOLD:SEA);
-                    g.fill(getX()+1,getY()+1,getX()+17,getY()+17,INK);
-                    g.renderItem(icon,getX()+1,getY()+1);
+                    setPosition(inv.getGuiLeft()+149,inv.getGuiTop()+61);
+                    super.renderWidget(g,mx,my,dt);
+                    g.renderItem(icon,getX()+2,getY()+1);
                 }
             };
             button.setTooltip(Tooltip.create(Component.literal("Рыболовный атлас и рекорды")));
@@ -41,16 +40,20 @@ public final class AtlasScreen extends Screen {
     }
     private static final int INK=0xff0a1c28,PANEL=0xff112f3b,SEA=0xff297070,
         MINT=0xff85ead3,GOLD=0xffffcf76,WHITE=0xfff1f8ed,MUTED=0xffa4c4ca;
-    private static final int PAGE=25;
+    private static final int PAGE=20;
     private final Screen parent;
-    private record Row(String name,String weight){}
+    private record Row(String name,long value){}
     private final Map<String,List<Row>> records=new HashMap<>();
     private final Map<String,ItemStack> icons=new HashMap<>();
     private List<Atlas.Fish> visible=Atlas.ALL;
-    private int x,y,selected,age;
-    private String season="",query="";
+    private int x,y,selected,age,period,current,first,weather,zone,metric,delay;
+    private String query="";
     private EditBox search;
-    private boolean lifetime;
+    private boolean stats,waiting=true,missing,historic;
+    private long count,grams;
+    private int anglers,species;
+    private final Set<String> caught=new HashSet<>();
+    private static final String[] METRICS={"Уловы","Масса","Виды","Рекорды","Трофей","Средний вес"};
     private AtlasScreen(Screen parent) {
         super(Component.literal("Рыболовный атлас"));
         this.parent=parent;
@@ -60,53 +63,96 @@ public final class AtlasScreen extends Screen {
             icons.put(f.id(),stack);
         }
     }
-    static void receive(String data) {
-        if(!(Minecraft.getInstance().screen instanceof AtlasScreen screen))return;
+static void receive(String data) {
+        if(!(Minecraft.getInstance().screen instanceof AtlasScreen s))return;
         String[] lines=data.split("\n");
-        screen.season=lines[0];
-        screen.records.clear();
-        for(int i=1;i<lines.length;i++) {
+        var h=lines[0].split("\t",-1);
+        int incoming=Integer.parseInt(h[0]),latest=Integer.parseInt(h[1]);
+        if(s.period==0&&incoming!=latest)return;
+        if(s.period!=0&&s.period!=incoming)return;
+        s.current=latest;s.period=incoming;s.first=Integer.parseInt(h[2]);
+        s.count=Long.parseLong(h[3]);s.grams=Long.parseLong(h[4]);
+        s.anglers=Integer.parseInt(h[5]);s.species=Integer.parseInt(h[6]);
+        s.historic=h.length>8;
+        s.caught.clear();
+        if(!h[7].isEmpty())Collections.addAll(s.caught,h[7].split(","));
+        s.records.clear();
+        for(int i=1;i<lines.length;i++){
             var t=lines[i].split("\t");
-            screen.records.computeIfAbsent(t[0],k->new ArrayList<>()).add(new Row(t[1],FishingLedger.kg(Integer.parseInt(t[2]))));
+            s.records.computeIfAbsent(t[0],k->new ArrayList<>()).add(new Row(t[1],Long.parseLong(t[2])));
         }
+        s.waiting=false;s.delay=0;
+        if(s.missing)s.filter();
     }
-    @Override protected void init() {
-        x=(width-310)/2;y=(height-210)/2;
-        search=new EditBox(font,x+10,y+30,114,14,Component.literal("Поиск рыбы"));
+    private void filter(){
+        var keep=visible.isEmpty()?null:visible.get(selected);
+        visible=Atlas.ALL.stream().filter(f->Guide.matches(f,zone,weather,query)&&(!missing||!caught.contains(f.id()))).toList();
+        selected=keep==null?0:Math.max(0,visible.indexOf(keep));
+    }
+    @Override protected void init(){
+        x=(width-310)/2;y=(height-220)/2;
+        search=new EditBox(font,x+10,y+29,114,14,Component.literal("Поиск рыбы"));
         search.setHint(Component.literal("Поиск рыбы…"));
         search.setValue(query);
-        search.setResponder(q->{
-            query=q;selected=0;
-            var key=q.trim().toLowerCase(Locale.ROOT).replace('ё','е');
-            visible=Atlas.ALL.stream().filter(f->(FishingSpecies.name(f.id())+" "+f.id()+" "+f.place())
-                .toLowerCase(Locale.ROOT).replace('ё','е').contains(key)).toList();
-        });
+        search.setResponder(q->{query=q;filter();});
+        search.visible=!stats;
         addWidget(search);
         request();
     }
-    private void request(){PacketDistributor.sendToServer(new NatureCompat.Request());}
-    @Override public void tick(){if(++age==20&&season.isEmpty())request();}
+    private void request(){age=0;waiting=true;PacketDistributor.sendToServer(new NatureCompat.Request(period));}
+    @Override public void tick(){
+        if(delay>0){if(--delay==0)request();}
+        else if(waiting&&++age>=30)request();
+    }
     @Override public boolean isPauseScreen(){return false;}
     @Override public void onClose(){minecraft.setScreen(parent);}
     private boolean hit(double a,double b,int l,int t,int w,int h){return a>=x+l&&a<x+l+w&&b>=y+t&&b<y+t+h;}
     private void page(int step){
         if(!visible.isEmpty())selected=Math.floorMod(selected/PAGE+step,(visible.size()+PAGE-1)/PAGE)*PAGE;
     }
+    private void period(int value){
+        if(current==0||value==period)return;
+        period=value;waiting=true;delay=3;
+    }
+    private void shift(int step){
+        if(current==0)return;
+        if(period==-1)period(current);
+        else period(Math.clamp(period+step,first,current));
+    }
     @Override public boolean mouseScrolled(double a,double b,double dx,double dy){
-        if(dy!=0)page(dy>0?-1:1);
+        if(dy==0)return false;
+        int step=dy>0?-1:1;
+        if(!stats&&hit(a,b,8,47,118,16)){zone=Math.floorMod(zone+step,Guide.HABITATS.length);filter();}
+        else if(!stats&&hit(a,b,8,65,118,16)){weather=Math.floorMod(weather+step,Guide.WEATHER.length);filter();}
+        else if(stats||a>=x+132)shift(-step);
+        else page(step);
         return true;
     }
     @Override public boolean mouseClicked(double a,double b,int btn) {
-        if(btn==0){
-            if(hit(a,b,287,4,19,17)){onClose();return true;}
-            if(hit(a,b,8,178,24,21)){page(-1);return true;}
-            if(hit(a,b,102,178,24,21)){page(1);return true;}
-            if(hit(a,b,138,130,164,18)){lifetime=a>=x+220;return true;}
-            if(hit(a,b,9,49,115,115)){
-                int i=selected/PAGE*PAGE+(int)(a-x-9)/23+5*((int)(b-y-49)/23);
-                if(i<visible.size())selected=i;
-                return true;
-            }
+        if(btn!=0&&btn!=1)return false;
+        int step=btn==0?1:-1;
+        if(hit(a,b,287,4,19,17)){onClose();return true;}
+        if(hit(a,b,5,4,212,17)){
+            stats=a>=x+110;search.visible=!stats;setFocused(null);return true;
+        }
+        int sy=stats?29:134;
+        if(hit(a,b,137,sy,19,17)){shift(-1);return true;}
+        if(hit(a,b,215,sy,18,17)){shift(1);return true;}
+        if(hit(a,b,156,sy,59,17)){period(current);return true;}
+        if(hit(a,b,235,sy,64,17)){period(-1);return true;}
+        if(stats){
+            for(int i=0;i<6;i++)if(hit(a,b,9,83+i*20,94,18)){metric=i;return true;}
+            return true;
+        }
+        if(hit(a,b,8,47,118,16)){zone=Math.floorMod(zone+step,Guide.HABITATS.length);filter();return true;}
+        if(hit(a,b,8,65,118,16)){weather=Math.floorMod(weather+step,Guide.WEATHER.length);filter();return true;}
+        if(hit(a,b,8,196,118,18)){missing=!missing;filter();return true;}
+        if(hit(a,b,8,177,24,17)){page(-1);return true;}
+        if(hit(a,b,102,177,24,17)){page(1);return true;}
+        if(hit(a,b,9,84,115,92)){
+            int i=selected/PAGE*PAGE+(int)(a-x-9)/23+5*((int)(b-y-84)/23);
+            if(i<visible.size())selected=i;
+            return true;
         }
         return super.mouseClicked(a,b,btn);
     }
@@ -123,61 +169,127 @@ public final class AtlasScreen extends Screen {
         String event=switch(f.bonus()){case "N"->"ночь";case "R"->"дождь";case "S"->"гроза";default->"день";};
         return "Чаще: "+when+" / "+event;
     }
+private static String kg(long g){return String.format(Locale.ROOT,"%d.%03d кг",g/1000,g%1000);}
+    private void tab(GuiGraphics g,String name,int l,int t,int w,boolean active){
+        box(g,l,t,w,17,active?SEA:0xff183c49);
+        if(active)box(g,l,t+16,w,1,MINT);
+        center(g,name,l+w/2,t+4,active?WHITE:MUTED);
+    }
+    private void seasons(GuiGraphics g,int t){
+        tab(g,"<",137,t,18,period>first);
+        tab(g,"Сезон "+(period<1?current:period),156,t,58,period>0);
+        tab(g,">",215,t,18,period>0&&period<current);
+        tab(g,"Всё время",235,t,64,period==-1);
+    }
+    private void ranking(GuiGraphics g,String id,int rows,int l,int t,int w,int gap){
+        var top=records.getOrDefault(id,List.of());
+        if(waiting||top.isEmpty()){
+            center(g,waiting?"Загрузка…":"Уловов пока нет",l+w/2,t+gap,MUTED);return;
+        }
+        for(int i=0;i<rows;i++){
+            int y0=t+gap*i;
+            box(g,l,y0,w,gap-2,i==0?0xff27494b:INK);
+            label(g,""+(i+1),l+4,y0+(gap-10)/2,i==0?GOLD:MUTED);
+            if(i>=top.size()){label(g,"—",l+19,y0+(gap-10)/2,MUTED);continue;}
+            var row=top.get(i);
+            String value=stats&&(metric==0||metric==2||metric==3)?""+row.value():kg(row.value());
+            int space=Math.min(w/2,font.width(value));
+            fit(g,row.name(),l+17,y0+(gap-10)/2,w-26-space,WHITE);
+            fit(g,value,l+w-space-4,y0+(gap-10)/2,space,i==0?GOLD:MINT);
+        }
+    }
+    private void statistics(GuiGraphics g){
+        label(g,"РЫБАЛКА СЕРВЕРА",10,33,GOLD);
+        seasons(g,29);
+        String[] keys={"Уловов","Общая масса","Рыбаков","Видов"};
+        String[] vals={""+count,kg(grams),""+anglers,species+"/82"};
+        int[] left={9,72,177,241,303};
+        for(int i=0;i<4;i++){
+            int l=left[i],w=left[i+1]-l-2;
+            box(g,l,50,w,29,PANEL);
+            label(g,keys[i],l+4,54,MUTED);
+            fit(g,waiting?"…":vals[i],l+4,66,w-8,MINT);
+        }
+        for(int i=0;i<6;i++)tab(g,METRICS[i],9,83+i*20,94,metric==i);
+        String caption=switch(metric){
+            case 0->"Больше всего уловов";
+            case 1->"Суммарный вес";
+            case 2->"Разных видов поймано";
+            case 3->"Первых мест по видам";
+            case 4->"Самая тяжёлая рыба";
+            default->"Средний вес одной рыбы";
+        };
+        label(g,caption,111,85,GOLD);
+        ranking(g,"#"+metric,5,109,99,192,20);
+        fit(g,historic?"Уловы по нику из Reel Rivals · масса и среднее с 0.6.3":"Количество, масса и средний вес считаются с 0.6.3",10,205,290,MUTED);
+    }
+    private void check(GuiGraphics g,int l,int t){
+        box(g,l,t,9,8,INK);
+        for(int i=0;i<3;i++)box(g,l+1+i,t+3+i,2,2,MINT);
+        for(int i=0;i<5;i++)box(g,l+3+i,t+5-i,1,2,MINT);
+    }
     @Override public void render(GuiGraphics g,int mx,int my,float dt) {
         super.render(g,mx,my,dt);
-        box(g,2,3,310,210,0x66000000);box(g,0,0,310,210,SEA);box(g,1,1,308,208,INK);
+        box(g,2,3,310,220,0x66000000);box(g,0,0,310,220,SEA);box(g,1,1,308,218,INK);
         g.fillGradient(x+2,y+2,x+308,y+23,0xff215358,0xff153742);
-        label(g,"РЫБОЛОВНЫЙ АТЛАС",10,8,MINT);
-        label(g,Atlas.ALL.size()+" вида",225,8,WHITE);
+        tab(g,"Атлас рыб",5,4,103,!stats);
+        tab(g,"Лига рыбаков",110,4,107,stats);
+        center(g,caught.size()+"/82",252,8,MINT);
         center(g,"×",296,8,hit(mx,my,287,4,19,17)?GOLD:WHITE);
-        search.render(g,mx,my,dt);
-        box(g,132,27,171,175,PANEL);
         String tip=null;
-        int start=selected/PAGE*PAGE;
-        for(int i=0;i<PAGE&&start+i<visible.size();i++) {
-            int l=9+i%5*23,t=49+i/5*23;
-            var f=visible.get(start+i);
-            boolean hover=hit(mx,my,l,t,22,22);
-            box(g,l,t,22,22,start+i==selected?GOLD:hover?MINT:PANEL);
-            box(g,l+1,t+1,20,20,start+i==selected?SEA:INK);
-            g.renderItem(icons.get(f.id()),x+l+3,y+t+3);
-            if(hover)tip=FishingSpecies.name(f.id());
+        if(stats)statistics(g);
+        else {
+            search.render(g,mx,my,dt);
+            for(int i=0;i<2;i++){
+                int t=47+i*18;
+                box(g,8,t,118,16,hit(mx,my,8,t,118,16)?SEA:PANEL);
+                fit(g,i==0?Guide.HABITATS[zone]:Guide.WEATHER[weather],12,t+4,99,WHITE);
+                label(g,">",115,t+4,MINT);
+            }
+            int start=selected/PAGE*PAGE;
+            for(int i=0;i<PAGE&&start+i<visible.size();i++) {
+                int l=9+i%5*23,t=84+i/5*23;
+                var f=visible.get(start+i);
+                boolean hover=hit(mx,my,l,t,22,22);
+                int rarity=Guide.rarity(f),color=Guide.COLORS[rarity];
+                box(g,l,t,22,22,start+i==selected?GOLD:hover?WHITE:PANEL);
+                box(g,l+1,t+1,20,20,start+i==selected?SEA:INK);
+                box(g,l+1,t+19,20,2,color);
+                g.renderItem(icons.get(f.id()),x+l+3,y+t+2);
+                if(caught.contains(f.id())){
+                    g.pose().pushPose();g.pose().translate(0,0,220);check(g,l+13,t+12);g.pose().popPose();
+                }
+                if(hover)tip=FishingSpecies.name(f.id())+" · "+Guide.RARITY[rarity]+(caught.contains(f.id())?" · Есть":"");
+            }
+            tab(g,"<",8,177,24,false);tab(g,">",102,177,24,false);
+            center(g,visible.isEmpty()?"0 / 0":(selected/PAGE+1)+" / "+((visible.size()+PAGE-1)/PAGE),67,181,WHITE);
+            tab(g,missing?"Не пойманы":"Все · "+visible.size(),8,196,118,missing);
+            box(g,132,27,171,186,PANEL);
+            if(!visible.isEmpty()){
+                var f=visible.get(selected);
+                int rarity=Guide.rarity(f),color=Guide.COLORS[rarity];
+                g.fillGradient(x+138,y+32,x+178,y+72,0xff25616b,INK);
+                box(g,138,71,40,2,color);
+                g.pose().pushPose();g.pose().translate(x+142,y+36,0);g.pose().scale(2,2,1);
+                g.renderItem(icons.get(f.id()),0,0);g.pose().popPose();
+                fit(g,FishingSpecies.name(f.id()),183,35,115,WHITE);
+                fit(g,kg(f.min()*100).replace(" кг","")+" – "+kg(f.max()*100),183,49,115,GOLD);
+                label(g,Guide.RARITY[rarity],183,62,color);
+                label(g,"ГДЕ ЛОВИТЬ",139,79,MINT);
+                fit(g,f.place(),139,91,157,WHITE);
+                fit(g,f.weight()>0?bonus(f):f.place().contains("*")?"* Умеренный биом вне рек":"Без сезонного бонуса",139,104,157,MUTED);
+                label(g,"ЛУЧШИЕ УЛОВЫ",139,120,GOLD);
+                seasons(g,134);
+                ranking(g,f.id(),3,138,155,161,18);
+            } else {
+                center(g,"Нет совпадений",217,101,WHITE);
+                center(g,"Измени фильтры",217,115,MUTED);
+            }
+            if(hit(mx,my,8,47,118,34))tip="ЛКМ / ПКМ или колесо";
+            if(hit(mx,my,8,196,118,18))tip=missing?"Показать всех":"Только не пойманные";
         }
-        if(visible.isEmpty()){center(g,"Нет совпадений",67,99,MUTED);return;}
-        center(g,"Найдено: "+visible.size(),67,166,MUTED);
-        for(int l:new int[]{8,102}){
-            box(g,l,178,24,21,hit(mx,my,l,178,24,21)?SEA:PANEL);
-            center(g,l==8?"<":">",l+12,184,MINT);
-        }
-        center(g,(selected/PAGE+1)+" / "+((visible.size()+24)/25),67,184,WHITE);
-        var f=visible.get(selected);
-        g.fillGradient(x+138,y+32,x+178,y+72,0xff25616b,INK);
-        g.pose().pushPose();g.pose().translate(x+142,y+36,0);g.pose().scale(2,2,1);
-        g.renderItem(icons.get(f.id()),0,0);g.pose().popPose();
-        fit(g,FishingSpecies.name(f.id()),183,35,115,WHITE);
-        fit(g,FishingLedger.kg(f.min()*100)+" – "+FishingLedger.kg(f.max()*100)+" кг",183,49,115,GOLD);
-        String rarity=f.weight()==0?"":f.weight()<=3?"Легендарная":f.weight()<=9?"Редкая":f.weight()<=19?"Необычная":"Обычная";
-        label(g,rarity,183,62,f.weight()<=3?GOLD:MINT);
-        label(g,"ГДЕ ЛОВИТЬ",139,79,MINT);
-        fit(g,f.place(),139,91,157,WHITE);
-        fit(g,f.weight()>0?bonus(f):f.place().contains("*")?"* Умеренный биом вне рек":"Без сезонного бонуса",139,103,157,MUTED);
-        label(g,"ЛУЧШИЕ УЛОВЫ",139,118,GOLD);
-        for(int i=0;i<2;i++){
-            int l=138+i*82;
-            boolean active=lifetime==(i==1);
-            box(g,l,130,80,17,active?SEA:INK);
-            center(g,i==0?"Сезон "+season:"За всё время",l+40,134,active?WHITE:MUTED);
-        }
-        var rows=records.getOrDefault((lifetime?"A":"S")+f.id(),List.of());
-        for(int i=0;i<3;i++){
-            int t=152+i*16;
-            label(g,""+(i+1),140,t,i==0?GOLD:MUTED);
-            if(i>=rows.size()){label(g,season.isEmpty()?"Загрузка…":"Свободно",154,t,MUTED);continue;}
-            var row=rows.get(i);
-            fit(g,row.name(),154,t,78,WHITE);
-            String kg=row.weight()+" кг";
-            label(g,kg,298-font.width(kg),t,MINT);
-        }
+        if(hit(mx,my,137,stats?29:134,97,17))tip="Колесо — сезон, номер — текущий";
+        if(hit(mx,my,222,4,62,17))tip="Ваша коллекция за всё время";
         if(tip!=null)g.renderTooltip(font,Component.literal(tip),mx,my);
     }
 }

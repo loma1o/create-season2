@@ -12,7 +12,8 @@
     "FishingCompatMixin",
     "FishingNamesMixin",
     "FishingDisplayMixin",
-    "RainMixin"
+    "RainMixin",
+    "JournalMixin"
   ],
   "injectors": {
     "defaultRequire": 1
