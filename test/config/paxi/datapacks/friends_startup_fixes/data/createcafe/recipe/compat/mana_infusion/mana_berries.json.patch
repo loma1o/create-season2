@@ -8,5 +8,13 @@
         "modid": "botania"
       }
     ]
+  },
+  {
+    "op": "replace",
+    "path": "/output",
+    "value": {
+      "id": "createcafe:mana_berries",
+      "count": 1
+    }
   }
 ]

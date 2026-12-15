@@ -131,6 +131,9 @@ def build(fixture):
                 value.setdefault('neoforge:conditions', []).append({'type': 'neoforge:mod_loaded', 'modid': serializer[1].split(':')[0]})
             assert missing or serializer, rid
             report['conditional_recipes'].append(rid)
+        if rid == 'createcafe:compat/mana_infusion/mana_berries':
+            assert value['output'] == {'item': 'createcafe:mana_berries'}
+            value['output'] = {'id': 'createcafe:mana_berries', 'count': 1}
         write(path, value)
 
     for rid, message in errors['loot_tables'].items():

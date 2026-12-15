@@ -55,7 +55,20 @@ def validate(fixture, java):
             assert result != value, name
             decoded[name] = result
             count += 1
-    assert len(list(output.rglob('*.json.patch'))) == 329
+    assert len(list(output.rglob('*.json.patch'))) == 337
+    assert decoded['data/createcafe/recipe/compat/mana_infusion/mana_berries.json']['output'] == {'id':'createcafe:mana_berries', 'count':1}
+    for heat in ('smelting','blasting'):
+        assert decoded[f'data/create/recipe/{heat}/silver_ingot_compat_galosphere.json']['result']['id'] == 'occultism:silver_ingot'
+    assert decoded['data/create/recipe/splashing/galosphere/crushed_raw_silver.json']['results'][0] == {'id':'occultism:silver_nugget','count':9}
+    for boss in ('ancient_remnant','ender_guardian','leviathan','netherite_monstrosity'):
+        assert decoded[f'data/cataclysm_spellbooks/loot_table/entities/additional_{boss}_loot.json']['type'] == 'minecraft:entity'
+    assert decoded['data/aquamirae/loot_table/stashes/treasure_pouch.json']['pools'][0]['entries'][0]['value'] == 'friends:stashes/pouch_gold'
+    outfits = json.loads((output/'data/mcamobcompat/skins/clothing/neutral.json').read_text())
+    assert len(outfits) == len({row['id'] for row in outfits}) == 220
+    assert all(row['exclude'] and row['profession'] for row in outfits)
+    drinks = json.loads((output/'data/smarterfarmers/tags/item/villagers_cant_eat.json').read_text())
+    assert not drinks['replace'] and len(set(drinks['values'])) == 57
+    assert all(item.startswith('createcafe:') for item in drinks['values'])
     prefix = 'data/createsprings/recipe/sequenced_assembly/'
     for key in ('pse', 'punchcard'):
         value = decoded[prefix + key + '.json']
@@ -118,7 +131,7 @@ def validate(fixture, java):
     assert run.returncode != 0 and 'Unexpected JAR version/local edits' in run.stderr
     assert path.read_bytes() == saved + b'UNEXPECTED-LOCAL-EDIT'
     path.write_bytes(saved)
-    result = {'jsonPatchFiles': 329, 'pinnedResourcesPatched': count, 'pinnedJarsPatched': 10,
+    result = {'jsonPatchFiles': 337, 'pinnedResourcesPatched': count, 'pinnedJarsPatched': 10,
               'onlyDeclaredJarEntriesChanged': allowed_counts, 'originalJarBackupsVerified': True,
               'repeatRunIdempotent': True, 'packwizRestorationRepaired': True, 'unknownEditsPreservedAndRejected': True,
               'nativeBclibAsmAndExecutableGuardCheck': 'passed separately by GuardCheck.java',

@@ -188,3 +188,5 @@ Test 0.6.10 · REEL-0610-RU.md. Nature Compat 1.6.0 protocol 4. Optional tension
 Test 0.6.11 · REEL-0611-RU.md. Nature Compat 1.6.1 protocol 5. Exact thirds, radius 9. Lifetime frames from saved seasonal best. Gear thresholds 100/300/1000. Offline checks only. Private note 525635c.
 
 Test 0.6.12 · Nature Compat 1.6.2. FireRingMixin adds Northstar OXYGEN_DEPRIVED to Piglin Proliferation 2.0.16. Recheck if the subclass starts calling super. Verified both transformed classes offline, dedicated server startup pending. Private note a2ccfa2.
+
+Test 0.6.13 · STARTUP-0613-RU.md. Startup data fixes for silver, mana berries, villager diet, MCA skins and loot context. 337 JSON patches tested offline. No Docker or network changes. Private note 34a6c82.

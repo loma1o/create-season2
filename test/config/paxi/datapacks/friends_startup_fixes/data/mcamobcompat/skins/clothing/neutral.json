@@ -1,0 +1,1102 @@
+[
+  {
+    "id": "mcamobcompat:skins/clothing/pillager/0.png",
+    "profession": "mcamobcompat:pillager",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/pillager/1.png",
+    "profession": "mcamobcompat:pillager",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/pillager/2.png",
+    "profession": "mcamobcompat:pillager",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/pillager/3.png",
+    "profession": "mcamobcompat:pillager",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/witch/0.png",
+    "profession": "mcamobcompat:witch",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/witch/1.png",
+    "profession": "mcamobcompat:witch",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/witch/2.png",
+    "profession": "mcamobcompat:witch",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/witch/3.png",
+    "profession": "mcamobcompat:witch",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/wandering_trader/0.png",
+    "profession": "mcamobcompat:wandering_trader",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/wandering_trader/1.png",
+    "profession": "mcamobcompat:wandering_trader",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/wandering_trader/2.png",
+    "profession": "mcamobcompat:wandering_trader",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/wandering_trader/3.png",
+    "profession": "mcamobcompat:wandering_trader",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/wandering_winemaker/0.png",
+    "profession": "mcamobcompat:wandering_winemaker",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/wandering_winemaker/1.png",
+    "profession": "mcamobcompat:wandering_winemaker",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/wandering_winemaker/2.png",
+    "profession": "mcamobcompat:wandering_winemaker",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/wandering_winemaker/3.png",
+    "profession": "mcamobcompat:wandering_winemaker",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/recruit/0.png",
+    "profession": "mcamobcompat:recruit",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/recruit/1.png",
+    "profession": "mcamobcompat:recruit",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/recruit/2.png",
+    "profession": "mcamobcompat:recruit",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/recruit/3.png",
+    "profession": "mcamobcompat:recruit",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/noble/0.png",
+    "profession": "mcamobcompat:noble",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/noble/1.png",
+    "profession": "mcamobcompat:noble",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/noble/2.png",
+    "profession": "mcamobcompat:noble",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/noble/3.png",
+    "profession": "mcamobcompat:noble",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/worker/0.png",
+    "profession": "mcamobcompat:worker",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/worker/1.png",
+    "profession": "mcamobcompat:worker",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/worker/2.png",
+    "profession": "mcamobcompat:worker",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/worker/3.png",
+    "profession": "mcamobcompat:worker",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/cook/0.png",
+    "profession": "mcamobcompat:cook",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/cook/1.png",
+    "profession": "mcamobcompat:cook",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/cook/2.png",
+    "profession": "mcamobcompat:cook",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/cook/3.png",
+    "profession": "mcamobcompat:cook",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_brute/0.png",
+    "profession": "mcamobcompat:illager_brute",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_brute/1.png",
+    "profession": "mcamobcompat:illager_brute",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_brute/2.png",
+    "profession": "mcamobcompat:illager_brute",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_brute/3.png",
+    "profession": "mcamobcompat:illager_brute",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_heavy/0.png",
+    "profession": "mcamobcompat:illager_heavy",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_heavy/1.png",
+    "profession": "mcamobcompat:illager_heavy",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_heavy/2.png",
+    "profession": "mcamobcompat:illager_heavy",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_heavy/3.png",
+    "profession": "mcamobcompat:illager_heavy",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_conjurer/0.png",
+    "profession": "mcamobcompat:illager_conjurer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_conjurer/1.png",
+    "profession": "mcamobcompat:illager_conjurer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_conjurer/2.png",
+    "profession": "mcamobcompat:illager_conjurer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_conjurer/3.png",
+    "profession": "mcamobcompat:illager_conjurer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_illusionist/0.png",
+    "profession": "mcamobcompat:illager_illusionist",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_illusionist/1.png",
+    "profession": "mcamobcompat:illager_illusionist",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_illusionist/2.png",
+    "profession": "mcamobcompat:illager_illusionist",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_illusionist/3.png",
+    "profession": "mcamobcompat:illager_illusionist",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_necromancer/0.png",
+    "profession": "mcamobcompat:illager_necromancer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_necromancer/1.png",
+    "profession": "mcamobcompat:illager_necromancer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_necromancer/2.png",
+    "profession": "mcamobcompat:illager_necromancer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_necromancer/3.png",
+    "profession": "mcamobcompat:illager_necromancer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_alchemist/0.png",
+    "profession": "mcamobcompat:illager_alchemist",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_alchemist/1.png",
+    "profession": "mcamobcompat:illager_alchemist",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_alchemist/2.png",
+    "profession": "mcamobcompat:illager_alchemist",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_alchemist/3.png",
+    "profession": "mcamobcompat:illager_alchemist",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_pyromancer/0.png",
+    "profession": "mcamobcompat:illager_pyromancer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_pyromancer/1.png",
+    "profession": "mcamobcompat:illager_pyromancer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_pyromancer/2.png",
+    "profession": "mcamobcompat:illager_pyromancer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_pyromancer/3.png",
+    "profession": "mcamobcompat:illager_pyromancer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_cryomancer/0.png",
+    "profession": "mcamobcompat:illager_cryomancer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_cryomancer/1.png",
+    "profession": "mcamobcompat:illager_cryomancer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_cryomancer/2.png",
+    "profession": "mcamobcompat:illager_cryomancer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_cryomancer/3.png",
+    "profession": "mcamobcompat:illager_cryomancer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_scholar/0.png",
+    "profession": "mcamobcompat:illager_scholar",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_scholar/1.png",
+    "profession": "mcamobcompat:illager_scholar",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_scholar/2.png",
+    "profession": "mcamobcompat:illager_scholar",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_scholar/3.png",
+    "profession": "mcamobcompat:illager_scholar",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_engineer/0.png",
+    "profession": "mcamobcompat:illager_engineer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_engineer/1.png",
+    "profession": "mcamobcompat:illager_engineer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_engineer/2.png",
+    "profession": "mcamobcompat:illager_engineer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/illager_engineer/3.png",
+    "profession": "mcamobcompat:illager_engineer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_worker/0.png",
+    "profession": "mcamobcompat:sea_worker",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_worker/1.png",
+    "profession": "mcamobcompat:sea_worker",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_worker/2.png",
+    "profession": "mcamobcompat:sea_worker",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_worker/3.png",
+    "profession": "mcamobcompat:sea_worker",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_farmer/0.png",
+    "profession": "mcamobcompat:sea_farmer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_farmer/1.png",
+    "profession": "mcamobcompat:sea_farmer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_farmer/2.png",
+    "profession": "mcamobcompat:sea_farmer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_farmer/3.png",
+    "profession": "mcamobcompat:sea_farmer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_blacksmith/0.png",
+    "profession": "mcamobcompat:sea_blacksmith",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_blacksmith/1.png",
+    "profession": "mcamobcompat:sea_blacksmith",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_blacksmith/2.png",
+    "profession": "mcamobcompat:sea_blacksmith",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_blacksmith/3.png",
+    "profession": "mcamobcompat:sea_blacksmith",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_architect/0.png",
+    "profession": "mcamobcompat:sea_architect",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_architect/1.png",
+    "profession": "mcamobcompat:sea_architect",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_architect/2.png",
+    "profession": "mcamobcompat:sea_architect",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_architect/3.png",
+    "profession": "mcamobcompat:sea_architect",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_hunter/0.png",
+    "profession": "mcamobcompat:sea_hunter",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_hunter/1.png",
+    "profession": "mcamobcompat:sea_hunter",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_hunter/2.png",
+    "profession": "mcamobcompat:sea_hunter",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_hunter/3.png",
+    "profession": "mcamobcompat:sea_hunter",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_collector/0.png",
+    "profession": "mcamobcompat:sea_collector",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_collector/1.png",
+    "profession": "mcamobcompat:sea_collector",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_collector/2.png",
+    "profession": "mcamobcompat:sea_collector",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_collector/3.png",
+    "profession": "mcamobcompat:sea_collector",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_coral_orange/0.png",
+    "profession": "mcamobcompat:sea_coral_orange",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_coral_orange/1.png",
+    "profession": "mcamobcompat:sea_coral_orange",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_coral_orange/2.png",
+    "profession": "mcamobcompat:sea_coral_orange",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_coral_orange/3.png",
+    "profession": "mcamobcompat:sea_coral_orange",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_coral_yellow/0.png",
+    "profession": "mcamobcompat:sea_coral_yellow",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_coral_yellow/1.png",
+    "profession": "mcamobcompat:sea_coral_yellow",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_coral_yellow/2.png",
+    "profession": "mcamobcompat:sea_coral_yellow",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_coral_yellow/3.png",
+    "profession": "mcamobcompat:sea_coral_yellow",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_polar/0.png",
+    "profession": "mcamobcompat:sea_polar",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_polar/1.png",
+    "profession": "mcamobcompat:sea_polar",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_polar/2.png",
+    "profession": "mcamobcompat:sea_polar",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_polar/3.png",
+    "profession": "mcamobcompat:sea_polar",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_river/0.png",
+    "profession": "mcamobcompat:sea_river",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_river/1.png",
+    "profession": "mcamobcompat:sea_river",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_river/2.png",
+    "profession": "mcamobcompat:sea_river",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_river/3.png",
+    "profession": "mcamobcompat:sea_river",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_cavern/0.png",
+    "profession": "mcamobcompat:sea_cavern",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_cavern/1.png",
+    "profession": "mcamobcompat:sea_cavern",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_cavern/2.png",
+    "profession": "mcamobcompat:sea_cavern",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_cavern/3.png",
+    "profession": "mcamobcompat:sea_cavern",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_axolotl_farmer/0.png",
+    "profession": "mcamobcompat:sea_axolotl_farmer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_axolotl_farmer/1.png",
+    "profession": "mcamobcompat:sea_axolotl_farmer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_axolotl_farmer/2.png",
+    "profession": "mcamobcompat:sea_axolotl_farmer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/sea_axolotl_farmer/3.png",
+    "profession": "mcamobcompat:sea_axolotl_farmer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/ribbit_nitwit/0.png",
+    "profession": "mcamobcompat:ribbit_nitwit",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/ribbit_nitwit/1.png",
+    "profession": "mcamobcompat:ribbit_nitwit",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/ribbit_nitwit/2.png",
+    "profession": "mcamobcompat:ribbit_nitwit",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/ribbit_nitwit/3.png",
+    "profession": "mcamobcompat:ribbit_nitwit",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/ribbit_gardener/0.png",
+    "profession": "mcamobcompat:ribbit_gardener",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/ribbit_gardener/1.png",
+    "profession": "mcamobcompat:ribbit_gardener",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/ribbit_gardener/2.png",
+    "profession": "mcamobcompat:ribbit_gardener",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/ribbit_gardener/3.png",
+    "profession": "mcamobcompat:ribbit_gardener",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/ribbit_sorcerer/0.png",
+    "profession": "mcamobcompat:ribbit_sorcerer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/ribbit_sorcerer/1.png",
+    "profession": "mcamobcompat:ribbit_sorcerer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/ribbit_sorcerer/2.png",
+    "profession": "mcamobcompat:ribbit_sorcerer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/ribbit_sorcerer/3.png",
+    "profession": "mcamobcompat:ribbit_sorcerer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/ribbit_fisherman/0.png",
+    "profession": "mcamobcompat:ribbit_fisherman",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/ribbit_fisherman/1.png",
+    "profession": "mcamobcompat:ribbit_fisherman",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/ribbit_fisherman/2.png",
+    "profession": "mcamobcompat:ribbit_fisherman",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/ribbit_fisherman/3.png",
+    "profession": "mcamobcompat:ribbit_fisherman",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/ribbit_merchant/0.png",
+    "profession": "mcamobcompat:ribbit_merchant",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/ribbit_merchant/1.png",
+    "profession": "mcamobcompat:ribbit_merchant",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/ribbit_merchant/2.png",
+    "profession": "mcamobcompat:ribbit_merchant",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/ribbit_merchant/3.png",
+    "profession": "mcamobcompat:ribbit_merchant",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/guard_ribbit/0.png",
+    "profession": "mcamobcompat:guard_ribbit",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/guard_ribbit/1.png",
+    "profession": "mcamobcompat:guard_ribbit",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/guard_ribbit/2.png",
+    "profession": "mcamobcompat:guard_ribbit",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/guard_ribbit/3.png",
+    "profession": "mcamobcompat:guard_ribbit",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/kobold_base/0.png",
+    "profession": "mcamobcompat:kobold_base",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/kobold_base/1.png",
+    "profession": "mcamobcompat:kobold_base",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/kobold_base/2.png",
+    "profession": "mcamobcompat:kobold_base",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/kobold_base/3.png",
+    "profession": "mcamobcompat:kobold_base",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/kobold_warrior/0.png",
+    "profession": "mcamobcompat:kobold_warrior",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/kobold_warrior/1.png",
+    "profession": "mcamobcompat:kobold_warrior",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/kobold_warrior/2.png",
+    "profession": "mcamobcompat:kobold_warrior",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/kobold_warrior/3.png",
+    "profession": "mcamobcompat:kobold_warrior",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/kobold_enchanter/0.png",
+    "profession": "mcamobcompat:kobold_enchanter",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/kobold_enchanter/1.png",
+    "profession": "mcamobcompat:kobold_enchanter",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/kobold_enchanter/2.png",
+    "profession": "mcamobcompat:kobold_enchanter",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/kobold_enchanter/3.png",
+    "profession": "mcamobcompat:kobold_enchanter",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/kobold_engineer/0.png",
+    "profession": "mcamobcompat:kobold_engineer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/kobold_engineer/1.png",
+    "profession": "mcamobcompat:kobold_engineer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/kobold_engineer/2.png",
+    "profession": "mcamobcompat:kobold_engineer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/kobold_engineer/3.png",
+    "profession": "mcamobcompat:kobold_engineer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/kobold_pirate/0.png",
+    "profession": "mcamobcompat:kobold_pirate",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/kobold_pirate/1.png",
+    "profession": "mcamobcompat:kobold_pirate",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/kobold_pirate/2.png",
+    "profession": "mcamobcompat:kobold_pirate",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/kobold_pirate/3.png",
+    "profession": "mcamobcompat:kobold_pirate",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/kobold_captain/0.png",
+    "profession": "mcamobcompat:kobold_captain",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/kobold_captain/1.png",
+    "profession": "mcamobcompat:kobold_captain",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/kobold_captain/2.png",
+    "profession": "mcamobcompat:kobold_captain",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/kobold_captain/3.png",
+    "profession": "mcamobcompat:kobold_captain",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/kobold_rascal/0.png",
+    "profession": "mcamobcompat:kobold_rascal",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/kobold_rascal/1.png",
+    "profession": "mcamobcompat:kobold_rascal",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/kobold_rascal/2.png",
+    "profession": "mcamobcompat:kobold_rascal",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/kobold_rascal/3.png",
+    "profession": "mcamobcompat:kobold_rascal",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/dwarf_villager/0.png",
+    "profession": "mcamobcompat:dwarf_villager",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/dwarf_villager/1.png",
+    "profession": "mcamobcompat:dwarf_villager",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/dwarf_villager/2.png",
+    "profession": "mcamobcompat:dwarf_villager",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/dwarf_villager/3.png",
+    "profession": "mcamobcompat:dwarf_villager",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/dwarf_blacksmith/0.png",
+    "profession": "mcamobcompat:dwarf_blacksmith",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/dwarf_blacksmith/1.png",
+    "profession": "mcamobcompat:dwarf_blacksmith",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/dwarf_blacksmith/2.png",
+    "profession": "mcamobcompat:dwarf_blacksmith",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/dwarf_blacksmith/3.png",
+    "profession": "mcamobcompat:dwarf_blacksmith",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/dwarf_innkeeper/0.png",
+    "profession": "mcamobcompat:dwarf_innkeeper",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/dwarf_innkeeper/1.png",
+    "profession": "mcamobcompat:dwarf_innkeeper",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/dwarf_innkeeper/2.png",
+    "profession": "mcamobcompat:dwarf_innkeeper",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/dwarf_innkeeper/3.png",
+    "profession": "mcamobcompat:dwarf_innkeeper",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/dwarf_jeweler/0.png",
+    "profession": "mcamobcompat:dwarf_jeweler",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/dwarf_jeweler/1.png",
+    "profession": "mcamobcompat:dwarf_jeweler",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/dwarf_jeweler/2.png",
+    "profession": "mcamobcompat:dwarf_jeweler",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/dwarf_jeweler/3.png",
+    "profession": "mcamobcompat:dwarf_jeweler",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/dwarf_guard/0.png",
+    "profession": "mcamobcompat:dwarf_guard",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/dwarf_guard/1.png",
+    "profession": "mcamobcompat:dwarf_guard",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/dwarf_guard/2.png",
+    "profession": "mcamobcompat:dwarf_guard",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/dwarf_guard/3.png",
+    "profession": "mcamobcompat:dwarf_guard",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/dwarf_king/0.png",
+    "profession": "mcamobcompat:dwarf_king",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/dwarf_king/1.png",
+    "profession": "mcamobcompat:dwarf_king",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/dwarf_king/2.png",
+    "profession": "mcamobcompat:dwarf_king",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/dwarf_king/3.png",
+    "profession": "mcamobcompat:dwarf_king",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/goblin_bartender/0.png",
+    "profession": "mcamobcompat:goblin_bartender",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/goblin_bartender/1.png",
+    "profession": "mcamobcompat:goblin_bartender",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/goblin_bartender/2.png",
+    "profession": "mcamobcompat:goblin_bartender",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/goblin_bartender/3.png",
+    "profession": "mcamobcompat:goblin_bartender",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/goblin_merchant/0.png",
+    "profession": "mcamobcompat:goblin_merchant",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/goblin_merchant/1.png",
+    "profession": "mcamobcompat:goblin_merchant",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/goblin_merchant/2.png",
+    "profession": "mcamobcompat:goblin_merchant",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/goblin_merchant/3.png",
+    "profession": "mcamobcompat:goblin_merchant",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/goblin_wanderer/0.png",
+    "profession": "mcamobcompat:goblin_wanderer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/goblin_wanderer/1.png",
+    "profession": "mcamobcompat:goblin_wanderer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/goblin_wanderer/2.png",
+    "profession": "mcamobcompat:goblin_wanderer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/goblin_wanderer/3.png",
+    "profession": "mcamobcompat:goblin_wanderer",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/goblin_blacksmith/0.png",
+    "profession": "mcamobcompat:goblin_blacksmith",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/goblin_blacksmith/1.png",
+    "profession": "mcamobcompat:goblin_blacksmith",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/goblin_blacksmith/2.png",
+    "profession": "mcamobcompat:goblin_blacksmith",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/goblin_blacksmith/3.png",
+    "profession": "mcamobcompat:goblin_blacksmith",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/goblin_bard/0.png",
+    "profession": "mcamobcompat:goblin_bard",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/goblin_bard/1.png",
+    "profession": "mcamobcompat:goblin_bard",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/goblin_bard/2.png",
+    "profession": "mcamobcompat:goblin_bard",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/goblin_bard/3.png",
+    "profession": "mcamobcompat:goblin_bard",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/goblin_drunk/0.png",
+    "profession": "mcamobcompat:goblin_drunk",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/goblin_drunk/1.png",
+    "profession": "mcamobcompat:goblin_drunk",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/goblin_drunk/2.png",
+    "profession": "mcamobcompat:goblin_drunk",
+    "exclude": true
+  },
+  {
+    "id": "mcamobcompat:skins/clothing/goblin_drunk/3.png",
+    "profession": "mcamobcompat:goblin_drunk",
+    "exclude": true
+  }
+]

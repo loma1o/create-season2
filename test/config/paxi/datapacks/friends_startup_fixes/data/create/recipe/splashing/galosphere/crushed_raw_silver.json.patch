@@ -1,0 +1,7 @@
+[
+  {
+    "op": "replace",
+    "path": "/results/0/id",
+    "value": "occultism:silver_nugget"
+  }
+]

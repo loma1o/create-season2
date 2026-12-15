@@ -2990,7 +2990,7 @@ hash = "97ad77a01a8373045af3b811a5918c9655c4d87a5d56b1fe93f15b48b81e17d9"
 
 [[files]]
 file = "config/paxi/datapacks/friends_startup_fixes/data/createcafe/recipe/compat/mana_infusion/mana_berries.json.patch"
-hash = "c618877129be58e834d62e5fa2fa0f149b1191d4a6d68a2824db9bbb33ce5b32"
+hash = "3e8c58eaa88d1665fb1d7842ecb894784019f8d869fd668496d2b653fb7dd0cb"
 
 [[files]]
 file = "config/paxi/datapacks/friends_startup_fixes/data/createcafe/recipe/mixing/blood_tea_mixing.json.patch"
@@ -5347,3 +5347,47 @@ metafile = true
 file = "mods/vein-keepers.pw.toml"
 hash = "0478c36cdd1012f501a5b717d0fcaa60e9887aa6d3955b8afea0168d549c0a15"
 metafile = true
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/aquamirae/loot_table/stashes/treasure_pouch.json.patch"
+hash = "40a020fa108fbd95e1c561a9ebb488feedad1483b5bd4c6c7fe79d4f8da5b289"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/cataclysm_spellbooks/loot_table/entities/additional_ancient_remnant_loot.json.patch"
+hash = "c79824318a728782d8d3bc8f668b2eda612ada00d0bad425cf4d3f498770f506"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/cataclysm_spellbooks/loot_table/entities/additional_ender_guardian_loot.json.patch"
+hash = "c79824318a728782d8d3bc8f668b2eda612ada00d0bad425cf4d3f498770f506"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/cataclysm_spellbooks/loot_table/entities/additional_leviathan_loot.json.patch"
+hash = "c79824318a728782d8d3bc8f668b2eda612ada00d0bad425cf4d3f498770f506"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/cataclysm_spellbooks/loot_table/entities/additional_netherite_monstrosity_loot.json.patch"
+hash = "c79824318a728782d8d3bc8f668b2eda612ada00d0bad425cf4d3f498770f506"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/create/recipe/blasting/silver_ingot_compat_galosphere.json.patch"
+hash = "7904f77480da51cd57aa60f5486fb34418a7f8dc76834d53570f5746e5d37fe7"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/create/recipe/smelting/silver_ingot_compat_galosphere.json.patch"
+hash = "7904f77480da51cd57aa60f5486fb34418a7f8dc76834d53570f5746e5d37fe7"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/create/recipe/splashing/galosphere/crushed_raw_silver.json.patch"
+hash = "3ca9113a84c6aaf24c084f4d7ded10485eade7cb8b1571371f56758482617af4"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/friends/loot_table/stashes/pouch_gold.json"
+hash = "b43b993f3fb3c5a436ca0f07dda1a47e28cb2c242e9b9fb32716355a40353b65"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/mcamobcompat/skins/clothing/neutral.json"
+hash = "6a6812304713f0f32b38850a7a5f374fbc542c8511f8ad34ef47247b3d221547"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/smarterfarmers/tags/item/villagers_cant_eat.json"
+hash = "1c89c4aeabff469a90b08a34cc80ebd565db60723e54dae67610749356549449"

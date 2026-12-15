@@ -1,0 +1,7 @@
+[
+  {
+    "op": "replace",
+    "path": "/pools/0/entries/0/value",
+    "value": "friends:stashes/pouch_gold"
+  }
+]

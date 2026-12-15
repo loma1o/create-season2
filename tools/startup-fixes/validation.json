@@ -1,6 +1,6 @@
 {
-  "jsonPatchFiles": 329,
-  "pinnedResourcesPatched": 330,
+  "jsonPatchFiles": 337,
+  "pinnedResourcesPatched": 339,
   "pinnedJarsPatched": 10,
   "onlyDeclaredJarEntriesChanged": {
     "open-parties-and-claims-neoforge-1.21.1-0.34.1.jar": 1,
