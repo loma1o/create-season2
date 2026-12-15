@@ -1,0 +1,20 @@
+[
+  {
+    "op": "replace",
+    "path": "/start_height",
+    "value": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {
+        "absolute": -190
+      },
+      "max_inclusive": {
+        "absolute": -70
+      }
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/biomes",
+    "value": "#friends_caves:crypt"
+  }
+]

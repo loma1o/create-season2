@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "#nova_structures:collections/stronghold_related_ruins_biomes",
+    "terralith:cave/deep_caves",
+    "terralith:cave/mantle_caves",
+    "terralith:cave/frostfire_caves",
+    "terralith:cave/tuff_caves",
+    "galosphere:crystal_canyons"
+  ]
+}

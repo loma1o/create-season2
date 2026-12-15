@@ -1,0 +1,12 @@
+name = "Galosphere"
+filename = "Galosphere-1.21.1-1.5.5-NeoForge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/Kn7xyQ1v/versions/IgULrnXA/Galosphere-1.21.1-1.5.5-NeoForge.jar"
+hash-format = "sha256"
+hash = "4e6f7084110c78180b327e134ce3f43420abe58b0719e6963b2e9e26a99bab5f"
+
+[update.modrinth]
+mod-id = "Kn7xyQ1v"
+version = "IgULrnXA"

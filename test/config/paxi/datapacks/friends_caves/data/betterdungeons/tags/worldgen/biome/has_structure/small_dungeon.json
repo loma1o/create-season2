@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "terralith:cave/andesite_caves",
+    "terralith:cave/granite_caves",
+    "terralith:cave/diorite_caves",
+    "galosphere:lichen_caves"
+  ]
+}

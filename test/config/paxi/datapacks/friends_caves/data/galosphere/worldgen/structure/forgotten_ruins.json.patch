@@ -1,0 +1,15 @@
+[
+  {
+    "op": "replace",
+    "path": "/start_height",
+    "value": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {
+        "absolute": -115
+      },
+      "max_inclusive": {
+        "absolute": 35
+      }
+    }
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "terralith:cave/tuff_caves",
+    "terralith:cave/andesite_caves",
+    "terralith:cave/granite_caves",
+    "terralith:cave/diorite_caves",
+    "galosphere:crystal_canyons",
+    "galosphere:pink_salt_caves"
+  ]
+}

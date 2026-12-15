@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "galosphere:crystal_canyons",
+    "galosphere:lichen_caves",
+    "terralith:cave/granite_caves",
+    "terralith:cave/andesite_caves",
+    "terralith:cave/fungal_caves"
+  ]
+}

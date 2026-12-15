@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "entries": [
+    "friends_caves:workshop",
+    "friends_caves:supplies",
+    "friends_caves:relics",
+    "friends_caves:album",
+    "friends_caves:directions"
+  ]
+}

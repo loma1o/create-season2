@@ -1,0 +1,7 @@
+["YUNG's Better Mineshafts"]
+"Disable Vanilla Mineshafts" = true
+"Minimum y-coordinate" = -80
+"Maximum y-coordinate" = 110
+
+["YUNG's Better Mineshafts"."Ore Deposits"]
+"Enable Ore Deposits" = false

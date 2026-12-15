@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "terralith:cave/infested_caves",
+    "terralith:cave/fungal_caves",
+    "galosphere:lichen_caves",
+    "terralith:cave/underground_jungle"
+  ]
+}

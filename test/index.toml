@@ -5036,3 +5036,166 @@ hash = "f0276b01e17d7ac345ae5bb1d95fd746fc5f92697b5918ef1a2ac64e841771a3"
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/hybrid_aquatic/hybrid_aquatic/density_function_wrapper/ocean_depth_modifier.json"
 hash = "d9877da4378f1c8c9dbe2b868de055a57efedd3d06df804d34ff40411333afa7"
+
+[[files]]
+file = "config/bettermineshafts-neoforge-1_21.toml"
+hash = "c546cb2806a070ac639caa2631de9b929b84ab15b762d0c46aa448b3f6ae722e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/betterdungeons/tags/worldgen/biome/has_structure/skeleton_dungeon.json"
+hash = "aff4a4e251ae097672ba2531d05b08c7cb098c10d944d570902473f04b0eb2d0"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/betterdungeons/tags/worldgen/biome/has_structure/small_dungeon.json"
+hash = "702f03108e3e51aedcb850777ea2a68b344f73363b86863c92f7b53221b5ddbd"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/betterdungeons/tags/worldgen/biome/has_structure/spider_dungeon.json"
+hash = "0075626fecfe745bfaac0ecf2ba35ffc82e2fed2b760dc8483fb1e5cce3ba811"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/betterdungeons/tags/worldgen/biome/has_structure/zombie_dungeon.json"
+hash = "c05ff196b62caf31c6550ca9c7c22d288e34ea50f3b2507b0d6ea6c9e750457d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/betterdungeons/worldgen/structure/skeleton_dungeon.json.patch"
+hash = "ee10f6cd86e4cd8a9e1252193262f3d80f2ec6fa86db93dfce9e93ecf567c8f2"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/betterdungeons/worldgen/structure/small_dungeon.json.patch"
+hash = "5a860b11a6ff01e0cf0edbd6a8dae5b016f3d8753392a156953d7c9239865cc2"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/betterdungeons/worldgen/structure/spider_dungeon.json.patch"
+hash = "eaaefa8e4287d3f49342430ddbc4d611d2caa251304ea1bb607100d37309f2d8"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/betterdungeons/worldgen/structure/zombie_dungeon.json.patch"
+hash = "8ee520e1e9a16262d65ddb315fae17c2adf4c4e03b04ed1b00d5c676e9838a95"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/bettermineshafts/tags/worldgen/biome/has_structure/better_mineshaft_oak.json"
+hash = "f9c8eee5d274a4207cffbee1886620a975a4d50f7f5e34dcf6d1e4325aa5561e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/bettermineshafts/tags/worldgen/biome/has_structure/better_mineshaft_overgrown.json"
+hash = "c40bb8b63bc1182537f732a52a348ccba512f2836da7d10552d3f646e9a30c10"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/friends_caves/loot_modifiers/album.json"
+hash = "2a0509c2cac44ef7d9d216100e7871823671d3cb096945da7af7354ef291649c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/friends_caves/loot_modifiers/directions.json"
+hash = "41bd6cd93ffdd2b25c5c19a9361d7bc7fe780da7ec3602715a9b71fc273f1b9e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/friends_caves/loot_modifiers/relics.json"
+hash = "5ec503f0cf4c720f2224eac11bb48ef6d430dd3120e6a650f535d3d3c3ed9e5e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/friends_caves/loot_modifiers/supplies.json"
+hash = "9531eabd7b92b92be794d7504d3e5cefe6a050fca3cbe73c5c18485094af8cde"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/friends_caves/loot_modifiers/workshop.json"
+hash = "cfa01a1948e719158d6470143a62398a0fe118ba687013b0036a9bbf7d9895a6"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/friends_caves/loot_table/chests/album.json"
+hash = "4a038d567257354d5ac3017739395a0e1125b5b3e591299aa6d248d559f11543"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/friends_caves/loot_table/chests/directions.json"
+hash = "d879e969909d64acc6d24fb83599ad588ff6973f767fba2b01dd7f817e6cf72f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/friends_caves/loot_table/chests/relics.json"
+hash = "3ae6b6ae310b840de3d5d542954891f4d604fc33705f4c4f839728d8d64e3691"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/friends_caves/loot_table/chests/supplies.json"
+hash = "4936f9abababa2d4d1a55e3ba00e5cb056adf70a540c0e2e219db0866db7135e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/friends_caves/loot_table/chests/workshop.json"
+hash = "67495cb07517dd87eb9f6a3e900c7bc9817ed3adf782c9be1877df8c6ed8aad7"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/friends_caves/tags/worldgen/biome/crypt.json"
+hash = "9ae6ae63e6315c16b0f1ef808d458fd28239a82f3ba30aa07a9410f3833844f6"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/galosphere/tags/worldgen/biome/has_structure/forgotten_ruins.json"
+hash = "e699e3dc808a30d88c8558ab65b8a4d6e2098ce11722a2d85b13693f405fc905"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/galosphere/worldgen/placed_feature/ore_silver_large.json.patch"
+hash = "d87f610175f65af757ea7e027a10b2dd93f64eb246f5e4fc519dc5ec0f6c79c5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/galosphere/worldgen/placed_feature/ore_silver_small.json.patch"
+hash = "0e46e7a2bd7b662567defa26e87d325c431bca2a12836d9c791ced4ab2c055ef"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/galosphere/worldgen/structure/forgotten_ruins.json.patch"
+hash = "8e9e44468ff2190055851564dd925e9b5658ed064a930019cd4d5d20d93a01d4"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/galosphere/worldgen/structure/pink_salt_shrine.json.patch"
+hash = "068a7c31a07c1301e367cb61170a131748fde7726c74df4c4555f8130b6e937c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/irons_spellbooks/tags/worldgen/biome/has_structure/catacombs.json"
+hash = "9bc42decee064f13e4288ab426ecbc3f6225e56180ccc7b50962e6085f83b7aa"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/irons_spellbooks/worldgen/structure/catacombs.json.patch"
+hash = "c7bab393a7afefda1436a19f1983711824bcedffefd3cffb75d9a8aa2d10f642"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/minecraft/worldgen/multi_noise_biome_source_parameter_list/overworld.json.patch"
+hash = "6881c7fb90d8caa11e01d1a6e64c8bafcbca9da9eae93f7b6cc10739435f9b8c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/neoforge/loot_modifiers/global_loot_modifiers.json"
+hash = "20a18c08681854c7bb9cecd34830ea71066d09c83368db506e5f3d9c7e17467c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/nova_structures/tags/worldgen/biome/illager_hideout.json"
+hash = "0c8ecb448ce9619732f379bc3c183e77046437dfdda7ab090a125a4a0df62c32"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/nova_structures/worldgen/structure/deepslate_camp.json.patch"
+hash = "3a8e250053e7ad042c47c8c87306c2ec7e599dd0e7266d196020c1f9ac9251ce"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/nova_structures/worldgen/structure/illager_hideout.json.patch"
+hash = "e9b17c0ade4826dbed191b7053f2a96cb8cc3703907a8b38319301e38c8f36f5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/nova_structures/worldgen/structure/undead_crypt.json.patch"
+hash = "882656ce56670e4419c005e0026f6da8851ed75313fd332e37ab3cc63f049dcd"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/nova_structures/worldgen/structure/underground_house.json.patch"
+hash = "5138a197bb78b787c5699a6a7f4c79607dbf2457357ad755728cefb2a59f7676"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/pack.mcmeta"
+hash = "8ba027d122b2b71848880ca1b81523afb71f7fefc0bb6897fa4b17e2eabdf056"
+
+[[files]]
+file = "mods/galosphere.pw.toml"
+hash = "6a8763f3fa161fa8ba660084507137e7c70e9bd833661c7ff53acde4c5f8ce90"
+metafile = true
+
+[[files]]
+file = "mods/yungs-better-dungeons.pw.toml"
+hash = "45d5ff5e4f28c428507936ecac5f4ff527ab90b42979363ee9f6a495bd0438b6"
+metafile = true
+
+[[files]]
+file = "mods/yungs-better-mineshafts.pw.toml"
+hash = "33d037de0950b6cd652e7abe074a0b07e722e7a3955716b64bd30711820e1cbf"
+metafile = true
