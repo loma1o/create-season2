@@ -24,7 +24,11 @@
     "RetrieveMixin",
     "BaitMixin",
     "FireRingMixin",
-    "EveryCompatMixin"
+    "EveryCompatMixin",
+    "FintyMixin",
+    "DepositLoginMixin",
+    "DepositSnapshotMixin",
+    "OptionalTagsMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -32,6 +36,7 @@
   "client": [
     "LivestockCoatMixin",
     "SpiderFilterMixin",
-    "BobberMixin"
+    "BobberMixin",
+    "LotusMixin"
   ]
 }
