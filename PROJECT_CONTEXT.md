@@ -186,3 +186,5 @@ Test 0.6.9 · CAVES-069-RU.md. Nature Compat 1.5.0, Modern Mimicry with Lootr am
 Test 0.6.10 · REEL-0610-RU.md. Nature Compat 1.6.0 protocol 4. Optional tension after recorded catch, personal seasonal best and lifetime cosmetic tiers. Verify latency and actual RR lure consumption in multiplayer. Offline checks only. Private note 5d3c80e.
 
 Test 0.6.11 · REEL-0611-RU.md. Nature Compat 1.6.1 protocol 5. Exact thirds, radius 9. Lifetime frames from saved seasonal best. Gear thresholds 100/300/1000. Offline checks only. Private note 525635c.
+
+Test 0.6.12 · Nature Compat 1.6.2. FireRingMixin adds Northstar OXYGEN_DEPRIVED to Piglin Proliferation 2.0.16. Recheck if the subclass starts calling super. Verified both transformed classes offline, dedicated server startup pending. Private note a2ccfa2.

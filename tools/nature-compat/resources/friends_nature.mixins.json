@@ -22,7 +22,8 @@
     "MimicDefaultsMixin",
     "LootrAmbushMixin",
     "RetrieveMixin",
-    "BaitMixin"
+    "BaitMixin",
+    "FireRingMixin"
   ],
   "injectors": {
     "defaultRequire": 1
