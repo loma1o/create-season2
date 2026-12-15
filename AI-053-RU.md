@@ -1,5 +1,7 @@
 # Разговоры с жителями · Test 0.5.3
 
+> Архив. С Test 0.6.8 MCA AI Expansion удалён. [Переход и проверка жителей](NETHER-068-RU.md).
+
 В клиент и сервер добавлен [MCA AI Expansion 1.5.0 для NeoForge 1.21.1](https://www.curseforge.com/minecraft/mc-mods/mca-ai-expansion/files/10292927). Для обычной игры вход в Player2 не нужен. С Test 0.5.5 Destiny отключён. Награды MCA: Quests сохранены.
 
 ## Начните без ИИ

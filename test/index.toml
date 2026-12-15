@@ -4593,15 +4593,6 @@ file = "config/mcaquests-common.toml"
 hash = "f0a55915c4a35ef79c72e0780392e0da786107f2dacce689dc04365ba6ef08e7"
 
 [[files]]
-file = "mods/mca-ai-expansion.pw.toml"
-hash = "4fe9ac61ad75504967d528326d3ceaf3fd9d23c067c5d8699ce860c102adf8e7"
-metafile = true
-
-[[files]]
-file = "configureddefaults/config/mca_ai_expansion-common.toml"
-hash = "1571dc88988438c10fad2d92eafac02f13d97b609c62b208249df94bb7770dd1"
-
-[[files]]
 file = "config/mcavillagejobs-common.toml"
 hash = "9f1898ff8dda0a04c19d9069739b97c084bd8563d5f7bfb412019b44522843e0"
 
@@ -4862,7 +4853,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "f9844cbafd6d7e8079e9439cde731054907514b718d4ad379cb6c969bf45d1e9"
+hash = "265cda2dd860c3f5ea6e021cf96f288dfc86d98e5f700f60f9d624b34d3939f2"
 metafile = true
 
 [[files]]
@@ -5256,4 +5247,83 @@ hash = "a8cf185ac7f586c0bd983cdedd261dcd1d8a37912c59a51c54f2bab65a0ff3c8"
 [[files]]
 file = "mods/animalhusbandry.pw.toml"
 hash = "e97cab10d2586bdb7a50ee5e686dd421a1cdff1f4ee15ed5e421def97f94c5d7"
+metafile = true
+
+[[files]]
+file = "config/netherdepthsupgrade-common.toml"
+hash = "0ad4fdd4e8c700d875deb18e22d0bb092059bf1a586ae5ec9856bcc24d7764d0"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/nd_blazefish.mcfunction"
+hash = "028aef4f002e3ac6dea8399d2bb9707828b3e53bec7265fc8ddbbf457d349f2e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/nd_bonefish.mcfunction"
+hash = "98f44e46a1e15df83968725f325a3ce58b5dd51a192372f7f5e292f93f9ac862"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/nd_eyeball_fish.mcfunction"
+hash = "d4054f4cb6e867e1f5fe2cb6983bd15852735bbc532f86b476defe3016b6feb4"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/nd_fortress_grouper.mcfunction"
+hash = "bb9e6bef9e3b99c503238717a73711e92ffc4e9f362ecbb32b8c991964894327"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/nd_glowdine.mcfunction"
+hash = "6b8077134980073396c5217fbe43f9c04bd3ee2bf9537e57aa69a08a311027c8"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/nd_lava_pufferfish.mcfunction"
+hash = "712636bd35ec3686a03d82b93949e6208ba6e8855dc373af5f74b00d56901c8d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/nd_magmacubefish.mcfunction"
+hash = "cca700de2a846bb0daaa493bb76c9ba8f45a2a1b7829149b5a79eef9262744e7"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/nd_obsidianfish.mcfunction"
+hash = "5460f284db624fae9b7fcae81a58ecfa6de3e3f7da4a42cbaa631fb5c5c23022"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/nd_searing_cod.mcfunction"
+hash = "74c9fa117139e40ff191ee6d7c32e4a1b20438f4c233f0450adf7dd6a5bc2d05"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/nd_soulsucker.mcfunction"
+hash = "08ad9eb61c3a4c09ed5b8d415d7a04796efca532b55da7df030b49958375e95b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/nd_wither_bonefish.mcfunction"
+hash = "793b3b205c8c0e982893611c3f755ad82e6e3c93f97d87f29772829495db1f69"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nether/data/betterfortresses/worldgen/structure/fortress.json.patch"
+hash = "ee612384f2dec68c5b84f3f1ff5be55ef680f76eaef4e7e2478fbf2df6f1a5c7"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nether/data/cataclysm/tags/worldgen/structure/berserker_spawn.json"
+hash = "1a489fd144e791da6462b902038bc87d7693e7a3fe70ee0270ce538f83706ece"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nether/data/piglinproliferation/loot_table/gameplay/traveler_bartering.json.patch"
+hash = "e36e09c58ce776d7cb5ab5b8289775761a8e5ade161e7ac57c61f0f7acd9f07d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nether/pack.mcmeta"
+hash = "254f8217e82029c2c71f69aa6399dc70dc321f13ec3304985df81f9dc9abb482"
+
+[[files]]
+file = "mods/nether-depths-upgrade.pw.toml"
+hash = "282a32f0d8c623420100dec7e851450d7809026ce98e1e60a6c5be0c935c6823"
+metafile = true
+
+[[files]]
+file = "mods/piglin-proliferation.pw.toml"
+hash = "90e83239f4cf65f36437239909b71034af84cf1258d18dd0a107a4bef1a8c967"
+metafile = true
+
+[[files]]
+file = "mods/yungs-better-nether-fortresses.pw.toml"
+hash = "64bb04d8cb4f961fa43a0e223632aca21f8ae5ef69f9241226c2d1b8780ee3a4"
 metafile = true

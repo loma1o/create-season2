@@ -80,3 +80,14 @@ ha_mahi	hybrid_aquatic:mahi	0	20	390	Океан	O	8	SUMMER	D
 ha_opah	hybrid_aquatic:opah	0	45	680	Глубокий океан	B	4	AUTUMN	S
 ha_golden_dorado	hybrid_aquatic:golden_dorado	0	15	295	Река	R	3	AUTUMN	R
 ha_coelacanth	hybrid_aquatic:coelacanth	0	30	570	Глубокий океан	B	1	WINTER	N
+nd_searing_cod	netherdepthsupgrade:searing_cod	0	4	90	Незер · лава	L	0	-	-
+nd_glowdine	netherdepthsupgrade:glowdine	0	1	12	Незер · лава	L	0	-	-
+nd_wither_bonefish	netherdepthsupgrade:wither_bonefish	0	8	160	Незер · лава	L	0	-	-
+nd_lava_pufferfish	netherdepthsupgrade:lava_pufferfish	0	2	45	Незер · лава	L	0	-	-
+nd_bonefish	netherdepthsupgrade:bonefish	0	3	65	Незер · лава	L	0	-	-
+nd_obsidianfish	netherdepthsupgrade:obsidianfish	0	10	185	Незер · лава	L	0	-	-
+nd_magmacubefish	netherdepthsupgrade:magmacubefish	0	3	98	Незер · лава	L	0	-	-
+nd_soulsucker	netherdepthsupgrade:soulsucker	0	5	175	Незер · лава	L	0	-	-
+nd_eyeball_fish	netherdepthsupgrade:eyeball_fish	0	1	27	Незер · лава	L	0	-	-
+nd_fortress_grouper	netherdepthsupgrade:fortress_grouper	0	25	440	Незер · лава	L	0	-	-
+nd_blazefish	netherdepthsupgrade:blazefish	0	4	88	Незер · лава	L	0	-	-

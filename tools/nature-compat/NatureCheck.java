@@ -8,9 +8,9 @@ public class NatureCheck {
  static int checks;
  static void check(boolean value,String what){checks++;if(!value)throw new AssertionError(what);}
  public static void main(String[] args)throws Exception {
-  check(FishingSpecies.NAMES.size()==82,"old and new categories coexist");
+  check(FishingSpecies.NAMES.size()==93,"old and new categories coexist");
   check(new ArrayList<>(FishingSpecies.NAMES.keySet()).get(30).equals("ua_lionfish"),"old stable display order");
-  check(FishCatalog.ITEMS.size()==52&&FishCatalog.NAMES.size()==51,"all native HA rod fish covered");
+  check(FishCatalog.ITEMS.size()==52&&FishCatalog.NAMES.size()==62&&FishCatalog.LAVA.size()==11,"all native HA rod fish covered");
   for(String raw:List.of("{}","{reelrivals:{species:cod,common:1b,unweighed:1b}}"))check(FishRules.replaceable(TagParser.parseTag(raw)),"ordinary fresh fish can become new species");
   for(String raw:List.of("{reelrivals:{species:king_sturgeon,unweighed:1b}}","{reelrivals:{species:cod,common:1b,weighed:1b}}","{reelrivals:{species:ua_pike,unweighed:1b,ua:1b}}"))check(!FishRules.replaceable(TagParser.parseTag(raw)),"rare, prior or foreign trophy never replaced");
   for(var entry:FishCatalog.ITEMS.entrySet()){
@@ -36,7 +36,12 @@ var ids=new HashSet<String>();
   for(var f:Atlas.ALL){
    check(ids.add(f.id())&&FishingSpecies.NAMES.containsKey(f.id()),"unique UI id "+f.id());
    check(f.min()>0&&f.max()>f.min(),"weight range");
-   if(f.id().startsWith("ha_")||f.id().startsWith("ua_")){
+   if(f.zone().equals("L")){
+    check(f.id().equals(FishCatalog.LAVA.get(f.item()))&&f.weight()==0,"lava only");
+    check(Guide.matches(f,10,0,"")&&!Guide.matches(f,5,0,"")&&!Guide.matches(f,0,2,""),"lava filters");
+    check(FishingCompat.species(ResourceLocation.parse(f.item()))==null,"no vanilla double credit");
+   } else check(!Guide.matches(f,10,0,""),"no ordinary fish in lava filter");
+   if(f.id().startsWith("nd_")||f.id().startsWith("ha_")||f.id().startsWith("ua_")){
     var fn=Files.readString(Path.of(args[0],"species",f.id()+".mcfunction"));
     check(fn.contains("min:"+f.min()+",max:"+f.max()+"}"),"actual weight "+f.id());
    }
@@ -79,16 +84,20 @@ var old=ledger.save(new CompoundTag(),null);
   check(fresh.friends$snapshot(player,0).startsWith("2\t2\t1\t1\t5600\t1\t1\tcod,ha_carp\n"),"season reset and permanent collection");
   check(fresh.friends$snapshot(other,-1).startsWith("-1\t2\t1\t4\t8268\t2\t3\tcod,ha_tuna\n"),"alltime after restart, private collection");
   for(var f:Atlas.ALL){
-   check(Guide.matches(f,0,0,"")&&Guide.matches(f,0,3,""),"eligible in storm filter");
+   check(Guide.matches(f,0,0,"")&&(Guide.matches(f,0,3,"")!=f.zone().equals("L")),"eligible in storm filter");
    check(Guide.rarity(f)>=0&&Guide.rarity(f)<4,"valid color");
-   check(Guide.matches(f,0,1,"")==!Set.of("storm_marlin","thunderfin").contains(f.id()),"clear");
-   check(Guide.matches(f,0,2,"")==!f.id().equals("thunderfin"),"rain");
+   check(Guide.matches(f,0,1,"")==(!f.zone().equals("L")&&!Set.of("storm_marlin","thunderfin").contains(f.id())),"clear");
+   check(Guide.matches(f,0,2,"")==(!f.zone().equals("L")&&!f.id().equals("thunderfin")),"rain");
   }
   check(Atlas.ALL.stream().filter(f->Guide.matches(f,7,5,"тунец")).anyMatch(f->f.id().equals("ha_tuna")),"combined filter");
   check(Atlas.ALL.stream().noneMatch(f->Guide.matches(f,1,0,"тунец")),"no ocean tuna in rivers");
   var historical=Journal.historicCounts(fresh.friends$snapshot(player,-1),Map.of("Alex",88,"Sam",20,"#sys",99));
   check(historical.startsWith("-1\t2\t1\t108\t8268")&&historical.contains("#0\tAlex\t88")&&!historical.contains("#0\tAlex\t2")&&historical.contains("#1\tSam\t6834"),"RR counts replace partial count without changing grams");
   check(Journal.historicCounts(live,Map.of("Alex",88)).equals(live),"season count untouched");
+  for(var entry:FishCatalog.LAVA.entrySet()){
+   book.caught(player,"Alex",entry.getValue(),1855);
+   check(FishingLedger.load(book.save(new CompoundTag(),null),null).top(false,entry.getValue()).get(0).grams()==1855,"lava reload");
+  }
   System.out.println("PASS "+checks+" native transformed catalog, provenance marker and command SNBT checks; no game/world launched");
  }
 }

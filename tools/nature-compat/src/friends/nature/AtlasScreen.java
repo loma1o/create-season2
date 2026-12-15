@@ -202,7 +202,7 @@ private static String kg(long g){return String.format(Locale.ROOT,"%d.%03d кг"
         label(g,"РЫБАЛКА СЕРВЕРА",10,33,GOLD);
         seasons(g,29);
         String[] keys={"Уловов","Общая масса","Рыбаков","Видов"};
-        String[] vals={""+count,kg(grams),""+anglers,species+"/82"};
+        String[] vals={""+count,kg(grams),""+anglers,species+"/"+Atlas.ALL.size()};
         int[] left={9,72,177,241,303};
         for(int i=0;i<4;i++){
             int l=left[i],w=left[i+1]-l-2;
@@ -234,7 +234,7 @@ private static String kg(long g){return String.format(Locale.ROOT,"%d.%03d кг"
         g.fillGradient(x+2,y+2,x+308,y+23,0xff215358,0xff153742);
         tab(g,"Атлас рыб",5,4,103,!stats);
         tab(g,"Лига рыбаков",110,4,107,stats);
-        center(g,caught.size()+"/82",252,8,MINT);
+        center(g,caught.size()+"/"+Atlas.ALL.size(),252,8,MINT);
         center(g,"×",296,8,hit(mx,my,287,4,19,17)?GOLD:WHITE);
         String tip=null;
         if(stats)statistics(g);
@@ -277,7 +277,7 @@ private static String kg(long g){return String.format(Locale.ROOT,"%d.%03d кг"
                 label(g,Guide.RARITY[rarity],183,62,color);
                 label(g,"ГДЕ ЛОВИТЬ",139,79,MINT);
                 fit(g,f.place(),139,91,157,WHITE);
-                fit(g,f.weight()>0?bonus(f):f.place().contains("*")?"* Умеренный биом вне рек":"Без сезонного бонуса",139,104,157,MUTED);
+                fit(g,f.zone().equals("L")?"Лавовая удочка":f.weight()>0?bonus(f):f.place().contains("*")?"* Умеренный биом вне рек":"Без сезонного бонуса",139,104,157,MUTED);
                 label(g,"ЛУЧШИЕ УЛОВЫ",139,120,GOLD);
                 seasons(g,134);
                 ranking(g,f.id(),3,138,155,161,18);

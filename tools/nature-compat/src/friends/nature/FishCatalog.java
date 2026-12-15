@@ -3,6 +3,7 @@ import java.util.*;
 public final class FishCatalog {
  public static final Map<String,String> ITEMS;
  public static final Map<String,String> NAMES;
+ public static final Map<String,String> LAVA;
  static {var items=new LinkedHashMap<String,String>();var names=new LinkedHashMap<String,String>();
  items.put("hybrid_aquatic:carp","ha_carp");
  items.put("hybrid_aquatic:trout","ha_trout");
@@ -107,6 +108,19 @@ public final class FishCatalog {
  names.put("ha_opah","Опах");
  names.put("ha_golden_dorado","Золотой дорадо");
  names.put("ha_coelacanth","Целакант");
+ var lava=new LinkedHashMap<String,String>();
+ lava.put("netherdepthsupgrade:searing_cod","nd_searing_cod");names.put("nd_searing_cod","Жгучая треска");
+ lava.put("netherdepthsupgrade:glowdine","nd_glowdine");names.put("nd_glowdine","Светосардина");
+ lava.put("netherdepthsupgrade:wither_bonefish","nd_wither_bonefish");names.put("nd_wither_bonefish","Иссушенная костянка");
+ lava.put("netherdepthsupgrade:lava_pufferfish","nd_lava_pufferfish");names.put("nd_lava_pufferfish","Лавовый иглобрюх");
+ lava.put("netherdepthsupgrade:bonefish","nd_bonefish");names.put("nd_bonefish","Костяная рыба");
+ lava.put("netherdepthsupgrade:obsidianfish","nd_obsidianfish");names.put("nd_obsidianfish","Обсидиановая рыба");
+ lava.put("netherdepthsupgrade:magmacubefish","nd_magmacubefish");names.put("nd_magmacubefish","Магмокуб");
+ lava.put("netherdepthsupgrade:soulsucker","nd_soulsucker");names.put("nd_soulsucker","Душеглот");
+ lava.put("netherdepthsupgrade:eyeball_fish","nd_eyeball_fish");names.put("nd_eyeball_fish","Глазастик");
+ lava.put("netherdepthsupgrade:fortress_grouper","nd_fortress_grouper");names.put("nd_fortress_grouper","Крепостной групер");
+ lava.put("netherdepthsupgrade:blazefish","nd_blazefish");names.put("nd_blazefish","Ифритовая рыба");
+ LAVA=Collections.unmodifiableMap(lava);
  ITEMS=Collections.unmodifiableMap(items);NAMES=Collections.unmodifiableMap(names);
  }
  private FishCatalog(){}

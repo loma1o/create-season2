@@ -1,0 +1,9 @@
+# Reel Rivals weighs item drops. Wild lava fish still spawn as mobs.
+fish_entities = false
+
+[vent_generation]
+below_lava_only = true
+lava_level = 31
+search_start_y = 31
+max_y = 30
+ancient_debris_chance = 0.0025

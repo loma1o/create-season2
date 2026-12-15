@@ -1,0 +1,12 @@
+name = "Nether Depths Upgrade"
+filename = "netherdepthsupgrade-3.3-1.21.1-NeoForge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/vI1QKJro/versions/qkTeGOXY/netherdepthsupgrade-3.3-1.21.1-NeoForge.jar"
+hash-format = "sha256"
+hash = "9e1b2365f181794e7a1efb343b8d47dfccfa6ad2a03e8ca1eff162f2f1a13901"
+
+[update.modrinth]
+mod-id = "vI1QKJro"
+version = "qkTeGOXY"

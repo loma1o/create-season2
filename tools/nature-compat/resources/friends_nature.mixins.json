@@ -17,7 +17,8 @@
     "YieldMixin",
     "TroughMixin",
     "TroughTemptMixin",
-    "RancherMixin"
+    "RancherMixin",
+    "LavaCatchMixin"
   ],
   "injectors": {
     "defaultRequire": 1

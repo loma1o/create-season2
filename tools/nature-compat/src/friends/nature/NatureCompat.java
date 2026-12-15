@@ -24,7 +24,7 @@ public final class NatureCompat {
     private final Map<ServerPlayer,Integer> last=new WeakHashMap<>();
     public NatureCompat(IEventBus bus){bus.addListener(this::register);}
     private void register(RegisterPayloadHandlersEvent event) {
-        var registrar=event.registrar("2");
+        var registrar=event.registrar("3");
         registrar.playToServer(Request.ID,StreamCodec.composite(ByteBufCodecs.VAR_INT,Request::period,Request::new),(packet,ctx)->{
             if(!(ctx.player() instanceof ServerPlayer player))return;
             int tick=player.tickCount;

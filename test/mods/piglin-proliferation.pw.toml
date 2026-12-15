@@ -1,0 +1,12 @@
+name = "Piglin Proliferation"
+filename = "piglinproliferation-1.21.1-2.0.16.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/iRE67WIn/versions/ErOncGme/piglinproliferation-1.21.1-2.0.16.jar"
+hash-format = "sha256"
+hash = "5183ce2c6e5eade940dcb85b73765fd3404debe2924bd8724a423a2c941d3d5b"
+
+[update.modrinth]
+mod-id = "iRE67WIn"
+version = "ErOncGme"

@@ -1,0 +1,7 @@
+[
+  {
+    "op": "replace",
+    "path": "/pools/0/entries/0/weight",
+    "value": 45
+  }
+]
