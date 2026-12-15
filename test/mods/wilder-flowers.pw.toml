@@ -1,0 +1,12 @@
+name = "Wilder Flowers 1.3.1 for 1.21.1"
+filename = "wilderflowers-1.3.1+1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/8lUQapTY/versions/8EMeiHBC/wilderflowers-1.3.1%2B1.21.1-neoforge.jar"
+hash-format = "sha256"
+hash = "524c40cd5b94fedfa7e85ee90647156d052a00563e6ef247914828ee75a8e54f"
+
+[update.modrinth]
+mod-id = "8lUQapTY"
+version = "8EMeiHBC"

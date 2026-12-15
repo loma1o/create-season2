@@ -1,0 +1,25 @@
+{
+  "version": "0.6.0",
+  "officialPins": 9,
+  "java21Classes": 4044,
+  "newRequiredEdges": 46,
+  "ownApiClasses": 12,
+  "ownMethodRefs": 95,
+  "ownFieldRefs": 16,
+  "activeBotaniaApiClasses": 118,
+  "activeBotaniaMethodRefs": 3607,
+  "activeBotaniaFieldRefs": 1347,
+  "unresolvedActiveApis": 0,
+  "combinedDeclaredMixins": 776,
+  "combinedPresentTargets": 477,
+  "nativeCatalogAndSNBTChecks": 330,
+  "recordCategories": 82,
+  "packEntries": 1117,
+  "gameStarted": false,
+  "limits": [
+    "No FML startup/world/server/Docker test",
+    "Test mixin fixtures omit environment plugins and absent optional targets",
+    "HA config codec requires bootstrapped entity registries; no runtime initialization claim",
+    "Spawns, shader rendering, book UI, moving mana networks and multiplayer acceptance pending"
+  ]
+}

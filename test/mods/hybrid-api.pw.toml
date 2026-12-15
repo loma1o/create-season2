@@ -1,0 +1,12 @@
+name = "[1.21.1-Neoforge] Hybrid API 1.2.1"
+filename = "hapi-neoforge-1.21.1-1.2.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/yv9f5EAG/versions/OtU8hJkr/hapi-neoforge-1.21.1-1.2.1.jar"
+hash-format = "sha256"
+hash = "2d41143c245bd69cf8f84529d70efb5cc6c2603ee5df7b982873fea5d22ce728"
+
+[update.modrinth]
+mod-id = "yv9f5EAG"
+version = "OtU8hJkr"

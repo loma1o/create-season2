@@ -1,0 +1,12 @@
+name = "Fowl Play 1.2.4"
+filename = "fowlplay-1.2.4+1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/WpXfePbg/versions/AYohpwY8/fowlplay-1.2.4%2B1.21.1-neoforge.jar"
+hash-format = "sha256"
+hash = "cc80a4dacd8a2eb1a948e7b2c8873a4aab7eb9a04fe3cab1ef194d75b813d34e"
+
+[update.modrinth]
+mod-id = "WpXfePbg"
+version = "AYohpwY8"

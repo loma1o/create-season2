@@ -1,0 +1,67 @@
+[
+  {
+    "slug": "asphodel-api",
+    "filename": "asphodel_api-1.4.4+1.21.1-neoforge.jar",
+    "sha256": "c9d92b799463c955a865fceff9d7afdb6fa3829f9f6e41fe49cdab0069866c02",
+    "url": "https://cdn.modrinth.com/data/ZLBHdIxU/versions/bdJTCpig/asphodel_api-1.4.4%2B1.21.1-neoforge.jar",
+    "version": "bdJTCpig"
+  },
+  {
+    "slug": "fintastic",
+    "filename": "fintastic-1.21.1-3.3.jar",
+    "sha256": "47d0a51e88d8c64302dd6dcd724ec120544224f24e8410d9dae2edeb782a0b8c",
+    "url": "https://cdn.modrinth.com/data/s91ifBqW/versions/QyDbmh7J/fintastic-1.21.1-3.3.jar",
+    "version": "QyDbmh7J"
+  },
+  {
+    "slug": "fowlplay",
+    "filename": "fowlplay-1.2.4+1.21.1-neoforge.jar",
+    "sha256": "cc80a4dacd8a2eb1a948e7b2c8873a4aab7eb9a04fe3cab1ef194d75b813d34e",
+    "url": "https://cdn.modrinth.com/data/WpXfePbg/versions/AYohpwY8/fowlplay-1.2.4%2B1.21.1-neoforge.jar",
+    "version": "AYohpwY8"
+  },
+  {
+    "slug": "hybrid-api",
+    "filename": "hapi-neoforge-1.21.1-1.2.1.jar",
+    "sha256": "2d41143c245bd69cf8f84529d70efb5cc6c2603ee5df7b982873fea5d22ce728",
+    "url": "https://cdn.modrinth.com/data/yv9f5EAG/versions/OtU8hJkr/hapi-neoforge-1.21.1-1.2.1.jar",
+    "version": "OtU8hJkr"
+  },
+  {
+    "slug": "hybrid-aquatic",
+    "filename": "hybrid_aquatic-neoforge-1.21.1-1.7.5.jar",
+    "sha256": "3e1ce220e3e0e927bdb3ace8a77e6dbb1f39d45261c58df72a145999a9533aec",
+    "url": "https://cdn.modrinth.com/data/HH4FjUqN/versions/pcVzvhyp/hybrid_aquatic-neoforge-1.21.1-1.7.5.jar",
+    "version": "pcVzvhyp"
+  },
+  {
+    "slug": "modefite-item-definition-backport",
+    "filename": "modefite-neoforge-1.0.1+1.21.1.jar",
+    "sha256": "959272d5a7acc809881da7bcadda84ec8b1bf75ffcd8f84e989758a262bc6696",
+    "url": "https://cdn.modrinth.com/data/qjlkcVfy/versions/cy8BkRZc/modefite-neoforge-1.0.1%2B1.21.1.jar",
+    "version": "cy8BkRZc"
+  },
+  {
+    "slug": "wilder-flowers",
+    "filename": "wilderflowers-1.3.1+1.21.1-neoforge.jar",
+    "sha256": "524c40cd5b94fedfa7e85ee90647156d052a00563e6ef247914828ee75a8e54f",
+    "url": "https://cdn.modrinth.com/data/8lUQapTY/versions/8EMeiHBC/wilderflowers-1.3.1%2B1.21.1-neoforge.jar",
+    "version": "8EMeiHBC"
+  },
+  {
+    "slug": "botania-revived",
+    "filename": "Botania-Revived-1.21.1-3.0.6-NeoForge.jar",
+    "sha256": "2a07f3be04b9ff93ddc08af6f68bf4d915f170accc49811d5abe902ac1029fb9",
+    "url": "https://www.curseforge.com/api/v1/mods/1725641/files/10285559/download",
+    "project": 1725641,
+    "file": 10285559
+  },
+  {
+    "slug": "botanic-magic",
+    "filename": "botanic_magic-1.1.1-neoforge-1.21.1.jar",
+    "sha256": "d6faf9721f98974272d6bf8446bbf421fcb3f0286714bf2048c0444e7810b457",
+    "url": "https://www.curseforge.com/api/v1/mods/1271933/files/7448788/download",
+    "project": 1271933,
+    "file": 7448788
+  }
+]

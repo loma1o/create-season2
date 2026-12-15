@@ -1,0 +1,12 @@
+name = "[1.21.1-Neoforge] Hybrid Aquatic 1.7.5"
+filename = "hybrid_aquatic-neoforge-1.21.1-1.7.5.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/HH4FjUqN/versions/pcVzvhyp/hybrid_aquatic-neoforge-1.21.1-1.7.5.jar"
+hash-format = "sha256"
+hash = "3e1ce220e3e0e927bdb3ace8a77e6dbb1f39d45261c58df72a145999a9533aec"
+
+[update.modrinth]
+mod-id = "HH4FjUqN"
+version = "pcVzvhyp"

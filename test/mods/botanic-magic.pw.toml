@@ -1,0 +1,12 @@
+name = "Botanic Magic"
+filename = "botanic_magic-1.1.1-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1271933/files/7448788/download"
+hash-format = "sha256"
+hash = "d6faf9721f98974272d6bf8446bbf421fcb3f0286714bf2048c0444e7810b457"
+
+[update.curseforge]
+project-id = 1271933
+file-id = 7448788

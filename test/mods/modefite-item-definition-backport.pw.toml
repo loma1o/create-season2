@@ -1,0 +1,12 @@
+name = "Modefite - Item Definition Backport 1.0.1+1.21.1"
+filename = "modefite-neoforge-1.0.1+1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/qjlkcVfy/versions/cy8BkRZc/modefite-neoforge-1.0.1%2B1.21.1.jar"
+hash-format = "sha256"
+hash = "959272d5a7acc809881da7bcadda84ec8b1bf75ffcd8f84e989758a262bc6696"
+
+[update.modrinth]
+mod-id = "qjlkcVfy"
+version = "cy8BkRZc"
