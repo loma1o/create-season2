@@ -13,9 +13,16 @@
     "FishingNamesMixin",
     "FishingDisplayMixin",
     "RainMixin",
-    "JournalMixin"
+    "JournalMixin",
+    "YieldMixin",
+    "TroughMixin",
+    "TroughTemptMixin",
+    "RancherMixin"
   ],
   "injectors": {
     "defaultRequire": 1
-  }
+  },
+  "client": [
+    "LivestockCoatMixin"
+  ]
 }

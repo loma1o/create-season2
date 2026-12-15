@@ -1,0 +1,19 @@
+{
+  "baseYieldMultiplier": 1.0,
+  "maxYieldMultiplier": 2.0,
+  "enableSicknessSystem": false,
+  "enableDehydration": false,
+  "enableInbreedingPenalties": false,
+  "enableDensityCramming": false,
+  "overcapacityCountsAsCrowded": false,
+  "crammerMaxAnimals": 1000,
+  "enableHabitat": false,
+  "enableCustomBreeding": true,
+  "naturalBreedingChance": 0.0,
+  "enablePens": true,
+  "enableTruffleHunt": true,
+  "replaceGrassOnTruffleHunt": false,
+  "enableGenetics": true,
+  "enableCustomTextures": true,
+  "enableShelterAndSleep": true
+}

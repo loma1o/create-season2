@@ -176,3 +176,5 @@ Minecraft Java 1.21.1 / NeoForge 21.1.256 / JDK 21. Packwiz Test distribution is
 - 2026-12-15 Test 0.6.5: YUNG’s Better Mineshafts 5.1.1, Better Dungeons 5.1.4, Galosphere 1.5.5. See CAVES-065-RU.md. friends_caves includes 14 native-tested Patched overrides, three Terralith climate entries before migration marker, biome eligibility, palladium and bonus loot. 815 mixins / 497 targets offline, 1194 pack entries. Worldgen density and performance untested. Private note 9a316d3.
 
 - 2026-12-15 Test 0.6.6: YUNG’s Cave Biomes 3.1.1, five Terralith list insertions including prior Galosphere entries, Friends Monument Floor 1.2.0 for Cataclysm 3.33 CITY_MID plus D&T trident floor patch, sea charts and relics. DEPTHS-066-RU.md. 15 Patched checks, 72400 height cases, 857 mixins / 509 targets, 1206 index entries. Offline only. Private note cdb43de.
+
+Test 0.6.7 · Animal Husbandry 0.8.0 + Nature Compat 1.3.0. Shared Quark satiety and MCA rancher guard for domesticated livestock, care 100–200% after trait. FARM-067-RU.md. 1208 entries, offline checks only. Private note 0c99ae9.

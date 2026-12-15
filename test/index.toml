@@ -4862,7 +4862,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "9251de5f24e2c0d4b95c5004faf784a702452bbb014e7d33552db45f0e0ebb9d"
+hash = "f9844cbafd6d7e8079e9439cde731054907514b718d4ad379cb6c969bf45d1e9"
 metafile = true
 
 [[files]]
@@ -5247,4 +5247,13 @@ hash = "af394dd57b5fa163392ce4e389faed3f620079c6f74c2f45ade646c373e29018"
 [[files]]
 file = "mods/yungs-cave-biomes.pw.toml"
 hash = "76908e21a3d5fd9b415b8ff844f96f3a023f18917160aaddfdf1cfb3f9467a93"
+metafile = true
+
+[[files]]
+file = "config/animalhusbandry.json"
+hash = "a8cf185ac7f586c0bd983cdedd261dcd1d8a37912c59a51c54f2bab65a0ff3c8"
+
+[[files]]
+file = "mods/animalhusbandry.pw.toml"
+hash = "e97cab10d2586bdb7a50ee5e686dd421a1cdff1f4ee15ed5e421def97f94c5d7"
 metafile = true
