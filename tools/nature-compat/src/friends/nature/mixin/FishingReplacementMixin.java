@@ -30,12 +30,7 @@ abstract class FishingReplacementMixin {
    var data=item.get(DataComponents.CUSTOM_DATA);
    boolean special=data!=null&&!FishRules.replaceable(data.copyTag());
    if(!context.getQueriedLootTableId().equals(self.getTarget())||special||!item.is(self.getItemTag())||context.getRandom().nextFloat()<self.getChance()){result.add(item);continue;}
-   var pick=self.getTables().getRandom(context.getRandom());
-   if(pick.isEmpty()){result.add(item);continue;}
-   var key=ResourceKey.create(Registries.LOOT_TABLE,pick.get().data());
-   var table=context.getLevel().getServer().reloadableRegistries().getLootTable(key);
-   var replacement=table.getRandomItems(new LootParams(context.getLevel(),java.util.Map.of(),java.util.Map.of(),context.getLuck()));
-   if(replacement.isEmpty())result.add(item);else result.addAll(replacement);
+   result.add(friends.nature.Atlas.select(context,item));
   }
   cir.setReturnValue(result);
  }

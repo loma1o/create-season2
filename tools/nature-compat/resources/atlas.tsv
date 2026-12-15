@@ -1,0 +1,82 @@
+cod	minecraft:cod	0	4	25	Любой водоём	-	0	-	-
+salmon	minecraft:salmon	0	8	40	Любой водоём	-	0	-	-
+tropical	minecraft:tropical_fish	0	1	5	Любой водоём	-	0	-	-
+puffer	minecraft:pufferfish	0	3	15	Любой водоём	-	0	-	-
+golden_bass	minecraft:tropical_fish	790001	8	60	Река	-	0	-	-
+midnight_eel	minecraft:cod	790002	10	70	Ночью, любой водоём	-	0	-	-
+storm_marlin	minecraft:salmon	790003	30	120	Океан, дождь или гроза	-	0	-	-
+frostfin_char	minecraft:salmon	790004	10	55	Холодные биомы	-	0	-	-
+ember_snapper	minecraft:tropical_fish	790005	6	45	Тёплый океан	-	0	-	-
+swamp_lurker	minecraft:cod	790006	15	80	Болото	-	0	-	-
+jungle_piranha	minecraft:tropical_fish	790007	5	35	Джунгли	-	0	-	-
+king_sturgeon	minecraft:salmon	790008	80	250	Любой водоём	-	0	-	-
+copper_trout	minecraft:salmon	790009	6	35	Река	-	0	-	-
+whiskered_catfish	minecraft:cod	790010	20	90	Река	-	0	-	-
+lake_perch	minecraft:cod	790011	5	30	Озеро или пруд*	-	0	-	-
+mirror_carp	minecraft:salmon	790012	15	85	Озеро или пруд*	-	0	-	-
+moonlit_koi	minecraft:tropical_fish	790013	8	50	Озеро или пруд*, ночь	-	0	-	-
+silver_herring	minecraft:cod	790014	3	20	Океан	-	0	-	-
+deep_grouper	minecraft:cod	790015	25	110	Глубокий океан	-	0	-	-
+sunfin_tuna	minecraft:salmon	790016	30	130	Океан, день	-	0	-	-
+abyssal_angler	minecraft:tropical_fish	790017	15	60	Глубокий океан, ночь	-	0	-	-
+mudskip_gar	minecraft:cod	790018	20	70	Река, ночь	-	0	-	-
+thunderfin	minecraft:salmon	790019	40	140	Океан, гроза	-	0	-	-
+glacier_pike	minecraft:salmon	790020	30	100	Холодный биом, ночь	-	0	-	-
+coral_empress	minecraft:tropical_fish	790021	20	80	Тёплый океан, день	-	0	-	-
+emperor_arowana	minecraft:tropical_fish	790022	30	90	Джунгли	-	0	-	-
+void_skate	minecraft:salmon	790023	50	150	Край	-	0	-	-
+ancient_coelacanth	minecraft:salmon	790024	100	200	Глубокий океан	-	0	-	-
+ua_lionfish	upgrade_aquatic:lionfish	0	1	15	Тёплый океан	W	10	SUMMER	N
+ua_perch	upgrade_aquatic:perch	0	2	20	Болото	-	0	-	-
+ua_pike	upgrade_aquatic:pike	0	10	80	Река или болото	-	0	-	-
+ha_carp	hybrid_aquatic:carp	0	4	120	Пресная вода	F	40	SPRING	R
+ha_trout	hybrid_aquatic:trout	0	2	65	Река	R	30	SPRING	R
+ha_sunfish	hybrid_aquatic:sunfish	0	1	17	Пресная вода	F	30	SPRING	D
+ha_pleco	hybrid_aquatic:pleco	0	2	32	Пресная вода	F	14	SUMMER	N
+ha_dragonfish	hybrid_aquatic:dragonfish	0	1	15	Глубокий океан	B	6	WINTER	N
+ha_hagfish	hybrid_aquatic:hagfish	0	3	28	Глубокий океан	B	18	WINTER	N
+ha_piranha	hybrid_aquatic:piranha	0	2	35	Пресная вода	F	12	AUTUMN	R
+ha_anglerfish	hybrid_aquatic:anglerfish	0	5	140	Глубокий океан	B	9	WINTER	N
+ha_barreleye	hybrid_aquatic:barreleye	0	1	9	Глубокий океан	B	4	WINTER	N
+ha_surgeonfish	hybrid_aquatic:surgeonfish	0	2	24	Тёплый океан	W	26	SUMMER	D
+ha_clownfish	hybrid_aquatic:clownfish	0	1	4	Тёплый океан	W	32	SUMMER	D
+ha_damselfish	hybrid_aquatic:damselfish	0	1	6	Тёплый океан	W	32	SUMMER	D
+ha_boxfish	hybrid_aquatic:boxfish	0	2	21	Тёплый океан	W	14	SUMMER	D
+ha_tiger_barb	hybrid_aquatic:tiger_barb	0	1	3	Пресная вода	F	21	SUMMER	D
+ha_flying_fish	hybrid_aquatic:flying_fish	0	2	18	Океан	O	19	SUMMER	S
+ha_snailfish	hybrid_aquatic:snailfish	0	1	12	Глубокий океан	B	16	WINTER	N
+ha_pearlfish	hybrid_aquatic:pearlfish	0	1	5	Тёплый океан	W	8	SUMMER	N
+ha_seahorse	hybrid_aquatic:seahorse	0	1	2	Тёплый океан	W	7	SUMMER	D
+ha_cichlid	hybrid_aquatic:cichlid	0	2	30	Пресная вода	F	22	SPRING	D
+ha_flashlight_fish	hybrid_aquatic:flashlight_fish	0	1	7	Глубокий океан	B	10	WINTER	N
+ha_squirrelfish	hybrid_aquatic:squirrelfish	0	1	11	Тёплый океан	W	18	SUMMER	N
+ha_blowfish	hybrid_aquatic:blowfish	0	2	32	Тёплый океан	W	18	SUMMER	D
+ha_stonefish	hybrid_aquatic:stonefish	0	3	45	Тёплый океан	W	6	AUTUMN	N
+ha_discus	hybrid_aquatic:discus	0	1	8	Пресная вода	F	13	SUMMER	D
+ha_gourami	hybrid_aquatic:gourami	0	1	23	Пресная вода	F	19	SPRING	R
+ha_betta	hybrid_aquatic:betta	0	1	2	Пресная вода	F	12	SUMMER	D
+ha_danio	hybrid_aquatic:danio	0	1	3	Пресная вода	F	35	SPRING	D
+ha_tetra	hybrid_aquatic:tetra	0	1	4	Пресная вода	F	34	SPRING	D
+ha_african_butterflyfish	hybrid_aquatic:african_butterflyfish	0	1	5	Пресная вода	F	9	SUMMER	N
+ha_mackerel	hybrid_aquatic:mackerel	0	3	42	Океан	O	40	AUTUMN	R
+ha_herring	hybrid_aquatic:herring	0	1	12	Океан	O	46	WINTER	R
+ha_john_dory	hybrid_aquatic:john_dory	0	6	79	Океан	O	14	AUTUMN	D
+ha_goldfish	hybrid_aquatic:goldfish	0	1	16	Пресная вода	F	7	SPRING	D
+ha_blobfish	hybrid_aquatic:blobfish	0	4	30	Глубокий океан	B	12	WINTER	N
+ha_moray_eel	hybrid_aquatic:moray_eel	0	8	165	Тёплый океан	W	8	AUTUMN	N
+ha_triggerfish	hybrid_aquatic:triggerfish	0	3	62	Тёплый океан	W	15	SUMMER	D
+ha_trevally	hybrid_aquatic:trevally	0	10	260	Океан	O	9	AUTUMN	S
+ha_parrotfish	hybrid_aquatic:parrotfish	0	4	95	Тёплый океан	W	22	SUMMER	D
+ha_sheepshead_wrasse	hybrid_aquatic:sheepshead_wrasse	0	15	240	Тёплый океан	W	5	AUTUMN	D
+ha_ratfish	hybrid_aquatic:ratfish	0	3	36	Глубокий океан	B	14	WINTER	N
+ha_stingray	hybrid_aquatic:stingray	0	12	360	Океан	O	8	SUMMER	N
+ha_rockfish	hybrid_aquatic:rockfish	0	3	70	Океан	O	20	WINTER	D
+ha_sea_bass	hybrid_aquatic:sea_bass	0	6	125	Океан	O	27	AUTUMN	R
+ha_needlefish	hybrid_aquatic:needlefish	0	2	26	Океан	O	20	SUMMER	D
+ha_ocean_sunfish	hybrid_aquatic:ocean_sunfish	0	80	800	Глубокий океан	B	3	SUMMER	D
+ha_oarfish	hybrid_aquatic:oarfish	0	50	640	Глубокий океан	B	1	WINTER	S
+ha_tuna	hybrid_aquatic:tuna	0	35	750	Океан	O	6	AUTUMN	S
+ha_mahi	hybrid_aquatic:mahi	0	20	390	Океан	O	8	SUMMER	D
+ha_opah	hybrid_aquatic:opah	0	45	680	Глубокий океан	B	4	AUTUMN	S
+ha_golden_dorado	hybrid_aquatic:golden_dorado	0	15	295	Река	R	3	AUTUMN	R
+ha_coelacanth	hybrid_aquatic:coelacanth	0	30	570	Глубокий океан	B	1	WINTER	N

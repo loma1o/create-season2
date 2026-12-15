@@ -3,16 +3,16 @@
     "item": "hybrid_aquatic:carp",
     "species": "ha_carp",
     "name": "Карп",
-    "min": 1,
-    "max": 20,
+    "min": 4,
+    "max": 120,
     "group": "small"
   },
   {
     "item": "hybrid_aquatic:trout",
     "species": "ha_trout",
     "name": "Форель",
-    "min": 1,
-    "max": 20,
+    "min": 2,
+    "max": 65,
     "group": "small"
   },
   {
@@ -20,15 +20,15 @@
     "species": "ha_sunfish",
     "name": "Солнечный окунь",
     "min": 1,
-    "max": 20,
+    "max": 17,
     "group": "small"
   },
   {
     "item": "hybrid_aquatic:pleco",
     "species": "ha_pleco",
     "name": "Плекостомус",
-    "min": 1,
-    "max": 20,
+    "min": 2,
+    "max": 32,
     "group": "small"
   },
   {
@@ -36,31 +36,31 @@
     "species": "ha_dragonfish",
     "name": "Рыба-дракон",
     "min": 1,
-    "max": 20,
+    "max": 15,
     "group": "small"
   },
   {
     "item": "hybrid_aquatic:hagfish",
     "species": "ha_hagfish",
     "name": "Миксина",
-    "min": 1,
-    "max": 20,
+    "min": 3,
+    "max": 28,
     "group": "small"
   },
   {
     "item": "hybrid_aquatic:piranha",
     "species": "ha_piranha",
     "name": "Пиранья",
-    "min": 1,
-    "max": 20,
+    "min": 2,
+    "max": 35,
     "group": "small"
   },
   {
     "item": "hybrid_aquatic:anglerfish",
     "species": "ha_anglerfish",
     "name": "Удильщик",
-    "min": 1,
-    "max": 20,
+    "min": 5,
+    "max": 140,
     "group": "small"
   },
   {
@@ -68,15 +68,15 @@
     "species": "ha_barreleye",
     "name": "Малоротая макропинна",
     "min": 1,
-    "max": 20,
+    "max": 9,
     "group": "small"
   },
   {
     "item": "hybrid_aquatic:surgeonfish",
     "species": "ha_surgeonfish",
     "name": "Рыба-хирург",
-    "min": 1,
-    "max": 20,
+    "min": 2,
+    "max": 24,
     "group": "small"
   },
   {
@@ -84,7 +84,7 @@
     "species": "ha_clownfish",
     "name": "Рыба-клоун",
     "min": 1,
-    "max": 20,
+    "max": 4,
     "group": "small"
   },
   {
@@ -92,15 +92,15 @@
     "species": "ha_damselfish",
     "name": "Рыба-ласточка",
     "min": 1,
-    "max": 20,
+    "max": 6,
     "group": "small"
   },
   {
     "item": "hybrid_aquatic:boxfish",
     "species": "ha_boxfish",
     "name": "Кузовок",
-    "min": 1,
-    "max": 20,
+    "min": 2,
+    "max": 21,
     "group": "small"
   },
   {
@@ -108,15 +108,15 @@
     "species": "ha_tiger_barb",
     "name": "Суматранский барбус",
     "min": 1,
-    "max": 20,
+    "max": 3,
     "group": "small"
   },
   {
     "item": "hybrid_aquatic:flying_fish",
     "species": "ha_flying_fish",
     "name": "Летучая рыба",
-    "min": 1,
-    "max": 20,
+    "min": 2,
+    "max": 18,
     "group": "small"
   },
   {
@@ -124,7 +124,7 @@
     "species": "ha_snailfish",
     "name": "Липарис",
     "min": 1,
-    "max": 20,
+    "max": 12,
     "group": "small"
   },
   {
@@ -132,7 +132,7 @@
     "species": "ha_pearlfish",
     "name": "Жемчужная рыба",
     "min": 1,
-    "max": 20,
+    "max": 5,
     "group": "small"
   },
   {
@@ -140,15 +140,15 @@
     "species": "ha_seahorse",
     "name": "Морской конёк",
     "min": 1,
-    "max": 20,
+    "max": 2,
     "group": "small"
   },
   {
     "item": "hybrid_aquatic:cichlid",
     "species": "ha_cichlid",
     "name": "Цихлида",
-    "min": 1,
-    "max": 20,
+    "min": 2,
+    "max": 30,
     "group": "small"
   },
   {
@@ -156,7 +156,7 @@
     "species": "ha_flashlight_fish",
     "name": "Фонареглаз",
     "min": 1,
-    "max": 20,
+    "max": 7,
     "group": "small"
   },
   {
@@ -164,23 +164,23 @@
     "species": "ha_squirrelfish",
     "name": "Рыба-белка",
     "min": 1,
-    "max": 20,
+    "max": 11,
     "group": "small"
   },
   {
     "item": "hybrid_aquatic:blowfish",
     "species": "ha_blowfish",
     "name": "Рыба-шар",
-    "min": 1,
-    "max": 20,
+    "min": 2,
+    "max": 32,
     "group": "small"
   },
   {
     "item": "hybrid_aquatic:stonefish",
     "species": "ha_stonefish",
     "name": "Бородавчатка",
-    "min": 1,
-    "max": 20,
+    "min": 3,
+    "max": 45,
     "group": "small"
   },
   {
@@ -188,7 +188,7 @@
     "species": "ha_discus",
     "name": "Дискус",
     "min": 1,
-    "max": 20,
+    "max": 8,
     "group": "small"
   },
   {
@@ -196,7 +196,7 @@
     "species": "ha_gourami",
     "name": "Гурами",
     "min": 1,
-    "max": 20,
+    "max": 23,
     "group": "small"
   },
   {
@@ -204,7 +204,7 @@
     "species": "ha_betta",
     "name": "Бойцовая рыбка",
     "min": 1,
-    "max": 20,
+    "max": 2,
     "group": "small"
   },
   {
@@ -212,7 +212,7 @@
     "species": "ha_danio",
     "name": "Данио",
     "min": 1,
-    "max": 20,
+    "max": 3,
     "group": "small"
   },
   {
@@ -220,7 +220,7 @@
     "species": "ha_tetra",
     "name": "Тетра",
     "min": 1,
-    "max": 20,
+    "max": 4,
     "group": "small"
   },
   {
@@ -228,15 +228,15 @@
     "species": "ha_african_butterflyfish",
     "name": "Африканская рыба-бабочка",
     "min": 1,
-    "max": 20,
+    "max": 5,
     "group": "small"
   },
   {
     "item": "hybrid_aquatic:mackerel",
     "species": "ha_mackerel",
     "name": "Скумбрия",
-    "min": 1,
-    "max": 20,
+    "min": 3,
+    "max": 42,
     "group": "small"
   },
   {
@@ -244,15 +244,15 @@
     "species": "ha_herring",
     "name": "Сельдь",
     "min": 1,
-    "max": 20,
+    "max": 12,
     "group": "small"
   },
   {
     "item": "hybrid_aquatic:john_dory",
     "species": "ha_john_dory",
     "name": "Солнечник",
-    "min": 1,
-    "max": 20,
+    "min": 6,
+    "max": 79,
     "group": "small"
   },
   {
@@ -260,23 +260,23 @@
     "species": "ha_goldfish",
     "name": "Золотая рыбка",
     "min": 1,
-    "max": 20,
+    "max": 16,
     "group": "small"
   },
   {
     "item": "hybrid_aquatic:blobfish",
     "species": "ha_blobfish",
     "name": "Рыба-капля",
-    "min": 3,
-    "max": 150,
+    "min": 4,
+    "max": 30,
     "group": "medium"
   },
   {
     "item": "hybrid_aquatic:moray_eel",
     "species": "ha_moray_eel",
     "name": "Мурена",
-    "min": 3,
-    "max": 150,
+    "min": 8,
+    "max": 165,
     "group": "medium"
   },
   {
@@ -284,31 +284,31 @@
     "species": "ha_triggerfish",
     "name": "Спинорог",
     "min": 3,
-    "max": 150,
+    "max": 62,
     "group": "medium"
   },
   {
     "item": "hybrid_aquatic:trevally",
     "species": "ha_trevally",
     "name": "Каранкс",
-    "min": 3,
-    "max": 150,
+    "min": 10,
+    "max": 260,
     "group": "medium"
   },
   {
     "item": "hybrid_aquatic:parrotfish",
     "species": "ha_parrotfish",
     "name": "Рыба-попугай",
-    "min": 3,
-    "max": 150,
+    "min": 4,
+    "max": 95,
     "group": "medium"
   },
   {
     "item": "hybrid_aquatic:sheepshead_wrasse",
     "species": "ha_sheepshead_wrasse",
     "name": "Губан",
-    "min": 3,
-    "max": 150,
+    "min": 15,
+    "max": 240,
     "group": "medium"
   },
   {
@@ -316,15 +316,15 @@
     "species": "ha_ratfish",
     "name": "Химера",
     "min": 3,
-    "max": 150,
+    "max": 36,
     "group": "medium"
   },
   {
     "item": "hybrid_aquatic:stingray",
     "species": "ha_stingray",
     "name": "Хвостокол",
-    "min": 3,
-    "max": 150,
+    "min": 12,
+    "max": 360,
     "group": "medium"
   },
   {
@@ -332,30 +332,30 @@
     "species": "ha_rockfish",
     "name": "Скорпена",
     "min": 3,
-    "max": 150,
+    "max": 70,
     "group": "medium"
   },
   {
     "item": "hybrid_aquatic:sea_bass",
     "species": "ha_sea_bass",
     "name": "Морской окунь",
-    "min": 3,
-    "max": 150,
+    "min": 6,
+    "max": 125,
     "group": "medium"
   },
   {
     "item": "hybrid_aquatic:needlefish",
     "species": "ha_needlefish",
     "name": "Сарган",
-    "min": 3,
-    "max": 150,
+    "min": 2,
+    "max": 26,
     "group": "medium"
   },
   {
     "item": "hybrid_aquatic:ocean_sunfish",
     "species": "ha_ocean_sunfish",
     "name": "Рыба-луна",
-    "min": 10,
+    "min": 80,
     "max": 800,
     "group": "large"
   },
@@ -363,48 +363,48 @@
     "item": "hybrid_aquatic:oarfish",
     "species": "ha_oarfish",
     "name": "Сельдяной король",
-    "min": 10,
-    "max": 800,
+    "min": 50,
+    "max": 640,
     "group": "large"
   },
   {
     "item": "hybrid_aquatic:tuna",
     "species": "ha_tuna",
     "name": "Тунец",
-    "min": 10,
-    "max": 800,
+    "min": 35,
+    "max": 750,
     "group": "large"
   },
   {
     "item": "hybrid_aquatic:mahi",
     "species": "ha_mahi",
     "name": "Корифена",
-    "min": 10,
-    "max": 800,
+    "min": 20,
+    "max": 390,
     "group": "large"
   },
   {
     "item": "hybrid_aquatic:opah",
     "species": "ha_opah",
     "name": "Опах",
-    "min": 10,
-    "max": 800,
+    "min": 45,
+    "max": 680,
     "group": "large"
   },
   {
     "item": "hybrid_aquatic:golden_dorado",
     "species": "ha_golden_dorado",
     "name": "Золотой дорадо",
-    "min": 10,
-    "max": 800,
+    "min": 15,
+    "max": 295,
     "group": "large"
   },
   {
     "item": "hybrid_aquatic:coelacanth",
     "species": "ha_coelacanth",
     "name": "Целакант",
-    "min": 10,
-    "max": 800,
+    "min": 30,
+    "max": 570,
     "group": "large"
   }
 ]

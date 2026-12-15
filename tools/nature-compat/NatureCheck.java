@@ -31,6 +31,29 @@ public class NatureCheck {
     int start=line.indexOf("nbt=");if(start<0)continue;int end=line.indexOf("]",start);TagParser.parseTag(line.substring(start+4,end));checks++;
    }
   }
+var ids=new HashSet<String>();
+  int candidates=0;
+  for(var f:Atlas.ALL){
+   check(ids.add(f.id())&&FishingSpecies.NAMES.containsKey(f.id()),"unique UI id "+f.id());
+   check(f.min()>0&&f.max()>f.min(),"weight range");
+   if(f.id().startsWith("ha_")||f.id().startsWith("ua_")){
+    var fn=Files.readString(Path.of(args[0],"species",f.id()+".mcfunction"));
+    check(fn.contains("min:"+f.min()+",max:"+f.max()+"}"),"actual weight "+f.id());
+   }
+   if(f.weight()==0)continue;
+   candidates++;
+   boolean sea="WBO".contains(f.zone());
+   int base=f.chance(sea,!sea,sea,sea,"-",false,false,false);
+   check(base>0&&f.chance(sea,!sea,sea,sea,f.season(),false,false,false)>base,"reachable and seasonal");
+   check(f.chance(!sea,sea,false,false,"WINTER",true,true,true)==0,"wrong water");
+   if(f.bonus().equals("S"))check(f.chance(sea,!sea,sea,sea,"-",false,true,true)==base*3,"storm bonus");
+  }
+  check(ids.equals(FishingSpecies.NAMES.keySet())&&candidates==52,"complete UI and selection");
+  var ledger=new FishingLedger();
+  var player=UUID.randomUUID();
+  ledger.caught(player,"Alex","ha_carp",15000);
+  ledger.caught(player,"Alex","ha_carp",5000);
+  check(ledger.top(false,"ha_carp").get(0).grams()==15000&&ledger.top(true,"ha_carp").size()==1,"legacy record above new maximum preserved");
   System.out.println("PASS "+checks+" native transformed catalog, provenance marker and command SNBT checks; no game/world launched");
  }
 }

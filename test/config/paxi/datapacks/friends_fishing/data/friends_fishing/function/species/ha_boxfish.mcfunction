@@ -2,6 +2,6 @@
 data modify storage reelrivals:cat fresh.ha_boxfish set value 1b
 scoreboard players add #rec.ha_boxfish rr.rec 0
 scoreboard players set #last rr.t 0
-execute as @e[type=item,distance=..0.05,sort=nearest,limit=1,nbt={Item:{components:{"minecraft:custom_data":{reelrivals:{ua:1b,unweighed:1b,species:"ha_boxfish"}}}}}] run function reelrivals:catch/weigh {species:"ha_boxfish",min:1,max:20}
+execute as @e[type=item,distance=..0.05,sort=nearest,limit=1,nbt={Item:{components:{"minecraft:custom_data":{reelrivals:{ua:1b,unweighed:1b,species:"ha_boxfish"}}}}}] run function reelrivals:catch/weigh {species:"ha_boxfish",min:2,max:21}
 execute if score #last rr.t matches 1.. run function reelrivals:catch/score {species:"ha_boxfish",disp:"Кузовок"}
 scoreboard players set #last rr.t 0
