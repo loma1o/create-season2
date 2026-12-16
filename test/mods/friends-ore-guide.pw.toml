@@ -1,8 +1,8 @@
 name = "Create Friends Ore Guide"
-filename = "friends-ore-guide-1.2.1.jar"
+filename = "friends-ore-guide-1.2.2.jar"
 side = "client"
 
 [download]
-url = "https://loma1o.github.io/create-season2/artifacts/friends-ore-guide-1.2.1.jar"
+url = "https://loma1o.github.io/create-season2/artifacts/friends-ore-guide-1.2.2.jar"
 hash-format = "sha256"
-hash = "e83d1e400e1bb9c2391d42f13ced415f57182e8b1e37c0811fc9ae325cb96aaf"
+hash = "cc8b63ffe38e155875b5e28a2dba09dee7a46e980049c5d13b1646017b11c8e8"

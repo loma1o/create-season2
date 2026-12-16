@@ -79,11 +79,11 @@
       "minecraft:deepslate_emerald_ore",
       "minecraft:emerald"
     ],
-    "text": "Y 112…912 · пик 512",
+    "text": "Y 112…528 · пик 320",
     "bands": [
       [
         112,
-        912,
+        528,
         100,
         "trapezoid"
       ]
@@ -148,18 +148,18 @@
       "minecraft:raw_gold",
       "minecraft:gold_ingot"
     ],
-    "text": "Y −248…−184, −152…48 · пик -52\nБесплодные земли · Y 112…416",
+    "text": "Y −248…48 · пик -52 в обычных биомах\nВ холодных больше серебра. Бесплодные земли · ещё Y 112…416",
     "bands": [
       [
         -152,
         48,
-        4,
+        3.2,
         "trapezoid"
       ],
       [
         -248,
-        -184,
-        0.5,
+        -153,
+        0.25,
         "uniform"
       ]
     ]
@@ -192,31 +192,55 @@
       "minecraft:deepslate_diamond_ore",
       "minecraft:diamond"
     ],
-    "text": "Y -248…-16 · пик -192",
+    "text": "Y −256…−16 · ровный слой −256…−129\nНа открытых стенах ещё 2 пробы на чанк от −256 до −120",
     "bands": [
       [
-        -144,
+        -128,
         -16,
         2,
-        "trapezoid"
+        "uniform"
       ],
       [
-        -248,
+        -256,
         -64,
         3,
-        "trapezoid"
+        "uniform"
       ],
       [
-        -248,
-        -136,
+        -256,
+        -129,
         3,
-        "trapezoid"
+        "uniform"
       ],
       [
-        -248,
-        -136,
+        -256,
+        -129,
         0.1111111111111111,
-        "trapezoid"
+        "uniform"
+      ]
+    ]
+  },
+  {
+    "items": [
+      "irons_spellbooks:mithril_ore",
+      "irons_spellbooks:deepslate_mithril_ore",
+      "irons_spellbooks:raw_mithril",
+      "irons_spellbooks:mithril_scrap",
+      "irons_spellbooks:mithril_ingot"
+    ],
+    "text": "Y −63…−38 и −232…−128 · 4:3 в среднем",
+    "bands": [
+      [
+        -63,
+        -38,
+        4,
+        "uniform"
+      ],
+      [
+        -232,
+        -128,
+        3,
+        "uniform"
       ]
     ]
   },
@@ -227,31 +251,31 @@
       "createpropulsion:raw_platinum",
       "createpropulsion:platinum_ingot"
     ],
-    "text": "Y -248…-16 · пик -192",
+    "text": "Y −256…−16 · ровный слой −256…−129\nНа открытых стенах ещё 2 пробы на чанк от −256 до −120",
     "bands": [
       [
-        -144,
+        -128,
         -16,
         2,
-        "trapezoid"
+        "uniform"
       ],
       [
-        -248,
+        -256,
         -64,
         3,
-        "trapezoid"
+        "uniform"
       ],
       [
-        -248,
-        -136,
+        -256,
+        -129,
         3,
-        "trapezoid"
+        "uniform"
       ],
       [
-        -248,
-        -136,
+        -256,
+        -129,
         0.1111111111111111,
-        "trapezoid"
+        "uniform"
       ]
     ]
   }

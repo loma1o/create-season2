@@ -215,19 +215,19 @@ hash = "ff3b18f51d956c40ebcaf839c0d3d074e29537ff43c889093188a10a836efb62"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/createpropulsion/worldgen/placed_feature/ore_platinum.json.patch"
-hash = "13d2891e21933ef8712798f5c8d1db2508c085c32adbdda2c765cf02c442a0fb"
+hash = "56157f838d71ffb6e19bfb18459ae84260ea8898b609396738d76c154248a077"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/createpropulsion/worldgen/placed_feature/ore_platinum_buried.json.patch"
-hash = "7718fa613df672edd37ce5884b9cda0a28c63bdc039bf1af5d488aaa26bb1961"
+hash = "c032e4ab4737a85ed263132480d1f593179572460f8d4c7ba7ec4803b5333d6e"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/createpropulsion/worldgen/placed_feature/ore_platinum_large.json.patch"
-hash = "7fec1b92731044fa748c4a36a4ec308d7f24155479114c0ef1872beebf7e7cfa"
+hash = "94a37d121abbdd168b2c45d145ea9067a97b478ca5ee483e5ca9527600e16cca"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/createpropulsion/worldgen/placed_feature/ore_platinum_medium.json.patch"
-hash = "9f4072d70a3faab63bf3a2f09e407d3e0f5f91c3b8bdfdd9ddadb6559e45b5f3"
+hash = "e3ff9bdb61133a37d0459bf1abbacdc81228805f12bab1ee303e45a9f1974d34"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/ecologics/worldgen/placed_feature/ore_vein_nether_gold.json.patch"
@@ -283,23 +283,23 @@ hash = "58fccbb25828a082dcd24ef6f908581115e10913180c32eef154644cd7f41c91"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_diamond.json.patch"
-hash = "13d2891e21933ef8712798f5c8d1db2508c085c32adbdda2c765cf02c442a0fb"
+hash = "56157f838d71ffb6e19bfb18459ae84260ea8898b609396738d76c154248a077"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_diamond_buried.json.patch"
-hash = "7718fa613df672edd37ce5884b9cda0a28c63bdc039bf1af5d488aaa26bb1961"
+hash = "c032e4ab4737a85ed263132480d1f593179572460f8d4c7ba7ec4803b5333d6e"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_diamond_large.json.patch"
-hash = "7fec1b92731044fa748c4a36a4ec308d7f24155479114c0ef1872beebf7e7cfa"
+hash = "94a37d121abbdd168b2c45d145ea9067a97b478ca5ee483e5ca9527600e16cca"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_diamond_medium.json.patch"
-hash = "9f4072d70a3faab63bf3a2f09e407d3e0f5f91c3b8bdfdd9ddadb6559e45b5f3"
+hash = "e3ff9bdb61133a37d0459bf1abbacdc81228805f12bab1ee303e45a9f1974d34"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_emerald.json.patch"
-hash = "167ad51c9c99598667e0ad9489590e2319e1edf0d70495e495968bd229f16fa8"
+hash = "436e41bd3071afae1b4257608cc61de23036ec1aafa6c42ca4752d2b997cb458"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_gold.json.patch"
@@ -311,7 +311,7 @@ hash = "ee2e70cf44218f8ff27a856d9a72ba916e12b192b257796470cc1ac671c38549"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_gold_lower.json.patch"
-hash = "8cab7662354a5cf2d841b5bc31f87ae51842bc052027438b367f8d7cc0b219db"
+hash = "d0ac36d20beaa3b61ce1d3cc0f9a43e28a95c2ffca7d2cc852cc5af5c30c8854"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_iron_middle.json.patch"
@@ -1988,7 +1988,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-ore-guide.pw.toml"
-hash = "82ddaa6397d404b3b53c847e06262a025cf7022bae4b4402ae5c2d92e7f172a4"
+hash = "cf7fd03c3af5e33c6bf321f0511c57796689c709e08f77156f79832ef33caf31"
 metafile = true
 
 [[files]]
@@ -5614,11 +5614,11 @@ hash = "6e20ae5e3ef33cddb6467d71a511c0b657d5079f0207b99effd4a79e6063bd34"
 
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/worldgen/placed_feature/exposed_diamond.json"
-hash = "a7c4b9d4d1689ae5d73dff14b32636fb547bb9b1cb6c306f0eeacb55cd855cab"
+hash = "4b9eba483b1cb3efe19d43ba123bc60834fa84cfceda62295f8378e23ef67ebc"
 
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/worldgen/placed_feature/exposed_platinum.json"
-hash = "d5607581bd6d7cc48c0579a93c825f948b55e061f93bfab098f79869b405619d"
+hash = "30726fd40818849b646c513782a2d65612c50fe58d5053ae7f1a72f27cfb5e3f"
 
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/neoforge/biome_modifier/prowler_nest.json"
@@ -5635,3 +5635,19 @@ hash = "a7b962792ea86d398543c192addf252b3e56cba0fb84acdc53af6f3662dbff80"
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/worldgen/placed_feature/prowler_nest.json"
 hash = "b4c815aaa5645747eb2d8e0735e69e4da8dfeabb31ef9486b192199dc25d880d"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/caverns_and_chasms/worldgen/placed_feature/ore_gold_and_silver_lower.json.patch"
+hash = "d0ac36d20beaa3b61ce1d3cc0f9a43e28a95c2ffca7d2cc852cc5af5c30c8854"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/caverns_and_chasms/worldgen/placed_feature/ore_gold_buried_with_silver.json.patch"
+hash = "01aaa46ea306f2eb791bbac96a8347407baa76115dd0ebd38c4c4e5c08c0653a"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/caverns_and_chasms/worldgen/placed_feature/ore_silver_buried_with_gold.json.patch"
+hash = "01aaa46ea306f2eb791bbac96a8347407baa76115dd0ebd38c4c4e5c08c0653a"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/irons_spellbooks/worldgen/placed_feature/ore_mithril_placement.json.patch"
+hash = "88ec7433522834fe86f17171f2b330e113fec02b77a535aa6f05d72b9e2556a5"

@@ -48,18 +48,31 @@ def generate():
     band("thorium", "create_new_age:thorium_ore", 16, 176, 2)
     band("coal", "minecraft:ore_coal_lower", 48, 288, 20)
     band("coal", "minecraft:ore_coal_upper", 192, 800, 30, "uniform")
-    band("emerald", "minecraft:ore_emerald", 112, 912, 100)
+    band("emerald", "minecraft:ore_emerald", 112, 528, 100)
     band("lapis", "minecraft:ore_lapis", -112, 16, 2)
     band("lapis", "minecraft:ore_lapis_buried", -248, 80, 4, "uniform")
     band("gold", "minecraft:ore_gold", -152, 48, 4)
-    span("minecraft:ore_gold_lower", 2, height("uniform", -248, -184))
-    bands["gold"].append([-248, -184, 0.5, "uniform"])
+    span("minecraft:ore_gold_lower", 2, height("uniform", -248, -153))
+    # Caverns & Chasms removes both vanilla base placements. Change the
+    # replacement selectors, preserving their warm/cold silver ratios.
+    cc = "caverns_and_chasms:ore_"
+    for selector in ("gold_buried_with_silver", "silver_buried_with_gold"):
+        span(cc + selector, 2, height("trapezoid", -152, 48))
+    span(cc + "gold_and_silver_lower", 2, height("uniform", -248, -153))
+    bands["gold"] = [[-152, 48, 3.2, "trapezoid"], [-248, -153, 0.25, "uniform"]]
+    # Keep seven rolls. Each chooses a band independently.
+    span("irons_spellbooks:ore_mithril_placement", 2, {
+        "type": "minecraft:weighted_list", "distribution": [
+            {"weight": 4, "data": height("uniform", -63, -38)},
+            {"weight": 3, "data": height("uniform", -232, -128)}]})
+    bands["mithril"] = [[-63, -38, 4, "uniform"], [-232, -128, 3, "uniform"]]
     band("redstone", "minecraft:ore_redstone", -152, 32, 4)
     band("redstone", "minecraft:ore_redstone_lower", -248, -64, 4)
     for ore, ns in [("diamond", "minecraft"), ("platinum", "createpropulsion")]:
-        for suffix, lo, hi, count in [("_medium", -144, -16, 2), ("", -248, -64, 3),
-                                       ("_buried", -248, -136, 3), ("_large", -248, -136, 9)]:
-            band(ore, f"{ns}:ore_{ore}{suffix}", lo, hi, count, rare=suffix == "_large")
+        for suffix, lo, hi, count in [("_medium", -128, -16, 2), ("", -256, -64, 3),
+                                       ("_buried", -256, -129, 3), ("_large", -256, -129, 9)]:
+            band(ore, f"{ns}:ore_{ore}{suffix}", lo, hi, count,
+                 kind="uniform", rare=suffix == "_large")
 
     # Biome-specific placements retain their original attempt counts.
     span("minecraft:ore_gold_extra", 2, height("uniform", 112, 416))
@@ -108,6 +121,7 @@ def generate():
         "gold": ("minecraft", ["gold_ore", "deepslate_gold_ore", "raw_gold", "gold_ingot"]),
         "redstone": ("minecraft", ["redstone_ore", "deepslate_redstone_ore", "redstone"]),
         "diamond": ("minecraft", ["diamond_ore", "deepslate_diamond_ore", "diamond"]),
+        "mithril": ("irons_spellbooks", ["mithril_ore", "deepslate_mithril_ore", "raw_mithril", "mithril_scrap", "mithril_ingot"]),
         "platinum": ("createpropulsion", ["platinum_ore", "deepslate_platinum_ore", "raw_platinum", "platinum_ingot"])}
     pages = []
     for ore, (ns, names) in items.items():
@@ -124,7 +138,11 @@ def generate():
         peak = lo + chances.index(max(chances))
         text = f"Y {lo}…{hi} · пик {peak}"
         if ore == "gold":
-            text = f"Y −248…−184, −152…48 · пик {peak}\nБесплодные земли · Y 112…416"
+            text = f"Y −248…48 · пик {peak} в обычных биомах\nВ холодных больше серебра. Бесплодные земли · ещё Y 112…416"
+        elif ore in ("diamond", "platinum"):
+            text = "Y −256…−16 · ровный слой −256…−129\nНа открытых стенах ещё 2 пробы на чанк от −256 до −120"
+        elif ore == "mithril":
+            text = "Y −63…−38 и −232…−128 · 4:3 в среднем"
         pages.append({"items": [ns+":"+n for n in names], "text": text, "bands": rows})
     write(GUIDE, pages)
 

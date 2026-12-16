@@ -3,9 +3,9 @@
     "op": "replace",
     "path": "/placement/2/height",
     "value": {
-      "type": "minecraft:trapezoid",
+      "type": "minecraft:uniform",
       "min_inclusive": {
-        "absolute": -248
+        "absolute": -256
       },
       "max_inclusive": {
         "absolute": -64

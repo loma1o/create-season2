@@ -1,0 +1,15 @@
+[
+  {
+    "op": "replace",
+    "path": "/placement/2/height",
+    "value": {
+      "type": "minecraft:trapezoid",
+      "min_inclusive": {
+        "absolute": -152
+      },
+      "max_inclusive": {
+        "absolute": 48
+      }
+    }
+  }
+]
