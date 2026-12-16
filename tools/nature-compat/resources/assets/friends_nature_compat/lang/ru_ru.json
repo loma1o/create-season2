@@ -7,5 +7,7 @@
   "entity.friends_nature_compat.deep_hunter": "Глубинный охотник",
   "entity.friends_nature_compat.stone_colossus": "Каменный исполин",
   "item.friends_nature_compat.opal_loach": "Опаловый голец",
-  "item.friends_nature_compat.echo_eel": "Эхо-угорь"
+  "item.friends_nature_compat.echo_eel": "Эхо-угорь",
+  "hint.friends_nature_compat.brush": "Используйте кисть",
+  "config.jade.plugin_friends_nature_compat.brush": "Подсказка для подозрительного гравия"
 }

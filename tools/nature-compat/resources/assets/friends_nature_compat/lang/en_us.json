@@ -7,5 +7,7 @@
   "entity.friends_nature_compat.deep_hunter": "Deep Hunter",
   "entity.friends_nature_compat.stone_colossus": "Stone Colossus",
   "item.friends_nature_compat.opal_loach": "Opal Loach",
-  "item.friends_nature_compat.echo_eel": "Echo Eel"
+  "item.friends_nature_compat.echo_eel": "Echo Eel",
+  "hint.friends_nature_compat.brush": "Use a brush",
+  "config.jade.plugin_friends_nature_compat.brush": "Suspicious gravel hint"
 }

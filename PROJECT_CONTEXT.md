@@ -234,3 +234,5 @@ Test 0.6.33 · Friends Nature 1.6.19. Клиентские PreviewOrderMixin и 
 Test 0.6.34 · Временный Create Friends 1024 - Debug отличается от основного пресета только surface.erosion.rockMin (320 вместо 221). Отдельно проверять крутизну, которая по-прежнему может обнажать камень. Основной пресет и сервер не переключались.
 
 Test 0.6.35 · Create Friends 1024 - Debug 2 меняет пять параметров surface.erosion и terrain.mountains.verticalScale (1.55 → 1.4) относительно первого Debug. Сравнение визуальное, эффекты высоты и покрытия совмещены. В основной пресет и на сервер изменения не перенесены.
+
+Test 0.6.36 · Friends Nature 1.6.20. Клиентский GravelJadeMixin пропускает подмену названия для ещё не раскопанного гравия Lootr. GravelHint использует hasClientOpened(player) как модель Lootr. При обновлении перепроверить lambda$registerClient$0 в LootrWailaPlugin и показ подсказки в Jade.
