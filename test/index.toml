@@ -5424,3 +5424,7 @@ hash = "4f779c0c74e503806ebc990f7f7f9d7288995ddbe648e24e9978d7fdb0203ccd"
 [[files]]
 file = "config/paxi/datapacks/friends_fishing/data/netherdepthsupgrade/loot_table/gameplay/nether_fishing/fish.json"
 hash = "d31400afe370d9a28a9995e1d5aa88628c771e5d8ee90b9889df2cff6c7ff228"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/botania/worldgen/structure_set/exploration_island.json"
+hash = "bfef35f429257b2714dda444df3174f6502c7c33d659ef66161782f90bef34aa"

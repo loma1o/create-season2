@@ -226,3 +226,5 @@ Test 0.6.29 · Friends Nature 1.6.16. Atlas/Guide/NatureCheck контролир
 Test 0.6.30 · Friends Nature 1.6.17. BoatTabMixin фильтрует недоступные chestBoat только в третьем переборе BoatloadItems.onBuildCreativeTab (Boatload 6.1.3). При обновлении Boatload сверить ordinal и наличие исправления у автора. Проверка создания мира в игре ожидается.
 
 Test 0.6.31 · Friends Nature 1.6.18. DepositMapMixin задаёт начальное состояние видимости при инициализации клиента. Верхняя граница Hybrid Aquatic снова 8. Для проверки скалы отделять поверхностную замену камня от формы массива и смотреть сечение региона сохранения.
+
+Test 0.6.32 · В friends_nature переопределён только набор botania:exploration_island с frequency 0.0 для обоих вариантов. При обновлении Botania Revived сверить исходный набор и состав пула. Существующие чанки не затрагиваются.
