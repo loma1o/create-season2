@@ -44,6 +44,7 @@
     "defaultRequire": 1
   },
   "client": [
+    "DepositMapMixin",
     "RemoteKeyMixin",
     "LivestockCoatMixin",
     "SpiderFilterMixin",

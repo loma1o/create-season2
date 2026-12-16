@@ -4848,7 +4848,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "56fb516965687bf101388e3e84580b3602183cc4622b6a0377a9f64a7d9ced19"
+hash = "9943efb12837bb7fd707ecbefd6305c6b575ce229aa4527e0ad3deda91b351f3"
 metafile = true
 
 [[files]]
@@ -5021,7 +5021,7 @@ hash = "f0276b01e17d7ac345ae5bb1d95fd746fc5f92697b5918ef1a2ac64e841771a3"
 
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/hybrid_aquatic/hybrid_aquatic/density_function_wrapper/ocean_depth_modifier.json"
-hash = "e8c6b78de1cf935610e95ebcff54ef5ccafe49b7e834cdd84c3e2cc879738ad7"
+hash = "d9877da4378f1c8c9dbe2b868de055a57efedd3d06df804d34ff40411333afa7"
 
 [[files]]
 file = "config/bettermineshafts-neoforge-1_21.toml"

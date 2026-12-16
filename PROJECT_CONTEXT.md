@@ -224,3 +224,5 @@ Test 0.6.28 · Boatload 6.1.3 for CC 3.1.0. First mod-construction failure in de
 Test 0.6.29 · Friends Nature 1.6.16. Atlas/Guide/NatureCheck контролируют погодные условия дорадо и сельдяного короля. В friends_fishing таблица netherdepthsupgrade ограничивает две лавовые рыбы по месту поплавка, включая betterfortresses:fortress. 97-я категория cc_koi добавлена в конец. Проверять ручную ловлю, стойку и автоматизацию раздельно. Игровая проверка ожидается.
 
 Test 0.6.30 · Friends Nature 1.6.17. BoatTabMixin фильтрует недоступные chestBoat только в третьем переборе BoatloadItems.onBuildCreativeTab (Boatload 6.1.3). При обновлении Boatload сверить ordinal и наличие исправления у автора. Проверка создания мира в игре ожидается.
+
+Test 0.6.31 · Friends Nature 1.6.18. DepositMapMixin задаёт начальное состояние видимости при инициализации клиента. Верхняя граница Hybrid Aquatic снова 8. Для проверки скалы отделять поверхностную замену камня от формы массива и смотреть сечение региона сохранения.
