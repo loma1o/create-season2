@@ -1,12 +1,12 @@
 name = "Boatload"
-filename = "boatload-1.21.1-6.0.2.jar"
+filename = "boatload-1.21.1-6.1.3.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/hevpK888/versions/cizR5egt/boatload-1.21.1-6.0.2.jar"
+url = "https://cdn.modrinth.com/data/hevpK888/versions/iZq6gmWk/boatload-1.21.1-6.1.3.jar"
 hash-format = "sha1"
-hash = "fffd4975bdf2b1525e93b94c823ba4ae1649fbf7"
+hash = "5d30e1019af88f9ac96418a6c3c2347ad5d96989"
 
 [update.modrinth]
 mod-id = "hevpK888"
-version = "cizR5egt"
+version = "iZq6gmWk"

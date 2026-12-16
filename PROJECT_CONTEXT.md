@@ -218,3 +218,5 @@ Test 0.6.25 · Friends Nature 1.6.14 protocol 9. Hall colossus, rare CC replacem
 Test 0.6.26 · Friends Nature 1.6.15. Client-only guard for unregistered Aeronautics Curios REMOTE_USE. Offline transformed handler passed 100+100 probe ticks. Check latest.log if initial reload fails again. RTF preset matches 0.6.3, HA offset max 8→2 explicitly restored from upstream for terrain test. Compare with 0.6.24 on same seed, watch Y=384. Private note 4d32fae.
 
 Test 0.6.27 · RTF 1024 river profiles 0–3/0–2, bankWidth 30/22, valleyWidth 1.3, valleySlope 30 globally. RTF codec and copy passed offline. Compare plain and mountain reaches in new world. HA max still 2. Cave catch registry and chances unchanged. Private note 166ae66.
+
+Test 0.6.28 · Boatload 6.1.3 for CC 3.1.0. First mod-construction failure in debug.log traced to CCBoatTypes missing Boat.Type overload, before secondary MCA and keybinding errors. BoatLinks ASM audit across five callers: 1 missing on 6.0.2, 0 on 6.1.3. Offline mixin checks only. Private note 66c33f7.
