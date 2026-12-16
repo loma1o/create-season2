@@ -4848,7 +4848,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "a892cc5ef7595c259d23f9a26f084948121414889f96e96c6cefd21fa12ee6e3"
+hash = "cd6a6498c63eb73ab9506ca008ed3840d9e42a78becc0086339fc93103d01c35"
 metafile = true
 
 [[files]]
@@ -5614,8 +5614,24 @@ hash = "6e20ae5e3ef33cddb6467d71a511c0b657d5079f0207b99effd4a79e6063bd34"
 
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/worldgen/placed_feature/exposed_diamond.json"
-hash = "f7f84d88b1408adb42a7809f160b6492952962b37762780333a02f60db0077e4"
+hash = "a7c4b9d4d1689ae5d73dff14b32636fb547bb9b1cb6c306f0eeacb55cd855cab"
 
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/worldgen/placed_feature/exposed_platinum.json"
-hash = "dec3eb90238224d425f9a54b02ac241f194f1f52481c677a1faa5d379fc03a0c"
+hash = "d5607581bd6d7cc48c0579a93c825f948b55e061f93bfab098f79869b405619d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/neoforge/biome_modifier/prowler_nest.json"
+hash = "df9887cf608cd9074746b6841cceb84b14362a5091d9d33fc4772b25b0d86f7f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/recipe/silk_slinger.json"
+hash = "aebb96cb144d837dcc5f10ef12d60d453750569e964d2535f9073ac939873a3c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/worldgen/configured_feature/prowler_nest.json"
+hash = "a7b962792ea86d398543c192addf252b3e56cba0fb84acdc53af6f3662dbff80"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/worldgen/placed_feature/prowler_nest.json"
+hash = "b4c815aaa5645747eb2d8e0735e69e4da8dfeabb31ef9486b192199dc25d880d"

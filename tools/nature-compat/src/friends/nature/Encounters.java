@@ -65,7 +65,11 @@ public final class Encounters {
    else if(id.getPath().equals("spider_prowler"))tune(mob,200,35);
   }else if(id.getNamespace().equals(BORN)){
    if(!FORMS.contains(id.getPath()))ev.setCanceled(true);
-   else if(id.getPath().equals("restless_spirit"))tune(mob,12,14);
+   else if(id.getPath().equals("restless_spirit")){
+    tune(mob,18,22);
+    var attack=mob.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+    if(attack!=null)attack.setBaseValue(3);
+   }
   }
  }
  @SubscribeEvent(priority=EventPriority.LOWEST)
@@ -97,7 +101,7 @@ public final class Encounters {
    if(original.getType()==EntityType.ZOMBIE&&!original.isBaby()){
     if(roll<7)path="decaying_zombie";
     else if(roll<12&&pos.getY()>=level.getSeaLevel()&&level.canSeeSky(pos))path="door_knight";
-   }else if(original.getType()==EntityType.SKELETON&&roll<5&&!level.canSeeSky(pos)){
+   }else if(original.getType()==EntityType.SKELETON&&roll<6&&!level.canSeeSky(pos)){
     if(roll<4)path="siamese_skeletons";
     else if(pos.getY()<=0&&!biomeHasSpirit(level,original))path="restless_spirit";
    }

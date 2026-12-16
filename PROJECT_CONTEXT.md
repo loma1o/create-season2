@@ -252,3 +252,5 @@ Test 0.6.42 · Friends Nature 1.6.25. Пять видов ArPhEx и 40% попы
 Test 0.6.43 · Friends Nature 1.6.26. Born in Chaos 1.7.6 ограничен через friends_chaos, ChaosEvents и Encounters (оставить превращения скелетов). Spider Prowler 200 HP, Y<−100, без логова. Проверено офлайн. Добыча и руды пока прежние. Проверить естественный спавн и F8 в игре.
 
 Test 0.6.44 · Небольшой бонус на стенах пещер в friends_nature, отдельные exposed_diamond и exposed_platinum после основных руд. Для оценки сравнить новые чанки. Мобы и рецепты прежние. Проверено офлайн.
+
+Test 0.6.45 · Friends Nature 1.6.27. Гнездо регистрируется ProwlerNest и данными friends_nature, случайный Prowler отдельно. Рецепт Silk Slinger держать вне отфильтрованных рецептов ArPhEx. Sanctuary добавляет избегание пугала для 11 видов. Проверить на новом мире, игру не запускали.
