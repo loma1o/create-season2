@@ -7,6 +7,9 @@ import com.teammetallurgy.aquaculture.entity.AquaFishingBobberEntity;
 import com.teammetallurgy.aquaculture.item.AquaFishingRodItem;
 import dev.ryanhcode.sable.companion.SableCompanion;
 import friends.nature.mixin.StandHookMixin;
+import friends.nature.mixin.StandLavaMixin;
+import com.scouter.netherdepthsupgrade.items.LavaFishingRodItem;
+import com.scouter.netherdepthsupgrade.entity.entities.LavaFishingBobberEntity;
 import java.util.UUID;
 import net.minecraft.core.*;
 import net.minecraft.core.particles.ParticleTypes;
@@ -42,15 +45,17 @@ public final class StandData extends BlockEntity {
  }
  @Override protected void loadAdditional(CompoundTag t,HolderLookup.Provider lookup){
   super.loadAdditional(t,lookup);
-  rod=t.contains("Rod")?ItemStack.parseOptional(lookup,t.getCompound("Rod")):ItemStack.EMPTY;
+  rod=(!t.contains("HasRod")||t.getBoolean("HasRod"))&&t.contains("Rod")?ItemStack.parseOptional(lookup,t.getCompound("Rod")):ItemStack.EMPTY;
   owner=t.hasUUID("Angler")?t.getUUID("Angler"):null;
   // Only update packets carry a live float. Never resume a bite after unloading.
-  water=t.contains("FloatX")?new Vec3(t.getDouble("FloatX"),t.getDouble("FloatY"),t.getDouble("FloatZ")):null;
+  water=!rod.isEmpty()&&t.contains("FloatX")?new Vec3(t.getDouble("FloatX"),t.getDouble("FloatY"),t.getDouble("FloatZ")):null;
   bite=water!=null && t.getBoolean("Bite");
   wait=window=0;
  }
  @Override public CompoundTag getUpdateTag(HolderLookup.Provider lookup){
   var tag=saveWithoutMetadata(lookup);
+  // NeoForge skips empty block entity packets, including the final removal.
+  tag.putBoolean("HasRod",!rod.isEmpty());
   if(water!=null){
    tag.putDouble("FloatX",water.x);tag.putDouble("FloatY",water.y);tag.putDouble("FloatZ",water.z);
    tag.putBoolean("Bite",bite);
@@ -72,8 +77,17 @@ public final class StandData extends BlockEntity {
   if(ship!=null)ship.logicalPose().transformPosition(v);
   return new Vec3(v.x,v.y,v.z);
  }
- private static boolean wet(ServerLevel l,BlockPos pos){
-  return l.hasChunkAt(pos)&&l.getFluidState(pos).is(FluidTags.WATER)&&l.getFluidState(pos).isSource()
+ private boolean nether(){return rod.getItem() instanceof LavaFishingRodItem;}
+ private boolean wet(ServerLevel l,BlockPos pos){
+  if(!l.hasChunkAt(pos))return false;
+  var fluid=l.getFluidState(pos);
+  if(!fluid.isSource())return false;
+  var h=hook();
+  boolean allowed=nether()?fluid.is(FluidTags.LAVA):
+    h==Hooks.EMPTY?fluid.is(FluidTags.WATER):
+    (fluid.is(FluidTags.WATER)&&h.getFluids().contains(FluidTags.WATER))||
+    (fluid.is(FluidTags.LAVA)&&h.getFluids().contains(FluidTags.LAVA));
+  return allowed
      &&l.getBlockState(pos).getCollisionShape(l,pos).isEmpty()&&l.isEmptyBlock(pos.above());
  }
  private Vec3 cast(ServerLevel l,ServerPlayer p){
@@ -84,6 +98,7 @@ public final class StandData extends BlockEntity {
   if(l.clip(new ClipContext(tip,to,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,p)).getType()!=HitResult.Type.MISS)return null;
   for(int i=0;i<13;i++,pos=pos.below()){
    if(wet(l,pos))return new Vec3(to.x,pos.getY()+.89,to.z);
+   if(!l.getFluidState(pos).isEmpty())break;
    if(!l.getBlockState(pos).getCollisionShape(l,pos).isEmpty())break;
   }
   return null;
@@ -103,53 +118,54 @@ public final class StandData extends BlockEntity {
    if(aqua.getTier()==AquacultureAPI.MATS.NEPTUNIUM)speed+=100;
    if(AquaFishingRodItem.getBait(rod).getItem() instanceof IBaitItem bait)speed+=bait.getLureSpeedModifier();
   }
-  wait=Math.max(40,100+l.random.nextInt(501)-speed);
+  wait=StandRules.delay(nether(),speed,l.random::nextInt);
   sync();
  }
  void tick(ServerLevel l){
-  if(rod.isEmpty()||owner==null||busy||(l.getGameTime()+worldPosition.asLong())%5!=0)return;
+  if(water==null||rod.isEmpty()||owner==null||busy||(l.getGameTime()+worldPosition.asLong())%5!=0)return;
   var p=l.getServer().getPlayerList().getPlayer(owner);
   if(p==null||p.level()!=l||!p.isAlive()||p.isSpectator()||p.distanceToSqr(world(0,1))>256){
    if(water!=null){reset();sync();}
    return;
   }
-  if(water==null){
-   if((l.getGameTime()+worldPosition.asLong())%40==0)begin(l,p);
-   return;
-  }
+  // No float means parked. Only use() may cast from this state.
   if(!valid(l)){reset();sync();return;}
   if(bite){
    window-=5;
    if(window<=0)begin(l,p);
    return;
   }
-  wait-=5;
+  var above=BlockPos.containing(water).above();
+  wait-=StandRules.elapsed(l.isRainingAt(above),!l.canSeeSky(above),l.random::nextInt);
   if(wait>0)return;
   var h=hook();
   bite=true;window=60+Math.max(0,h.getMaxCatchable()-40);
   sync();
-  l.sendParticles(ParticleTypes.SPLASH,water.x,water.y,water.z,10,.16,.08,.16,.05);
-  l.playSound(null,water.x,water.y,water.z,SoundEvents.FISHING_BOBBER_SPLASH,SoundSource.NEUTRAL,.65f,1);
+  boolean lava=l.getFluidState(above.below()).is(FluidTags.LAVA);
+  l.sendParticles(lava?ParticleTypes.LAVA:ParticleTypes.SPLASH,water.x,water.y,water.z,10,.16,.08,.16,.05);
+  l.playSound(null,water.x,water.y,water.z,lava?SoundEvents.LAVA_POP:SoundEvents.FISHING_BOBBER_SPLASH,SoundSource.NEUTRAL,.65f,1);
   if(h.getCatchSound()!=null){
    var pos=world(0,1);
    l.playSound(null,pos.x,pos.y,pos.z,h.getCatchSound(),SoundSource.BLOCKS,.8f,1);
   }
+ }
+ private String missing(){
+  if(nether())return "Впереди нужен открытый источник лавы";
+  if(hook()!=Hooks.EMPTY&&hook().getFluids().contains(FluidTags.LAVA))
+   return "Проверь жидкость перед стойкой и тип крючка";
+  return "Впереди нужна открытая вода";
  }
  void use(ServerPlayer p){
   if(busy)return;
   var l=p.serverLevel();
   var hand=p.getMainHandItem();
   if(rod.isEmpty()){
-   if(!hand.is(Items.FISHING_ROD)&&!(hand.getItem() instanceof AquaFishingRodItem)){
-    say(p,"Поставь обычную удочку или удочку Aquaculture");return;
+   if(!hand.is(Items.FISHING_ROD)&&!(hand.getItem() instanceof LavaFishingRodItem)&&!(hand.getItem() instanceof AquaFishingRodItem)){
+    say(p,"Нужна обычная, лавовая или аквакультурная удочка");return;
    }
    if(p.fishing!=null){say(p,"Сначала смотай леску");return;}
-   if(hand.getItem() instanceof AquaFishingRodItem && AquaFishingRodItem.getHookType(hand)!=Hooks.EMPTY
-      && !AquaFishingRodItem.getHookType(hand).getFluids().contains(FluidTags.WATER)){
-    say(p,"Для этой стойки нужен крючок для воды");return;
-   }
    rod=hand.split(1);owner=p.getUUID();begin(l,p);
-   say(p,water==null?"Нет воды впереди · проверь направление стойки":"Заброшено · Shift + ПКМ пустой рукой, чтобы снять");
+   say(p,water==null?missing():"Заброшено · Shift + ПКМ пустой рукой, чтобы снять");
    return;
   }
   if(owner!=null&&!p.getUUID().equals(owner)){say(p,"Здесь рыбачит другой игрок");return;}
@@ -159,7 +175,7 @@ public final class StandData extends BlockEntity {
    rod=ItemStack.EMPTY;owner=null;reset();sync();return;
   }
   if(p.fishing!=null||Reel.tracking(p)){say(p,"Сначала закончи предыдущую ловлю");return;}
-  if(!valid(l)){begin(l,p);say(p,water==null?"Впереди нужна открытая вода":"Заброшено");return;}
+  if(!valid(l)){begin(l,p);say(p,water==null?missing():"Заброшено");return;}
   if(!bite){say(p,"Ждём поклёвку…");return;}
   var pos=BlockPos.containing(water);
   if(!l.hasChunksAt(pos.offset(-3,0,-3),pos.offset(3,0,3))||p.distanceToSqr(water)>900)return;
@@ -175,13 +191,19 @@ public final class StandData extends BlockEntity {
   try{
    var h=hook();
    int luck=EnchantmentHelper.getFishingLuckBonus(l,rod,p)+Math.max(0,h.getLuckModifier());
-   FishingHook bobber=rod.getItem() instanceof AquaFishingRodItem?
+   FishingHook bobber=nether()?new LavaFishingBobberEntity(p,l,luck,0):rod.getItem() instanceof AquaFishingRodItem?
     new AquaFishingBobberEntity(p,l,luck,0,h,AquaFishingRodItem.getFishingLine(rod),AquaFishingRodItem.getBobber(rod),rod):
     new FishingHook(p,l,luck,0);
    bobber.setPos(water.x,water.y,water.z);
-   var access=(StandHookMixin)bobber;
-   access.friends$open(access.friends$check(pos));
-   access.friends$bite(1);
+   if(bobber instanceof LavaFishingBobberEntity){
+    var access=(StandLavaMixin)bobber;
+    access.friends$openLava(access.friends$checkLava(pos));
+    access.friends$lavaBite(1);
+   }else{
+    var access=(StandHookMixin)bobber;
+    access.friends$open(access.friends$check(pos));
+    access.friends$bite(1);
+   }
    p.fishing=bobber;
    rod.use(l,p,hand);
   }finally{

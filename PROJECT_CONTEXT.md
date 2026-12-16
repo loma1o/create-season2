@@ -210,3 +210,5 @@ Test 0.6.21 · Friends Nature 1.6.10. Xaero MapDimension toggle uses Off ↔ Lay
 Test 0.6.22 · Friends Nature 1.6.11. Xaero RadarList client filter for wild mobs, 48 blocks spherical, Overworld cover median 5 columns → 48/36/24/12/0, dormant wild mimics hidden. No Create changes. DisplayCheck and transformed bytecode passed offline. Verify both maps and mod pets in game. Private note 8064fe9.
 
 Test 0.6.23 · Friends Nature 1.6.12 protocol 8. CC 3.1.0 scoped pack filter, Blueprint 8.2.5, five natural spawns, DeepHunter and bounded Roost. See CAVES-0623-RU.md. Offline checks only. Verify dedicated startup, spawns, F8 and spark. Private note d8dfa6f.
+
+Test 0.6.24 · Friends Nature 1.6.13. StandData parks after retrieval, load or invalid cast. Nonempty update tag clears stale models. NDU has separate nibble/openLava. StandRules/StandCheck validate timers. Test actual loot, F8-independent visuals, Sable roll, removal and re-cast on both sides. Private note b425e62.

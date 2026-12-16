@@ -8,7 +8,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.world.item.ItemDisplayContext;
-import net.minecraft.world.level.block.Blocks;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.neoforge.client.event.ModelEvent;
+import com.teammetallurgy.aquaculture.item.AquaFishingRodItem;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.*;
 import net.neoforged.api.distmarker.Dist;
@@ -19,6 +24,20 @@ import org.joml.Vector3d;
 
 @EventBusSubscriber(value=Dist.CLIENT,modid="friends_nature_compat")
 public final class StandRenderer implements BlockEntityRenderer<StandData>{
+ private static final java.util.Map<ResourceLocation,ModelResourceLocation> CAST=new java.util.HashMap<>();
+ @SubscribeEvent public static void registerCastModels(ModelEvent.RegisterAdditional e){
+  for(String name:new String[]{"minecraft:fishing_rod","netherdepthsupgrade:lava_fishing_rod",
+    "aquaculture:iron_fishing_rod","aquaculture:gold_fishing_rod","aquaculture:diamond_fishing_rod","aquaculture:neptunium_fishing_rod"}){
+   var id=ResourceLocation.parse(name);
+   var key=ModelResourceLocation.standalone(id.withPath("item/"+id.getPath()+"_cast"));
+   e.register(key);CAST.put(id,key);
+  }
+ }
+ private static final RenderType FLOAT=RenderType.entityCutout(ResourceLocation.withDefaultNamespace("textures/entity/fishing_hook.png"));
+ private static void corner(VertexConsumer out,PoseStack.Pose pose,int light,int x,int y){
+  out.addVertex(pose,x-.5f,y-.5f,0).setColor(-1).setUv(x,1-y)
+   .setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose,0,1,0);
+ }
  @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers e){
   e.registerBlockEntityRenderer(RodStand.TYPE.get(),ctx->new StandRenderer());
  }
@@ -31,11 +50,20 @@ public final class StandRenderer implements BlockEntityRenderer<StandData>{
   var mc=Minecraft.getInstance();
   float bend=be.bite?(float)(.11+.065*Math.sin((level.getGameTime()+dt)*.9)):0;
   pose.pushPose();
-  pose.translate(.5+dir.getStepX()*.26,1.08-bend*.3,.5+dir.getStepZ()*.26);
+  // Tilt around the grip, keeping the lowest opaque texel above the 12/16 saddle.
+  float tilt=-.22f-bend;
+  pose.translate(.5,.765,.5);
   pose.mulPose(Axis.YP.rotationDegrees(-dir.toYRot()-90));
-  pose.mulPose(Axis.ZP.rotation(-bend));
+  pose.mulPose(Axis.ZP.rotation(tilt));
+  // Aquaculture extends its grip one pixel below the vanilla texture.
+  double grip=be.rod.getItem() instanceof AquaFishingRodItem?.691:.604;
+  pose.translate(.345,grip,0);
   pose.scale(1.38f,1.38f,1.38f);
-  mc.getItemRenderer().renderStatic(be.rod,ItemDisplayContext.NONE,light,overlay,pose,buffers,level,0);
+  var key=be.water==null?null:CAST.get(BuiltInRegistries.ITEM.getKey(be.rod.getItem()));
+  var model=key==null?null:mc.getModelManager().getModel(key);
+  if(model==null||model==mc.getModelManager().getMissingModel())
+   mc.getItemRenderer().renderStatic(be.rod,ItemDisplayContext.NONE,light,overlay,pose,buffers,level,0);
+  else mc.getItemRenderer().render(be.rod,ItemDisplayContext.NONE,false,pose,buffers,light,overlay,model);
   pose.popPose();
   if(be.water==null)return;
   var end=new Vector3d(be.water.x,be.water.y,be.water.z);
@@ -46,7 +74,8 @@ public final class StandRenderer implements BlockEntityRenderer<StandData>{
   if(end.lengthSquared()>256)return;
   end.y+=be.bite?-.10+.07*Math.sin((level.getGameTime()+dt)*.95):.045+.015*Math.sin((level.getGameTime()+dt)*.18);
   var line=buffers.getBuffer(RenderType.lines());
-  var start=new Vector3d(.5+dir.getStepX()*.82,1.63-bend,.5+dir.getStepZ()*.82);
+  double reach=.905*Math.cos(tilt)-(grip+.560)*Math.sin(tilt);
+  var start=new Vector3d(.5+dir.getStepX()*reach,.765+.905*Math.sin(tilt)+(grip+.560)*Math.cos(tilt),.5+dir.getStepZ()*reach);
   var step=new Vector3d(end).sub(start).normalize();
   for(int i=0;i<12;i++)for(int j=0;j<2;j++){
    double f=(i+j)/12.0;
@@ -55,11 +84,15 @@ public final class StandRenderer implements BlockEntityRenderer<StandData>{
        .setColor(218,232,224,220).setNormal(pose.last(),(float)step.x,(float)step.y,(float)step.z);
   }
   pose.pushPose();
-  pose.translate(end.x-.07,end.y-.06,end.z-.07);
-  pose.scale(.14f,.10f,.14f);
-  mc.getBlockRenderer().renderSingleBlock(Blocks.WHITE_WOOL.defaultBlockState(),pose,buffers,light,overlay);
-  pose.translate(0,1,0);
-  mc.getBlockRenderer().renderSingleBlock(Blocks.RED_WOOL.defaultBlockState(),pose,buffers,light,overlay);
+  pose.translate(end.x,end.y,end.z);
+  pose.scale(.5f,.5f,.5f);
+  if(ship instanceof ClientSubLevel client)
+   pose.mulPose(new org.joml.Quaternionf(client.renderPose().orientation()).conjugate());
+  pose.mulPose(mc.getEntityRenderDispatcher().cameraOrientation());
+  var out=buffers.getBuffer(FLOAT);
+  var face=pose.last();
+  corner(out,face,light,0,0);corner(out,face,light,1,0);
+  corner(out,face,light,1,1);corner(out,face,light,0,1);
   pose.popPose();
  }
 }
