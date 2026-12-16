@@ -204,3 +204,5 @@ Test 0.6.18 · Friends Nature 1.6.7. AtlasScreen bars and counters use GOLD (#FF
 Test 0.6.19 · Friends Nature 1.6.8. AtlasScreen uses GOLD for streak, MINT for lifetime perfect catches and matching counters. Keep XP-style divisions and reward colors. Offline only. Private note 9992237.
 
 Test 0.6.20 · Friends Nature 1.6.9 protocol 7 both sides. See STAND-0620-RU.md. Manual RodStand uses separate timers, transient player hook, Sable silent assembly. Offline only. Test simultaneous attribution, Reel, durability and Sable transfers in game before relying on them. Private note 39e01ac.
+
+Test 0.6.21 · Friends Nature 1.6.10. Xaero MapDimension toggle uses Off ↔ Layered, legacy manual reads as Layered. Both maps use 80–95% water alpha (+1 pp per full 10 after 20). Offline DisplayCheck, transformed mixins and pack verified. Private note 62f5be1.

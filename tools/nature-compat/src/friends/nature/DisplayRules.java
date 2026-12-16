@@ -4,8 +4,9 @@ import java.util.Locale;
 
 public final class DisplayRules {
  private DisplayRules(){}
+ public static int nextCaveMode(int mode){return mode==0?1:0;}
  public static int waterAlpha(int depth){
-  int percent=90+Math.min(5,Math.max(0,depth-20)/10);
+  int percent=80+Math.clamp(depth/10-2,0,15);
   return (percent*255+50)/100;
  }
  public record Search(String text,boolean album,boolean cards,boolean explicit){

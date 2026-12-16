@@ -22,8 +22,16 @@ public class DisplayCheck {
   check(!DisplayRules.search("@album").show("other","rare_card"));
   for(int d=-64;d<=1024;d++){
    int alpha=DisplayRules.waterAlpha(d);
-   check(alpha==(d<30?230:d<40?232:d<50?235:d<60?237:d<70?240:242));
+   int[] expected={204,207,209,212,214,217,219,222,224,227,230,232,235,237,240,242};
+   check(alpha==expected[d<30?0:d>=170?15:(d-20)/10]);
   }
-  System.out.println("PASS "+count+" models, search and water depth -64..1024");
+  for(int initial=0;initial<=2;initial++){
+   int mode=initial;
+   for(int click=1;click<=10;click++){
+    mode=DisplayRules.nextCaveMode(mode);
+    check(mode==((initial==0?0:1)+click)%2);
+   }
+  }
+  System.out.println("PASS "+count+" models, search, cave toggle and water depth -64..1024");
  }
 }
