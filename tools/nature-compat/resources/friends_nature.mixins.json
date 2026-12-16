@@ -28,7 +28,10 @@
     "FintyMixin",
     "DepositLoginMixin",
     "DepositSnapshotMixin",
-    "OptionalTagsMixin"
+    "OptionalTagsMixin",
+    "PackChestMixin",
+    "PackMonsterMixin",
+    "AquaCatchMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -37,6 +40,13 @@
     "LivestockCoatMixin",
     "SpiderFilterMixin",
     "BobberMixin",
-    "LotusMixin"
+    "LotusMixin",
+    "MapDefaultMixin",
+    "MapFallbackMixin",
+    "AutoLayerMixin",
+    "MapHeightMixin",
+    "MiniHeightMixin",
+    "MiniWaterMixin",
+    "WorldWaterMixin"
   ]
 }

@@ -3,9 +3,10 @@ public final class Tension {
  public static final int RADIUS=9;
  public static int need(int tier){return switch(tier){case 1->100;case 2->300;case 3->1000;default->0;};}
  public static int frame(int best){return best>=100?6:best>=50?5:best>=30?4:best>=20?3:best>=10?2:best>=5?1:0;}
- public int age,good,pos=50;
+ public static int baseXp(int xp){return xp<=1?xp:(xp*2+2)/3;}
+ public int age,good,pos=50,prevPos=50,prevCenter;
  public final int kind,seed,length;
- public Tension(int kind,int seed){this.kind=kind;this.seed=seed;length=48+Math.floorMod(seed,29);}
+ public Tension(int kind,int seed){this.kind=kind;this.seed=seed;length=48+Math.floorMod(seed,29);prevCenter=center();}
  public int center(){
   double t=age*.105+Math.floorMod(seed,63)*.1;
   double f=switch(kind){
@@ -18,6 +19,7 @@ public final class Tension {
   return 50+(int)(f*29);
  }
  public void step(boolean hold){
+  prevPos=pos;prevCenter=center();
   pos=Math.max(0,Math.min(100,pos+(hold?5:-4)-(kind==2?2:0)));
   age++;
   if(Math.abs(pos-center())<=RADIUS)good++;

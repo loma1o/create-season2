@@ -7,7 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.server.level.ServerPlayer;
 import org.spongepowered.asm.mixin.Mixin;
-@Mixin(value={FishingHook.class,LavaFishingBobberEntity.class},remap=false)
+@Mixin(value={FishingHook.class,com.teammetallurgy.aquaculture.entity.AquaFishingBobberEntity.class,LavaFishingBobberEntity.class},remap=false)
 abstract class RetrieveMixin {
  @WrapMethod(method="retrieve")
  private int friends$retrieve(ItemStack rod,Operation<Integer> op){

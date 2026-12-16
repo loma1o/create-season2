@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class SpiderFilterMixin {
     @Inject(method="getRenderer(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/client/renderer/entity/EntityRenderer;",at=@At("HEAD"),cancellable=true)
     private void friends$spider(Entity entity,CallbackInfoReturnable<EntityRenderer<?>> ci){
-        if(CaveClient.hide && CaveClient.substitute!=null && entity instanceof Spider)
+        if(CaveClient.hide && CaveClient.substitute!=null && CaveClient.scary(entity))
             ci.setReturnValue(CaveClient.substitute);
     }
 }

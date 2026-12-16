@@ -29,13 +29,14 @@ public final class ReelHud {
    g.fill(x+width-offset-9,y+height-1,x+width-offset,y+height,0xffffffff);
   }
  }
- static int run,best,total,season,id,arm,old;
+ static int run,best,total,season,id,arm,old,awaitResult;
  static Tension fish;
  static boolean last,block;
  public static int tint(){return colors[Tension.skin(total)];}
  static void move(int action){PacketDistributor.sendToServer(new Reel.Move(id,action));}
  static void receive(Reel.View v){
   var mc=Minecraft.getInstance();
+  if(v.kind()==-4){CaveClient.packs=v.a()==1;return;}
   if(v.kind()==-3){record=v.a();return;}
   if(v.kind()==-2){season=v.id();run=v.a();best=v.b();total=v.c();return;}
   if(v.kind()==-1){
@@ -46,8 +47,8 @@ public final class ReelHud {
    return;
   }
   fish=null;id=v.id();old=v.b();run=0;
-  if(arm<=0||mc.screen!=null||!mc.options.keyUse.isDown()){move(-1);return;}
-  arm=0;block=true;fish=new Tension(v.kind(),v.a());last=true;move(1);
+
+  arm=0;awaitResult=0;fish=new Tension(v.kind(),v.a());last=mc.options.keyUse.isDown();block=last;move(last?1:0);
  }
  @SubscribeEvent public static void use(InputEvent.InteractionKeyMappingTriggered e){
   var mc=Minecraft.getInstance();
@@ -61,10 +62,13 @@ public final class ReelHud {
   boolean down=mc.options.keyUse.isDown();
   if(!down){arm=0;block=false;}else if(arm>0)arm--;
   if(fish==null)return;
-  if(mc.screen!=null||!mc.isWindowActive()){move(-1);fish=null;return;}
+  if(mc.screen!=null||!mc.isWindowActive())down=false;
   if(last!=down){last=down;move(down?1:0);}
   if(fish.age<fish.length)fish.step(down);
-  if(fish.age>=fish.length){fish=null;block=down;}
+  if(fish.age>=fish.length){
+   block=down;
+   if(++awaitResult>100)fish=null;
+  }
  }
  @SubscribeEvent public static void draw(RenderGuiEvent.Post event){
   var f=fish;var mc=Minecraft.getInstance();
@@ -75,10 +79,17 @@ public final class ReelHud {
   int grade=Tension.grade(f.good,f.length);
   g.drawCenteredString(mc.font,names[f.kind]+" · "+f.good+"/"+f.length+(grade==2?" · Идеал":grade==1?" · Хорошо":""),x,y+1,grade==2?0xffffca59:grade==1?0xff67e2c6:tint());
   g.fill(x-75,y+13,x+76,y+20,0xff375460);
-  int c=f.center(),pos=x-75+f.pos*3/2;
-  g.fill(x-75+(c-Tension.RADIUS)*3/2,y+13,x-75+(c+Tension.RADIUS)*3/2+1,y+20,0xff39b694);
-  g.fill(pos-1,y+11,pos+2,y+22,0xfffff1bc);
-  g.fill(x-75,y+24,x-75+150*(f.length-f.age)/f.length,y+25,tint());
+  float alpha=f.age>=f.length?1f:event.getPartialTick().getGameTimeDeltaPartialTick(false);
+  float center=1.5f*(f.prevCenter+(f.center()-f.prevCenter)*alpha);
+  float pos=1.5f*(f.prevPos+(f.pos-f.prevPos)*alpha);
+  g.pose().pushPose();
+  g.pose().translate(center,0,0);
+  g.fill(x-75-Tension.RADIUS*3/2,y+13,x-75+Tension.RADIUS*3/2+1,y+20,0xff39b694);
+  g.pose().translate(pos-center,0,0);
+  g.fill(x-76,y+11,x-73,y+22,0xfffff1bc);
+  g.pose().popPose();
+  float age=Math.max(0,f.age-1+alpha);
+  g.fill(x-75,y+24,x-75+Math.round(150*(f.length-age)/f.length),y+25,tint());
   g.drawCenteredString(mc.font,"Зажми →   ·   ← Отпусти",x,y+28,0xffe6f4f4);
  }
 }

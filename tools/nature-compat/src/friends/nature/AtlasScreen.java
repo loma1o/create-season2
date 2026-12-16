@@ -49,7 +49,7 @@ public final class AtlasScreen extends Screen {
     private int x,y,selected,age,period,current,first,weather,zone,metric,delay;
     private String query="";
     private EditBox search;
-    private boolean reel,stats,waiting=true,missing,historic;
+    private boolean reel,stats,waiting=true,missing;
     private long count,grams;
     private int anglers,species;
     private final Set<String> caught=new HashSet<>();
@@ -73,7 +73,6 @@ static void receive(String data) {
         s.current=latest;s.period=incoming;s.first=Integer.parseInt(h[2]);
         s.count=Long.parseLong(h[3]);s.grams=Long.parseLong(h[4]);
         s.anglers=Integer.parseInt(h[5]);s.species=Integer.parseInt(h[6]);
-        s.historic=h.length>8;
         s.caught.clear();
         if(!h[7].isEmpty())Collections.addAll(s.caught,h[7].split(","));
         s.records.clear();
@@ -224,7 +223,20 @@ private static String kg(long g){return String.format(Locale.ROOT,"%d.%03d кг"
         };
         label(g,caption,111,85,GOLD);
         ranking(g,"#"+metric,5,109,99,192,20);
-        fit(g,historic?"Уловы по нику из Reel Rivals · масса и среднее с 0.6.3":"Количество, масса и средний вес считаются с 0.6.3",10,205,290,MUTED);
+    }
+    private void progress(GuiGraphics g,int top,String title,int value,int[] goals,String detail,int color){
+        int next=0;
+        while(next<goals.length && value>=goals[next])next++;
+        int end=goals[Math.min(next,goals.length-1)];
+        box(g,11,top,288,65,0xff153742);
+        label(g,title,21,top+9,WHITE);
+        String score=value+(next==goals.length?"  ✓":" / "+end);
+        label(g,score,288-font.width(score),top+9,color);
+        int width=Math.min(262,Math.round(262f*value/end));
+        box(g,23,top+28,262,5,INK);
+        if(width>0)box(g,23,top+28,width,5,color);
+        box(g,21+width,top+26,5,9,color);
+        fit(g,detail,21,top+44,265,MUTED);
     }
     private void check(GuiGraphics g,int l,int t){
         box(g,l,t,9,8,INK);
@@ -243,24 +255,10 @@ private static String kg(long g){return String.format(Locale.ROOT,"%d.%03d кг"
         if(reel){
             center(g,"Вываживание  ·  Сезон "+ReelHud.season,155,32,MINT);
             center(g,"×",296,8,WHITE);
-            for(int i=0;i<3;i++){
-                int l=9+i*98;
-                box(g,l,53,95,40,0xff153742);
-                center(g,new String[]{"Подряд","Рекорд","Всего идеальных"}[i],l+47,59,WHITE);
-                center(g,""+new int[]{ReelHud.run,ReelHud.best,ReelHud.total}[i],l+47,76,ReelHud.tint());
-            }
-            center(g,"Отделка снасти  ·  за всё время",155,105,WHITE);
-            for(int i=1;i<=3;i++){
-                int l=9+(i-1)*98,need=Tension.need(i);
-                box(g,l,120,95,26,0xff153742);
-                center(g,new String[]{"","Нефрит","Янтарь","Аметист"}[i]+" "+need,l+47,129,ReelHud.total>=need?ReelHud.colors[i]:MUTED);
-            }
-            int frame=Tension.frame(ReelHud.record);
-            center(g,"Рамка · "+ReelHud.metals[frame]+"  /  лучшая серия "+ReelHud.record,155,152,frame==0?WHITE:ReelHud.edges[frame]);
-            center(g,"Пороги серии   5   10   20   30   50   100",155,164,MUTED);
-            center(g,"1/3 в зоне — хорошо, 2/3 — идеально.",155,179,MINT);
-            center(g,"Зажми ПКМ при подсечке. Только идеальные",155,192,WHITE);
-            center(g,"продолжают серию. Пропуск сбрасывает её.",155,204,WHITE);
+            progress(g,53,"Лучшая серия",ReelHud.record,new int[]{5,10,20,30,50,100},
+                "Сейчас "+ReelHud.run+"  ·  Сезонный рекорд "+ReelHud.best,GOLD);
+            progress(g,129,"Идеальные уловы",ReelHud.total,new int[]{Tension.need(1),Tension.need(2),Tension.need(3)},
+                "Отделка  ·  "+new String[]{"Старт","Нефрит","Янтарь","Аметист"}[Tension.skin(ReelHud.total)],MINT);
             return;
         }
         center(g,"×",296,8,hit(mx,my,287,4,19,17)?GOLD:WHITE);

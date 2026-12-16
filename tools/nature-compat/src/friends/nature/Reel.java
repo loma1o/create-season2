@@ -35,11 +35,16 @@ public final class Reel {
    (v,c)->ReelHud.receive(v));
   reg.playToServer(Move.ID,StreamCodec.composite(n,Move::id,n,Move::action,Move::new),(m,c)->{
    if(!(c.player() instanceof ServerPlayer p))return;
+   if(m.id==0 && (m.action==2 || m.action==3)){
+    data(p).putBoolean("noPacks",m.action==2);
+    packs(p);
+    return;
+   }
    var r=pending.get(p.getUUID());
    if(r==null||r.id!=m.id||r.fish==null||!r.sent||!p.isAlive())return;
-   if(m.action==-1){finish(p,r,0);return;}
+
    if(m.action!=0&&m.action!=1)return;
-   if(!r.active&&m.action==0)return;
+
    r.active=true;r.hold=m.action==1;
   });
  }
@@ -57,6 +62,8 @@ public final class Reel {
  }
  public static int retrieve(ServerPlayer p,java.util.function.IntSupplier run){
   if(current.get()!=null)return run.getAsInt();
+  var existing=pending.get(p.getUUID());
+  if(existing!=null && existing.fish!=null)return 0;
   var r=new Round(p);
   current.set(r);
   try{return run.getAsInt();}
@@ -67,7 +74,11 @@ public final class Reel {
  }
  @SubscribeEvent public static void orb(EntityJoinLevelEvent e){
   var r=current.get();
-  if(r!=null&&e.getEntity() instanceof ExperienceOrb o&&o.level()==r.player.level()&&o.distanceToSqr(r.player)<16)r.xp+=o.getValue();
+  if(r!=null&&e.getEntity() instanceof ExperienceOrb o&&o.level()==r.player.level()&&o.distanceToSqr(r.player)<16){
+   // Keep real orbs for Mending. Scale each 1..6 roll to 1..4 before computing bonuses.
+   o.value=Tension.baseXp(o.getValue());
+   r.xp+=o.getValue();
+  }
  }
  public static boolean tracking(ServerPlayer p){return current.get()!=null||pending.containsKey(p.getUUID());}
  public static void spent(ServerPlayer p,ItemStack stack){
@@ -103,12 +114,16 @@ public final class Reel {
   r.fish=new Tension(kind,p.getRandom().nextInt());
  }
  static void send(ServerPlayer p,View v){PacketDistributor.sendToPlayer(p,v);}
+ public static boolean noPacks(Object player){
+  return player instanceof ServerPlayer p && data(p).getBoolean("noPacks");
+ }
+ static void packs(ServerPlayer p){send(p,new View(0,-4,noPacks(p)?0:1,0,0));}
  static void stats(ServerPlayer p){
   var d=season(p,FishingLedger.get(p.server).seasonNumber);
   send(p,new View(0,-3,d.getInt("lifetimeRun"),0,0));
   send(p,new View(d.getInt("season"),-2,d.getInt("run"),d.getInt("best"),d.getInt("total")));
  }
- @SubscribeEvent public static void join(PlayerEvent.PlayerLoggedInEvent e){if(e.getEntity() instanceof ServerPlayer p)stats(p);}
+ @SubscribeEvent public static void join(PlayerEvent.PlayerLoggedInEvent e){if(e.getEntity() instanceof ServerPlayer p){packs(p);stats(p);}}
  @SubscribeEvent public static void leave(PlayerEvent.PlayerLoggedOutEvent e){if(e.getEntity() instanceof ServerPlayer p)pending.remove(p.getUUID());}
  @SubscribeEvent public static void stop(ServerStoppedEvent e){pending.clear();}
  @SubscribeEvent public static void tick(PlayerTickEvent.Post e){
@@ -118,7 +133,8 @@ public final class Reel {
   if(r.fish==null){if(++r.age>40)pending.remove(p.getUUID());return;}
   var f=r.fish;
   if(!r.sent){r.sent=true;send(p,new View(r.id,f.kind,f.seed,r.old,0));return;}
-  if(!r.active){if(++r.wait>35)finish(p,r,0);return;}
+  if(!r.active && ++r.wait<=35)return;
+  r.active=true;
   f.step(r.hold);
   if(f.age>=f.length)finish(p,r,Tension.grade(f.good,f.length));
  }

@@ -194,3 +194,5 @@ Test 0.6.13 · STARTUP-0613-RU.md. Startup data fixes for silver, mana berries, 
 Test 0.6.14 · DEBUG-0614-RU.md. New debug worlds. EveryCompat disables Chipped module on both sides. No e4mc. PowerGrid 0.6.2 with optional native7 probe from pinned official archive via Docker SERVER_RUNNER. Check live JNI confirmation after restart. Private note 713113d.
 
 Test 0.6.15 · LOGIN-0615-RU.md. Friends Nature 1.6.4 fixes Fintastic TOML types and five optional tag references. Per-login Coedeposits recipe index. Check [Friends login] deposits on next login, 14.12 s backlog cause unproven. Offline only. Private note 74ca9db.
+
+Test 0.6.16 · REEL-0616-RU.md. Friends Nature 1.6.5 protocol 6. Mandatory bonus round, Aquaculture retrieve/spawnLoot, 1–4 base XP. F8 local rose filter off by default, per-player album drops on. Xaero auto-only, no manual Y, water alpha 224. Offline only. Private note baa49a5.
