@@ -198,3 +198,5 @@ Test 0.6.15 · LOGIN-0615-RU.md. Friends Nature 1.6.4 fixes Fintastic TOML types
 Test 0.6.16 · REEL-0616-RU.md. Friends Nature 1.6.5 protocol 6. Mandatory bonus round, Aquaculture retrieve/spawnLoot, 1–4 base XP. F8 local rose filter off by default, per-player album drops on. Xaero auto-only, no manual Y, water alpha 224. Offline only. Private note baa49a5.
 
 Test 0.6.17 · DISPLAY-0617-RU.md. Friends Nature 1.6.6. Fixed fishing scales 100 and 1000, @cards JEI filter, remove manual cave Y widgets, water alpha 90–95% from layer thickness. Offline only. Private note 86dd21d.
+
+Test 0.6.18 · Friends Nature 1.6.7. AtlasScreen bars and counters use GOLD (#FFCF76). Keep XP-style divisions and reward colors. Offline only. Private note 15c9add.
