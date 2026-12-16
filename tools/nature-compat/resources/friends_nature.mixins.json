@@ -4,8 +4,6 @@
   "package": "friends.nature.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "GolemCategoryMixin",
-    "GolemPreyMixin",
     "BrushBreakMixin",
     "CaveRadiusMixin",
     "SpiderPursuitMixin",
@@ -50,8 +48,6 @@
   },
   "client": [
     "FloatWaveMixin",
-    "QuietGolemMixin",
-    "QuietSoundMixin",
     "DeeperFlashMixin",
     "GravelJadeMixin",
     "PreviewOrderMixin",

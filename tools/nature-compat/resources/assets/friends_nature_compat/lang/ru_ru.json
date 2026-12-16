@@ -11,6 +11,5 @@
   "hint.friends_nature_compat.brush": "Используйте кисть",
   "config.jade.plugin_friends_nature_compat.brush": "Подсказка для подозрительного гравия",
   "enchantment.friends_nature_compat.steady_hand": "Твёрдая рука",
-  "entity.friends_nature_compat.cave_centipede": "Пещерная сколопендра",
-  "entity.silent_caves.silencing_golem": "Голем тишины"
+  "entity.friends_nature_compat.cave_centipede": "Пещерная сколопендра"
 }

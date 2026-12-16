@@ -11,6 +11,5 @@
   "hint.friends_nature_compat.brush": "Use a brush",
   "config.jade.plugin_friends_nature_compat.brush": "Suspicious gravel hint",
   "enchantment.friends_nature_compat.steady_hand": "Steady Hand",
-  "entity.friends_nature_compat.cave_centipede": "Cave Centipede",
-  "entity.silent_caves.silencing_golem": "Silencing Golem"
+  "entity.friends_nature_compat.cave_centipede": "Cave Centipede"
 }

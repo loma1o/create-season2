@@ -4848,7 +4848,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "287fa6e1e23e2f340d713f8654843b947516b6173d1f14bbf1a54f293e047ac6"
+hash = "ece322d71d2c679ff78640448c3aea235372faf7d59ea97b38324345b7b1076b"
 metafile = true
 
 [[files]]
@@ -5544,8 +5544,3 @@ hash = "4e984ce531f56cb77de5694fd09c1026e74e5d310f14995402c405947d6e58ba"
 [[files]]
 file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_tuna.mcfunction"
 hash = "9a55f95729aa77222136a11e3f3bc3612cf2ca7b004a9f7a191143e204773b71"
-
-[[files]]
-file = "mods/silent-caves.pw.toml"
-hash = "4fd33a0a36c15b1f2f9d1f7415165063d4f7b31ec322a5481b8eb31868d855e1"
-metafile = true
