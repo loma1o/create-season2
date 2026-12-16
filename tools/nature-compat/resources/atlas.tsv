@@ -78,7 +78,7 @@ ha_oarfish	hybrid_aquatic:oarfish	0	50	640	Глубокий океан	B	1	WINTE
 ha_tuna	hybrid_aquatic:tuna	0	35	750	Океан	O	6	AUTUMN	S
 ha_mahi	hybrid_aquatic:mahi	0	20	390	Океан	O	8	SUMMER	D
 ha_opah	hybrid_aquatic:opah	0	45	680	Глубокий океан	B	4	AUTUMN	S
-ha_golden_dorado	hybrid_aquatic:golden_dorado	0	15	295	Река	R	3	AUTUMN	R
+ha_golden_dorado	hybrid_aquatic:golden_dorado	0	15	295	Река · только осенью	R	3	AUTUMN	R
 ha_coelacanth	hybrid_aquatic:coelacanth	0	30	570	Глубокий океан	B	1	WINTER	N
 nd_searing_cod	netherdepthsupgrade:searing_cod	0	4	90	Незер · лава	L	0	-	-
 nd_glowdine	netherdepthsupgrade:glowdine	0	1	12	Незер · лава	L	0	-	-
@@ -87,10 +87,11 @@ nd_lava_pufferfish	netherdepthsupgrade:lava_pufferfish	0	2	45	Незер · ла
 nd_bonefish	netherdepthsupgrade:bonefish	0	3	65	Незер · лава	L	0	-	-
 nd_obsidianfish	netherdepthsupgrade:obsidianfish	0	10	185	Незер · лава	L	0	-	-
 nd_magmacubefish	netherdepthsupgrade:magmacubefish	0	3	98	Незер · лава	L	0	-	-
-nd_soulsucker	netherdepthsupgrade:soulsucker	0	5	175	Незер · лава	L	0	-	-
+nd_soulsucker	netherdepthsupgrade:soulsucker	0	5	175	Лава · Долина песка душ	L	0	-	-
 nd_eyeball_fish	netherdepthsupgrade:eyeball_fish	0	1	27	Незер · лава	L	0	-	-
-nd_fortress_grouper	netherdepthsupgrade:fortress_grouper	0	25	440	Незер · лава	L	0	-	-
+nd_fortress_grouper	netherdepthsupgrade:fortress_grouper	0	25	440	Лава внутри крепости Незера	L	0	-	-
 nd_blazefish	netherdepthsupgrade:blazefish	0	4	88	Незер · лава	L	0	-	-
 cc_cavefish	caverns_and_chasms:cavefish	0	1	12	Пещеры · вода Y≤111	C	18	-	-
 cf_opal_loach	friends_nature_compat:opal_loach	0	2	45	Пещеры · вода Y≤50	C	9	-	-
 cf_echo_eel	friends_nature_compat:echo_eel	0	10	240	Пещеры · вода Y≤0	C	3	-	-
+cc_koi	crittersandcompanions:koi_fish	0	3	80	Вода · обычная рыбалка	X	0	-	-

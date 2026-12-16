@@ -24,7 +24,7 @@ abstract class LavaCatchMixin {
         target="Lnet/minecraft/world/level/Level;addFreshEntity(Lnet/minecraft/world/entity/Entity;)Z"))
     private boolean friends$lava(Level level, Entity drop, Operation<Boolean> spawn, Player fisher, ItemStack original) {
         boolean added=spawn.call(level,drop);
-        if(!added || !(fisher instanceof ServerPlayer player) || !(drop instanceof ItemEntity item)
+        if(!added || !friends.nature.Reel.personal() || !(fisher instanceof ServerPlayer player) || !(drop instanceof ItemEntity item)
                 || level.dimension()!=Level.NETHER || !item.isAlive()) return added;
         var stack=item.getItem().copy();
         String id=FishCatalog.LAVA.get(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());

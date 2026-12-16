@@ -21,6 +21,8 @@ import friends.maritime.Wind;
 public final class Atlas {
     public record Fish(String id,String item,int model,int min,int max,String place,String zone,int weight,String season,String bonus) {
         public int chance(boolean sea,boolean river,boolean warm,boolean deep,String now,boolean night,boolean rain,boolean storm) {
+            if(id.equals("ha_oarfish")&&!storm)return 0;
+            if(id.equals("ha_golden_dorado")&&(!"AUTUMN".equals(now)||!rain))return 0;
             if(!switch(zone) {
                 case "F" -> !sea;
                 case "R" -> river;

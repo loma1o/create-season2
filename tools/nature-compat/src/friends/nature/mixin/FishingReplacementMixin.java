@@ -21,6 +21,14 @@ abstract class FishingReplacementMixin {
   if(!self.getTarget().getPath().equals("gameplay/fishing")||!self.getItemTag().location().toString().equals("minecraft:fishes"))return;
   // Leave the common-fish supply of learned RR lures intact.
   var source=context.getParamOrNull(LootContextParams.THIS_ENTITY);
+  if(!context.getQueriedLootTableId().equals(self.getTarget()))return;
+  if(!friends.nature.Reel.personal()){
+   for(var item:loot){
+    var data=item.get(DataComponents.CUSTOM_DATA);
+    if(data!=null&&data.copyTag().getCompound("reelrivals").getBoolean("unweighed"))
+     net.minecraft.world.item.component.CustomData.update(DataComponents.CUSTOM_DATA,item,t->t.remove("reelrivals"));
+   }
+  }
   if(source instanceof FishingHook hook&&hook.getPlayerOwner()!=null){
    var lure=hook.getPlayerOwner().getOffhandItem().get(DataComponents.CUSTOM_DATA);
    if(lure!=null&&!lure.copyTag().getCompound("reelrivals").getString("lure").isEmpty()){cir.setReturnValue(loot);return;}
@@ -29,7 +37,7 @@ abstract class FishingReplacementMixin {
   for(var item:loot){
    var data=item.get(DataComponents.CUSTOM_DATA);
    boolean special=data!=null&&!FishRules.replaceable(data.copyTag());
-   if(!context.getQueriedLootTableId().equals(self.getTarget())||special||!item.is(self.getItemTag())){result.add(item);continue;}
+   if(!context.getQueriedLootTableId().equals(self.getTarget())||special||friends.nature.FishCatalog.ITEMS.containsKey(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item.getItem()).toString())||!item.is(self.getItemTag())){result.add(item);continue;}
    var cave=friends.nature.Atlas.underground(context);
    if(!cave.isEmpty())result.add(cave);
    else if(context.getRandom().nextFloat()<self.getChance())result.add(item);

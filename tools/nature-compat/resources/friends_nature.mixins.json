@@ -9,6 +9,7 @@
     "EnchanterMixin",
     "LooniumMixin",
     "FishingReplacementMixin",
+    "KoiMixin",
     "FishingCompatMixin",
     "FishingNamesMixin",
     "FishingDisplayMixin",

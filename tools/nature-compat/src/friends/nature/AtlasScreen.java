@@ -328,7 +328,9 @@ private static String kg(long g){return String.format(Locale.ROOT,"%d.%03d кг"
                 label(g,Guide.RARITY[rarity],183,62,color);
                 label(g,"ГДЕ ЛОВИТЬ",139,79,MINT);
                 fit(g,f.place(),139,91,157,WHITE);
-                fit(g,f.zone().equals("C")?"Каменный свод · без неба":f.zone().equals("L")?"Лавовая удочка":f.weight()>0?bonus(f):f.place().contains("*")?"* Умеренный биом вне рек":"Без сезонного бонуса",139,104,157,MUTED);
+                fit(g,f.id().equals("ha_oarfish")?"Только гроза · зимой чаще":
+                    f.id().equals("ha_golden_dorado")?"Только дождь или гроза":
+                    f.zone().equals("C")?"Каменный свод · без неба":f.zone().equals("L")?"Лавовая удочка":f.weight()>0?bonus(f):f.place().contains("*")?"* Умеренный биом вне рек":"Без сезонного бонуса",139,104,157,MUTED);
                 label(g,"ЛУЧШИЕ УЛОВЫ",139,120,GOLD);
                 seasons(g,134);
                 ranking(g,f.id(),3,138,155,161,18);
@@ -338,6 +340,15 @@ private static String kg(long g){return String.format(Locale.ROOT,"%d.%03d кг"
             }
             if(hit(mx,my,8,47,118,34))tip="ЛКМ / ПКМ или колесо";
             if(hit(mx,my,8,196,118,18))tip=missing?"Показать всех":"Только не пойманные";
+        }
+        if(!stats&&!reel&&!visible.isEmpty()&&hit(mx,my,137,90,160,29)){
+            tip=switch(visible.get(selected).id()){
+                case "nd_fortress_grouper" -> "Поплавок в лаве в границах адской крепости";
+                case "nd_soulsucker" -> "Поплавок в лаве в биоме Долина песка душ";
+                case "ha_oarfish" -> "Глубокий океан в грозу · любой сезон, зимой чаще";
+                case "ha_golden_dorado" -> "Река осенью во время дождя или грозы";
+                default -> tip;
+            };
         }
         if(hit(mx,my,137,stats?29:134,97,17))tip="Колесо — сезон, номер — текущий";
         if(hit(mx,my,222,4,62,17))tip="Ваша коллекция за всё время";

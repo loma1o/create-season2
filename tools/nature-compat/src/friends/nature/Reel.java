@@ -80,6 +80,7 @@ public final class Reel {
    r.xp+=o.getValue();
   }
  }
+ public static boolean personal(){var r=current.get();return r!=null&&!(r.player instanceof net.neoforged.neoforge.common.util.FakePlayer);}
  public static boolean tracking(ServerPlayer p){return current.get()!=null||pending.containsKey(p.getUUID());}
  public static void spent(ServerPlayer p,ItemStack stack){
   var r=current.get();if(r==null)r=pending.get(p.getUUID());

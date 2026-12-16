@@ -2728,7 +2728,7 @@ hash = "2fd8854648c3ab4280dbdbca6cf4f088ff173cc53b9ef56044489dfd7a974fcb"
 
 [[files]]
 file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/upgrade_aquatic.mcfunction"
-hash = "a8d1cba307cbe06d17071f28a7c19a501f6c55c79a28c35fa22b9e22df6b17aa"
+hash = "3312aa7bd8ed11949132abc34121c0ba6147369417c292533fe812ba915aed08"
 
 [[files]]
 file = "mods/ars-additions.pw.toml"
@@ -4848,7 +4848,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "5471414bac1e566ece0384f2f08a9640e45b3ccbcce4aad004cd2e69ea3f6f9e"
+hash = "b6d75d19549990e874e9bd868798a8ba23c18055522ff6c8569ed8f3d6951ab9"
 metafile = true
 
 [[files]]
@@ -5416,3 +5416,11 @@ hash = "24a51f24d4c2541e6b1f1d3c57028fdbdf695b6c7ba8e37acbc41c0e3991143b"
 [[files]]
 file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/cf_opal_loach.mcfunction"
 hash = "d623d8b85fac8c4a67064a01b0dc03673366df2764430a609b26f0760e38b6fd"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/cc_koi.mcfunction"
+hash = "4f779c0c74e503806ebc990f7f7f9d7288995ddbe648e24e9978d7fdb0203ccd"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/netherdepthsupgrade/loot_table/gameplay/nether_fishing/fish.json"
+hash = "d31400afe370d9a28a9995e1d5aa88628c771e5d8ee90b9889df2cff6c7ff228"

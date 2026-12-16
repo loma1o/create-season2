@@ -124,6 +124,7 @@ public final class FishCatalog {
  items.put("caverns_and_chasms:cavefish","cc_cavefish");names.put("cc_cavefish","Пещерная рыба");
  items.put("friends_nature_compat:opal_loach","cf_opal_loach");names.put("cf_opal_loach","Опаловый голец");
  items.put("friends_nature_compat:echo_eel","cf_echo_eel");names.put("cf_echo_eel","Эхо-угорь");
+ items.put("crittersandcompanions:koi_fish","cc_koi");names.put("cc_koi","Карп кои");
  ITEMS=Collections.unmodifiableMap(items);NAMES=Collections.unmodifiableMap(names);
  }
  private FishCatalog(){}

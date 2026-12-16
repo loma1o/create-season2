@@ -55,3 +55,4 @@ execute if entity @e[type=item,distance=..0.05,sort=nearest,limit=1,nbt={Item:{c
 execute if entity @e[type=item,distance=..0.05,sort=nearest,limit=1,nbt={Item:{components:{"minecraft:custom_data":{reelrivals:{ua:1b,unweighed:1b,species:"cc_cavefish"}}}}}] run function friends_fishing:species/cc_cavefish
 execute if entity @e[type=item,distance=..0.05,sort=nearest,limit=1,nbt={Item:{components:{"minecraft:custom_data":{reelrivals:{ua:1b,unweighed:1b,species:"cf_opal_loach"}}}}}] run function friends_fishing:species/cf_opal_loach
 execute if entity @e[type=item,distance=..0.05,sort=nearest,limit=1,nbt={Item:{components:{"minecraft:custom_data":{reelrivals:{ua:1b,unweighed:1b,species:"cf_echo_eel"}}}}}] run function friends_fishing:species/cf_echo_eel
+execute if entity @e[type=item,distance=..0.05,sort=nearest,limit=1,nbt={Item:{components:{"minecraft:custom_data":{reelrivals:{ua:1b,unweighed:1b,species:"cc_koi"}}}}}] run function friends_fishing:species/cc_koi

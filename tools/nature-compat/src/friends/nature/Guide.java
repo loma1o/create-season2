@@ -24,7 +24,7 @@ public final class Guide {
     }
     public static boolean matches(Atlas.Fish f,int zone,int weather,String query){
         if((zone==11&&!f.zone().equals("C"))||(zone==10 && !f.zone().equals("L")) || (f.zone().equals("L") && weather!=0))return false;
-        boolean rain=f.id().equals("storm_marlin"),storm=f.id().equals("thunderfin");
+        boolean rain=f.id().equals("storm_marlin")||f.id().equals("ha_golden_dorado"),storm=f.id().equals("thunderfin")||f.id().equals("ha_oarfish");
         if(!switch(weather){
             case 1 -> !rain&&!storm;
             case 2 -> !storm;
@@ -55,7 +55,7 @@ public final class Guide {
                 default -> true;
             };
         })return false;
-        return (FishingSpecies.name(id)+" "+id+" "+f.place()).toLowerCase(Locale.ROOT).replace('ё','е')
+        return (FishingSpecies.name(id)+" "+id+" "+f.place()+" "+(storm?"гроза шторм":rain?"дождь гроза":"")).toLowerCase(Locale.ROOT).replace('ё','е')
             .contains(query.trim().toLowerCase(Locale.ROOT).replace('ё','е'));
     }
 }
