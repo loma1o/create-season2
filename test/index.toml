@@ -5432,3 +5432,7 @@ hash = "bfef35f429257b2714dda444df3174f6502c7c33d659ef66161782f90bef34aa"
 [[files]]
 file = "config/reterraforged/presets/Create Friends 1024 - Debug.json"
 hash = "2a1d16639374f1528352995e13c89037311b4ff12e286039ff8889021d660f90"
+
+[[files]]
+file = "config/reterraforged/presets/Create Friends 1024 - Debug 2.json"
+hash = "479c9f94a0cf14e80c1ef351a8edc9d5f3a225dcbbd7e8e3833aacf4a4a75528"
