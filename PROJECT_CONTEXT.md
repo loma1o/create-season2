@@ -250,3 +250,5 @@ Test 0.6.41 · Friends Nature 1.6.24. CaveRules задаёт замену кри
 Test 0.6.42 · Friends Nature 1.6.25. Пять видов ArPhEx и 40% попыток биомной замены эндерменов. Синхронно обновлять фильтры friends_nature/pack.mcmeta и friends_enderman/pack.mcmeta, Encounters.java, ArphexEvents.java и пины модов. Исключения F8 для трёх крабов проверяются раньше тегов. Проверено офлайн, нужен тест клиента и сервера.
 
 Test 0.6.43 · Friends Nature 1.6.26. Born in Chaos 1.7.6 ограничен через friends_chaos, ChaosEvents и Encounters (оставить превращения скелетов). Spider Prowler 200 HP, Y<−100, без логова. Проверено офлайн. Добыча и руды пока прежние. Проверить естественный спавн и F8 в игре.
+
+Test 0.6.44 · Небольшой бонус на стенах пещер в friends_nature, отдельные exposed_diamond и exposed_platinum после основных руд. Для оценки сравнить новые чанки. Мобы и рецепты прежние. Проверено офлайн.

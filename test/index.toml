@@ -5599,3 +5599,23 @@ hash = "a5ba8b4241d953e24c36df05506c73e8b0fa21c8559df7a58cfc59a9f6cade48"
 file = "mods/born-in-chaos.pw.toml"
 hash = "95f7d9500f6584c4a979635a9f3d458cf724e1d6d8074d130b9ef9f10acc1e07"
 metafile = true
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/neoforge/biome_modifier/exposed_ore.json"
+hash = "9adb8ced454d8acf03bcf26e9f1ba045ef022734a17f1b20626d3018f025272c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/worldgen/configured_feature/exposed_diamond.json"
+hash = "3fed0543c91e3dc4837bcc040fb46305fe3b25129b25c2341ea0faefa785c7bc"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/worldgen/configured_feature/exposed_platinum.json"
+hash = "6e20ae5e3ef33cddb6467d71a511c0b657d5079f0207b99effd4a79e6063bd34"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/worldgen/placed_feature/exposed_diamond.json"
+hash = "f7f84d88b1408adb42a7809f160b6492952962b37762780333a02f60db0077e4"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/worldgen/placed_feature/exposed_platinum.json"
+hash = "dec3eb90238224d425f9a54b02ac241f194f1f52481c677a1faa5d379fc03a0c"
