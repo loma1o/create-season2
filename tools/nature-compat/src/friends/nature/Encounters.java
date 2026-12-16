@@ -16,7 +16,7 @@ import net.neoforged.neoforge.common.Tags;
 
 @EventBusSubscriber(modid="friends_nature_compat")
 public final class Encounters {
- private static final Set<String> ALLOWED=Set.of("centipede_stalker","millipede_marauder","beetle_bulwark","moth_moontracker","silverfish_spectre");
+ private static final Set<String> ALLOWED=Set.of("centipede_stalker","millipede_marauder","beetle_bulwark","moth_moontracker","silverfish_spectre","spider_prowler");
  private record Variant(TagKey<Biome> biome,ResourceLocation id){
   Variant(String tag,String type){this(TagKey.create(Registries.BIOME,ResourceLocation.parse(tag)),ResourceLocation.parse(type));}
  }
@@ -43,10 +43,30 @@ public final class Encounters {
    ||e.getType().is(Tags.EntityTypes.TELEPORTING_NOT_SUPPORTED)||mob.getMaxHealth()>=100
    ||e instanceof OwnableEntity pet&&pet.getOwnerUUID()!=null&&!pet.getOwnerUUID().equals(user==null?null:user.getUUID());
  }
+ private static final String BORN="born_in_chaos_v1";
+ // Extra forms are transformations, never independent natural spawns.
+ private static final Set<String> FORMS=Set.of("door_knight","decaying_zombie","siamese_skeletons","restless_spirit",
+  "pumpkin_spirit","decrepit_skeleton","siamese_skeletonsleft","siamese_skeletonsright","seared_spirit_not_despawn");
+ private static void tune(Mob mob,double hp,double range){
+  var max=mob.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+  if(max!=null&&max.getBaseValue()!=hp){
+   float health=mob.getHealth();
+   max.setBaseValue(hp);
+   if(health>mob.getMaxHealth())mob.setHealth(mob.getMaxHealth());
+  }
+  var follow=mob.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.FOLLOW_RANGE);
+  if(follow!=null)follow.setBaseValue(range);
+ }
  @SubscribeEvent public static void allow(EntityJoinLevelEvent ev){
   if(!(ev.getEntity() instanceof Mob mob))return;
   var id=BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());
-  if(id.getNamespace().equals("arphex")&&!ALLOWED.contains(id.getPath()))ev.setCanceled(true);
+  if(id.getNamespace().equals("arphex")){
+   if(!ALLOWED.contains(id.getPath()))ev.setCanceled(true);
+   else if(id.getPath().equals("spider_prowler"))tune(mob,200,35);
+  }else if(id.getNamespace().equals(BORN)){
+   if(!FORMS.contains(id.getPath()))ev.setCanceled(true);
+   else if(id.getPath().equals("restless_spirit"))tune(mob,12,14);
+  }
  }
  @SubscribeEvent(priority=EventPriority.LOWEST)
  public static void spawn(FinalizeSpawnEvent ev){
@@ -58,6 +78,10 @@ public final class Encounters {
    boolean sky=level.canSeeSky(pos);
    boolean eligible=switch(id.getPath()){
     case "moth_moontracker" -> level.isNight()&&pos.getY()>=144;
+    case "spider_prowler" -> !sky&&pos.getY() < -100
+      &&level.noCollision(original,original.getBoundingBox().inflate(0.7,0,0.7).expandTowards(0,2,0))
+      &&level.getEntities(original,original.getBoundingBox().inflate(256),e->e.getType()==original.getType()
+        &&e.isAlive()&&e.distanceToSqr(original)<256*256).isEmpty();
     case "silverfish_spectre" -> !sky&&pos.getY()<=-64;
     case "centipede_stalker" -> !sky&&pos.getY()<=-24;
     case "millipede_marauder" -> !sky&&pos.getY()<=16;
@@ -65,6 +89,19 @@ public final class Encounters {
     default -> false;
    };
    if(level.dimension()!=Level.OVERWORLD||!eligible)ev.setSpawnCancelled(true);
+   return;
+  }
+  if(level.dimension()==Level.OVERWORLD&&(original.getType()==EntityType.ZOMBIE||original.getType()==EntityType.SKELETON)){
+   int roll=original.getRandom().nextInt(100);
+   String path=null;
+   if(original.getType()==EntityType.ZOMBIE&&!original.isBaby()){
+    if(roll<7)path="decaying_zombie";
+    else if(roll<12&&pos.getY()>=level.getSeaLevel()&&level.canSeeSky(pos))path="door_knight";
+   }else if(original.getType()==EntityType.SKELETON&&roll<5&&!level.canSeeSky(pos)){
+    if(roll<4)path="siamese_skeletons";
+    else if(pos.getY()<=0&&!biomeHasSpirit(level,original))path="restless_spirit";
+   }
+   if(path!=null)swap(ev,level,original,ResourceLocation.fromNamespaceAndPath(BORN,path));
    return;
   }
   if(original.getType()!=EntityType.ENDERMAN||original.getRandom().nextInt(5)>=2)return;
@@ -79,7 +116,14 @@ public final class Encounters {
    if(original.getRandom().nextInt(++choices)==0)chosen=v;
   }
   if(chosen==null)return;
-  var type=BuiltInRegistries.ENTITY_TYPE.getOptional(chosen.id()).orElse(null);
+  swap(ev,level,original,chosen.id());
+ }
+ private static boolean biomeHasSpirit(ServerLevel level,Mob mob){
+  var spirit=BuiltInRegistries.ENTITY_TYPE.getOptional(ResourceLocation.fromNamespaceAndPath(BORN,"restless_spirit")).orElse(null);
+  return spirit==null||!level.getEntities(mob,mob.getBoundingBox().inflate(64),e->e.getType()==spirit&&e.isAlive()).isEmpty();
+ }
+ private static void swap(FinalizeSpawnEvent ev,ServerLevel level,Mob original,ResourceLocation id){
+  var type=BuiltInRegistries.ENTITY_TYPE.getOptional(id).orElse(null);
   if(type==null||!(type.create(level) instanceof Mob next))return;
   next.moveTo(original.getX(),original.getY(),original.getZ(),original.getYRot(),original.getXRot());
   if(!level.noCollision(next)||!next.checkSpawnObstruction(level))return;

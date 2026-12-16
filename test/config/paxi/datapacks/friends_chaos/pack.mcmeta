@@ -1,0 +1,14 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "description": "Create Friends - selective encounters"
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "born_in_chaos_v1",
+        "path": "(worldgen/structure_set|recipe|advancement|neoforge/biome_modifier)/.*"
+      }
+    ]
+  }
+}

@@ -71,7 +71,17 @@
     "ArphexRightClickEntityMixin",
     "ArphexUseItemStartMixin",
     "ArphexWorldLoadMixin",
-    "ArphexWorldTickMixin"
+    "ArphexWorldTickMixin",
+    "ChaosBonemealMixin",
+    "ChaosEntityAttackedMixin",
+    "ChaosEntityDeathMixin",
+    "ChaosEntitySetsAttackTargetMixin",
+    "ChaosEntitySpawnedMixin",
+    "ChaosEntityTamedMixin",
+    "ChaosPlayerTickMixin",
+    "ChaosRightClickBlockMixin",
+    "ChaosRightClickEntityMixin",
+    "ChaosUseItemFinishMixin"
   ],
   "injectors": {
     "defaultRequire": 1

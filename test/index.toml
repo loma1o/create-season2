@@ -4848,7 +4848,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "6a9f8932f227bfb0e3d53e955d541819a1ddcdfd742c3199054bfa67efcaa55c"
+hash = "a892cc5ef7595c259d23f9a26f084948121414889f96e96c6cefd21fa12ee6e3"
 metafile = true
 
 [[files]]
@@ -5551,7 +5551,7 @@ hash = "a534999388c87b86a2102938066f20e24f02804dfac4e44ec64d8a8df21ff89e"
 
 [[files]]
 file = "config/ArPhEx Configurations.toml"
-hash = "88ac3726ef953513f43d6df3ccca6ff63835f039fb1f00ee93c59ed432ae85dc"
+hash = "1b4a20560e396c63671353ca12164b17b3d8fcf5e4d4fdcf50a24a705545cd1a"
 
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/neoforge/biome_modifier/selected_beetle_bulwark.json"
@@ -5586,3 +5586,16 @@ metafile = true
 [[files]]
 file = "config/paxi/datapacks/friends_enderman/pack.mcmeta"
 hash = "ac8c45a46158c87f87c78fe6862f450906056e8a9cf918472b65bd0677268cfe"
+
+[[files]]
+file = "config/paxi/datapacks/friends_chaos/pack.mcmeta"
+hash = "027cbe9d6dc5a029198c933875c40f8023dbc364d1a5e0430a8ddf15176bf942"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/neoforge/biome_modifier/selected_spider_prowler.json"
+hash = "a5ba8b4241d953e24c36df05506c73e8b0fa21c8559df7a58cfc59a9f6cade48"
+
+[[files]]
+file = "mods/born-in-chaos.pw.toml"
+hash = "95f7d9500f6584c4a979635a9f3d458cf724e1d6d8074d130b9ef9f10acc1e07"
+metafile = true
