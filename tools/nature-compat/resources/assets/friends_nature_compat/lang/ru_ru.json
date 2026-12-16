@@ -4,5 +4,8 @@
   "friends_nature.visible": "Фильтр выключен · пауки видны",
   "friends_nature.save_error": "Не удалось сохранить настройку",
   "block.friends_nature_compat.rod_stand": "Рыболовная стойка",
-  "entity.friends_nature_compat.deep_hunter": "Глубинный охотник"
+  "entity.friends_nature_compat.deep_hunter": "Глубинный охотник",
+  "entity.friends_nature_compat.stone_colossus": "Каменный исполин",
+  "item.friends_nature_compat.opal_loach": "Опаловый голец",
+  "item.friends_nature_compat.echo_eel": "Эхо-угорь"
 }

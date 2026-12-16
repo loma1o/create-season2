@@ -29,6 +29,7 @@ abstract class RadarFilterMixin {
   if((mob instanceof TamableAnimal t && t.isTame()) ||
      (mob instanceof AbstractHorse h && h.isTamed()) ||
      (mob instanceof OwnableEntity o && o.getOwnerUUID()!=null))return;
+  if(mob instanceof friends.nature.Colossus g&&g.dormant()){ci.setReturnValue(false);return;}
   if(mob instanceof MimicEntity m && (m.isDormant() || m.isOpenAsChest())){
    ci.setReturnValue(false);
    return;

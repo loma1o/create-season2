@@ -121,6 +121,9 @@ public final class FishCatalog {
  lava.put("netherdepthsupgrade:fortress_grouper","nd_fortress_grouper");names.put("nd_fortress_grouper","Крепостной групер");
  lava.put("netherdepthsupgrade:blazefish","nd_blazefish");names.put("nd_blazefish","Ифритовая рыба");
  LAVA=Collections.unmodifiableMap(lava);
+ items.put("caverns_and_chasms:cavefish","cc_cavefish");names.put("cc_cavefish","Пещерная рыба");
+ items.put("friends_nature_compat:opal_loach","cf_opal_loach");names.put("cf_opal_loach","Опаловый голец");
+ items.put("friends_nature_compat:echo_eel","cf_echo_eel");names.put("cf_echo_eel","Эхо-угорь");
  ITEMS=Collections.unmodifiableMap(items);NAMES=Collections.unmodifiableMap(names);
  }
  private FishCatalog(){}

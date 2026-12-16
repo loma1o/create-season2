@@ -17,7 +17,7 @@ public class StandCheck {
     System.out.printf("NDU=%s speed=%d mean=%.2fs%n",lava,speed,mean);
    }
   }
-  if(StandRules.elapsed(false,false,x->0)!=5||StandRules.elapsed(true,false,x->0)!=10||
-     StandRules.elapsed(false,true,x->0)!=0)throw new AssertionError();
+  if(StandRules.elapsed(false,x->0)!=5||StandRules.elapsed(true,x->0)!=10||
+     StandRules.elapsed(true,x->1)!=5)throw new AssertionError();
  }
 }

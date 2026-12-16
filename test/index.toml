@@ -759,7 +759,7 @@ hash = "f417003cfff162ec0eaa3615feb0e425d0f0a3f27784006df2e26914d6ed6130"
 
 [[files]]
 file = "config/reterraforged/presets/Create Friends 1024.json"
-hash = "a3b314e114d8b08ad595108c7888c3a076ec342bc6a95d8aa54d79e9e600a3ce"
+hash = "6f7e9fa8b8c8c049c2cc4b7fd48ada4faf3ae6cad527edb5d12a59cd7f4ec504"
 
 [[files]]
 file = "config/sablewaves-maelstroms.properties"
@@ -2728,7 +2728,7 @@ hash = "2fd8854648c3ab4280dbdbca6cf4f088ff173cc53b9ef56044489dfd7a974fcb"
 
 [[files]]
 file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/upgrade_aquatic.mcfunction"
-hash = "55e12a00bb35156700704e9f3b2bb68ee176497a020479a4a5d290c1e69914f7"
+hash = "a8d1cba307cbe06d17071f28a7c19a501f6c55c79a28c35fa22b9e22df6b17aa"
 
 [[files]]
 file = "mods/ars-additions.pw.toml"
@@ -4848,7 +4848,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "ec6069a4085c48f0fef5d98089acdee6f066307e4130887e852ca0d6a3ce28ab"
+hash = "709905165539ad8a4168d51ad22706851a27ab02c44878e107838dac8a2e8022"
 metafile = true
 
 [[files]]
@@ -5404,3 +5404,15 @@ hash = "674f1adc16eb9bffd70d927f6f5f885f4683d3b7491e5a4a7706b637ce71a10c"
 file = "mods/caverns-and-chasms.pw.toml"
 hash = "5ae3e3819ae07e3d9d71c0e21860e962040d562361dae1bd4bde715e2beac360"
 metafile = true
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/cc_cavefish.mcfunction"
+hash = "ca61c53e5ebe21e527e8918647ffef8699a12be30c215d9698cd1d877feef218"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/cf_echo_eel.mcfunction"
+hash = "24a51f24d4c2541e6b1f1d3c57028fdbdf695b6c7ba8e37acbc41c0e3991143b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/cf_opal_loach.mcfunction"
+hash = "d623d8b85fac8c4a67064a01b0dc03673366df2764430a609b26f0760e38b6fd"

@@ -91,3 +91,6 @@ nd_soulsucker	netherdepthsupgrade:soulsucker	0	5	175	Незер · лава	L	0	
 nd_eyeball_fish	netherdepthsupgrade:eyeball_fish	0	1	27	Незер · лава	L	0	-	-
 nd_fortress_grouper	netherdepthsupgrade:fortress_grouper	0	25	440	Незер · лава	L	0	-	-
 nd_blazefish	netherdepthsupgrade:blazefish	0	4	88	Незер · лава	L	0	-	-
+cc_cavefish	caverns_and_chasms:cavefish	0	1	12	Пещеры · вода Y≤111	C	18	-	-
+cf_opal_loach	friends_nature_compat:opal_loach	0	2	45	Пещеры · вода Y≤50	C	9	-	-
+cf_echo_eel	friends_nature_compat:echo_eel	0	10	240	Пещеры · вода Y≤0	C	3	-	-

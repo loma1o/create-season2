@@ -4,5 +4,8 @@
   "friends_nature.visible": "Filter off · spiders visible",
   "friends_nature.save_error": "Unable to save setting",
   "block.friends_nature_compat.rod_stand": "Fishing Rod Stand",
-  "entity.friends_nature_compat.deep_hunter": "Deep Hunter"
+  "entity.friends_nature_compat.deep_hunter": "Deep Hunter",
+  "entity.friends_nature_compat.stone_colossus": "Stone Colossus",
+  "item.friends_nature_compat.opal_loach": "Opal Loach",
+  "item.friends_nature_compat.echo_eel": "Echo Eel"
 }

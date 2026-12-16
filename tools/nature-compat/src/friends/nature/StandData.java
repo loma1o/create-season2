@@ -136,7 +136,7 @@ public final class StandData extends BlockEntity {
    return;
   }
   var above=BlockPos.containing(water).above();
-  wait-=StandRules.elapsed(l.isRainingAt(above),!l.canSeeSky(above),l.random::nextInt);
+  wait-=StandRules.elapsed(l.isRainingAt(above),l.random::nextInt);
   if(wait>0)return;
   var h=hook();
   bite=true;window=60+Math.max(0,h.getMaxCatchable()-40);

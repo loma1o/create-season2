@@ -4,7 +4,7 @@ import java.util.Locale;
 import friends.maritime.FishingSpecies;
 
 public final class Guide {
-    public static final String[] HABITATS={"Все биомы","Реки","Пруды","Болота","Джунгли","Океан","Тёплый океан","Глубокий океан","Холодные воды","Край","Незер · лава"};
+    public static final String[] HABITATS={"Все биомы","Реки","Пруды","Болота","Джунгли","Океан","Тёплый океан","Глубокий океан","Холодные воды","Край","Незер · лава","Пещеры"};
     public static final String[] WEATHER={"Любая погода","Ясно","Дождь","Гроза","Любят дождь","Любят грозу"};
     public static final String[] RARITY={"Обычная","Необычная","Редкая","Легендарная"};
     public static final int[] COLORS={0xff91b7bf,0xff64e2a6,0xffb7a0ff,0xffffbf59};
@@ -23,7 +23,7 @@ public final class Guide {
         };
     }
     public static boolean matches(Atlas.Fish f,int zone,int weather,String query){
-        if((zone==10 && !f.zone().equals("L")) || (f.zone().equals("L") && weather!=0))return false;
+        if((zone==11&&!f.zone().equals("C"))||(zone==10 && !f.zone().equals("L")) || (f.zone().equals("L") && weather!=0))return false;
         boolean rain=f.id().equals("storm_marlin"),storm=f.id().equals("thunderfin");
         if(!switch(weather){
             case 1 -> !rain&&!storm;
@@ -34,6 +34,7 @@ public final class Guide {
         })return false;
         String id=f.id();
         if(zone>0&&!switch(f.zone()){
+            case "C" -> zone==11;
             case "L" -> zone==10;
             case "F" -> zone<=4||zone==8;
             case "B" -> zone==7;

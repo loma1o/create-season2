@@ -11,11 +11,10 @@ public final class StandRules {
   int lure=Math.max(1,low+roll.applyAsInt(601-low)-bonus);
   return lure+20+roll.applyAsInt(61);
  }
- public static int elapsed(boolean rain,boolean covered,IntUnaryOperator roll){
+ public static int elapsed(boolean rain,IntUnaryOperator roll){
   int ticks=5;
   for(int i=0;i<5;i++){
    if(rain&&roll.applyAsInt(4)==0)ticks++;
-   if(covered&&roll.applyAsInt(2)==0)ticks--;
   }
   return ticks;
  }

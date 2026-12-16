@@ -8,9 +8,9 @@ public class NatureCheck {
  static int checks;
  static void check(boolean value,String what){checks++;if(!value)throw new AssertionError(what);}
  public static void main(String[] args)throws Exception {
-  check(FishingSpecies.NAMES.size()==93,"old and new categories coexist");
+  check(FishingSpecies.NAMES.size()==96,"old and new categories coexist");
   check(new ArrayList<>(FishingSpecies.NAMES.keySet()).get(30).equals("ua_lionfish"),"old stable display order");
-  check(FishCatalog.ITEMS.size()==52&&FishCatalog.NAMES.size()==62&&FishCatalog.LAVA.size()==11,"all native HA rod fish covered");
+  check(FishCatalog.ITEMS.size()==55&&FishCatalog.NAMES.size()==65&&FishCatalog.LAVA.size()==11,"all native HA rod fish covered");
   for(String raw:List.of("{}","{reelrivals:{species:cod,common:1b,unweighed:1b}}"))check(FishRules.replaceable(TagParser.parseTag(raw)),"ordinary fresh fish can become new species");
   for(String raw:List.of("{reelrivals:{species:king_sturgeon,unweighed:1b}}","{reelrivals:{species:cod,common:1b,weighed:1b}}","{reelrivals:{species:ua_pike,unweighed:1b,ua:1b}}"))check(!FishRules.replaceable(TagParser.parseTag(raw)),"rare, prior or foreign trophy never replaced");
   for(var entry:FishCatalog.ITEMS.entrySet()){
@@ -32,6 +32,14 @@ public class NatureCheck {
    }
   }
 var ids=new HashSet<String>();
+  for(int y:new int[]{111,51,50,1,0,-200}){
+   int hits=0;
+   for(int roll=0;roll<100;roll++){
+    String item=CavernPool.choose(y,roll);
+    if(item!=null){hits++;check(FishCatalog.ITEMS.containsKey(item),"cave mapping");}
+   }
+   check(hits==(y>50?18:y>0?27:30),"depth pool");
+  }
   int candidates=0;
   for(var f:Atlas.ALL){
    check(ids.add(f.id())&&FishingSpecies.NAMES.containsKey(f.id()),"unique UI id "+f.id());
@@ -41,9 +49,14 @@ var ids=new HashSet<String>();
     check(Guide.matches(f,10,0,"")&&!Guide.matches(f,5,0,"")&&!Guide.matches(f,0,2,""),"lava filters");
     check(FishingCompat.species(ResourceLocation.parse(f.item()))==null,"no vanilla double credit");
    } else check(!Guide.matches(f,10,0,""),"no ordinary fish in lava filter");
-   if(f.id().startsWith("nd_")||f.id().startsWith("ha_")||f.id().startsWith("ua_")){
+   if(f.zone().equals("C")||f.id().startsWith("nd_")||f.id().startsWith("ha_")||f.id().startsWith("ua_")){
     var fn=Files.readString(Path.of(args[0],"species",f.id()+".mcfunction"));
     check(fn.contains("min:"+f.min()+",max:"+f.max()+"}"),"actual weight "+f.id());
+   }
+   check(Guide.matches(f,11,0,"")==f.zone().equals("C"),"underground filter");
+   if(f.zone().equals("C")){
+    check(!Guide.matches(f,1,0,"")&&f.chance(false,false,false,false,"-",false,false,false)==0,"exclusive habitat");
+    continue;
    }
    if(f.weight()==0)continue;
    candidates++;

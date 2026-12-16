@@ -29,8 +29,11 @@ abstract class FishingReplacementMixin {
   for(var item:loot){
    var data=item.get(DataComponents.CUSTOM_DATA);
    boolean special=data!=null&&!FishRules.replaceable(data.copyTag());
-   if(!context.getQueriedLootTableId().equals(self.getTarget())||special||!item.is(self.getItemTag())||context.getRandom().nextFloat()<self.getChance()){result.add(item);continue;}
-   result.add(friends.nature.Atlas.select(context,item));
+   if(!context.getQueriedLootTableId().equals(self.getTarget())||special||!item.is(self.getItemTag())){result.add(item);continue;}
+   var cave=friends.nature.Atlas.underground(context);
+   if(!cave.isEmpty())result.add(cave);
+   else if(context.getRandom().nextFloat()<self.getChance())result.add(item);
+   else result.add(friends.nature.Atlas.select(context,item));
   }
   cir.setReturnValue(result);
  }

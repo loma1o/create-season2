@@ -54,7 +54,7 @@ public final class CaveClient {
         }
     }
     public static boolean scary(net.minecraft.world.entity.Entity e){
-        return e instanceof DeepHunter || e instanceof com.teamabnormals.caverns_and_chasms.common.entity.monster.Mime || e instanceof Spider || e instanceof JerryEntity ||
+        return e instanceof Colossus || e instanceof DeepHunter || e instanceof com.teamabnormals.caverns_and_chasms.common.entity.monster.Mime || e instanceof Spider || e instanceof JerryEntity ||
             e instanceof com.slainlight.mimicry.MimicEntity mimic && !mimic.isTame();
     }
     static void toggle(){

@@ -87,7 +87,7 @@
   },
   "miscellaneous": {
     "customBiomeFeatures": true,
-    "erosionDecorator": true,
+    "erosionDecorator": false,
     "mountainBiomeUsage": 1.0,
     "naturalSnowDecorator": true,
     "oreCompatibleStoneOnly": true,

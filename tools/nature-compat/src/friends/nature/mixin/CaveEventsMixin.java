@@ -4,7 +4,14 @@ import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(targets="com.teamabnormals.caverns_and_chasms.core.other.CCEvents",remap=false)
 abstract class CaveEventsMixin {
- // Only vanilla creeper replacement and unrelated villager trades.
- @Inject(method={"onLivingSpawn","onVillagerTradesEvent"},at=@At("HEAD"),cancellable=true,require=2)
+ // Keep the native substrate, biome and spawn type tests. Never add an extra spawn.
+ @Inject(method="onLivingSpawn",at=@At("HEAD"),cancellable=true)
+ private static void friends$rare(net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent event,CallbackInfo ci){
+  var e=event.getEntity();
+  if(e.getType()!=net.minecraft.world.entity.EntityType.CREEPER||e.level().dimension()!=net.minecraft.world.level.Level.OVERWORLD
+      ||event.getY()>60||event.getLevel().canSeeSky(e.blockPosition())
+      ||e.getRandom().nextInt(event.getY()<=-4?20:12)!=0)ci.cancel();
+ }
+ @Inject(method="onVillagerTradesEvent",at=@At("HEAD"),cancellable=true,require=1)
  private static void friends$keepVanilla(CallbackInfo ci){ci.cancel();}
 }

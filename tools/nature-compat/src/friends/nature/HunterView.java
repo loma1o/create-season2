@@ -23,6 +23,7 @@ public final class HunterView {
  static final ResourceLocation HIDE=ResourceLocation.fromNamespaceAndPath("friends_nature_compat","textures/entity/hunter.png");
  static final ResourceLocation DOT=ResourceLocation.fromNamespaceAndPath("friends_nature_compat","textures/entity/amber.png");
  @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers e){
+  e.registerEntityRenderer(Colossus.TYPE.get(),GiantView::new);
   e.registerEntityRenderer(DeepHunter.TYPE.get(),Renderer::new);
  }
  @SubscribeEvent public static void eyes(EntityRenderersEvent.AddLayers e){

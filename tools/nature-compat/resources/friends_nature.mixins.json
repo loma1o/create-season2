@@ -33,6 +33,7 @@
     "PackMonsterMixin",
     "AquaCatchMixin",
     "StandHookMixin",
+    "ShelterMixin",
     "StandLavaMixin",
     "CavePackMixin",
     "CaveEventsMixin"

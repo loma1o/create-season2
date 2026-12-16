@@ -54,6 +54,21 @@ public final class Atlas {
         return level.isRaining() || (Wind.active(level) && !Weatherless.in(level)
             && AdvancedWeatherAPI.getCurrentWeather(level).precipitation()==Biome.Precipitation.RAIN);
     }
+    public static ItemStack underground(LootContext context){
+        var level=context.getLevel();
+        var pos=context.getParamOrNull(LootContextParams.ORIGIN);
+        if(level.dimension()!=Level.OVERWORLD||pos==null)return ItemStack.EMPTY;
+        var at=BlockPos.containing(pos);
+        if(at.getY()>level.getSeaLevel()-33||!level.hasChunkAt(at)||level.canSeeSky(at.above()))return ItemStack.EMPTY;
+        if(!level.getFluidState(at).is(FluidTags.WATER)&&!level.getFluidState(at.below()).is(FluidTags.WATER))return ItemStack.EMPTY;
+        int roof=0;
+        for(int i=1;i<=64&&roof<6;i++)if(level.getBlockState(at.above(i)).is(BlockTags.BASE_STONE_OVERWORLD))roof++;
+        if(roof<6)return ItemStack.EMPTY;
+        int roll=context.getRandom().nextInt(100);
+        String id=CavernPool.choose(at.getY(),roll);
+        if(id==null)return ItemStack.EMPTY;
+        return BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(id)).map(ItemStack::new).orElse(ItemStack.EMPTY);
+    }
     public static ItemStack select(LootContext context,ItemStack original) {
         var l=context.getLevel();
         var pos=context.getParamOrNull(LootContextParams.ORIGIN);

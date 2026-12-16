@@ -328,7 +328,7 @@ private static String kg(long g){return String.format(Locale.ROOT,"%d.%03d кг"
                 label(g,Guide.RARITY[rarity],183,62,color);
                 label(g,"ГДЕ ЛОВИТЬ",139,79,MINT);
                 fit(g,f.place(),139,91,157,WHITE);
-                fit(g,f.zone().equals("L")?"Лавовая удочка":f.weight()>0?bonus(f):f.place().contains("*")?"* Умеренный биом вне рек":"Без сезонного бонуса",139,104,157,MUTED);
+                fit(g,f.zone().equals("C")?"Каменный свод · без неба":f.zone().equals("L")?"Лавовая удочка":f.weight()>0?bonus(f):f.place().contains("*")?"* Умеренный биом вне рек":"Без сезонного бонуса",139,104,157,MUTED);
                 label(g,"ЛУЧШИЕ УЛОВЫ",139,120,GOLD);
                 seasons(g,134);
                 ranking(g,f.id(),3,138,155,161,18);
