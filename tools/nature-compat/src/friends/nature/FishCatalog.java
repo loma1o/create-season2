@@ -125,6 +125,35 @@ public final class FishCatalog {
  items.put("friends_nature_compat:opal_loach","cf_opal_loach");names.put("cf_opal_loach","Опаловый голец");
  items.put("friends_nature_compat:echo_eel","cf_echo_eel");names.put("cf_echo_eel","Эхо-угорь");
  items.put("crittersandcompanions:koi_fish","cc_koi");names.put("cc_koi","Карп кои");
+ items.put("aquaculture:atlantic_cod","aq_atlantic_cod");names.put("aq_atlantic_cod","Атлантическая треска");
+ items.put("aquaculture:blackfish","aq_blackfish");names.put("aq_blackfish","Чёрная рыба");
+ items.put("aquaculture:pacific_halibut","aq_pacific_halibut");names.put("aq_pacific_halibut","Тихоокеанский палтус");
+ items.put("aquaculture:atlantic_halibut","aq_atlantic_halibut");names.put("aq_atlantic_halibut","Атлантический палтус");
+ items.put("aquaculture:atlantic_herring","aq_atlantic_herring");names.put("aq_atlantic_herring","Атлантическая сельдь");
+ items.put("aquaculture:pink_salmon","aq_pink_salmon");names.put("aq_pink_salmon","Горбуша");
+ items.put("aquaculture:pollock","aq_pollock");names.put("aq_pollock","Сайда");
+ items.put("aquaculture:rainbow_trout","aq_rainbow_trout");names.put("aq_rainbow_trout","Радужная форель");
+ items.put("aquaculture:bayad","aq_bayad");names.put("aq_bayad","Баяд");
+ items.put("aquaculture:boulti","aq_boulti");names.put("aq_boulti","Тиляпия");
+ items.put("aquaculture:capitaine","aq_capitaine");names.put("aq_capitaine","Рыба-капитан");
+ items.put("aquaculture:synodontis","aq_synodontis");names.put("aq_synodontis","Синодонтис");
+ items.put("aquaculture:smallmouth_bass","aq_smallmouth_bass");names.put("aq_smallmouth_bass","Малоротый окунь");
+ items.put("aquaculture:bluegill","aq_bluegill");names.put("aq_bluegill","Синежаберный солнечник");
+ items.put("aquaculture:brown_trout","aq_brown_trout");names.put("aq_brown_trout","Кумжа");
+ items.put("aquaculture:carp","aq_carp");names.put("aq_carp","Карп");
+ items.put("aquaculture:catfish","aq_catfish");names.put("aq_catfish","Канальный сомик");
+ items.put("aquaculture:gar","aq_gar");names.put("aq_gar","Щука");
+ items.put("aquaculture:minnow","aq_minnow");names.put("aq_minnow","Пескарь");
+ items.put("aquaculture:muskellunge","aq_muskellunge");names.put("aq_muskellunge","Гигантская щука");
+ items.put("aquaculture:perch","aq_perch");names.put("aq_perch","Окунь");
+ items.put("aquaculture:arapaima","aq_arapaima");names.put("aq_arapaima","Арапайма");
+ items.put("aquaculture:piranha","aq_piranha");names.put("aq_piranha","Пиранья");
+ items.put("aquaculture:tambaqui","aq_tambaqui");names.put("aq_tambaqui","Бурый паку");
+ items.put("aquaculture:brown_shrooma","aq_brown_shrooma");names.put("aq_brown_shrooma","Коричневая грибная рыба");
+ items.put("aquaculture:red_shrooma","aq_red_shrooma");names.put("aq_red_shrooma","Красная грибная рыба");
+ items.put("aquaculture:jellyfish","aq_jellyfish");names.put("aq_jellyfish","Медуза");
+ items.put("aquaculture:red_grouper","aq_red_grouper");names.put("aq_red_grouper","Красный групер");
+ items.put("aquaculture:tuna","aq_tuna");names.put("aq_tuna","Тунец");
  ITEMS=Collections.unmodifiableMap(items);NAMES=Collections.unmodifiableMap(names);
  }
  private FishCatalog(){}

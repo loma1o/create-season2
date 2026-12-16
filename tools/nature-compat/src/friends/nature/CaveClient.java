@@ -36,13 +36,13 @@ public final class CaveClient {
         if(KEY.consumeClick()){client.setScreen(new PreferencesScreen());return;}
         var p=client.player;
         var level=client.level;
-        if(hide || level==null || p.isSpectator() || p.tickCount%80!=0 ||
+        if(level==null || p.isSpectator() || p.tickCount%80!=0 ||
             level.dimension()!=net.minecraft.world.level.Level.OVERWORLD ||
             p.getY()>level.getSeaLevel()-42 || level.canSeeSky(p.blockPosition()) ||
             level.getMaxLocalRawBrightness(p.blockPosition())>7 || level.random.nextInt(7)!=0)return;
         // A quiet spatial cue at an actual creature, never an artificial mob or server spawn.
         for(var mob:level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(12),
-                m->scary(m)&&m.isAlive()&&!m.isSilent()&&!m.isInvisible()&&p.distanceToSqr(m)>16&&p.hasLineOfSight(m))){
+                m->scary(m)&&!(hide&&m instanceof Spider)&&m.isAlive()&&!m.isSilent()&&!m.isInvisible()&&p.distanceToSqr(m)>16&&p.hasLineOfSight(m))){
             level.playLocalSound(mob.getX(),mob.getY(),mob.getZ(),net.minecraft.sounds.SoundEvents.SPIDER_STEP,
                 net.minecraft.sounds.SoundSource.HOSTILE,0.65f,0.66f,false);
             for(double side:new double[]{-0.11,0.11}){
@@ -68,7 +68,7 @@ public final class CaveClient {
     }
     @SubscribeEvent public static void sounds(PlaySoundEvent event){
         var sound=event.getSound();
-        if(hide && sound!=null && (sound.getLocation().toString().startsWith("minecraft:entity.spider.") || sound.getLocation().toString().startsWith("mimicry:entity.mimic.")))event.setSound(null);
+        if(hide && sound!=null && (sound.getLocation().toString().startsWith("minecraft:entity.spider.")))event.setSound(null);
     }
     @SubscribeEvent @SuppressWarnings({"unchecked","rawtypes"})
     public static void layers(EntityRenderersEvent.AddLayers event){

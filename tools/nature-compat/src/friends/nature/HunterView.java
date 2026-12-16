@@ -40,17 +40,33 @@ public final class HunterView {
   }
   @Override public void render(PoseStack pose,MultiBufferSource buffers,int light,Bat b,float a,float l,float dt,float t,float yaw,float pitch){
    var p=Minecraft.getInstance().player;
-   if(p==null||CaveClient.hide||b.isInvisible()||b.distanceToSqr(p)>144||b.level().getMaxLocalRawBrightness(b.blockPosition())>7)return;
+   if(p==null||b.isInvisible()||b.distanceToSqr(p)>324||b.level().getMaxLocalRawBrightness(b.blockPosition())>7)return;
    pose.pushPose();
    var root=getParentModel().root();
    root.translateAndRotate(pose);root.getChild("head").translateAndRotate(pose);
-   eyes.render(pose,buffers.getBuffer(RenderType.entityCutoutNoCull(DOT)),LightTexture.pack(11,0),OverlayTexture.NO_OVERLAY);
+   eyes.render(pose,buffers.getBuffer(RenderType.entityCutoutNoCull(DOT)),LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);
    pose.popPose();
   }
  }
  static class Renderer extends MobRenderer<DeepHunter,Body>{
-  Renderer(EntityRendererProvider.Context ctx){super(ctx,new Body(),.57f);}
+  Renderer(EntityRendererProvider.Context ctx){super(ctx,new Body(),.57f);addLayer(new Gaze(this));}
   public ResourceLocation getTextureLocation(DeepHunter e){return HIDE;}
+ }
+ static class Gaze extends RenderLayer<DeepHunter,Body>{
+  Gaze(Renderer parent){super(parent);}
+  public void render(PoseStack pose,MultiBufferSource out,int light,DeepHunter h,float a,float l,float dt,float t,float yaw,float pitch){
+   if(h.isInvisible())return;
+   var model=getParentModel();
+   pose.pushPose();
+   model.root().translateAndRotate(pose);
+   model.torso.translateAndRotate(pose);
+   model.head.translateAndRotate(pose);
+   pose.translate(0,0,-.002);
+   var pixels=out.getBuffer(RenderType.eyes(HIDE));
+   for(int side=-1;side<=1;side+=2)
+    model.head.getChild("eye"+side).render(pose,pixels,LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);
+   pose.popPose();
+  }
  }
  static class Body extends HierarchicalModel<DeepHunter>{
   final ModelPart base,torso,head,tail;
@@ -65,8 +81,8 @@ public final class HunterView {
    part(body,"ridge",62,0,-3,-6,-7,6,2,13,0,0,0);
    var skull=part(body,"head",0,30,-5,-4,-7,10,7,8,0,-1,-8);
    part(skull,"snout",40,31,-3,-1,-11,6,4,5,0,0,0);
-   part(skull,"crestL",84,32,-1,-3,0,2,4,6,-4,-2,-2);
-   part(skull,"crestR",84,32,-1,-3,0,2,4,6,4,-2,-2);
+   part(skull,"crestL",84,32,-1,-3,0,2,4,6,-5.35f,-2.5f,-3);
+   part(skull,"crestR",84,32,-1,-3,0,2,4,6,5.35f,-2.5f,-3);
    for(int s:new int[]{-1,1}){
     part(skull,"eye"+s,72,48,-1,-.5f,-.5f,2,1,1,s*3,-1.5f,-6.8f);
     part(skull,"tooth"+s,86,48,-.5f,0,-.5f,1,2,1,s*2,2,-10);

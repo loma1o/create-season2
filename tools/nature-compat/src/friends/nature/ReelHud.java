@@ -48,7 +48,7 @@ public final class ReelHud {
   }
   fish=null;id=v.id();old=v.b();run=0;
 
-  arm=0;awaitResult=0;fish=new Tension(v.kind(),v.a());last=mc.options.keyUse.isDown();block=last;move(last?1:0);
+  arm=0;awaitResult=0;fish=new Tension(v.kind(),v.a(),v.c());last=mc.options.keyUse.isDown();block=last;move(last?1:0);
  }
  @SubscribeEvent public static void use(InputEvent.InteractionKeyMappingTriggered e){
   var mc=Minecraft.getInstance();
@@ -84,7 +84,7 @@ public final class ReelHud {
   float pos=1.5f*(f.prevPos+(f.pos-f.prevPos)*alpha);
   g.pose().pushPose();
   g.pose().translate(center,0,0);
-  g.fill(x-75-Tension.RADIUS*3/2,y+13,x-75+Tension.RADIUS*3/2+1,y+20,0xff39b694);
+  g.fill(x-75-fish.radius*3/2,y+13,x-75+fish.radius*3/2+1,y+20,0xff39b694);
   g.pose().translate(pos-center,0,0);
   g.fill(x-76,y+11,x-73,y+22,0xfffff1bc);
   g.pose().popPose();

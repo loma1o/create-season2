@@ -12,7 +12,7 @@ abstract class RetrieveMixin {
  @WrapMethod(method="retrieve")
  private int friends$retrieve(ItemStack rod,Operation<Integer> op){
   if(((FishingHook)(Object)this).getPlayerOwner() instanceof ServerPlayer p)
-   return Reel.retrieve(p,()->op.call(rod));
+   return Reel.retrieve(p,rod,()->op.call(rod));
   return op.call(rod);
  }
 }

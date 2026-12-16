@@ -9,5 +9,6 @@
   "item.friends_nature_compat.opal_loach": "Опаловый голец",
   "item.friends_nature_compat.echo_eel": "Эхо-угорь",
   "hint.friends_nature_compat.brush": "Используйте кисть",
-  "config.jade.plugin_friends_nature_compat.brush": "Подсказка для подозрительного гравия"
+  "config.jade.plugin_friends_nature_compat.brush": "Подсказка для подозрительного гравия",
+  "enchantment.friends_nature_compat.steady_hand": "Твёрдая рука"
 }

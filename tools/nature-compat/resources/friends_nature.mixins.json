@@ -4,6 +4,9 @@
   "package": "friends.nature.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "BrushBreakMixin",
+    "CaveRadiusMixin",
+    "SpiderPursuitMixin",
     "BoatTabMixin",
     "HabitatMixin",
     "StackMixin",
@@ -44,6 +47,7 @@
     "defaultRequire": 1
   },
   "client": [
+    "DeeperFlashMixin",
     "GravelJadeMixin",
     "PreviewOrderMixin",
     "PreviewProjectionMixin",

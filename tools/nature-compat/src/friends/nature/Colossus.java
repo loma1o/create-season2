@@ -81,7 +81,7 @@ public final class Colossus extends Monster {
     &&!isAlliedTo(p)&&p.distanceToSqr(anchor)<=144&&Math.abs(p.getY()-anchor.y)<5;
  }
  private void warn(Player player){
-  focus=player;unseen=0;phase(WARN,50);playSound(SoundEvents.DEEPSLATE_BREAK,1,.6f);
+  focus=player;unseen=0;phase(WARN,34);playSound(SoundEvents.DEEPSLATE_BREAK,1,.6f);
  }
  @Override public boolean hurt(DamageSource source,float amount){
   boolean hit=super.hurt(source,amount);
@@ -126,16 +126,16 @@ public final class Colossus extends Monster {
     ((ServerLevel)level()).sendParticles(ParticleTypes.POOF,getX(),getY()+.25,getZ(),12,1,.12,1,.015);
     if(dist<12.25&&Math.abs(focus.getY()-getY())<2.5&&hasLineOfSight(focus)&&doHurtTarget(focus))
      focus.knockback(.75,getX()-focus.getX(),getZ()-focus.getZ());
-    phase(REST,38);
+    phase(REST,24);
    }
    return;
   }
   if(timer==0){returnHome();return;}
   if(dist<9&&hasLineOfSight(focus)){
-   phase(RAISE,22);playSound(SoundEvents.STONE_HIT,1,.55f);return;
+   phase(RAISE,13);playSound(SoundEvents.STONE_HIT,1,.55f);return;
   }
   if(repath==0){
-   if(hasLineOfSight(focus)){unseen=0;getNavigation().moveTo(focus,1);}
+   if(hasLineOfSight(focus)){unseen=0;getNavigation().moveTo(focus,1.17);}
    else if(++unseen>=2){returnHome();return;}
    repath=20;
   }

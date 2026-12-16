@@ -95,3 +95,32 @@ cc_cavefish	caverns_and_chasms:cavefish	0	1	12	Пещеры · вода Y≤111	
 cf_opal_loach	friends_nature_compat:opal_loach	0	2	45	Пещеры · вода Y≤50	C	9	-	-
 cf_echo_eel	friends_nature_compat:echo_eel	0	10	240	Пещеры · вода Y≤0	C	3	-	-
 cc_koi	crittersandcompanions:koi_fish	0	3	80	Вода · обычная рыбалка	X	0	-	-
+aq_atlantic_cod	aquaculture:atlantic_cod	0	5	220	Холодное море и берег	X	0	-	-
+aq_blackfish	aquaculture:blackfish	0	2	35	Холодное море и берег	X	0	-	-
+aq_pacific_halibut	aquaculture:pacific_halibut	0	15	480	Холодное море и берег	X	0	-	-
+aq_atlantic_halibut	aquaculture:atlantic_halibut	0	15	590	Нежаркое море и берег	X	0	-	-
+aq_atlantic_herring	aquaculture:atlantic_herring	0	1	10	Нежаркое море и берег	X	0	-	-
+aq_pink_salmon	aquaculture:pink_salmon	0	5	85	Холодные воды	X	0	-	-
+aq_pollock	aquaculture:pollock	0	3	125	Холодное море и берег	X	0	-	-
+aq_rainbow_trout	aquaculture:rainbow_trout	0	2	95	Реки, холодное море	X	0	-	-
+aq_bayad	aquaculture:bayad	0	4	120	Сухие, кроме холодных	X	0	-	-
+aq_boulti	aquaculture:boulti	0	2	55	Сухие, кроме холодных	X	0	-	-
+aq_capitaine	aquaculture:capitaine	0	10	460	Сухие, кроме холодных	X	0	-	-
+aq_synodontis	aquaculture:synodontis	0	1	19	Сухие, кроме холодных	X	0	-	-
+aq_smallmouth_bass	aquaculture:smallmouth_bass	0	2	60	Пресная · умеренная	X	0	-	-
+aq_bluegill	aquaculture:bluegill	0	1	24	Пресная · не джунгли	X	0	-	-
+aq_brown_trout	aquaculture:brown_trout	0	3	98	Пресная · не жарко	X	0	-	-
+aq_carp	aquaculture:carp	0	4	150	Пресная · не джунгли	X	0	-	-
+aq_catfish	aquaculture:catfish	0	4	270	Пресная · без снега	X	0	-	-
+aq_gar	aquaculture:gar	0	4	200	Пресная · без снега	X	0	-	-
+aq_minnow	aquaculture:minnow	0	1	4	Пресная · не джунгли	X	0	-	-
+aq_muskellunge	aquaculture:muskellunge	0	8	250	Пресная · не жарко	X	0	-	-
+aq_perch	aquaculture:perch	0	1	48	Пресная · не жарко	X	0	-	-
+aq_arapaima	aquaculture:arapaima	0	18	560	Вода в джунглях	X	0	-	-
+aq_piranha	aquaculture:piranha	0	1	35	Вода в джунглях	X	0	-	-
+aq_tambaqui	aquaculture:tambaqui	0	5	230	Вода в джунглях	X	0	-	-
+aq_brown_shrooma	aquaculture:brown_shrooma	0	2	33	Грибные биомы	X	0	-	-
+aq_red_shrooma	aquaculture:red_shrooma	0	2	33	Грибные биомы	X	0	-	-
+aq_jellyfish	aquaculture:jellyfish	0	1	46	Океан и пляжи	X	0	-	-
+aq_red_grouper	aquaculture:red_grouper	0	5	160	Океан и пляжи	X	0	-	-
+aq_tuna	aquaculture:tuna	0	10	530	Океан и пляжи	X	0	-	-

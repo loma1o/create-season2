@@ -42,6 +42,14 @@ public final class Guide {
             case "O" -> zone>=5&&zone<=7;
             case "R" -> zone==1;
             default -> switch(id){
+                case "aq_atlantic_cod","aq_blackfish","aq_pacific_halibut","aq_pollock" -> zone==5||zone==7||zone==8;
+                case "aq_atlantic_halibut","aq_atlantic_herring" -> zone==5||zone==7||zone==8;
+                case "aq_pink_salmon" -> zone==1||zone==2||zone==5||zone==7||zone==8;
+                case "aq_rainbow_trout" -> zone==1||zone==5||zone==7||zone==8;
+                case "aq_bayad","aq_boulti","aq_capitaine","aq_synodontis","aq_red_shrooma","aq_brown_shrooma" -> zone==2;
+                case "aq_arapaima","aq_piranha","aq_tambaqui" -> zone==4;
+                case "aq_jellyfish","aq_red_grouper","aq_tuna" -> zone>=5&&zone<=7||zone==8;
+                case "aq_smallmouth_bass","aq_bluegill","aq_brown_trout","aq_carp","aq_catfish","aq_gar","aq_minnow","aq_muskellunge","aq_perch" -> zone<=3||zone==8;
                 case "golden_bass","copper_trout","whiskered_catfish","mudskip_gar" -> zone==1;
                 case "lake_perch","mirror_carp","moonlit_koi" -> zone==2;
                 case "swamp_lurker","ua_perch" -> zone==3;

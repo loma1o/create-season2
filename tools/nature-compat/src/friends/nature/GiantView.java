@@ -14,6 +14,11 @@ final class GiantView extends EntityRenderer<Colossus>{
  GiantView(EntityRendererProvider.Context c){super(c);shadowRadius=.9f;}
  @Override public ResourceLocation getTextureLocation(Colossus e){return net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS;}
  private static void piece(Block b,PoseStack p,MultiBufferSource out,int light,float x,float y,float z,float w,float h,float d){
+  // Split long stone slabs into courses with near-square texels.
+  if(b!=Blocks.AMETHYST_BLOCK && h>1.5f*Math.max(w,d)){
+   piece(b,p,out,light,x,y,z,w,h*.5f,d);
+   piece(b,p,out,light,x,y+h*.5f,z,w*.98f,h*.5f,d*.98f);return;
+  }
   p.pushPose();p.translate(x-w/2,y,z-d/2);p.scale(w,h,d);
   Minecraft.getInstance().getBlockRenderer().renderSingleBlock(b.defaultBlockState(),p,out,light,OverlayTexture.NO_OVERLAY);
   p.popPose();
@@ -37,7 +42,7 @@ final class GiantView extends EntityRenderer<Colossus>{
    float gait=Mth.sin(e.walkAnimation.position(dt)*.55f)*e.walkAnimation.speed(dt)*.48f;
    for(int side:new int[]{-1,1}){
     piece(cap,p,out,light,side*.44f,0,gait*side,.71f,1.05f,.81f);
-    piece(Blocks.TUFF,p,out,light,side*.44f,.14f,gait*side+.13f,.76f,.33f,.92f);
+    piece(Blocks.TUFF,p,out,light,side*.44f,.02f,gait*side+.13f,.78f,.57f,.89f);
     p.pushPose();p.translate(.89*side,2.25,0);
     p.mulPose(Axis.XP.rotation(-lift*2.15f+gait*side));
     piece(base,p,out,light,0,-1.34f,0,.54f,1.51f,.72f);
@@ -46,11 +51,12 @@ final class GiantView extends EntityRenderer<Colossus>{
     p.popPose();
    }
    piece(base,p,out,light,0,.97f,0,1.35f,1.61f,1.04f);
-   piece(cap,p,out,light,0,1.9f,0,1.56f,.58f,1.23f);
+   piece(cap,p,out,light,0,1.78f,0,1.52f,.81f,1.16f);
    piece(base,p,out,light,0,2.58f,.16f,.99f,.77f,.88f);
-   piece(Blocks.TUFF,p,out,light,0,3.06f,.23f,1.14f,.28f,.94f);
+   piece(Blocks.TUFF,p,out,light,0,2.96f,.23f,1.08f,.48f,.94f);
    int glow=phase==Colossus.WARN&&Mth.sin(t*.36f)<0?light:LightTexture.FULL_BRIGHT;
-   piece(Blocks.AMETHYST_BLOCK,p,out,glow,0,2.82f,.609f,.69f,.12f,.05f);
+   piece(Blocks.AMETHYST_BLOCK,p,out,glow,-.21f,2.80f,.61f,.18f,.15f,.12f);
+   piece(Blocks.AMETHYST_BLOCK,p,out,glow,.21f,2.80f,.61f,.18f,.15f,.12f);
    piece(Blocks.AMETHYST_BLOCK,p,out,glow,0,1.54f,.53f,.31f,.33f,.07f);
   }
   p.popPose();super.render(e,yaw,dt,p,out,light);

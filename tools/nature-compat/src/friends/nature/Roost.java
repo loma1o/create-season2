@@ -48,6 +48,14 @@ public final class Roost{
   Bat b=bats.get(i);
   if(!b.isAlive()||b.isNoAi()||b.isPassenger())return;
   Vec3 pos=b.position();
+  if(b.isResting() && b.getY()<b.level().getSeaLevel()-24){
+   var p=b.level().getNearestPlayer(b,5);
+   if(p!=null&&!p.isShiftKeyDown()&&p.getDeltaMovement().horizontalDistanceSqr()>.001&&b.hasLineOfSight(p)){
+    b.setResting(false);
+    b.setDeltaMovement(pos.subtract(p.position()).multiply(1,0,1).normalize().scale(.42).add(0,-.18,0));
+    b.hasImpulse=true;return;
+   }
+  }
   for(Vec3 risk:threats){
    double d=pos.distanceToSqr(risk);
    if(d<100 && d>.01){
@@ -58,7 +66,7 @@ public final class Roost{
          net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,b))
          .getType()!=net.minecraft.world.phys.HitResult.Type.MISS)break;
     b.setResting(false);
-    b.setDeltaMovement(pos.subtract(risk).normalize().scale(.45).add(0,.09,0));
+    b.setDeltaMovement(pos.subtract(risk).normalize().scale(.62).add(0,.09,0));
     b.hasImpulse=true;return;
    }
   }
@@ -69,16 +77,16 @@ public final class Roost{
    var mate=bats.get((i+j)%n);
    if(mate.isResting()||!mate.isAlive())continue;
    double d=b.distanceToSqr(mate);
-   if(d>49||d<.01)continue;
+   if(d>100||d<.01)continue;
    var v=mate.getDeltaMovement();
-   double k=d<2?-.08:.009;
-   x+=(mate.getX()-b.getX())*k+v.x*.18;
-   y+=(mate.getY()-b.getY())*k+v.y*.18;
-   z+=(mate.getZ()-b.getZ())*k+v.z*.18;
+   double k=d<2?-.12:.023;
+   x+=(mate.getX()-b.getX())*k+v.x*.29;
+   y+=(mate.getY()-b.getY())*k+v.y*.29;
+   z+=(mate.getZ()-b.getZ())*k+v.z*.29;
    count++;
   }
   if(count>0){
-   Vec3 v=b.getDeltaMovement().scale(.84).add(x/count,y/count,z/count);
+   Vec3 v=b.getDeltaMovement().scale(.71).add(x/count,y/count,z/count);
    b.setDeltaMovement(v.lengthSqr()>.25?v.normalize().scale(.5):v);
   }
  }

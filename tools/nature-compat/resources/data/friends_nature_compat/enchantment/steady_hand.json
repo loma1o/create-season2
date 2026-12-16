@@ -1,0 +1,21 @@
+{
+  "description": {
+    "translate": "enchantment.friends_nature_compat.steady_hand"
+  },
+  "supported_items": "#minecraft:enchantable/fishing",
+  "weight": 3,
+  "max_level": 3,
+  "min_cost": {
+    "base": 12,
+    "per_level_above_first": 10
+  },
+  "max_cost": {
+    "base": 42,
+    "per_level_above_first": 10
+  },
+  "anvil_cost": 2,
+  "slots": [
+    "hand"
+  ],
+  "effects": {}
+}

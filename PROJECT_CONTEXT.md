@@ -238,3 +238,5 @@ Test 0.6.35 · Create Friends 1024 - Debug 2 меняет пять параме�
 Test 0.6.36 · Friends Nature 1.6.20. Клиентский GravelJadeMixin пропускает подмену названия для ещё не раскопанного гравия Lootr. GravelHint использует hasClientOpened(player) как модель Lootr. При обновлении перепроверить lambda$registerClient$0 в LootrWailaPlugin и показ подсказки в Jade.
 
 Test 0.6.37 · Create Friends 1024 идентичен Debug 2 из 0.6.36. Оба временных пресета удалены. Серверный комплект Windows 1.0.2 синхронизирован, build.py сверяет также erode и decorate_snow. Установленные серверы и сохранения не обновлялись вручную.
+
+Test 0.6.38 · Friends Nature 1.6.21. Личный улов Aquaculture добавлен в конец атласа (126), связан с 29 функциями aq_*. Ширина мини-игры приходит с сервера в View.c при старте. Защита Lootr пропускается только для LootrBrushableBlock. До релиза проверить температуру и клавиши. ArPhEx не подключён. Игру не запускали.

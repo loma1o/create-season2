@@ -18,7 +18,7 @@ public enum GravelHint implements IBlockComponentProvider {
 
     public static boolean available(BlockAccessor target) {
         if (!(target.getBlock() instanceof LootrBrushableBlock)
-                || !target.getBlockState().is(LootrTags.Blocks.GRAVELS)
+
                 || !(target.getBlockEntity() instanceof LootrBrushableBlockEntity gravel)) return false;
         var player = target.getPlayer();
         return player != null && !gravel.hasClientOpened(player);

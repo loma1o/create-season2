@@ -25,7 +25,7 @@ final class PreferencesScreen extends Screen {
   super.render(g,mx,my,delta);
   int x=width/2,y=height/2;
   g.drawCenteredString(font,title,x,y-62,0xffffda8b);
-  g.drawCenteredString(font,"Пауки, мимики и стражи → розовые слизни",x,y-17,0xffffcee1);
+  g.drawCenteredString(font,"Пауки → розовые слизни",x,y-17,0xffffcee1);
   g.drawCenteredString(font,"Новые паки с монстров и из сундуков",x,y+28,0xffb3e8df);
   g.drawCenteredString(font,"Esc  ·  Закрыть",x,y+53,0xffcccccc);
  }

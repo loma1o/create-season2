@@ -5,8 +5,9 @@ public final class Tension {
  public static int frame(int best){return best>=100?6:best>=50?5:best>=30?4:best>=20?3:best>=10?2:best>=5?1:0;}
  public static int baseXp(int xp){return xp<=1?xp:(xp*2+2)/3;}
  public int age,good,pos=50,prevPos=50,prevCenter;
- public final int kind,seed,length;
- public Tension(int kind,int seed){this.kind=kind;this.seed=seed;length=48+Math.floorMod(seed,29);prevCenter=center();}
+ public final int kind,seed,length,radius;
+ public Tension(int kind,int seed){this(kind,seed,0);}
+ public Tension(int kind,int seed,int bonus){radius=RADIUS+Math.max(0,Math.min(3,bonus));this.kind=kind;this.seed=seed;length=48+Math.floorMod(seed,29);prevCenter=center();}
  public int center(){
   double t=age*.105+Math.floorMod(seed,63)*.1;
   double f=switch(kind){
@@ -22,7 +23,7 @@ public final class Tension {
   prevPos=pos;prevCenter=center();
   pos=Math.max(0,Math.min(100,pos+(hold?5:-4)-(kind==2?2:0)));
   age++;
-  if(Math.abs(pos-center())<=RADIUS)good++;
+  if(Math.abs(pos-center())<=radius)good++;
  }
  public static int grade(int hits,int ticks){return hits*3>=ticks*2?2:hits*3>=ticks?1:0;}
  public static int streak(int old,int grade){return grade==2?old+1:0;}

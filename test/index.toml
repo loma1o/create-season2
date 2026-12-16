@@ -2728,7 +2728,7 @@ hash = "2fd8854648c3ab4280dbdbca6cf4f088ff173cc53b9ef56044489dfd7a974fcb"
 
 [[files]]
 file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/upgrade_aquatic.mcfunction"
-hash = "3312aa7bd8ed11949132abc34121c0ba6147369417c292533fe812ba915aed08"
+hash = "58f13b9e1a452fbdaee5117891cbb744330d582904b31780a43cf6cc89b2f6e2"
 
 [[files]]
 file = "mods/ars-additions.pw.toml"
@@ -4848,7 +4848,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "15b481e70278a25da6d2939ea6f8aba20c7abc53522f797deb25516590d590f4"
+hash = "88e778806d8b94b7e86c3c4678cdcc8104beb4343385ed5ad9fb0508ae39854a"
 metafile = true
 
 [[files]]
@@ -5428,3 +5428,119 @@ hash = "d31400afe370d9a28a9995e1d5aa88628c771e5d8ee90b9889df2cff6c7ff228"
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/botania/worldgen/structure_set/exploration_island.json"
 hash = "bfef35f429257b2714dda444df3174f6502c7c33d659ef66161782f90bef34aa"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_arapaima.mcfunction"
+hash = "3bfd42facb6a49b135997714853f7da275805199d7edc15dedd2dd9812586775"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_atlantic_cod.mcfunction"
+hash = "1b18bd32a412720b693fd28df1172310712681d4b99878b7d77863f2156d4337"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_atlantic_halibut.mcfunction"
+hash = "a4bdd9456d4865f1e7809eb42e89870d937b6f981ed1032fe8bcdad0672657d9"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_atlantic_herring.mcfunction"
+hash = "f25bad1e623e7c2dc4034e5d5114fd81153b6ebe091e271b1648dc2bc361a093"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_bayad.mcfunction"
+hash = "6bbed3d549916235b21c863187f5143cd6465fc50be186e1f31e1aaca8a6f540"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_blackfish.mcfunction"
+hash = "90d636accc97b2967988f5ec5eeceb00aaf65311d8c8ce2c4615e2c418a17e5b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_bluegill.mcfunction"
+hash = "ca7c7a3f5661fa5b3c3c1a80c03b777b7764e0bd731fc5a330feda08f74e7f22"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_boulti.mcfunction"
+hash = "9cdb40f0270beb67092bef727b4de39b8c6bdfcbd0e089189c17831bd65b5f0f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_brown_shrooma.mcfunction"
+hash = "ab7eb111a18ea9034c990616bab40d5f20033c88474c438c9d19a3eeadb37949"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_brown_trout.mcfunction"
+hash = "bff1c7332e290123c91ce21ace9093ac7b023da65bf8d02d6e5f135015e4d589"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_capitaine.mcfunction"
+hash = "5ec2a168e77d1bd2dea249ef13bdd094831a47ea6e9b5882f96b0524b36bea84"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_carp.mcfunction"
+hash = "493658833b8d47784060efca61b10b1336339d9b29db03531899bfbb5965d3a1"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_catfish.mcfunction"
+hash = "85f6038ae5abe684b3b56a27cd1ca72ceb825183211aea24441e69b73c3eac14"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_gar.mcfunction"
+hash = "21cb4824bf330671f868a55d555e709ec91724ff4fe3d5a901e295b8fb198194"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_jellyfish.mcfunction"
+hash = "70081ea7a6c9fdf2f97d97fd54d28d8b243200bfc8bc35b737ed13343eab5921"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_minnow.mcfunction"
+hash = "71bca8d41bbd3134062f1ac0db203d2b98577c3909837a24a8fbf43c9504c183"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_muskellunge.mcfunction"
+hash = "9691be805763ca35ef097935baf0813b0b39f1194cd089d58c8662d58993e79a"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_pacific_halibut.mcfunction"
+hash = "aa37297b41af064112c2e1e17f2ac7f951e1d3eba767d97644d4b8bc68a2e7d2"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_perch.mcfunction"
+hash = "4b28ae736d3041220a2e510f95aeaf9c95f82c409024ee221e7ad40b19e95388"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_pink_salmon.mcfunction"
+hash = "70fd010aad9ea84f05337f96428859709eb5469929f0943b90f28bf2528239b7"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_piranha.mcfunction"
+hash = "c7881cd2293f371540e7604e9ea3a66c49cfeb94dfc3175be09c1871bf0e06f5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_pollock.mcfunction"
+hash = "fa457610ee54f25a947c6acaec71fba6c30be78d9be8e4b3a2d32439143dcfef"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_rainbow_trout.mcfunction"
+hash = "a12c78e886a15f9052319663e760c2533fdd4c85ce7eb565daa3d5420cf223cf"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_red_grouper.mcfunction"
+hash = "577eb4ca92a1b370c5dde9890c22e34719c901f90043c58846414e6776bf7fe9"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_red_shrooma.mcfunction"
+hash = "ae810dc20721e76fa12170926790abc0cd3d6341dce72e4082defad8a5ffe4ef"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_smallmouth_bass.mcfunction"
+hash = "234a6a94bd43a4401a17671d3ca6064c914d48fe222dba4998b2fcbcfd2bfecc"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_synodontis.mcfunction"
+hash = "1abfa8ce61ad589baf5f5b6ad55d2fbe4e486ac8747ef40fddcae9346b70d5a5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_tambaqui.mcfunction"
+hash = "4e984ce531f56cb77de5694fd09c1026e74e5d310f14995402c405947d6e58ba"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_tuna.mcfunction"
+hash = "9a55f95729aa77222136a11e3f3bc3612cf2ca7b004a9f7a191143e204773b71"

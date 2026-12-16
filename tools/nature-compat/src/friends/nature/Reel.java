@@ -58,13 +58,18 @@ public final class Reel {
   boolean active,hold,sent;
   ItemStack bait=ItemStack.EMPTY;
   Tension fish;
+  int bonus;
   Round(ServerPlayer p){player=p;}
  }
- public static int retrieve(ServerPlayer p,java.util.function.IntSupplier run){
+ public static int retrieve(ServerPlayer p,ItemStack rod,java.util.function.IntSupplier run){
   if(current.get()!=null)return run.getAsInt();
   var existing=pending.get(p.getUUID());
   if(existing!=null && existing.fish!=null)return 0;
   var r=new Round(p);
+  var key=net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENCHANTMENT,
+    net.minecraft.resources.ResourceLocation.parse("friends_nature_compat:steady_hand"));
+  p.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getHolder(key)
+    .ifPresent(h->r.bonus=rod.getEnchantmentLevel(h));
   current.set(r);
   try{return run.getAsInt();}
   finally{
@@ -112,7 +117,7 @@ public final class Reel {
    case "midnight_eel"->3;
    default->Math.floorMod(species.hashCode(),5);
   };
-  r.fish=new Tension(kind,p.getRandom().nextInt());
+  r.fish=new Tension(kind,p.getRandom().nextInt(),r.bonus);
  }
  static void send(ServerPlayer p,View v){PacketDistributor.sendToPlayer(p,v);}
  public static boolean noPacks(Object player){
@@ -133,7 +138,7 @@ public final class Reel {
   if(p!=r.player||!p.isAlive()){pending.remove(p.getUUID());return;}
   if(r.fish==null){if(++r.age>40)pending.remove(p.getUUID());return;}
   var f=r.fish;
-  if(!r.sent){r.sent=true;send(p,new View(r.id,f.kind,f.seed,r.old,0));return;}
+  if(!r.sent){r.sent=true;send(p,new View(r.id,f.kind,f.seed,r.old,r.bonus));return;}
   if(!r.active && ++r.wait<=35)return;
   r.active=true;
   f.step(r.hold);

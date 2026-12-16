@@ -164,12 +164,12 @@ public final class DeepHunter extends Monster {
   }
   if(wind>0){
    if(--wind==0){
-    if(dist>42||!onGround()){leave(40);return;}
+    if(dist>100||!onGround()){leave(40);return;}
     if(dist<3.25){hit(7);return;}
-    Vec3 jump=prey.position().subtract(position()).multiply(1,0,1).normalize().scale(.73);
-    setDeltaMovement(jump.x,.32,jump.z);hasImpulse=true;air=11;
+    Vec3 jump=prey.position().subtract(position()).multiply(1,0,1).normalize().scale(Math.clamp(Math.sqrt(dist)*.16,.74,1.30));
+    setDeltaMovement(jump.x,.42,jump.z);hasImpulse=true;air=14;
    }
-  }else if(age>=16 && dist<=25 && onGround() && Math.abs(getY()-prey.getY())<2.1){
+  }else if(age>=16 && dist<=64 && onGround() && Math.abs(getY()-prey.getY())<2.1){
    getNavigation().stop();wind=16;level().broadcastEntityEvent(this,(byte)74);
    playSound(net.minecraft.sounds.SoundEvents.STONE_STEP,.55f,.65f);
    ((ServerLevel)level()).sendParticles(net.minecraft.core.particles.ParticleTypes.POOF,getX(),getY()+.1,getZ(),5,.36,.04,.36,.01);
