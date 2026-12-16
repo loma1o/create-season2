@@ -2,5 +2,13 @@
   "pack": {
     "pack_format": 48,
     "description": "Create Friends nature compatibility - preserve treasure economy"
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "arphex",
+        "path": "(worldgen/structure_set|dimension|dimension_type|recipe|advancement|neoforge/biome_modifier)/.*"
+      }
+    ]
   }
 }

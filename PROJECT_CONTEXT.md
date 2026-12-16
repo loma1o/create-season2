@@ -246,3 +246,5 @@ Test 0.6.39 · Friends Nature 1.6.22 + Silent Caves 1.1.0. ModEntities.register 
 Test 0.6.40 · Friends Nature 1.6.23. Silent Caves и все связанные интеграции удалены. Не возвращать его в classpath. У старого исполина сохранён ID без естественного спавна. Сколопендра и FloatWave сохранены. ArPhEx только исследован. Проверено без запуска игры.
 
 Test 0.6.41 · Friends Nature 1.6.24. CaveRules задаёт замену криперов 300–500‰ (Y=60…−140). Mowzie’s 1.8.2 настраивается через test/config/mowziesmobs-common.toml, граница −65 отключает ограничение высоты структур. F8 учитывает теги и Arthropods.java, включая пока не установленный ArPhEx. Проверены офлайн, игровой тест ожидается.
+
+Test 0.6.42 · Friends Nature 1.6.25. Пять видов ArPhEx и 40% попыток биомной замены эндерменов. Синхронно обновлять фильтры friends_nature/pack.mcmeta и friends_enderman/pack.mcmeta, Encounters.java, ArphexEvents.java и пины модов. Исключения F8 для трёх крабов проверяются раньше тегов. Проверено офлайн, нужен тест клиента и сервера.

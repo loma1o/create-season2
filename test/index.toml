@@ -4819,7 +4819,7 @@ hash = "bc300d77001c750d83a3ab77ea06887a5c28485e50896bb74f9140a9e96b2b20"
 
 [[files]]
 file = "config/paxi/datapacks/friends_nature/pack.mcmeta"
-hash = "08f6f10cab8964f5745fb4198774c1c24c33d9de81c6bdf9ca97d466bb13b664"
+hash = "89c27ba534d0c9d3efeb9860ddc6701720457e73f172017c57cd9e99071e081d"
 
 [[files]]
 file = "mods/asphodel-api.pw.toml"
@@ -4848,7 +4848,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "006925f8be393a08c1d6c502798590c792d0541b52bb034321a1c62387f136fc"
+hash = "6a9f8932f227bfb0e3d53e955d541819a1ddcdfd742c3199054bfa67efcaa55c"
 metafile = true
 
 [[files]]
@@ -5548,3 +5548,41 @@ hash = "9a55f95729aa77222136a11e3f3bc3612cf2ca7b004a9f7a191143e204773b71"
 [[files]]
 file = "config/mowziesmobs-common.toml"
 hash = "a534999388c87b86a2102938066f20e24f02804dfac4e44ec64d8a8df21ff89e"
+
+[[files]]
+file = "config/ArPhEx Configurations.toml"
+hash = "88ac3726ef953513f43d6df3ccca6ff63835f039fb1f00ee93c59ed432ae85dc"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/neoforge/biome_modifier/selected_beetle_bulwark.json"
+hash = "c48151e1e6a13d8ab45fc84f962f28872257096f838562a6da7eaddbf656fd02"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/neoforge/biome_modifier/selected_centipede_stalker.json"
+hash = "e0590f2370959bcb63e57cf1fadcc68b99445fc398b163daa7102cc8ebeb06a1"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/neoforge/biome_modifier/selected_millipede_marauder.json"
+hash = "e647ca954cf50ab6a2611d25138cb7517b581834da234ea42d2c2fd769684475"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/neoforge/biome_modifier/selected_moth_moontracker.json"
+hash = "a83e9fb30f53292ebe969de0693d9051d27c64ae949a8d8ec16767f59beb9b1e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/neoforge/biome_modifier/selected_silverfish_spectre.json"
+hash = "edff8b990c7ed7aac17900c85152ab82cdfe73bc99c90f37f1093b89aad9b1e4"
+
+[[files]]
+file = "mods/arphex.pw.toml"
+hash = "2eafd73fefb1f99a9d11ac2c0ca72192bcac7e2ebcc0063b28523c2539e99c62"
+metafile = true
+
+[[files]]
+file = "mods/enderman-overhaul.pw.toml"
+hash = "18339aff57ff37d00825453d7994391975717ba6fe551f209c1dd0d208fb5cf3"
+metafile = true
+
+[[files]]
+file = "config/paxi/datapacks/friends_enderman/pack.mcmeta"
+hash = "ac8c45a46158c87f87c78fe6862f450906056e8a9cf918472b65bd0677268cfe"

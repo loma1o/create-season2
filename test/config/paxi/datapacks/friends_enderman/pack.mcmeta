@@ -1,0 +1,14 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "description": "Create Friends - keep native Enderman spawn counts"
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "endermanoverhaul",
+        "path": "neoforge/biome_modifier/.*"
+      }
+    ]
+  }
+}

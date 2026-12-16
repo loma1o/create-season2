@@ -14,7 +14,12 @@ public final class Arthropods {
   "crab","desert_scorpion","firefly","giant_isopod","jungle_scorpion","mars_moth","mercury_roach",
   "venus_scorpion","possessed_bee","possessed_endermite","wild_cave_spider","wild_horde_silverfish",
   "wild_silverfish","wild_spider","eldritch_crab","mind_spider","taint_crawler","taint_swarm");
+ public static boolean familiar(String ns,String path){
+  return ns.equals("naturalist")&&path.equals("crab")||ns.equals("ecologics")&&path.equals("coconut_crab")
+      ||ns.equals("mowziesmobs")&&path.equals("grottol");
+ }
  public static boolean mob(String ns,String path){
+  if(familiar(ns,path))return false;
   return ns.equals("arphex")||ns.equals("productivebees")||TYPES.contains(path)
     ||path.endsWith("_spider")||path.endsWith("_centipede")||path.endsWith("_silverfish");
  }
@@ -24,6 +29,8 @@ public final class Arthropods {
    "cochineal","roly_poly","weevil","clawdian","isopod","mars_moth","mercury_roach","venus_scorpion",
    "eldritch_crab","mind_spider","taint_crawler","taint_swarm","stag_beetle","jumping_spider","stick_bug"};
  public static boolean sound(String ns,String path){
+  if(ns.equals("naturalist")&&path.startsWith("entity.crab.")||ns.equals("ecologics")&&path.startsWith("entity.coconut_crab.")
+    ||ns.equals("mowziesmobs")&&(path.startsWith("grottol")||path.startsWith("entity.grottol.")))return false;
   if(ns.equals("arphex"))return true;
   if(ns.equals("thaumaturge")&&(path.startsWith("crab")||path.equals("fly")))return true;
   if(ns.equals("cataclysm")&&path.startsWith("crab_"))return true;

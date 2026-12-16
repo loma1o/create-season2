@@ -1,0 +1,16 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:flower_forest",
+    "minecraft:forest",
+    "minecraft:cherry_grove",
+    "minecraft:birch_forest",
+    "minecraft:meadow"
+  ],
+  "spawners": {
+    "type": "arphex:moth_moontracker",
+    "weight": 4,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

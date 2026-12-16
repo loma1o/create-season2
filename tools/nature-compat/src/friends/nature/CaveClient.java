@@ -56,6 +56,8 @@ public final class CaveClient {
     public static boolean filtered(net.minecraft.world.entity.Entity e){
         if(!(e instanceof net.minecraft.world.entity.Mob))return false;
         var type=e.getType();
+        var key=BuiltInRegistries.ENTITY_TYPE.getKey(type);
+        if(Arthropods.familiar(key.getNamespace(),key.getPath()))return false;
         if(e instanceof Spider || e instanceof net.minecraft.world.entity.animal.Bee ||
             type.is(net.minecraft.tags.EntityTypeTags.ARTHROPOD) ||
             type.is(net.minecraft.tags.EntityTypeTags.SENSITIVE_TO_BANE_OF_ARTHROPODS))return true;

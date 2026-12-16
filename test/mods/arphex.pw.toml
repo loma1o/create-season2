@@ -1,0 +1,12 @@
+name = "ArPhEx"
+filename = "ArPhEx-6.0.5c-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/k0RPP4IO/versions/Aaun3d0Q/ArPhEx-6.0.5c-neoforge-1.21.1.jar"
+hash-format = "sha256"
+hash = "6f69142e8a1db61032e23415284d92111a540d325b5eb3ee84eae131f40fd9a7"
+
+[update.modrinth]
+mod-id = "k0RPP4IO"
+version = "Aaun3d0Q"

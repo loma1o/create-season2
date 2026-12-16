@@ -21,6 +21,9 @@ public class NatureCheck {
   check(!Arthropods.mob("naturalist","mammoth")&&!Arthropods.mob("bookofdragons","skrill"),"not arthropods");
   check(Arthropods.sound("arphex","creepy")&&Arthropods.sound("minecraft","entity.silverfish.step")&&Arthropods.sound("northstar","venus_scorpion_die"),"sounds");
   check(!Arthropods.sound("minecraft","entity.player.hurt")&&!Arthropods.sound("naturalist","entity.mammoth.ambient"),"preserve sounds");
+  check(!Arthropods.mob("naturalist","crab")&&!Arthropods.mob("ecologics","coconut_crab")
+   &&!Arthropods.mob("mowziesmobs","grottol")&&Arthropods.mob("arphex","crab")
+   &&Arthropods.mob("thaumaturge","eldritch_crab"),"gentle crab exceptions");
   check(FishingSpecies.NAMES.size()==126,"old and new categories coexist");
   check(new ArrayList<>(FishingSpecies.NAMES.keySet()).get(30).equals("ua_lionfish"),"old stable display order");
   check(FishCatalog.ITEMS.size()==85&&FishCatalog.NAMES.size()==95&&FishCatalog.LAVA.size()==11,"all native HA rod fish covered");

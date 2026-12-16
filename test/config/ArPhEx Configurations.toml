@@ -1,0 +1,17 @@
+[spawning]
+"random-systemspawnrates(notbiome-specific)" = 0.0
+"non-bossglobalspawnrates(biome-specific)" = 2.0
+disable_tormentor = true
+tormentorinitialnaturalspawning = false
+"enablenon-bosshallucinationspawning" = false
+vanilla_replacement_mode = 0.0
+disable_specific_mobs = ["ant_arsonist", "ant_hill_crawling", "base_layer_plague", "bedrock_ceiling", "bedrock_floor", "beetle_tick_mite", "bramble", "butterfly_bewitcher", "cave_collapse", "cave_spread", "centipede_evictor_larvae", "cherry_plant_large", "cherry_plant_small", "crawling_layer", "crawling_layer_fire", "crawling_layer_fire_fourth", "crawling_layer_fire_third", "crawling_layer_fourth", "crawling_layer_third", "crawling_random", "crawling_sediment", "crust_layer", "cryptic_eight", "cryptic_five", "cryptic_four", "cryptic_lamp", "cryptic_nine", "cryptic_one", "cryptic_seven", "cryptic_six", "cryptic_ten", "cryptic_three", "cryptic_two", "dead_bush_big", "dead_bush_large", "dead_plants", "desert_layer", "draconic_clone", "draconic_fly_stalk", "draconic_voidlasher", "dust_blob", "dust_blob_large", "dust_blob_thick", "dust_slab", "dweller_sleep_spawner", "enormous_spider_hallucination", "flatter_desert", "floating_distribution_cool", "fly_festerer", "giant_lush_bush", "giant_web", "hang_egg", "hang_large_lush", "hang_web", "hang_web_small", "high_large_dust_slab", "hornet_harbinger", "hornet_harbinger_giant", "huge_web", "invisible_stalker", "lakes", "large_dust_slab", "locust_landscourge", "long_legs", "long_legs_fly", "long_web", "lush_bush", "maggot_larvae", "medium_web", "medium_web_low", "mega_web", "mini_mound", "mosquito_morbidity", "moth_shadow_clone", "mysterious_cube", "offset_base_layer_plague", "offset_desert_layer", "ore_everywhere", "ore_feature", "plants_feature", "pure_stalking", "random_ar_ph_ex", "random_crawling_exit", "roach_riverspawn", "scorch_feature", "scorpioid_chaser_hallucination", "scorpioid_initial", "scorpioid_shadow_clone", "scorpion_striker", "sculk_lines", "sky_stalker", "small_bramble", "small_bramble_2", "small_bushes", "solifuge_skulker", "soul_chimney", "spider_brood", "spider_chaser_hallucination", "spider_chaser_hallucination_2", "spider_chaser_hallucination_3", "spider_entangler", "spider_flat", "spider_goliath", "spider_jump", "spider_larvae", "spider_lunger", "spider_moth", "spider_obstructer", "spider_prowler", "spider_reaper", "spider_recluse", "spider_sinker", "spider_snatcher", "spider_wander", "spider_web_test", "tormentor_altar", "tormentor_initial", "tormentor_moth_summon", "tormentor_voidlasher_summon", "voidlasher_shadow_clone", "water_pockets", "web_2", "web_ball", "web_funnel", "web_lines", "web_replace", "web_replace_2"]
+[other]
+welcomemessage = false
+structuregenerationtoggle = false
+ar_ph_ex_griefing = false
+tormentor_griefing = false
+arphex_item_griefing = false
+arphex_block_griefing = false
+tormentor_shaders = false
+tormentor_particles = false

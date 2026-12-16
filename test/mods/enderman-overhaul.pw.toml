@@ -1,0 +1,12 @@
+name = "Enderman Overhaul"
+filename = "endermanoverhaul-neoforge-1.21.1-2.0.3.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/Lq6ojcWv/versions/TH9YXp9r/endermanoverhaul-neoforge-1.21.1-2.0.3.jar"
+hash-format = "sha256"
+hash = "fe6c04dcfdbb8815058ebf1102d64cb4c86060a0a1b7350121e4a976d4a92248"
+
+[update.modrinth]
+mod-id = "Lq6ojcWv"
+version = "TH9YXp9r"
