@@ -200,3 +200,5 @@ Test 0.6.16 · REEL-0616-RU.md. Friends Nature 1.6.5 protocol 6. Mandatory bonus
 Test 0.6.17 · DISPLAY-0617-RU.md. Friends Nature 1.6.6. Fixed fishing scales 100 and 1000, @cards JEI filter, remove manual cave Y widgets, water alpha 90–95% from layer thickness. Offline only. Private note 86dd21d.
 
 Test 0.6.18 · Friends Nature 1.6.7. AtlasScreen bars and counters use GOLD (#FFCF76). Keep XP-style divisions and reward colors. Offline only. Private note 15c9add.
+
+Test 0.6.19 · Friends Nature 1.6.8. AtlasScreen uses GOLD for streak, MINT for lifetime perfect catches and matching counters. Keep XP-style divisions and reward colors. Offline only. Private note 9992237.

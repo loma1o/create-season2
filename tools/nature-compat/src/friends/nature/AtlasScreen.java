@@ -234,17 +234,18 @@ private static String kg(long g){return String.format(Locale.ROOT,"%d.%03d кг"
         box(g,9,top,292,series?84:66,0xff142e39);
         label(g,series?"Рамки  ·  лучшая серия":"Отделка  ·  идеальные уловы",17,top+7,WHITE);
         String score=value+" / "+cap;
-        fit(g,score,226,top+7,67,GOLD);
+        int accent=series?GOLD:MINT;
+        fit(g,score,226,top+7,67,accent);
         box(g,left-2,bar-1,w+4,10,0xff080f18);
         box(g,left,bar,w,8,0xff425463);
         box(g,left,bar+1,w,5,0xff223443);
         int fill=Math.round(w*(Math.min(value,cap)/(float)cap));
         if(fill>0){
-            box(g,left,bar,fill,8,0xffb67524);
-            box(g,left,bar+1,fill,5,GOLD);
-            box(g,left,bar+1,fill,1,0xffffedaa);
+            box(g,left,bar,fill,8,series?0xffb67524:0xff338c82);
+            box(g,left,bar+1,fill,5,accent);
+            box(g,left,bar+1,fill,1,series?0xffffedaa:0xffc7fff2);
         }
-        for(int i=1;i<18;i++)box(g,left+15*i,bar,1,8,0x9921150a);
+        for(int i=1;i<18;i++)box(g,left+15*i,bar,1,8,series?0x9921150a:0x990c2830);
         for(int i=0;i<goals.length;i++){
             int goal=goals[i],mark=left+Math.round(w*goal/(float)cap);
             boolean unlocked=value>=goal;
