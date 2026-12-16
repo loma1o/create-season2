@@ -5428,3 +5428,7 @@ hash = "d31400afe370d9a28a9995e1d5aa88628c771e5d8ee90b9889df2cff6c7ff228"
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/botania/worldgen/structure_set/exploration_island.json"
 hash = "bfef35f429257b2714dda444df3174f6502c7c33d659ef66161782f90bef34aa"
+
+[[files]]
+file = "config/reterraforged/presets/Create Friends 1024 - Debug.json"
+hash = "2a1d16639374f1528352995e13c89037311b4ff12e286039ff8889021d660f90"

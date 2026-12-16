@@ -230,3 +230,5 @@ Test 0.6.31 · Friends Nature 1.6.18. DepositMapMixin задаёт началь�
 Test 0.6.32 · В friends_nature переопределён только набор botania:exploration_island с frequency 0.0 для обоих вариантов. При обновлении Botania Revived сверить исходный набор и состав пула. Существующие чанки не затрагиваются.
 
 Test 0.6.33 · Friends Nature 1.6.19. Клиентские PreviewOrderMixin и PreviewProjectionMixin для World Preview NeoForged 1.3.1 рисуют карту после панели и восстанавливают проекцию. Визуальная проверка пользователем ещё нужна.
+
+Test 0.6.34 · Временный Create Friends 1024 - Debug отличается от основного пресета только surface.erosion.rockMin (320 вместо 221). Отдельно проверять крутизну, которая по-прежнему может обнажать камень. Основной пресет и сервер не переключались.
