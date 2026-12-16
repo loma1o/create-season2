@@ -44,6 +44,8 @@
     "defaultRequire": 1
   },
   "client": [
+    "PreviewOrderMixin",
+    "PreviewProjectionMixin",
     "DepositMapMixin",
     "RemoteKeyMixin",
     "LivestockCoatMixin",
