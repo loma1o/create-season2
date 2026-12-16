@@ -84,7 +84,11 @@ public final class ReelHud {
   float pos=1.5f*(f.prevPos+(f.pos-f.prevPos)*alpha);
   g.pose().pushPose();
   g.pose().translate(center,0,0);
-  g.fill(x-75-fish.radius*3/2,y+13,x-75+fish.radius*3/2+1,y+20,0xff39b694);
+  g.pose().pushPose();
+  g.pose().translate(x-75,0,0);
+  g.pose().scale(f.radius*1.5f,1,1);
+  g.fill(-1,y+13,1,y+20,0xff39b694);
+  g.pose().popPose();
   g.pose().translate(pos-center,0,0);
   g.fill(x-76,y+11,x-73,y+22,0xfffff1bc);
   g.pose().popPose();

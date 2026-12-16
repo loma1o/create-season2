@@ -68,13 +68,7 @@ public final class StandRenderer implements BlockEntityRenderer<StandData>{
   if(be.water==null)return;
   var end=new Vector3d(be.water.x,be.water.y,be.water.z);
   // Sample once in world space before converting to the moving stand's local frame.
-  if(level.dimension()==net.minecraft.world.level.Level.OVERWORLD&&Math.abs(end.y-level.getSeaLevel())<.65){
-   var ocean=dev.ashok.sablewaves.client.WaveOverlayRenderer.activeOcean();
-   if(ocean!=null&&ocean.config().wavesEnabled){
-    double height=ocean.waveElevation(end.x,end.z);
-    if(Double.isFinite(height))end.y+=Math.clamp(height*friends.maritime.BiomeWaves.gain(level,end.x,end.z),-1.1,1.1);
-   }
-  }
+  end.y+=FloatWave.offset(level,end.x,end.y,end.z);
   var ship=SableCompanion.INSTANCE.getContaining(level,be.getBlockPos());
   if(ship instanceof ClientSubLevel client)client.renderPose().transformPositionInverse(end);
   var pos=be.getBlockPos();

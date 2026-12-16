@@ -28,6 +28,7 @@ public final class DeepHunter extends Monster {
  static final Supplier<EntityType<DeepHunter>> TYPE=TYPES.register("deep_hunter",()->EntityType.Builder.of(DeepHunter::new,MobCategory.MONSTER)
    .sized(1.15f,1.05f).clientTrackingRange(7).build(MOD+":deep_hunter"));
  static void register(IEventBus bus){
+  Crawler.register(bus);
   TYPES.register(bus);
   bus.addListener(DeepHunter::attributes);
   bus.addListener(DeepHunter::spawn);

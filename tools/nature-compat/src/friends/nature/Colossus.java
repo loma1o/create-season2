@@ -1,6 +1,7 @@
 package friends.nature;
 
 import java.util.function.Supplier;
+import io.github.jason13official.silent_caves.impl.common.entity.SilencingGolem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -41,9 +42,9 @@ public final class Colossus extends Monster {
     .add(Attributes.FOLLOW_RANGE,16).add(Attributes.STEP_HEIGHT,1.1).build());
  }
  static void placement(RegisterSpawnPlacementsEvent event){
-  event.register(TYPE.get(),SpawnPlacementTypes.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Colossus::valid,RegisterSpawnPlacementsEvent.Operation.REPLACE);
+  event.register(io.github.jason13official.silent_caves.impl.common.registry.ModEntities.SILENCING_GOLEM,SpawnPlacementTypes.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Colossus::valid,RegisterSpawnPlacementsEvent.Operation.REPLACE);
  }
- static boolean valid(EntityType<Colossus> type,ServerLevelAccessor l,MobSpawnType reason,BlockPos pos,RandomSource random){
+ static boolean valid(EntityType<SilencingGolem> type,ServerLevelAccessor l,MobSpawnType reason,BlockPos pos,RandomSource random){
   if(reason!=MobSpawnType.NATURAL&&reason!=MobSpawnType.CHUNK_GENERATION)return true;
   if(pos.getY() < -160||pos.getY()>50||l.getLevel().dimension()!=Level.OVERWORLD||l.canSeeSky(pos)
     ||l.getBiome(pos).is(Biomes.DEEP_DARK)||!l.getBlockState(pos.below()).is(BlockTags.BASE_STONE_OVERWORLD)
@@ -52,7 +53,7 @@ public final class Colossus extends Monster {
   if(!server.hasChunksAt(pos.offset(-3,0,-3),pos.offset(3,0,3)))return false;
   for(int x=-3;x<=3;x++)for(int z=-3;z<=3;z++)for(int y=0;y<5;y++)
    if(!l.isEmptyBlock(pos.offset(x,y,z)))return false;
-  return server.getEntitiesOfClass(Colossus.class,new net.minecraft.world.phys.AABB(pos).inflate(128),
+  return server.getEntitiesOfClass(SilencingGolem.class,new net.minecraft.world.phys.AABB(pos).inflate(128),
     e->e.isAlive()&&e.distanceToSqr(Vec3.atCenterOf(pos))<=128*128).isEmpty();
  }
  private Colossus(EntityType<? extends Colossus> type,Level l){super(type,l);xpReward=18;}

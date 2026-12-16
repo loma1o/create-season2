@@ -4,11 +4,13 @@ public final class Tension {
  public static int need(int tier){return switch(tier){case 1->100;case 2->300;case 3->1000;default->0;};}
  public static int frame(int best){return best>=100?6:best>=50?5:best>=30?4:best>=20?3:best>=10?2:best>=5?1:0;}
  public static int baseXp(int xp){return xp<=1?xp:(xp*2+2)/3;}
- public int age,good,pos=50,prevPos=50,prevCenter;
- public final int kind,seed,length,radius;
+ public int age,good,pos=50,prevPos=50;
+ public float prevCenter;
+ public final int kind,seed,length;
+ public final float radius;
  public Tension(int kind,int seed){this(kind,seed,0);}
- public Tension(int kind,int seed,int bonus){radius=RADIUS+Math.max(0,Math.min(3,bonus));this.kind=kind;this.seed=seed;length=48+Math.floorMod(seed,29);prevCenter=center();}
- public int center(){
+ public Tension(int kind,int seed,int bonus){radius=RADIUS+1.5f*Math.max(0,Math.min(3,bonus));this.kind=kind;this.seed=seed;length=48+Math.floorMod(seed,29);prevCenter=center();}
+ public float center(){
   double t=age*.105+Math.floorMod(seed,63)*.1;
   double f=switch(kind){
    case 1->.67*Math.sin(t*1.6)+.31*Math.sin(t*2.7);
@@ -17,7 +19,7 @@ public final class Tension {
    case 4->.98*Math.sin(t*.65);
    default->.45*Math.sin(t);
   };
-  return 50+(int)(f*29);
+  return 50+(radius==RADIUS?(int)(f*29):(float)(f*29));
  }
  public void step(boolean hold){
   prevPos=pos;prevCenter=center();

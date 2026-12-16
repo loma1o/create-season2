@@ -41,7 +41,17 @@ var ids=new HashSet<String>();
    check(hits==(y>50?18:y>0?27:30),"depth pool");
   }
   int candidates=0;
-  for(int i=-1;i<=4;i++)check(new friends.nature.Tension(0,123,i).radius==9+Math.clamp(i,0,3),"rod bonus bounds");
+  for(int i=-1;i<=4;i++)check(new friends.nature.Tension(0,123,i).radius==9+1.5f*Math.clamp(i,0,3),"rod bonus bounds");
+  for(int kind=0;kind<5;kind++)for(int seed=0;seed<32;seed++)for(int rank=1;rank<=3;rank++){
+   var line=new friends.nature.Tension(kind,seed,rank);
+   var idle=new friends.nature.Tension(kind,seed,rank);
+   while(line.age<line.length){
+    check(line.center()-line.radius>0&&line.center()+line.radius<100,"zone on bar");
+    line.step(line.pos<line.center());idle.step(true);
+   }
+   check(friends.nature.Tension.grade(line.good,line.length)==2,"enchanted perfect");
+   check(friends.nature.Tension.grade(idle.good,idle.length)==0,"holding alone must not win");
+  }
   for(var f:Atlas.ALL){
    check(ids.add(f.id())&&FishingSpecies.NAMES.containsKey(f.id()),"unique UI id "+f.id());
    check(f.min()>0&&f.max()>f.min(),"weight range");
