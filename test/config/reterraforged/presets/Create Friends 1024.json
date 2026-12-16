@@ -114,12 +114,12 @@
   },
   "rivers": {
     "branchRivers": {
-      "bankWidth": 16,
+      "bankWidth": 22,
       "bedDepth": 5,
       "bedWidth": 7,
       "fade": 0.975,
-      "maxBankHeight": 4,
-      "minBankHeight": 1
+      "maxBankHeight": 2,
+      "minBankHeight": 0
     },
     "lakes": {
       "chance": 0.45,
@@ -132,12 +132,12 @@
       "sizeMin": 95
     },
     "mainRivers": {
-      "bankWidth": 22,
+      "bankWidth": 30,
       "bedDepth": 7,
       "bedWidth": 10,
       "fade": 0.75,
-      "maxBankHeight": 6,
-      "minBankHeight": 2
+      "maxBankHeight": 3,
+      "minBankHeight": 0
     },
     "riverCount": 8,
     "seedOffset": 0,
@@ -145,7 +145,9 @@
       "chance": 0.6,
       "sizeMax": 225,
       "sizeMin": 175
-    }
+    },
+    "valleyWidth": 1.3,
+    "valleySlope": 30
   },
   "structures": {
     "structures": {}

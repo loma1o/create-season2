@@ -216,3 +216,5 @@ Test 0.6.24 · Friends Nature 1.6.13. StandData parks after retrieval, load or i
 Test 0.6.25 · Friends Nature 1.6.14 protocol 9. Hall colossus, rare CC replacements, cave fish and 96 atlas entries. Shelter penalty removed in three catchingFish paths and stands. RTF 1024 erosionDecorator off temporarily for fresh-world A/B. Revisit after visual comparison. Offline tests only. See CAVES-0625-RU.md. Private note aad51a7.
 
 Test 0.6.26 · Friends Nature 1.6.15. Client-only guard for unregistered Aeronautics Curios REMOTE_USE. Offline transformed handler passed 100+100 probe ticks. Check latest.log if initial reload fails again. RTF preset matches 0.6.3, HA offset max 8→2 explicitly restored from upstream for terrain test. Compare with 0.6.24 on same seed, watch Y=384. Private note 4d32fae.
+
+Test 0.6.27 · RTF 1024 river profiles 0–3/0–2, bankWidth 30/22, valleyWidth 1.3, valleySlope 30 globally. RTF codec and copy passed offline. Compare plain and mountain reaches in new world. HA max still 2. Cave catch registry and chances unchanged. Private note 166ae66.
