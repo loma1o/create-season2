@@ -1,4 +1,5 @@
 import friends.nature.DisplayRules;
+import friends.nature.RadarRules;
 import java.util.zip.ZipFile;
 public class DisplayCheck {
  static void check(boolean ok){if(!ok)throw new AssertionError();}
@@ -32,6 +33,14 @@ public class DisplayCheck {
     check(mode==((initial==0?0:1)+click)%2);
    }
   }
-  System.out.println("PASS "+count+" models, search, cave toggle and water depth -64..1024");
+  for(int d=0;d<=100;d++){
+   int r=RadarRules.radius(new int[]{17,d,0,d,d});
+   check(r==(d<=4?48:d<=8?36:d<=12?24:d<=16?12:0));
+   check(RadarRules.within(r,r*r)==(r>0));
+   check(!RadarRules.within(r,r*r+0.001));
+  }
+  check(RadarRules.radius(new int[]{-1,-1,17,17,0})==0);
+  check(RadarRules.radius(new int[]{17,17,0,1,1})==48);
+  System.out.println("PASS radar thresholds,  "+count+" models, search, cave toggle and water depth -64..1024");
  }
 }
