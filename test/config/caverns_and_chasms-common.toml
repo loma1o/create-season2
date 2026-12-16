@@ -1,0 +1,19 @@
+[mobs.creeper]
+"Creeper explosion nerf" = false
+[mobs.rat]
+"Rat pack spawn chance" = 0.0
+"Rat max spawn height" = 60
+[blocks.fragile_stone]
+"Fragile stone collapses ores" = false
+[items]
+"Placeable items" = false
+[items.zirconia]
+"Zirconia universal repairing" = false
+[tweaks]
+"Chainmail armor increases damage" = false
+"Golden armor increases speed" = false
+[tweaks.rails]
+"Better rail placement" = false
+[tweaks.trial_chambers]
+"Trial Chambers repalette" = false
+"Trial Tokens" = false

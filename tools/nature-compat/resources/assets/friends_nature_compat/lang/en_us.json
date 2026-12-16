@@ -3,5 +3,6 @@
   "friends_nature.hidden": "Filter on · spiders look like slimes",
   "friends_nature.visible": "Filter off · spiders visible",
   "friends_nature.save_error": "Unable to save setting",
-  "block.friends_nature_compat.rod_stand": "Fishing Rod Stand"
+  "block.friends_nature_compat.rod_stand": "Fishing Rod Stand",
+  "entity.friends_nature_compat.deep_hunter": "Deep Hunter"
 }
