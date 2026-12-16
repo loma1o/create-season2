@@ -224,19 +224,44 @@ private static String kg(long g){return String.format(Locale.ROOT,"%d.%03d кг"
         label(g,caption,111,85,GOLD);
         ranking(g,"#"+metric,5,109,99,192,20);
     }
-    private void progress(GuiGraphics g,int top,String title,int value,int[] goals,String detail,int color){
-        int next=0;
-        while(next<goals.length && value>=goals[next])next++;
-        int end=goals[Math.min(next,goals.length-1)];
-        box(g,11,top,288,65,0xff153742);
-        label(g,title,21,top+9,WHITE);
-        String score=value+(next==goals.length?"  ✓":" / "+end);
-        label(g,score,288-font.width(score),top+9,color);
-        int width=Math.min(262,Math.round(262f*value/end));
-        box(g,23,top+28,262,5,INK);
-        if(width>0)box(g,23,top+28,width,5,color);
-        box(g,21+width,top+26,5,9,color);
-        fit(g,detail,21,top+44,265,MUTED);
+    private String progress(GuiGraphics g,int top,boolean series,int mx,int my){
+        String hint=null;
+        int value=series?ReelHud.record:ReelHud.total;
+        int[] goals=series?new int[]{5,10,20,30,50,100}:new int[]{Tension.need(1),Tension.need(2),Tension.need(3)};
+        String[] rewards=series?ReelHud.metals:new String[]{"","Нефрит","Янтарь","Аметист"};
+        int[] colors=series?ReelHud.edges:ReelHud.colors;
+        int cap=goals[goals.length-1],w=270,left=20,bar=top+22;
+        box(g,9,top,292,series?84:66,0xff142e39);
+        label(g,series?"Рамки  ·  лучшая серия":"Отделка  ·  идеальные уловы",17,top+7,WHITE);
+        String score=value+" / "+cap;
+        fit(g,score,226,top+7,67,0xffb2fa58);
+        box(g,left-2,bar-1,w+4,10,0xff080d0c);
+        box(g,left,bar,w,8,0xff425046);
+        box(g,left,bar+1,w,5,0xff27352c);
+        int fill=Math.round(w*(Math.min(value,cap)/(float)cap));
+        if(fill>0){
+            box(g,left,bar,fill,8,0xff4b9e19);
+            box(g,left,bar+1,fill,5,0xff82dd23);
+            box(g,left,bar+1,fill,1,0xffc7fa67);
+        }
+        for(int i=1;i<18;i++)box(g,left+15*i,bar,1,8,0x990c170a);
+        for(int i=0;i<goals.length;i++){
+            int goal=goals[i],mark=left+Math.round(w*goal/(float)cap);
+            boolean unlocked=value>=goal;
+            int color=colors[i+1];
+            box(g,mark-1,bar-2,3,12,0xff08140f);
+            box(g,mark,bar-2,1,12,color);
+            box(g,mark-2,bar-3,5,2,color);
+            int l=18+92*(i%3),t=top+39+13*(i/3);
+            box(g,l,t+1,4,7,color);
+            fit(g,goal+"  "+rewards[i+1],l+8,t,81,unlocked?color:MUTED);
+            if(hit(mx,my,mark-5,bar-4,11,16)||hit(mx,my,l-1,t-1,91,11)){
+                String reward=(series?"Рамка «":"Отделка «")+rewards[i+1]+"»";
+                hint=reward+(unlocked?"  ·  Получено":"  ·  Осталось "+(goal-value));
+            }
+        }
+        if(series)fit(g,"Сейчас "+ReelHud.run+"   ·   Рекорд сезона "+ReelHud.best,18,top+68,270,MINT);
+        return hint;
     }
     private void check(GuiGraphics g,int l,int t){
         box(g,l,t,9,8,INK);
@@ -255,10 +280,9 @@ private static String kg(long g){return String.format(Locale.ROOT,"%d.%03d кг"
         if(reel){
             center(g,"Вываживание  ·  Сезон "+ReelHud.season,155,32,MINT);
             center(g,"×",296,8,WHITE);
-            progress(g,53,"Лучшая серия",ReelHud.record,new int[]{5,10,20,30,50,100},
-                "Сейчас "+ReelHud.run+"  ·  Сезонный рекорд "+ReelHud.best,GOLD);
-            progress(g,129,"Идеальные уловы",ReelHud.total,new int[]{Tension.need(1),Tension.need(2),Tension.need(3)},
-                "Отделка  ·  "+new String[]{"Старт","Нефрит","Янтарь","Аметист"}[Tension.skin(ReelHud.total)],MINT);
+            String frames=progress(g,49,true,mx,my);
+            String skins=progress(g,140,false,mx,my);
+            if(frames!=null || skins!=null)g.renderTooltip(font,Component.literal(frames!=null?frames:skins),mx,my);
             return;
         }
         center(g,"×",296,8,hit(mx,my,287,4,19,17)?GOLD:WHITE);

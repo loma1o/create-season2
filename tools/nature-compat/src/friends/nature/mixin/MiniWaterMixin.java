@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.*;
 abstract class MiniWaterMixin {
  @ModifyExpressionValue(method="applyTransparentLayer(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/chunk/LevelChunk;Lnet/minecraft/world/level/block/Block;Lnet/minecraft/world/level/block/state/BlockState;ILnet/minecraft/core/BlockPos;IZFZ)V",
    at=@At(value="INVOKE",target="Lxaero/common/minimap/write/MinimapWriter;addBlockColorMultipliers(ILnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)I"))
- private int friends$water(int color,@Local(argsOnly=true) Block block){
-  return block==Blocks.WATER ? (color&0xffffff)|(224<<24) : color;
+ private int friends$water(int color,@Local(argsOnly=true) Block block,@Local(argsOnly=true,ordinal=0) int layerDepth){
+  return block==Blocks.WATER ? (color&0xffffff)|(friends.nature.DisplayRules.waterAlpha(layerDepth)<<24) : color;
  }
 }

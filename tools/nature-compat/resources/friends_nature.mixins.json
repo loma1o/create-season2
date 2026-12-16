@@ -47,6 +47,10 @@
     "MapHeightMixin",
     "MiniHeightMixin",
     "MiniWaterMixin",
-    "WorldWaterMixin"
+    "WorldWaterMixin",
+    "CardSearchMixin",
+    "CaveWidgetsMixin",
+    "MiniOptionMixin",
+    "MiniSettingsMixin"
   ]
 }
