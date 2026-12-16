@@ -759,7 +759,7 @@ hash = "f417003cfff162ec0eaa3615feb0e425d0f0a3f27784006df2e26914d6ed6130"
 
 [[files]]
 file = "config/reterraforged/presets/Create Friends 1024.json"
-hash = "6f7e9fa8b8c8c049c2cc4b7fd48ada4faf3ae6cad527edb5d12a59cd7f4ec504"
+hash = "a3b314e114d8b08ad595108c7888c3a076ec342bc6a95d8aa54d79e9e600a3ce"
 
 [[files]]
 file = "config/sablewaves-maelstroms.properties"
@@ -4848,7 +4848,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "709905165539ad8a4168d51ad22706851a27ab02c44878e107838dac8a2e8022"
+hash = "5471414bac1e566ece0384f2f08a9640e45b3ccbcce4aad004cd2e69ea3f6f9e"
 metafile = true
 
 [[files]]
@@ -5021,7 +5021,7 @@ hash = "f0276b01e17d7ac345ae5bb1d95fd746fc5f92697b5918ef1a2ac64e841771a3"
 
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/hybrid_aquatic/hybrid_aquatic/density_function_wrapper/ocean_depth_modifier.json"
-hash = "d9877da4378f1c8c9dbe2b868de055a57efedd3d06df804d34ff40411333afa7"
+hash = "e8c6b78de1cf935610e95ebcff54ef5ccafe49b7e834cdd84c3e2cc879738ad7"
 
 [[files]]
 file = "config/bettermineshafts-neoforge-1_21.toml"

@@ -214,3 +214,5 @@ Test 0.6.23 · Friends Nature 1.6.12 protocol 8. CC 3.1.0 scoped pack filter, Bl
 Test 0.6.24 · Friends Nature 1.6.13. StandData parks after retrieval, load or invalid cast. Nonempty update tag clears stale models. NDU has separate nibble/openLava. StandRules/StandCheck validate timers. Test actual loot, F8-independent visuals, Sable roll, removal and re-cast on both sides. Private note b425e62.
 
 Test 0.6.25 · Friends Nature 1.6.14 protocol 9. Hall colossus, rare CC replacements, cave fish and 96 atlas entries. Shelter penalty removed in three catchingFish paths and stands. RTF 1024 erosionDecorator off temporarily for fresh-world A/B. Revisit after visual comparison. Offline tests only. See CAVES-0625-RU.md. Private note aad51a7.
+
+Test 0.6.26 · Friends Nature 1.6.15. Client-only guard for unregistered Aeronautics Curios REMOTE_USE. Offline transformed handler passed 100+100 probe ticks. Check latest.log if initial reload fails again. RTF preset matches 0.6.3, HA offset max 8→2 explicitly restored from upstream for terrain test. Compare with 0.6.24 on same seed, watch Y=384. Private note 4d32fae.
