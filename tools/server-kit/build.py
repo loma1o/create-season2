@@ -39,6 +39,17 @@ def build(export=None, rtf=None):
         exported = json.loads(jar.read('data/reterraforged/reterraforged/worldgen/preset/preset.json'))
         if exported != json.loads(source.read_text('utf-8')):
             raise ValueError('Native exported preset differs from the current pack. Re-export it; do not silently reuse the default.')
+        erosion_keys = {
+            'dirt_min': 'dirtMin', 'dirt_steepness': 'dirtSteepness', 'dirt_var': 'dirtVariance',
+            'rock_min': 'rockMin', 'rock_steepness': 'rockSteepness', 'rock_var': 'rockVariance',
+            'scree_steepness': 'screeSteepness',
+        }
+        for feature in ('erode', 'decorate_snow'):
+            data = json.loads(jar.read(f'data/reterraforged/worldgen/configured_feature/{feature}.json'))['config']
+            config = data['erode_config'] if feature == 'decorate_snow' else data
+            for field, source_field in erosion_keys.items():
+                if config[field] != exported['surface']['erosion'][source_field]:
+                    raise ValueError(f'Preset mismatch in {feature}.{field}')
         noise = json.loads(jar.read('data/minecraft/worldgen/noise_settings/overworld.json'))
         dimension = json.loads(jar.read('data/minecraft/dimension_type/overworld.json'))
         assert noise['sea_level'] == 144 and dimension['min_y'] == -256 and dimension['height'] == 1280
@@ -50,7 +61,7 @@ def build(export=None, rtf=None):
                 path.write_bytes(jar.read(name).replace(b'\r\n', b'\n').rstrip(b'\n') + b'\n')
     pack = tomllib.loads((REPO / 'test/pack.toml').read_text('utf-8'))
     manifest = {
-        'schema': 1, 'kitVersion': '1.0.1', 'baselinePackVersion': pack['version'],
+        'schema': 1, 'kitVersion': '1.0.2', 'baselinePackVersion': pack['version'],
         'minecraft': pack['versions']['minecraft'], 'neoforge': pack['versions']['neoforge'],
         'packUrl': 'https://loma1o.github.io/create-season2/test/pack.toml',
         'bootstrapUrl': 'https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/packwiz-installer-bootstrap.jar',

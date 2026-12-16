@@ -236,3 +236,5 @@ Test 0.6.34 · Временный Create Friends 1024 - Debug отличаетс
 Test 0.6.35 · Create Friends 1024 - Debug 2 меняет пять параметров surface.erosion и terrain.mountains.verticalScale (1.55 → 1.4) относительно первого Debug. Сравнение визуальное, эффекты высоты и покрытия совмещены. В основной пресет и на сервер изменения не перенесены.
 
 Test 0.6.36 · Friends Nature 1.6.20. Клиентский GravelJadeMixin пропускает подмену названия для ещё не раскопанного гравия Lootr. GravelHint использует hasClientOpened(player) как модель Lootr. При обновлении перепроверить lambda$registerClient$0 в LootrWailaPlugin и показ подсказки в Jade.
+
+Test 0.6.37 · Create Friends 1024 идентичен Debug 2 из 0.6.36. Оба временных пресета удалены. Серверный комплект Windows 1.0.2 синхронизирован, build.py сверяет также erode и decorate_snow. Установленные серверы и сохранения не обновлялись вручную.

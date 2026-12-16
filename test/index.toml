@@ -759,7 +759,7 @@ hash = "f417003cfff162ec0eaa3615feb0e425d0f0a3f27784006df2e26914d6ed6130"
 
 [[files]]
 file = "config/reterraforged/presets/Create Friends 1024.json"
-hash = "86b6c47d2452847c1cf1fb635e0532b51b85527b0b8e79de0034177ecde44690"
+hash = "479c9f94a0cf14e80c1ef351a8edc9d5f3a225dcbbd7e8e3833aacf4a4a75528"
 
 [[files]]
 file = "config/sablewaves-maelstroms.properties"
@@ -5428,11 +5428,3 @@ hash = "d31400afe370d9a28a9995e1d5aa88628c771e5d8ee90b9889df2cff6c7ff228"
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/botania/worldgen/structure_set/exploration_island.json"
 hash = "bfef35f429257b2714dda444df3174f6502c7c33d659ef66161782f90bef34aa"
-
-[[files]]
-file = "config/reterraforged/presets/Create Friends 1024 - Debug.json"
-hash = "2a1d16639374f1528352995e13c89037311b4ff12e286039ff8889021d660f90"
-
-[[files]]
-file = "config/reterraforged/presets/Create Friends 1024 - Debug 2.json"
-hash = "479c9f94a0cf14e80c1ef351a8edc9d5f3a225dcbbd7e8e3833aacf4a4a75528"
