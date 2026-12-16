@@ -10,7 +10,7 @@ abstract class CaveEventsMixin {
   var e=event.getEntity();
   if(e.getType()!=net.minecraft.world.entity.EntityType.CREEPER||e.level().dimension()!=net.minecraft.world.level.Level.OVERWORLD
       ||event.getY()>60||event.getLevel().canSeeSky(e.blockPosition())
-      ||e.getRandom().nextInt(event.getY()<=-4?20:12)!=0)ci.cancel();
+      ||e.getRandom().nextInt(1000)>=friends.nature.CaveRules.creeperPermille(event.getY()))ci.cancel();
  }
  @Inject(method="onVillagerTradesEvent",at=@At("HEAD"),cancellable=true,require=1)
  private static void friends$keepVanilla(CallbackInfo ci){ci.cancel();}

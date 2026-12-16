@@ -42,7 +42,7 @@ public final class CaveClient {
             level.getMaxLocalRawBrightness(p.blockPosition())>7 || level.random.nextInt(7)!=0)return;
         // A quiet spatial cue at an actual creature, never an artificial mob or server spawn.
         for(var mob:level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(12),
-                m->scary(m)&&!(hide&&m instanceof Spider)&&m.isAlive()&&!m.isSilent()&&!m.isInvisible()&&p.distanceToSqr(m)>16&&p.hasLineOfSight(m))){
+                m->scary(m)&&!(hide&&filtered(m))&&m.isAlive()&&!m.isSilent()&&!m.isInvisible()&&p.distanceToSqr(m)>16&&p.hasLineOfSight(m))){
             level.playLocalSound(mob.getX(),mob.getY(),mob.getZ(),net.minecraft.sounds.SoundEvents.SPIDER_STEP,
                 net.minecraft.sounds.SoundSource.HOSTILE,0.65f,0.66f,false);
             for(double side:new double[]{-0.11,0.11}){
@@ -53,6 +53,18 @@ public final class CaveClient {
             break;
         }
     }
+    public static boolean filtered(net.minecraft.world.entity.Entity e){
+        if(!(e instanceof net.minecraft.world.entity.Mob))return false;
+        var type=e.getType();
+        if(e instanceof Spider || e instanceof net.minecraft.world.entity.animal.Bee ||
+            type.is(net.minecraft.tags.EntityTypeTags.ARTHROPOD) ||
+            type.is(net.minecraft.tags.EntityTypeTags.SENSITIVE_TO_BANE_OF_ARTHROPODS))return true;
+        var id=BuiltInRegistries.ENTITY_TYPE.getKey(type);
+        return Arthropods.mob(id.getNamespace(),id.getPath());
+    }
+    private static boolean muted(ResourceLocation id){
+        return Arthropods.sound(id.getNamespace(),id.getPath());
+    }
     public static boolean scary(net.minecraft.world.entity.Entity e){
         return e instanceof Colossus || e instanceof DeepHunter || e instanceof com.teamabnormals.caverns_and_chasms.common.entity.monster.Mime || e instanceof Spider || e instanceof JerryEntity ||
             e instanceof com.slainlight.mimicry.MimicEntity mimic && !mimic.isTame();
@@ -62,13 +74,17 @@ public final class CaveClient {
             if(hide)Files.deleteIfExists(FILTER);
             else Files.writeString(FILTER,"Rose slimes enabled. F8 to change.");
             hide=!hide;
+            if(hide){
+                var audio=Minecraft.getInstance().getSoundManager();
+                for(var id:audio.getAvailableSounds())if(muted(id))audio.stop(id,null);
+            }
         }catch(IOException ex){
             Minecraft.getInstance().player.displayClientMessage(Component.translatable("friends_nature.save_error"),true);
         }
     }
     @SubscribeEvent public static void sounds(PlaySoundEvent event){
         var sound=event.getSound();
-        if(hide && sound!=null && (sound.getLocation().toString().startsWith("minecraft:entity.spider.")))event.setSound(null);
+        if(hide && sound!=null && muted(sound.getLocation()))event.setSound(null);
     }
     @SubscribeEvent @SuppressWarnings({"unchecked","rawtypes"})
     public static void layers(EntityRenderersEvent.AddLayers event){

@@ -4848,7 +4848,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "ece322d71d2c679ff78640448c3aea235372faf7d59ea97b38324345b7b1076b"
+hash = "006925f8be393a08c1d6c502798590c792d0541b52bb034321a1c62387f136fc"
 metafile = true
 
 [[files]]
@@ -5544,3 +5544,7 @@ hash = "4e984ce531f56cb77de5694fd09c1026e74e5d310f14995402c405947d6e58ba"
 [[files]]
 file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/aq_tuna.mcfunction"
 hash = "9a55f95729aa77222136a11e3f3bc3612cf2ca7b004a9f7a191143e204773b71"
+
+[[files]]
+file = "config/mowziesmobs-common.toml"
+hash = "a534999388c87b86a2102938066f20e24f02804dfac4e44ec64d8a8df21ff89e"

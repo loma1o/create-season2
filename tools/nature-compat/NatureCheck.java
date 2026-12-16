@@ -8,6 +8,19 @@ public class NatureCheck {
  static int checks;
  static void check(boolean value,String what){checks++;if(!value)throw new AssertionError(what);}
  public static void main(String[] args)throws Exception {
+  check(CaveRules.creeperPermille(61)==0&&CaveRules.creeperPermille(60)==300&&
+    CaveRules.creeperPermille(-40)==400&&CaveRules.creeperPermille(-140)==500&&CaveRules.creeperPermille(-256)==500,"depth curve");
+  for(int y=60;y>=-256;y--) {
+   int count=0;
+   for(int roll=0;roll<1000;roll++)if(roll<CaveRules.creeperPermille(y))count++;
+   check(count==Math.min(500,360-y),"creeper odds by height");
+  }
+  for(String id:new String[]{"centipede_stalker","silverfish_spectre","millipede_marauder","beetle_bulwark","moth_moontracker"})
+   check(Arthropods.mob("arphex",id),"ArPhEx coverage");
+  check(Arthropods.mob("friends_nature_compat","cave_centipede")&&Arthropods.mob("naturalist","desert_scorpion"),"untagged mobs");
+  check(!Arthropods.mob("naturalist","mammoth")&&!Arthropods.mob("bookofdragons","skrill"),"not arthropods");
+  check(Arthropods.sound("arphex","creepy")&&Arthropods.sound("minecraft","entity.silverfish.step")&&Arthropods.sound("northstar","venus_scorpion_die"),"sounds");
+  check(!Arthropods.sound("minecraft","entity.player.hurt")&&!Arthropods.sound("naturalist","entity.mammoth.ambient"),"preserve sounds");
   check(FishingSpecies.NAMES.size()==126,"old and new categories coexist");
   check(new ArrayList<>(FishingSpecies.NAMES.keySet()).get(30).equals("ua_lionfish"),"old stable display order");
   check(FishCatalog.ITEMS.size()==85&&FishCatalog.NAMES.size()==95&&FishCatalog.LAVA.size()==11,"all native HA rod fish covered");

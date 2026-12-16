@@ -1,0 +1,43 @@
+# Create Friends 1024, sea Y=144. Generation heights are doubles.
+# -65 disables a bound in Mowzie's Mobs 1.8.2.
+[mobs.frostmaw.generation_config]
+height_min = 145.0
+height_max = -65.0
+
+[mobs.umvuthi.generation_config]
+height_min = 145.0
+height_max = 230.0
+
+[mobs.sculptor.generation_config]
+height_min = 210.0
+height_max = -65.0
+
+[mobs.ferrous_wroughtnaut.generation_config]
+height_min = -64.0
+height_max = 90.0
+
+[mobs.foliaath.spawn_config]
+spawn_rate = 30
+max_group_size = 2
+
+[mobs.naga.spawn_config]
+spawn_rate = 12
+
+[mobs.bluff.biome_config]
+biome_tags = ["minecraft:is_overworld,!minecraft:deep_dark,!minecraft:is_ocean,!minecraft:mushroom_fields"]
+
+[mobs.bluff.spawn_config]
+spawn_rate = 4
+height_max = 55
+min_group_size = 1
+max_group_size = 2
+
+[mobs.lantern.biome_config]
+biome_whitelist = ["minecraft:flower_forest", "minecraft:old_growth_birch_forest", "minecraft:cherry_grove"]
+
+[mobs.lantern.spawn_config]
+spawn_rate = 6
+
+[mobs.grottol.spawn_config]
+spawn_rate = 3
+height_max = 48

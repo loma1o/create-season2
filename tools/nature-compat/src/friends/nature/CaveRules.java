@@ -2,6 +2,10 @@ package friends.nature;
 
 public final class CaveRules {
     private CaveRules() {}
+    // Conditional probability per eligible vanilla creeper, measured in thousandths.
+    public static int creeperPermille(double y) {
+        return y>60 ? 0 : 300+(int)Math.clamp(60-Math.floor(y),0,200);
+    }
     public static boolean allowNight(int ticks, int roll) {
         return ticks >= 6 * 24000 && roll == 0;
     }
