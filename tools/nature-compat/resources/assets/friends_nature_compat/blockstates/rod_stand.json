@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "friends_nature_compat:block/rod_stand",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "friends_nature_compat:block/rod_stand",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "friends_nature_compat:block/rod_stand",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "friends_nature_compat:block/rod_stand",
+      "y": 270
+    }
+  }
+}

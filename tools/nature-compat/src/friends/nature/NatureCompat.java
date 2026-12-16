@@ -22,9 +22,9 @@ public final class NatureCompat {
         public Type<Results> type(){return ID;}
     }
     private final Map<ServerPlayer,Integer> last=new WeakHashMap<>();
-    public NatureCompat(IEventBus bus){bus.addListener(this::register);}
+    public NatureCompat(IEventBus bus){RodStand.register(bus);bus.addListener(this::register);}
     private void register(RegisterPayloadHandlersEvent event) {
-        var registrar=event.registrar("6");
+        var registrar=event.registrar("7");
         Reel.register(registrar);
         registrar.playToServer(Request.ID,StreamCodec.composite(ByteBufCodecs.VAR_INT,Request::period,Request::new),(packet,ctx)->{
             if(!(ctx.player() instanceof ServerPlayer player))return;

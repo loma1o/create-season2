@@ -2,5 +2,6 @@
   "key.friends_nature.spiders": "Create Friends preferences",
   "friends_nature.hidden": "Filter on · spiders look like slimes",
   "friends_nature.visible": "Filter off · spiders visible",
-  "friends_nature.save_error": "Unable to save setting"
+  "friends_nature.save_error": "Unable to save setting",
+  "block.friends_nature_compat.rod_stand": "Fishing Rod Stand"
 }

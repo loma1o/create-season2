@@ -31,7 +31,8 @@
     "OptionalTagsMixin",
     "PackChestMixin",
     "PackMonsterMixin",
-    "AquaCatchMixin"
+    "AquaCatchMixin",
+    "StandHookMixin"
   ],
   "injectors": {
     "defaultRequire": 1

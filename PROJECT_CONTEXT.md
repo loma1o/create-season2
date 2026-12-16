@@ -202,3 +202,5 @@ Test 0.6.17 · DISPLAY-0617-RU.md. Friends Nature 1.6.6. Fixed fishing scales 10
 Test 0.6.18 · Friends Nature 1.6.7. AtlasScreen bars and counters use GOLD (#FFCF76). Keep XP-style divisions and reward colors. Offline only. Private note 15c9add.
 
 Test 0.6.19 · Friends Nature 1.6.8. AtlasScreen uses GOLD for streak, MINT for lifetime perfect catches and matching counters. Keep XP-style divisions and reward colors. Offline only. Private note 9992237.
+
+Test 0.6.20 · Friends Nature 1.6.9 protocol 7 both sides. See STAND-0620-RU.md. Manual RodStand uses separate timers, transient player hook, Sable silent assembly. Offline only. Test simultaneous attribution, Reel, durability and Sable transfers in game before relying on them. Private note 39e01ac.
