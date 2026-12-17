@@ -6,7 +6,7 @@
   "plugin": "friends.nature.FlowerHooks",
   "mixins": [
     "FaunaGroups", "GentleForage", "GentlePollination", "QuietPotoo",
-    "DeeperHat", "WhaleWater", "LoadedCrests", "LoadedWind", "LoadedGears", "TemplateImport",
+    "DeeperHat", "WhaleWater", "LoadedCrests", "LoadedWind", "LoadedGears", "LoadedFlightTarget", "TemplateImport",
     "CloudIndexMixin",
     "MawMixin",
     "BroodMixin",

@@ -296,3 +296,5 @@ Test 0.6.65 · Maritime Weather 1.1.77, Nature 1.6.41. Скорость обла
 Test 0.6.66 · Nature 1.6.42. Локальный /fishtest воспроизводит kind, seed и бонус через Tension и ReelHud. ReelTrialCheck проверяет 12 сценариев. Тестовые вводы отделены от Reel.Move. Для диагностики нужен raw-код из чата и описание действий игрока.
 
 Test 0.6.67 · Nature 1.6.43, Maritime 1.1.78. /fishtest raw от старых релизов меняет поведение, поскольку код интерпретации seed обновлён. Centipede Head из Alex’s Mobs создаёт сегменты. Пещерная сколопендра и Stalker сохранены в реестре, их спавн отключён.
+
+Test 0.6.68 · Nature 1.6.44. LoadedFlightTarget отсеивает недоступную колонку до Level.getHeight в TargetingUtils.tryFindAir Fowl Play 1.2.4. Проверять повторным Spark по ветке BirdRandomPos.getAir и полёт птиц на границе чанков.
