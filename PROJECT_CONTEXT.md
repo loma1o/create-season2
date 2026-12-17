@@ -298,3 +298,5 @@ Test 0.6.66 · Nature 1.6.42. Локальный /fishtest воспроизво�
 Test 0.6.67 · Nature 1.6.43, Maritime 1.1.78. /fishtest raw от старых релизов меняет поведение, поскольку код интерпретации seed обновлён. Centipede Head из Alex’s Mobs создаёт сегменты. Пещерная сколопендра и Stalker сохранены в реестре, их спавн отключён.
 
 Test 0.6.68 · Nature 1.6.44. LoadedFlightTarget отсеивает недоступную колонку до Level.getHeight в TargetingUtils.tryFindAir Fowl Play 1.2.4. Проверять повторным Spark по ветке BirdRandomPos.getAir и полёт птиц на границе чанков.
+
+Test 0.6.69 · Spark 1.10.124, side=both. Клиентский /sparkc подтверждён в NeoForgeClientSparkPlugin. README описывает ручное сохранение профиля и сопоставимый замер frame time. Серверный /spark использует прежний JAR.
