@@ -100,8 +100,29 @@ public final class ReelHud {
   g.pose().translate(x-75,0,0);
   g.pose().scale(f.radius*f.squeeze()*1.5f,1,1);
   int a=f.shimmer() && f.active()?Math.round(177+78*(float)Math.cos((f.age-1+alpha)*.32)):255;
-  g.fill(-1,y+13,1,y+20,(a<<24)|0x39b694);
+  float time=f.age-1+alpha;
+  float envelope=Math.max(0f,Math.min(1f,Math.min(time-8,f.length-6-time)/5f));
+  if(f.eclipse()){
+   float darkness=Math.max(0,Math.min(1,(10-Math.abs(time-f.length*.5f))/5));
+   a=Math.round(255*(1-darkness));
+  }
+  if(f.ripple() && f.active()){
+   // The middle row and edge marks always show the true catch interval.
+   for(int row=0;row<7;row++){
+    float dx=(float)(Math.sin(time*.49+row*.88)*(row-3)*.05*envelope);
+    g.pose().pushPose();
+    g.pose().translate(dx,0,0);
+    g.fill(-1,y+13+row,1,y+14+row,row==3?0xff83e9ce:0xff39b694);
+    g.pose().popPose();
+   }
+  }else if(a>0)g.fill(-1,y+13,1,y+20,(a<<24)|0x39b694);
   g.pose().popPose();
+  if(f.eclipse()||f.ripple()){
+   int half=Math.round(f.radius*1.5f);
+   for(int edge:new int[]{x-75-half,x-75+half}){
+    g.fill(edge-1,y+12,edge+1,y+21,0xffaff9df);
+   }
+  }
   if(f.mirage()||f.shimmer())g.fill(x-77,y+10,x-73,y+12,0xffadffdf);
   if(f.mist() && f.active()){
    float t=(f.age-10+alpha)/(f.length-15f);
@@ -111,7 +132,18 @@ public final class ReelHud {
     if(fade>0)g.fill(x-75+i,y+13,x-74+i,y+20,(Math.round(fade*168)<<24)|0x8cabb7);
    }
   }
-  g.pose().translate(pos-center,0,0);
+  g.pose().translate(-center,0,0);
+  if(f.fireflies() && f.active()){
+   for(int i=0;i<5;i++){
+    double phase=i*2.4+Math.floorMod(f.seed,23)+time*(.07+i*.016);
+    int sx=x+(int)Math.round(67*Math.sin(phase));
+    int sy=y+16+(int)Math.round(4*Math.sin(phase*1.7+i));
+    int glow=Math.round(envelope*(170+65*(float)Math.sin(time*.22+i)));
+    g.fill(sx-3,sy-2,sx+3,sy+3,((glow/5)<<24)|0xe8ed73);
+    g.fill(sx-1,sy-1,sx+1,sy+1,(glow<<24)|0xfffdae);
+   }
+  }
+  g.pose().translate(pos,0,0);
   if(f.reflection())g.fill(x-77,y+10,x-72,y+12,0xfffff1bc);
   g.fill(x-76,y+11,x-73,y+22,((a+255)/2<<24)|0xfff1bc);
   g.pose().popPose();
@@ -123,6 +155,6 @@ public final class ReelHud {
   }
   float age=Math.max(0,f.age-1+alpha);
   g.fill(x-75,y+24,x-75+Math.round(150*(f.length-age)/f.length),y+25,tint());
-  g.drawCenteredString(mc.font,f.bonus()?(f.won()?"Бонус  +1 XP":"Золотая метка  ·  +1 XP"):f.reflection()?"Веди цельный ползунок":f.mist()?"Дымка":f.mirage()?"Цель с отметкой сверху":switch(f.variation()){case 1->"Сужение в середине";case 2->"Течение в середине";case 3->"Затишье в середине";default->"Зажми →   ·   ← Отпусти";},x,y+28,0xffe6f4f4);
+  g.drawCenteredString(mc.font,f.bonus()?(f.won()?"Бонус  +1 XP":"Золотая метка  ·  +1 XP"):f.eclipse()?"Затмение · между краями":f.fireflies()?"Светлячки":f.ripple()?"Рябь · по центру":f.reflection()?"Веди цельный ползунок":f.mist()?"Дымка":f.mirage()?"Цель с отметкой сверху":switch(f.variation()){case 1->"Сужение в середине";case 2->"Течение в середине";case 3->"Затишье в середине";default->"Зажми →   ·   ← Отпусти";},x,y+28,0xffe6f4f4);
  }
 }

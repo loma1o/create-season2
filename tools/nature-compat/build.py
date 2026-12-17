@@ -2,12 +2,17 @@ from pathlib import Path
 import subprocess,sys,zipfile,hashlib
 root=Path(__file__).resolve().parent
 work=Path(sys.argv[1]).resolve();work.mkdir(parents=True,exist_ok=True)
+import re
+atlas=[line.split('\t')[0] for line in (root/'resources/atlas.tsv').read_text(encoding='utf8').splitlines() if line.strip()]
+profiles=re.findall(r'"([^"]+)"',(root/'src/friends/nature/Temperaments.java').read_text(encoding='utf8'))
+if sorted(profiles)!=sorted(atlas) or len(set(profiles))!=len(profiles):
+ raise ValueError(f'Check fish profiles for duplicates and missing species: {set(atlas)^set(profiles)}')
 cp=Path(sys.argv[2]).read_text()
 classes=work/'classes';classes.mkdir(exist_ok=True)
 args=work/'compile.args'
 args.write_text('-encoding UTF-8 -proc:none -cp "'+cp+'" -d "'+classes.as_posix()+'" '+' '.join('"'+p.as_posix()+'"' for p in sorted(root.glob('src/**/*.java'))))
 subprocess.run(['D:/tool/prism/java/java-runtime-delta/bin/javac.exe','@'+str(args)],check=True)
-out=root.parents[1]/'artifacts/friends-nature-compat-1.6.33.jar'
+out=root.parents[1]/'artifacts/friends-nature-compat-1.6.34.jar'
 with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
  for base in [classes,root/'resources']:
   for p in sorted(base.rglob('*')):

@@ -110,13 +110,7 @@ public final class Reel {
   var p=r.player;
   r.season=number;
   var d=season(p,number);r.old=d.getInt("run");d.putInt("run",0);
-  int kind=switch(species){
-   case "cod","lake_perch","mirror_carp"->0;
-   case "silver_herring","jungle_piranha"->1;
-   case "ha_tuna","sunfin_tuna","king_sturgeon"->2;
-   case "midnight_eel"->3;
-   default->Math.floorMod(species.hashCode(),5);
-  };
+  int kind=Math.max(0,Temperaments.profile(species));
   r.fish=new Tension(kind,p.getRandom().nextInt(),r.bonus);
  }
  static void send(ServerPlayer p,View v){PacketDistributor.sendToPlayer(p,v);}

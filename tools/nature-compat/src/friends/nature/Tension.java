@@ -14,8 +14,15 @@ public final class Tension {
  // The heavy profile uses two alternative visual cues, never a hidden hitbox.
  public boolean reflection(){return kind==2 && (Math.floorMod(seed,10)==1||Math.floorMod(seed,10)==2);}
  public boolean mist(){return kind==2 && (Math.floorMod(seed,10)==3||Math.floorMod(seed,10)==4);}
+ // Five of twenty equally likely residues per visual, disjoint from existing cues.
+ public boolean fireflies(){return kind==1 && flickerSlot();}
+ public boolean ripple(){return kind==4 && flickerSlot();}
+ private boolean flickerSlot(){
+  return switch(Math.floorMod(seed,20)){case 2,6,11,15,19->true;default->false;};
+ }
+ public boolean eclipse(){return kind==3 && Math.floorMod(seed,4)==1;}
  public int variation(){
-  if(kind==0||bonus()||mirage()||shimmer()||reflection()||mist())return 0;
+  if(kind==0||bonus()||mirage()||shimmer()||reflection()||mist()||eclipse()||ripple()||fireflies())return 0;
   return 1+Math.floorMod(seed/13,3);
  }
  public float squeeze(){
