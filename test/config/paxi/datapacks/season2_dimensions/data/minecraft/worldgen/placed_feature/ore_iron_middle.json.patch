@@ -15,6 +15,10 @@
   {
     "op": "replace",
     "path": "/placement/0/count",
-    "value": 11
+    "value": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 10,
+      "max_inclusive": 11
+    }
   }
 ]
