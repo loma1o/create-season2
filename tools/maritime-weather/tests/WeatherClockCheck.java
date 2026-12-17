@@ -1,0 +1,36 @@
+import friends.maritime.WeatherClock;
+import friends.maritime.SeaShaderSource;
+import java.util.zip.ZipFile;
+import java.nio.charset.StandardCharsets;
+
+public class WeatherClockCheck {
+    public static void main(String[] args) throws Exception {
+        Object world = new Object();
+        WeatherClock.frame(world, 0, false, 10, 0, 0);
+        WeatherClock.frame(world, 5000000000L, false, 15, 100, -100);
+        if (WeatherClock.seconds() > 10.110001 || Math.hypot(WeatherClock.driftX(), WeatherClock.driftZ()) > 3.201)
+            throw new AssertionError("stall");
+        for (int i = 1; i <= 8000; i++) {
+            double before = WeatherClock.seconds();
+            WeatherClock.frame(world, 5000000000L + i * 10000000L, false, i < 100 ? 1 : 15 + i * .01, 100, -100);
+            double delta = WeatherClock.seconds() - before;
+            if (delta < .008999 || delta > .011001) throw new AssertionError("overspeed");
+        }
+        double t = WeatherClock.seconds();
+        if (Math.abs(t - 95) > .001) throw new AssertionError("resync");
+        WeatherClock.frame(world, 86000000000L, true, 96, 0, 0);
+        WeatherClock.frame(world, 88000000000L, false, 96, 0, 0);
+        if (t != WeatherClock.seconds()) throw new AssertionError("pause");
+        WeatherClock.frame(new Object(), 89000000000L, false, 1, 2, 3);
+        if (WeatherClock.seconds() != 1 || WeatherClock.driftZ() != 3) throw new AssertionError("world");
+        try (ZipFile zip = new ZipFile(args[0])) {
+            for (String file : new String[]{"atmospherics/clouds/cloudCoord", "atmospherics/clouds/unboundClouds", "lighting/cloudShadows", "common"}) {
+                String s = new String(zip.getInputStream(zip.getEntry("shaders/lib/" + file + ".glsl")).readAllBytes(), StandardCharsets.UTF_8);
+                String patched = file.equals("common") ? SeaShaderSource.patchClouds(s) : SeaShaderSource.patchWind(s);
+                if (!patched.contains("FRIENDS_CLOUD_CLOCK") || !SeaShaderSource.patchWind(s+" ").equals(s+" "))
+                    throw new AssertionError(file);
+            }
+        }
+        System.out.println("PASS: stall, reverse correction, resync, pause, level change, cloud sources");
+    }
+}

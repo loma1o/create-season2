@@ -22,6 +22,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value = WaveOverlayRenderer.class, remap = false)
 abstract class SeaOverlayMixin {
+    @org.spongepowered.asm.mixin.Shadow private double smoothTime;
+
+    @org.spongepowered.asm.mixin.injection.Redirect(method = "render", require = 2,
+        at = @At(value = "FIELD", opcode = org.objectweb.asm.Opcodes.PUTFIELD,
+            target = "Ldev/ashok/sablewaves/client/WaveOverlayRenderer;smoothTime:D"))
+    private void friends$visualTime(WaveOverlayRenderer renderer, double ignored) {
+        smoothTime = friends.maritime.WeatherClock.seconds();
+    }
+
     // Anchor the native renderer's bounded water-column scan to sea level from a high shore.
     @ModifyVariable(method = "columnSurface", at = @At("HEAD"), argsOnly = true, ordinal = 2)
     private int friends$coastalScan(int cameraY, @Local(argsOnly = true) ClientLevel level) {

@@ -94,7 +94,7 @@ public final class ShaderSea {
         var camera = mc.gameRenderer.getMainCamera().getPosition();
         int bx = Mth.floor(camera.x), bz = Mth.floor(camera.z);
         shore.update(level, bx >> 4, bz >> 4, ocean.config().wavesOnlyInOceans);
-        double time = (level.getGameTime() + tracker.getGameTimeDeltaPartialTick(false)) * 0.05;
+        double time = WeatherClock.seconds();
         LocalSea.weather(level, ocean, camera.x, camera.z);
         ocean.updateAt(level, time);
         float unknownGain=(float)BiomeWaves.gain(level,camera.x,camera.z);

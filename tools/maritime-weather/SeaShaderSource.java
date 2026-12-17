@@ -22,10 +22,22 @@ public final class SeaShaderSource {
         }
     }
 
+    public static String patchWind(String text) {
+        try {
+            if (matches(text, "165394e4ef68e4164f26417d18a014b814c440e8a0a0c080c1755763521ca8ed")
+                    || matches(text, "a58165625f6301e9b7a38dfd247846a30afc078772bcc1dfd04e2bb6050ca9e5")
+                    || matches(text, "e5f04b98fd6444ea6bddd8716a8f40566eeee5929e2413b2e751e37fdcaab064")) {
+                return text.replace("syncedTime;", "\n#ifdef FRIENDS_CLOUD_CLOCK\nFRIENDS_CLOUD_CLOCK;\n#else\nsyncedTime;\n#endif\n");
+            }
+        } catch (NoSuchAlgorithmException ignored) {}
+        return text;
+    }
+
     public static String patchClouds(String text) {
         try {
             if (!matches(text, "25ccf0f9e333f20ffb78a26e546dbc67ce11a8f932eb69695db1ef8e48202b58")) return text;
-            return text.replace("    float cloudHeightM = isnan(cloudHeight)",
+            return text.replace("    float syncedTime =", "    uniform float friendsCloudTime;\n#define FRIENDS_CLOUD_CLOCK friendsCloudTime\n    float syncedTime =")
+                .replace("    float cloudHeightM = isnan(cloudHeight)",
                     "#ifdef OVERWORLD\n"
                     + "    uniform float friendsCloudAltitude;\n"
                     + "#endif\n"

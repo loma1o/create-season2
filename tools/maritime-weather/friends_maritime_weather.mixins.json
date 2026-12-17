@@ -84,6 +84,7 @@
     "SeaSamplerMixin",
     "SeaRenderMixin",
     "SeaOverlayMixin",
+    "CloudMotionMixin",
     "GlassOcclusionMixin",
     "ShipGlassLayerMixin",
     "DiagramMassReadoutMixin",

@@ -18,6 +18,9 @@ abstract class SeaUniformsMixin {
     private static void friends$uniforms(UniformHolder holder, FrameUpdateNotifier frames, PackDirectives pack, CallbackInfo ci) {
         ShaderSea.register(holder);
         holder.uniform1f(net.irisshaders.iris.gl.uniform.UniformUpdateFrequency.PER_FRAME,
+            "friendsCloudTime", (net.irisshaders.iris.gl.uniform.FloatSupplier)
+                () -> (float)friends.maritime.WeatherClock.seconds());
+        holder.uniform1f(net.irisshaders.iris.gl.uniform.UniformUpdateFrequency.PER_FRAME,
             "friendsCloudAltitude", (net.irisshaders.iris.gl.uniform.FloatSupplier)
                 net.antopfr.advancedweather.client.cloud.CloudState::altitude);
     }

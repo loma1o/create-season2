@@ -11,6 +11,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value = GameRenderer.class, remap = false)
 abstract class SeaRenderMixin {
+    @Inject(method = "render", at = @At("HEAD"))
+    private void friends$weatherFrame(DeltaTracker tracker, boolean renderLevel, CallbackInfo ci) {
+        var mc = net.minecraft.client.Minecraft.getInstance();
+        var level = mc.level;
+        float partial = tracker.getGameTimeDeltaPartialTick(false);
+        friends.maritime.WeatherClock.frame(level, System.nanoTime(), mc.isPaused(),
+            level == null ? 0 : (level.getGameTime() + (double)partial) * 0.05,
+            level == null ? 0 : net.antopfr.advancedweather.client.cloud.CloudState.driftX(partial),
+            level == null ? 0 : net.antopfr.advancedweather.client.cloud.CloudState.driftZ(partial));
+    }
+
     @Inject(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera;setup(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/world/entity/Entity;ZZF)V", shift = At.Shift.AFTER))
     private void friends$sampleSea(DeltaTracker tracker, CallbackInfo ci) {
         if (ModList.get().isLoaded("iris")) ShaderSea.update(tracker);
