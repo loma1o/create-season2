@@ -14,6 +14,7 @@ import net.minecraft.world.effect.*;
 public final class Sanctuary {
  // Fowl Play's other twelve species already use their own avoidance sensors.
  private static final Set<String> BIRDS=Set.of(
+  "alexsmobs:hummingbird","alexsmobs:blue_jay","alexsmobs:potoo",
   "fowlplay:penguin","ecologics:penguin","upgrade_aquatic:goose","autumnity:turkey",
   "naturalist:bird","naturalist:duck","naturalist:ostrich","naturalist:turkey",
   "naturalist:vulture","northstar:venus_vulture","simplymore:crow");

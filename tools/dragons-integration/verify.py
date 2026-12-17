@@ -54,7 +54,7 @@ assert json.loads((data / 'pack.mcmeta').read_text('utf-8'))['pack']['pack_forma
 order = json.loads((test / 'config/paxi/datapack_load_order.json').read_text('utf-8'))['loadOrder']
 assert order.count(data.name) == 1 and order[-1] == data.name
 manifest = tomllib.loads((test / 'pack.toml').read_text('utf-8'))
-assert manifest['version'] == '0.6.60'
+assert manifest['version'] == '0.6.61'
 assert manifest['index']['hash'] == sha(test / manifest['index']['file'])
 index = tomllib.loads((test / 'index.toml').read_text('utf-8'))['files']
 assert len({r['file'] for r in index}) == len(index)

@@ -282,3 +282,5 @@ Test 0.6.58 · Northstar. Патчи season2_dimensions для placed_feature и
 Test 0.6.59 · Проверять versionRange Nature при обновлении Maritime Weather на обеих сторонах. Сверять метаданные активных JAR до публикации.
 
 Test 0.6.60 · CloudIndexMixin зависит от единственного вызова RecipeHolder.id в buildIndexes CloudWorks 1.0.4 и ветки пропуска null. При обновлении перепроверять их и итоговые счётчики индекса AppleSeed.
+
+Test 0.6.61 · Nature 1.6.37. Веса Alex’s Mobs в alexsmobs.toml, размер групп и опыление в FaunaGroups.java. При обновлении перепроверить спавн листорезов, константы 40 и 200 и вызов breakLeaves. Новые чанки нужны для муравейников.

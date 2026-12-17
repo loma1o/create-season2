@@ -4838,7 +4838,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "d30739d12ef4e4d145b9c1f5162517b544079139a1ee1149b6260c049fb20967"
+hash = "5ce094df88b81f1d89cfc3c21cf8e38ac4e18468edcb7ef428c5dea909d47c75"
 metafile = true
 
 [[files]]
@@ -5758,7 +5758,7 @@ metafile = true
 
 [[files]]
 file = "config/alexsmobs.toml"
-hash = "5ca8e496c22f156ee4921167ce6161df72f5d361ff1b1f53506cff660a2521a3"
+hash = "1941e0ce3ff9c0860638d0d9e47adbced438883fb663061109a7f7b27e4ce282"
 
 [[files]]
 file = "config/monsterplus-common.toml"
@@ -6024,3 +6024,31 @@ hash = "6e0f6b83384efa498787b7d4ed75268bc5456ff9bb45b551e88baf03d72c8a8a"
 [[files]]
 file = "config/paxi/datapacks/friends_startup_fixes/data/luminous_nether/recipe/supplementaries_reverse_ash.json.patch"
 hash = "74cf0ec4f15c1b6156364bde6ba6e23987c0925c287dbca53c76aeb22d75b8b8"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/alexsmobs/tags/item/platypus_breedables.json"
+hash = "b850da6cd1f8e6160354acec7f26161df8afa86f6bafedb2f10e6173a470fdd8"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/alexsmobs/tags/item/seal_breedables.json"
+hash = "ed11ab8b8ca87a9d2b235cb17855efc16c4b9f0a53cdc0f1157d4fae0ce6aa9d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/alexsmobs/tags/item/mudskipper_tameables.json"
+hash = "ed11ab8b8ca87a9d2b235cb17855efc16c4b9f0a53cdc0f1157d4fae0ce6aa9d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/alexsmobs/tags/item/mudskipper_breedables.json"
+hash = "b850da6cd1f8e6160354acec7f26161df8afa86f6bafedb2f10e6173a470fdd8"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/alexsmobs/tags/item/blue_jay_breedables.json"
+hash = "b850da6cd1f8e6160354acec7f26161df8afa86f6bafedb2f10e6173a470fdd8"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/alexsmobs/tags/item/potoo_breedables.json"
+hash = "b850da6cd1f8e6160354acec7f26161df8afa86f6bafedb2f10e6173a470fdd8"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/alexsmobs/loot_table/gameplay/seal_reward.json"
+hash = "9c1fcc2f7940fcd77843d802411d6eb63d28b15074d81088ae548e0a8df76df9"

@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "friends.nature.FlowerHooks",
   "mixins": [
+    "FaunaGroups", "GentleForage", "GentlePollination", "QuietPotoo",
     "CloudIndexMixin",
     "MawMixin",
     "BroodMixin",

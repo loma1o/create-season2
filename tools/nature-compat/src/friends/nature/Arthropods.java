@@ -10,7 +10,7 @@ public final class Arthropods {
   "spider","cave_spider","silverfish","endermite","bee","cave_centipede","grottol",
   "golden_moth","scuttler","dragonfly","silk_moth","amethyst_crab","summoned_amethyst_crab",
   "clawdian","isopod","cochineal","jumping_spider","ladybug","leaf_insect","roly_poly","stag_beetle",
-  "stick_bug","weevil","coconut_crab","ice_spider","firefly_swarm","ant","butterfly","caterpillar",
+  "stick_bug","weevil","coconut_crab","ice_spider","firefly_swarm","leafcutter_ant","ant","butterfly","caterpillar",
   "crab","desert_scorpion","firefly","giant_isopod","jungle_scorpion","mars_moth","mercury_roach",
   "venus_scorpion","possessed_bee","possessed_endermite","wild_cave_spider","wild_horde_silverfish",
   "wild_silverfish","wild_spider","eldritch_crab","mind_spider","taint_crawler","taint_swarm");
@@ -31,6 +31,7 @@ public final class Arthropods {
  public static boolean sound(String ns,String path){
   if(ns.equals("naturalist")&&path.startsWith("entity.crab.")||ns.equals("ecologics")&&path.startsWith("entity.coconut_crab.")
     ||ns.equals("mowziesmobs")&&(path.startsWith("grottol")||path.startsWith("entity.grottol.")))return false;
+  if(ns.equals("alexsmobs")&&path.startsWith("leafcutter_ant_"))return true;
   if(ns.equals("arphex"))return true;
   if(ns.equals("thaumaturge")&&(path.startsWith("crab")||path.equals("fly")))return true;
   if(ns.equals("cataclysm")&&path.startsWith("crab_"))return true;
