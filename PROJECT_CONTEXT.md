@@ -294,3 +294,5 @@ Test 0.6.64 · Maritime Weather 1.1.76, Nature 1.6.40. WeatherClock обновл
 Test 0.6.65 · Maritime Weather 1.1.77, Nature 1.6.41. Скорость облаков соответствует WindState.advance из Advanced Weather 0.1.4. При обновлении сверить формулу и обе сигнатуры Logger.info в Northstar Structures. WeatherClockCheck проверяет 20 секунд чередующихся поправок.
 
 Test 0.6.66 · Nature 1.6.42. Локальный /fishtest воспроизводит kind, seed и бонус через Tension и ReelHud. ReelTrialCheck проверяет 12 сценариев. Тестовые вводы отделены от Reel.Move. Для диагностики нужен raw-код из чата и описание действий игрока.
+
+Test 0.6.67 · Nature 1.6.43, Maritime 1.1.78. /fishtest raw от старых релизов меняет поведение, поскольку код интерпретации seed обновлён. Centipede Head из Alex’s Mobs создаёт сегменты. Пещерная сколопендра и Stalker сохранены в реестре, их спавн отключён.

@@ -151,7 +151,6 @@ public final class Reel {
   }
   AnglerPouch.award(p,grade);
   int xp=grade==2?r.xp:grade==1?(r.xp+p.getRandom().nextInt(2))/2:0;
-  if(r.fish.won())xp++;
   if(xp>0)p.giveExperiencePoints(xp);
   boolean saved=!r.bait.isEmpty()&&(grade==2||grade==1&&p.getRandom().nextBoolean());
   if(saved&&!p.getInventory().add(r.bait)&&!r.bait.isEmpty())p.drop(r.bait,false);

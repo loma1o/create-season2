@@ -86,83 +86,77 @@ public final class ReelHud {
   if(fish==null)g.drawCenteredString(mc.font,"ТЕСТ",x,y-13,0xff67e2c6);
   int grade=Tension.grade(f.good,f.length);
   g.drawCenteredString(mc.font,names[f.kind]+" · "+f.good+"/"+f.length+(grade==2?" · Идеал":grade==1?" · Хорошо":""),x,y+1,grade==2?0xffffca59:grade==1?0xff67e2c6:tint());
-  g.fill(x-75,y+13,x+76,y+20,0xff375460);
+  int left=x-75,right=x+76,top=y+13,bottom=y+20;
+  g.fill(left,top,right,bottom,f.inverted()?0xff4c335e:0xff375460);
   float alpha=f.age>=f.length?1f:event.getPartialTick().getGameTimeDeltaPartialTick(false);
   float center=1.5f*(f.prevCenter+(f.center()-f.prevCenter)*alpha);
   float pos=1.5f*(f.prevPos+(f.pos-f.prevPos)*alpha);
-  g.pose().pushPose();
-  if(f.mirage() && f.active()){
-   int ghost=x+75-Math.round(center),half=Math.round(f.radius*1.5f);
-   g.fill(ghost-half,y+13,ghost+half,y+20,0xff558b87);
-   g.fill(ghost-2,y+14,ghost+2,y+19,0xff375460);
-  }
-  if(f.reflection() && f.active()){
-   int echo=x+75-Math.round(pos);
-   if(Math.abs(pos-75)>3){
+  float time=f.age-1+alpha;
+  float envelope=Math.clamp(Math.min(time-8,f.length-6-time)/5f,0f,1f);
+  int pattern=f.visualPattern(),half=Math.round(f.radius*f.squeeze()*1.5f);
+  g.enableScissor(left,top,right,bottom);
+  try{
+   if(f.mirage()&&f.active()){
+    float ghost=switch(pattern){
+     case 0->150-center;
+     case 1->75+56*(float)Math.sin(time*.12);
+     case 2->75-42*(float)Math.sin(time*.19+.8);
+     default->center+42*(float)Math.cos(time*.11);
+    };
+    int gx=left+Math.round(ghost);
+    g.fill(gx-half,top,gx+half,bottom,0xff558b87);
+    g.fill(gx-2,top+1,gx+2,bottom,0xff375460);
+   }
+   float fade=f.shimmer()&&f.active()?1-envelope*(1-Math.clamp(((float)Math.cos(time*(.31f+pattern*.04f)+pattern)-.08f)/.92f,0f,1f)):1;
+   int opacity=Math.round(255*fade);
+   int cx=left+Math.round(center);
+   if(opacity>0)g.fill(cx-half,top,cx+half,bottom,(opacity<<24)|(f.inverted()?0xb97afa:0x39b694));
+   if(f.mist()&&f.active()){
+    float progress=Math.clamp((time-8)/(f.length-14f),0f,1f);
+    float path=pattern<2?progress:(float)(.5-.5*Math.cos(progress*2*Math.PI));
+    float cloud=150*((pattern&1)==0?path:1-path);
+    int width=48+pattern*5;
+    for(int i=0;i<150;i++){
+     float density=Math.clamp(1-Math.abs(i-cloud)/width,0f,1f)*envelope;
+     if(density>0)g.fill(left+i,top,left+i+1,bottom,(Math.round(density*231)<<24)|0x9aafbe);
+    }
+   }
+   if(f.fireflies()&&f.active()){
+    for(int i=0;i<5;i++){
+     double phase=i*2.4+Math.floorMod(f.seed,23)+time*(.05+pattern*.012+i*.016);
+     int sx=x+(int)Math.round(67*Math.sin(phase));
+     int sy=y+16+(int)Math.round(3*Math.sin(phase*(1.3+pattern*.3)+i));
+     int glow=Math.round(envelope*(170+65*(float)Math.sin(time*.22+i)));
+     g.fill(sx-3,sy-2,sx+3,sy+3,((glow/5)<<24)|0xe8ed73);
+     g.fill(sx-1,sy-1,sx+1,sy+1,(glow<<24)|0xfffdae);
+    }
+   }
+  }finally{g.disableScissor();}
+  if(f.mirage()||f.shimmer())g.fill(left-2,y+10,left+2,y+12,0xffadffdf);
+  if(f.reflection()&&f.active()){
+   int echo=left+Math.round(switch(pattern){
+    case 0->150-pos;
+    case 1->(pos+58)%150;
+    case 2->(pos+96)%150;
+    default->75+62*(float)Math.sin(time*.15);
+   });
+   if(Math.abs(echo-left-pos)>4){
     g.fill(echo-1,y+12,echo+2,y+16,0xffc7b790);
     g.fill(echo-1,y+17,echo+2,y+21,0xffc7b790);
    }
   }
-  g.pose().translate(center,0,0);
-  g.pose().pushPose();
-  g.pose().translate(x-75,0,0);
-  g.pose().scale(f.radius*f.squeeze()*1.5f,1,1);
-  int a=f.shimmer() && f.active()?Math.round(177+78*(float)Math.cos((f.age-1+alpha)*.32)):255;
-  float time=f.age-1+alpha;
-  float envelope=Math.max(0f,Math.min(1f,Math.min(time-8,f.length-6-time)/5f));
-  if(f.eclipse()){
-   float darkness=Math.max(0,Math.min(1,(10-Math.abs(time-f.length*.5f))/5));
-   a=Math.round(255*(1-darkness));
-  }
-  if(f.ripple() && f.active()){
-   // The middle row and edge marks always show the true catch interval.
-   for(int row=0;row<7;row++){
-    float dx=(float)(Math.sin(time*.49+row*.88)*(row-3)*.05*envelope);
-    g.pose().pushPose();
-    g.pose().translate(dx,0,0);
-    g.fill(-1,y+13+row,1,y+14+row,row==3?0xff83e9ce:0xff39b694);
-    g.pose().popPose();
-   }
-  }else if(a>0)g.fill(-1,y+13,1,y+20,(a<<24)|0x39b694);
-  g.pose().popPose();
-  if(f.eclipse()||f.ripple()){
-   int half=Math.round(f.radius*1.5f);
-   for(int edge:new int[]{x-75-half,x-75+half}){
-    g.fill(edge-1,y+12,edge+1,y+21,0xffaff9df);
-   }
-  }
-  if(f.mirage()||f.shimmer())g.fill(x-77,y+10,x-73,y+12,0xffadffdf);
-  if(f.mist() && f.active()){
-   float t=(f.age-10+alpha)/(f.length-15f);
-   float cloud=((f.seed&1)==0?t:1-t)*210-30;
-   for(int i=0;i<150;i++){
-    float fade=1-Math.abs(i-cloud)/30f;
-    if(fade>0)g.fill(x-75+i,y+13,x-74+i,y+20,(Math.round(fade*168)<<24)|0x8cabb7);
-   }
-  }
-  g.pose().translate(-center,0,0);
-  if(f.fireflies() && f.active()){
-   for(int i=0;i<5;i++){
-    double phase=i*2.4+Math.floorMod(f.seed,23)+time*(.07+i*.016);
-    int sx=x+(int)Math.round(67*Math.sin(phase));
-    int sy=y+16+(int)Math.round(4*Math.sin(phase*1.7+i));
-    int glow=Math.round(envelope*(170+65*(float)Math.sin(time*.22+i)));
-    g.fill(sx-3,sy-2,sx+3,sy+3,((glow/5)<<24)|0xe8ed73);
-    g.fill(sx-1,sy-1,sx+1,sy+1,(glow<<24)|0xfffdae);
-   }
-  }
-  g.pose().translate(pos,0,0);
-  if(f.reflection())g.fill(x-77,y+10,x-72,y+12,0xfffff1bc);
-  g.fill(x-76,y+11,x-73,y+22,((a+255)/2<<24)|0xfff1bc);
-  g.pose().popPose();
-  if(f.bonus() && (f.active()||f.won())){
-   int gold=x-75+Math.round(1.5f*f.gold());
-   g.fill(gold-10,y+20,gold+11,y+22,0xff936529);
-   g.fill(gold-10,y+20,gold-10+21*f.treasureTicks/6,y+22,0xffffda63);
-   g.fill(gold-1,y+11,gold+2,y+13,0xffffda63);
-  }
+  int slider=left+Math.round(pos);
+  g.fill(slider-1,y+11,slider+2,y+22,f.inverted()?0xfff4a7ff:0xfffff1bc);
   float age=Math.max(0,f.age-1+alpha);
-  g.fill(x-75,y+24,x-75+Math.round(150*(f.length-age)/f.length),y+25,tint());
-  g.drawCenteredString(mc.font,f.bonus()&&fish==null?(f.won()?"Метка взята":"Золотая метка"):f.bonus()?(f.won()?"Бонус  +1 XP":"Золотая метка  ·  +1 XP"):f.eclipse()?"Затмение · между краями":f.fireflies()?"Светлячки":f.ripple()?"Рябь · по центру":f.reflection()?"Веди цельный ползунок":f.mist()?"Дымка":f.mirage()?"Цель с отметкой сверху":switch(f.variation()){case 1->"Сужение в середине";case 2->"Течение в середине";case 3->"Затишье в середине";default->"Зажми →   ·   ← Отпусти";},x,y+28,0xffe6f4f4);
+  g.fill(left,y+24,left+Math.round(150*(f.length-age)/f.length),y+25,tint());
+  String label=f.inverted()?"Инверсия · зажми ←   → отпусти":f.fireflies()?"Светлячки":
+   f.reflection()?"Веди цельный ползунок":f.mist()?"Дымка":f.mirage()?"Цель с отметкой сверху":
+   switch(f.variation()){
+    case 1->"Сужение зоны";
+    case 2->"Течение";
+    case 3->"Затишье";
+    default->"Зажми →   ·   ← Отпусти";
+   };
+  g.drawCenteredString(mc.font,label,x,y+28,0xffe6f4f4);
  }
 }

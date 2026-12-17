@@ -1978,7 +1978,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-maritime-weather.pw.toml"
-hash = "fb9e75c4bf25e6aa504c5ff03cc8d90aaff3f353b6cb537120a24891f9a390ab"
+hash = "3f52546096b2a764b85401436b02deedb5e5e243dd44f3a065240e31a8dd25fe"
 metafile = true
 
 [[files]]
@@ -4838,7 +4838,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "ddad3937b19d6bf09535318d23d61d6d3fba2d4b068c7ac6a550df57857a6f27"
+hash = "2546590811ac8165cffb06807908892570f4e1bdfd1b82f0147e64a88473e493"
 metafile = true
 
 [[files]]
@@ -5549,7 +5549,7 @@ hash = "c48151e1e6a13d8ab45fc84f962f28872257096f838562a6da7eaddbf656fd02"
 
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/neoforge/biome_modifier/selected_centipede_stalker.json"
-hash = "e0590f2370959bcb63e57cf1fadcc68b99445fc398b163daa7102cc8ebeb06a1"
+hash = "2b925da45ae9ccc37f6f5ae1fd1f62fb64d9155a6df14a5d44e9d3ab6538cf9d"
 
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/neoforge/biome_modifier/selected_millipede_marauder.json"
@@ -5758,7 +5758,7 @@ metafile = true
 
 [[files]]
 file = "config/alexsmobs.toml"
-hash = "1941e0ce3ff9c0860638d0d9e47adbced438883fb663061109a7f7b27e4ce282"
+hash = "d51103cb1bed62cdb502f2a3b56c76f6a36444102e0698be1bb9556bdd6fb487"
 
 [[files]]
 file = "config/monsterplus-common.toml"
@@ -6052,3 +6052,11 @@ hash = "b850da6cd1f8e6160354acec7f26161df8afa86f6bafedb2f10e6173a470fdd8"
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/alexsmobs/loot_table/gameplay/seal_reward.json"
 hash = "9c1fcc2f7940fcd77843d802411d6eb63d28b15074d81088ae548e0a8df76df9"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/botania/worldgen/placed_feature/mystical_flowers.json"
+hash = "2040d92df263f947b9b2ca2759a47855ccd6965d468fd50d055bf57493aa45d5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/botania/worldgen/placed_feature/mystical_mushrooms.json"
+hash = "6993f609bce9795a74a1193a66f0fa209c40e1530e44f1e41dc9e6ed73b970b7"

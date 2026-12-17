@@ -34,6 +34,14 @@ public class WeatherClockCheck {
                 if (!(step >= .016999 && step <= .023001)) throw new AssertionError("wind recoil");
             }
         }
+        Object transition = new Object();
+        WeatherClock.frame(transition, 0, false, 1, 0, 0, 2, 0);
+        WeatherClock.frame(transition, 16000000, false, 1.016, 200, 200, -8, 0);
+        if(WeatherClock.driftX() <= 0 || WeatherClock.driftX() >= .045)
+            throw new AssertionError("immediate cloud reversal or jump");
+        for(int i=2;i<1000;i++)
+            WeatherClock.frame(transition, 16000000L*i, false, 1+.016*i, 200, 200, -8, 0);
+        if(WeatherClock.driftX() >= 0)throw new AssertionError("wind never reversed");
         try (ZipFile zip = new ZipFile(args[0])) {
             for (String file : new String[]{"atmospherics/clouds/cloudCoord", "atmospherics/clouds/unboundClouds", "lighting/cloudShadows", "common"}) {
                 String s = new String(zip.getInputStream(zip.getEntry("shaders/lib/" + file + ".glsl")).readAllBytes(), StandardCharsets.UTF_8);

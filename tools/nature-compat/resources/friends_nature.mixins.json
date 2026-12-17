@@ -101,6 +101,7 @@
     "defaultRequire": 1
   },
   "client": [
+    "LeafHue",
     "AlbumRevealMixin",
     "SeasonLeavesMixin",
     "FloatWaveMixin",

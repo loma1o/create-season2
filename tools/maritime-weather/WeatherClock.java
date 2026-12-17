@@ -4,7 +4,7 @@ package friends.maritime;
 public final class WeatherClock {
     private static Object world;
     private static long last;
-    private static double time, x, z;
+    private static double time, x, z, vx, vz;
     private static boolean stopped;
     public static double seconds() { return time; }
     public static double driftX() { return x; }
@@ -17,6 +17,8 @@ public final class WeatherClock {
             time = target;
             x = windX;
             z = windZ;
+            vx = velocityX;
+            vz = velocityZ;
         } else if (level != null && !paused && !stopped) {
             // Discard the stall itself. Approach the server phase without a jump or reverse motion.
             double dt = Math.clamp((now - last) * 1e-9, 0.0, 0.1);
@@ -24,10 +26,13 @@ public final class WeatherClock {
             time += dt * Math.clamp((target - time) * 0.4, -0.10, 0.10);
             // Integrate the prevailing wind independently of AW packet corrections.
             // A stale position can trim at most 15% of motion, never reverse it.
-            x += velocityX * dt;
-            z += velocityZ * dt;
+            double windBlend = -Math.expm1(-dt / 2.5);
+            vx += (velocityX - vx) * windBlend;
+            vz += (velocityZ - vz) * windBlend;
+            x += vx * dt;
+            z += vz * dt;
             double dx = windX - x, dz = windZ - z;
-            double limit = 0.15 * Math.hypot(velocityX, velocityZ) * dt;
+            double limit = 0.15 * Math.hypot(vx, vz) * dt;
             double blend = Math.min(-Math.expm1(-dt * 0.5), limit / Math.max(1e-9, Math.hypot(dx, dz)));
             x += dx * blend;
             z += dz * blend;

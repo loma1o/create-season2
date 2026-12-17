@@ -21,6 +21,7 @@ public final class Arthropods {
  }
  public static boolean mob(String ns,String path){
   if(familiar(ns,path))return false;
+  if(ns.equals("alexsmobs")&&Set.of("centipede_head","centipede_body","centipede_tail").contains(path))return true;
   return ns.equals("arphex")||ns.equals("productivebees")||TYPES.contains(path)
     ||path.endsWith("_spider")||path.endsWith("_centipede")||path.endsWith("_silverfish");
  }
@@ -34,7 +35,7 @@ public final class Arthropods {
     ||ns.equals("mowziesmobs")&&(path.startsWith("grottol")||path.startsWith("entity.grottol.")))return false;
   if(ns.equals("alexsmobs")&&path.startsWith("leafcutter_ant_")
     ||ns.equals("naturalist")&&path.startsWith("entity.ant."))return false;
-  if(ns.equals("arphex"))return true;
+  if(ns.equals("arphex")||ns.equals("alexsmobs")&&path.startsWith("centipede_"))return true;
   if(ns.equals("thaumaturge")&&(path.startsWith("crab")||path.equals("fly")))return true;
   if(ns.equals("cataclysm")&&path.startsWith("crab_"))return true;
   if(ns.equals("crittersandcompanions")&&path.equals("get_stick_bugged"))return true;

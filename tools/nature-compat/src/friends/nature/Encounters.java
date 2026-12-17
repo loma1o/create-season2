@@ -16,7 +16,7 @@ import net.neoforged.neoforge.common.Tags;
 
 @EventBusSubscriber(modid="friends_nature_compat")
 public final class Encounters {
- private static final Set<String> ALLOWED=Set.of("centipede_stalker","millipede_marauder","beetle_bulwark","moth_moontracker","silverfish_spectre","spider_prowler");
+ private static final Set<String> ALLOWED=Set.of("millipede_marauder","beetle_bulwark","moth_moontracker","silverfish_spectre","spider_prowler");
  private record Variant(TagKey<Biome> biome,ResourceLocation id){
   Variant(String tag,String type){this(TagKey.create(Registries.BIOME,ResourceLocation.parse(tag)),ResourceLocation.parse(type));}
  }
@@ -59,6 +59,7 @@ public final class Encounters {
  }
  @SubscribeEvent public static void allow(EntityJoinLevelEvent ev){
   if(!(ev.getEntity() instanceof Mob mob))return;
+  if(mob instanceof Crawler){ev.setCanceled(true);return;}
   var id=BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());
   if(id.getNamespace().equals("arphex")){
    if(!ALLOWED.contains(id.getPath()))ev.setCanceled(true);
@@ -87,7 +88,6 @@ public final class Encounters {
       &&level.getEntities(original,original.getBoundingBox().inflate(256),e->e.getType()==original.getType()
         &&e.isAlive()&&e.distanceToSqr(original)<256*256).isEmpty();
     case "silverfish_spectre" -> !sky&&pos.getY()<=-64;
-    case "centipede_stalker" -> !sky&&pos.getY()<=-24;
     case "millipede_marauder" -> !sky&&pos.getY()<=16;
     case "beetle_bulwark" -> !sky&&pos.getY()<=48;
     default -> false;
