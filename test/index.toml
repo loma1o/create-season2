@@ -5731,3 +5731,18 @@ hash = "b6ed84f6892a2a22f5751a052e731d32e8e09da5e53cc00336bed5be03ac854a"
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/recipe/silver_to_occultism.json"
 hash = "e39a1adbd08f9d06f33f03887585d9a09d5cf59d71a93b3f9cf2fcc65b98a77d"
+
+[[files]]
+file = "config/paxi/resourcepacks/fa-player-extension.pw.toml"
+hash = "5885fae1d6a65e1d23bc543b7866f2b8d3c13723aa257cd2ea4b86b9a276edfb"
+metafile = true
+
+[[files]]
+file = "mods/emf-compat-core.pw.toml"
+hash = "f0d205c57c0f21bf838695308858d33e707603736616df85e6879ab1355e3e54"
+metafile = true
+
+[[files]]
+file = "mods/touch-n-motion.pw.toml"
+hash = "2991e7f3664e03bc8ace8eede652713574d2e23f36eb99ad88a19b1e0387d44e"
+metafile = true

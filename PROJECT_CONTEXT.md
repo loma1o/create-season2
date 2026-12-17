@@ -264,3 +264,5 @@ Test 0.6.48 · Удалены Jet Chamber и More Propulsion вместе с д�
 Test 0.6.50 · Friends Nature 1.6.30. Проверка AeroEngine через c:kerosene, отдельные записи thruster_fuels для Create Propulsion. Серебро обменивается через камнерез без замены регистрации предметов. Без запуска игры.
 
 Test 0.6.51 · Железо между 0.6.46 и 0.6.49, JEI 1.2.6. Менять через tools/worldgen/ore_heights.py.
+
+Test 0.6.52 · Touch’n Motion и EMF Compat Core только на клиенте. FA Player Extension подключён через test/config/paxi/resourcepacks как метафайл packwiz. Проверить анимации в игре.

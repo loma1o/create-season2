@@ -1,0 +1,12 @@
+name = "Touch'n Motion"
+filename = "touch_n_motion_neoforge_1.21.1_1.0.5.jar"
+side = "client"
+
+[download]
+url = "https://edge.forgecdn.net/files/9524/859/touch_n_motion_neoforge_1.21.1_1.0.5.jar"
+hash-format = "sha256"
+hash = "c17d3b7827e4c1f581d890c42dcef73901a17994006ce946908abe27ba3313b9"
+
+[update.curseforge]
+project-id = 1734204
+file-id = 9524859
