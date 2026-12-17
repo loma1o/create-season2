@@ -286,3 +286,5 @@ Test 0.6.60 · CloudIndexMixin зависит от единственного в
 Test 0.6.61 · Nature 1.6.37. Веса Alex’s Mobs в alexsmobs.toml, размер групп и опыление в FaunaGroups.java. При обновлении перепроверить спавн листорезов, константы 40 и 200 и вызов breakLeaves. Новые чанки нужны для муравейников.
 
 Test 0.6.62 · Муравьи Alex’s Mobs и Naturalist исключены из F8 до проверки тегов. После оптимизации сервера запланирована ревизия рыб.
+
+Test 0.6.63 · Nature 1.6.39. LoadedChunks.java зависит от Deeper, Whale, CrestParticles, LocalSea и GNKinetics. Проверять повторным Spark под нагрузкой, отдельно соединение на границе чанков. F8 использует touchnmotion.enabled в клиентском EMF Compat Core. Исчезновение игрока и источник пустых ItemStack требуют проверки.
