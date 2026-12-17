@@ -88,6 +88,13 @@ public final class ReelHud {
    g.fill(ghost-half,y+13,ghost+half,y+20,0xff558b87);
    g.fill(ghost-2,y+14,ghost+2,y+19,0xff375460);
   }
+  if(f.reflection() && f.active()){
+   int echo=x+75-Math.round(pos);
+   if(Math.abs(pos-75)>3){
+    g.fill(echo-1,y+12,echo+2,y+16,0xffc7b790);
+    g.fill(echo-1,y+17,echo+2,y+21,0xffc7b790);
+   }
+  }
   g.pose().translate(center,0,0);
   g.pose().pushPose();
   g.pose().translate(x-75,0,0);
@@ -96,7 +103,16 @@ public final class ReelHud {
   g.fill(-1,y+13,1,y+20,(a<<24)|0x39b694);
   g.pose().popPose();
   if(f.mirage()||f.shimmer())g.fill(x-77,y+10,x-73,y+12,0xffadffdf);
+  if(f.mist() && f.active()){
+   float t=(f.age-10+alpha)/(f.length-15f);
+   float cloud=((f.seed&1)==0?t:1-t)*210-30;
+   for(int i=0;i<150;i++){
+    float fade=1-Math.abs(i-cloud)/30f;
+    if(fade>0)g.fill(x-75+i,y+13,x-74+i,y+20,(Math.round(fade*168)<<24)|0x8cabb7);
+   }
+  }
   g.pose().translate(pos-center,0,0);
+  if(f.reflection())g.fill(x-77,y+10,x-72,y+12,0xfffff1bc);
   g.fill(x-76,y+11,x-73,y+22,((a+255)/2<<24)|0xfff1bc);
   g.pose().popPose();
   if(f.bonus() && (f.active()||f.won())){
@@ -107,6 +123,6 @@ public final class ReelHud {
   }
   float age=Math.max(0,f.age-1+alpha);
   g.fill(x-75,y+24,x-75+Math.round(150*(f.length-age)/f.length),y+25,tint());
-  g.drawCenteredString(mc.font,f.bonus()?(f.won()?"Бонус  +1 XP":"Золотая метка  ·  +1 XP"):f.mirage()?"Цель с отметкой сверху":switch(f.variation()){case 1->"Сужение в середине";case 2->"Течение в середине";case 3->"Затишье в середине";default->"Зажми →   ·   ← Отпусти";},x,y+28,0xffe6f4f4);
+  g.drawCenteredString(mc.font,f.bonus()?(f.won()?"Бонус  +1 XP":"Золотая метка  ·  +1 XP"):f.reflection()?"Веди цельный ползунок":f.mist()?"Дымка":f.mirage()?"Цель с отметкой сверху":switch(f.variation()){case 1->"Сужение в середине";case 2->"Течение в середине";case 3->"Затишье в середине";default->"Зажми →   ·   ← Отпусти";},x,y+28,0xffe6f4f4);
  }
 }

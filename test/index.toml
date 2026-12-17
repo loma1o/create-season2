@@ -4838,7 +4838,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "cac61e5c54048adee6196c3b0fca381308f05c563221e212aae2e45cc481bacd"
+hash = "baa6f1353eadd5a2522be6538756ea9c85ae534d62f1b691e0b7c5367b5ce81b"
 metafile = true
 
 [[files]]
@@ -5758,7 +5758,7 @@ metafile = true
 
 [[files]]
 file = "config/alexsmobs.toml"
-hash = "adc8158666849453db87b87d8577e69e8c2281febdd4cd6f50052205f566fd2d"
+hash = "5ca8e496c22f156ee4921167ce6161df72f5d361ff1b1f53506cff660a2521a3"
 
 [[files]]
 file = "config/monsterplus-common.toml"
@@ -5936,3 +5936,7 @@ metafile = true
 file = "mods/the-nethermaw.pw.toml"
 hash = "a6e0c3036c8db79dc25895c849319853f2aa15bc851db2387375395010470461"
 metafile = true
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/alexsmobs/recipe/tendon_whip.json"
+hash = "280ce5d8894af3236a1e6c4e4b39d752b5c217c9e1a962a8a9075f5beefdb2ad"

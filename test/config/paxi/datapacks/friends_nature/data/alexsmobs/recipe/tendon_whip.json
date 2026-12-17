@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " CC",
+    "LTC",
+    "SL "
+  ],
+  "key": {
+    "C": {
+      "item": "alexsmobs:dropbear_claw"
+    },
+    "T": {
+      "item": "minecraft:string"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    }
+  },
+  "result": {
+    "id": "alexsmobs:tendon_whip",
+    "count": 1
+  }
+}

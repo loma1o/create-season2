@@ -28,7 +28,6 @@ public final class AnglerPouch extends Item {
   if(player instanceof ServerPlayer p && bag.is(ITEM.get()) && !bag.isEmpty()){
    var r=p.getRandom();
    var prize=switch(Prizes.prize(r.nextInt(100),Reel.noPacks(p))){
-    case 0->modded("aquaculture:worm",2+r.nextInt(4));
     case 1->new ItemStack(Items.IRON_NUGGET,3+r.nextInt(5));
     case 2->new ItemStack(Items.GOLD_NUGGET,2+r.nextInt(3));
     case 3->new ItemStack(Items.EMERALD,1+r.nextInt(2));
@@ -44,7 +43,8 @@ public final class AnglerPouch extends Item {
      yield book;
     }
     case 10->modded("collectorsalbum:common_card_pack",1);
-    default->new ItemStack(Items.DIAMOND);
+    case 11->new ItemStack(Items.DIAMOND);
+    default->throw new IllegalStateException("Unknown pouch reward");
    };
    bag.shrink(1);
    if(bag.isEmpty())p.setItemInHand(hand,ItemStack.EMPTY);

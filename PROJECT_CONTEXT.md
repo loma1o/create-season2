@@ -272,3 +272,5 @@ Test 0.6.53 · Nature 1.6.31. При смене Animal Husbandry провери�
 Test 0.6.54 · Client Preferences 1.3.2. Для отключения качания при жаре используем Accessibility.Heatstroke Sway Amount = 0.0 и одноразовую миграцию coldsweat-heat-sway.
 
 Test 0.6.55 · Nature 1.6.32. Таблица Prizes, CatchCheck, мешочек, три варианта вываживания. Конфиги Nethermaw и Alex’s Mobs, выборочные спавны Monster Plus и Luminous через friends_nature. Для обновлений проверить BroodMixin и MawMixin, два среза Blueprint в новых чанках и варку зелий Alex’s Mobs. Проверки без запуска игры.
+
+Test 0.6.56 · Nature 1.6.33. В таблице мешочка наживки нет, возврат наживки при ловле сохранён. Для сильной рыбы проверять метку настоящего ползунка и дымку. Рецепт tendon_whip переопределён через friends_nature.

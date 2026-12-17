@@ -11,8 +11,11 @@ public final class Tension {
  public Tension(int kind,int seed){this(kind,seed,0);}
  public Tension(int kind,int seed,int bonus){radius=RADIUS+1.5f*Math.max(0,Math.min(3,bonus));this.kind=kind;this.seed=seed;length=48+Math.floorMod(seed,29);prevCenter=center();}
  // One cue per round, visible for a few ticks before it affects control.
+ // The heavy profile uses two alternative visual cues, never a hidden hitbox.
+ public boolean reflection(){return kind==2 && (Math.floorMod(seed,10)==1||Math.floorMod(seed,10)==2);}
+ public boolean mist(){return kind==2 && (Math.floorMod(seed,10)==3||Math.floorMod(seed,10)==4);}
  public int variation(){
-  if(kind==0||bonus()||mirage()||shimmer())return 0;
+  if(kind==0||bonus()||mirage()||shimmer()||reflection()||mist())return 0;
   return 1+Math.floorMod(seed/13,3);
  }
  public float squeeze(){
