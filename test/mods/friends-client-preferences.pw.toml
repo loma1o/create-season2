@@ -1,8 +1,8 @@
 name = "Create Friends Client Preferences"
-filename = "friends-client-preferences-1.3.2.jar"
+filename = "friends-client-preferences-1.3.3.jar"
 side = "client"
 
 [download]
-url = "https://loma1o.github.io/create-season2/artifacts/friends-client-preferences-1.3.2.jar"
+url = "https://loma1o.github.io/create-season2/artifacts/friends-client-preferences-1.3.3.jar"
 hash-format = "sha256"
-hash = "c337b761aca8353fd12d449ad1ff387452965675a0f944bb8c89ba2533a6e538"
+hash = "f032448525635b97b4f6d68208d7c8e4048b33d0d7ec23dcb6c27890d34c1442"

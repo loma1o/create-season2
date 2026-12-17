@@ -19,10 +19,10 @@ abstract class SeaUniformsMixin {
         ShaderSea.register(holder);
         holder.uniform1f(net.irisshaders.iris.gl.uniform.UniformUpdateFrequency.PER_FRAME,
             "friendsCloudTime", (net.irisshaders.iris.gl.uniform.FloatSupplier)
-                () -> (float)friends.maritime.WeatherClock.seconds());
+                () -> (float)friends.maritime.WeatherClock.cloudSeconds());
         holder.uniform1f(net.irisshaders.iris.gl.uniform.UniformUpdateFrequency.PER_FRAME,
             "friendsCloudAltitude", (net.irisshaders.iris.gl.uniform.FloatSupplier)
-                net.antopfr.advancedweather.client.cloud.CloudState::altitude);
+                () -> 160.0f + net.antopfr.advancedweather.config.AWClientConfig.get().cloudHeightOffset);
     }
 
     // AW publishes cover after the sky pass. Iris' shared custom-uniform cache updates

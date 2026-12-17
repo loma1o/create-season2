@@ -300,3 +300,5 @@ Test 0.6.67 · Nature 1.6.43, Maritime 1.1.78. /fishtest raw от старых �
 Test 0.6.68 · Nature 1.6.44. LoadedFlightTarget отсеивает недоступную колонку до Level.getHeight в TargetingUtils.tryFindAir Fowl Play 1.2.4. Проверять повторным Spark по ветке BirdRandomPos.getAir и полёт птиц на границе чанков.
 
 Test 0.6.69 · Spark 1.10.124, side=both. Клиентский /sparkc подтверждён в NeoForgeClientSparkPlugin. README описывает ручное сохранение профиля и сопоставимый замер frame time. Серверный /spark использует прежний JAR.
+
+Test 0.6.70 · Nature 1.6.45, Maritime 1.1.79, Client Preferences 1.3.3. Для облаков использовать независимые локальные секунды, для волн сохранять ограниченную синхронизацию. Проверить настройки Cold Sweat и эффекты в Iris. Листорезы используют окрашенную текстуру для совместимости с шейдерами.

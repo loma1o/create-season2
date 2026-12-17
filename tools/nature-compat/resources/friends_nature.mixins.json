@@ -6,7 +6,7 @@
   "plugin": "friends.nature.FlowerHooks",
   "mixins": [
     "FaunaGroups", "GentleForage", "GentlePollination", "QuietPotoo",
-    "DeeperHat", "WhaleWater", "LoadedCrests", "LoadedWind", "LoadedGears", "LoadedFlightTarget", "TemplateImport",
+    "GhastGoalsAccess", "DeeperHat", "WhaleWater", "LoadedCrests", "LoadedWind", "LoadedGears", "LoadedFlightTarget", "TemplateImport",
     "CloudIndexMixin",
     "MawMixin",
     "BroodMixin",
@@ -101,7 +101,7 @@
     "defaultRequire": 1
   },
   "client": [
-    "LeafHue",
+    "LeafHue", "MobCompatLabels",
     "AlbumRevealMixin",
     "SeasonLeavesMixin",
     "FloatWaveMixin",

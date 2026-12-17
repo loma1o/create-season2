@@ -41,6 +41,7 @@ public final class ClientPreferences extends BuiltInLanguageLoader {
             migrate(game, "coldsweat/client.toml", "coldsweat", ClientPreferences::coldSweat);
             migrate(game, "coldsweat/client.toml", "coldsweat-water-particles", ClientPreferences::disableWaterParticles);
             migrate(game, "coldsweat/client.toml", "coldsweat-heat-sway", ClientPreferences::disableHeatSway);
+            migrate(game, "coldsweat/client.toml", "coldsweat-heat-visuals", ClientPreferences::restoreHeatVisuals);
             migrate(game, "DistantHorizons.toml", "dh-chat-warnings", ClientPreferences::distantHorizons);
             migrate(game, "terralith.json", "terralith-intro", ClientPreferences::terralith);
             migrate(game, "iris.properties", "complementary-r5.10", ClientPreferences::selectTestShader);
@@ -176,6 +177,16 @@ public final class ClientPreferences extends BuiltInLanguageLoader {
         Matcher group = Pattern.compile("(?m)^" + Pattern.quote(header) + "[ \\t]*$").matcher(text);
         if (group.find()) return group.replaceFirst(Matcher.quoteReplacement(header + newline + line));
         return text + newline + header + newline + line + newline;
+    }
+
+    private static String restoreHeatVisuals(String text) {
+        var config = new TomlParser().parse(text);
+        config.set("Accessibility.Distortion Effects", true);
+        for (String key : List.of("Accessibility.Heatstroke Border Opacity", "Accessibility.Heatstroke Blur Strength")) {
+            if (!(config.get(key) instanceof Number value) || value.doubleValue() == 0.0) config.set(key, 1.0);
+        }
+        config.set("Accessibility.Heatstroke Sway Amount", 0.0);
+        return new TomlWriter().writeToString(config);
     }
 
     private static String disableHeatSway(String text) {

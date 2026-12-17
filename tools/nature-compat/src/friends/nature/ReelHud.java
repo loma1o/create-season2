@@ -115,10 +115,10 @@ public final class ReelHud {
     float progress=Math.clamp((time-8)/(f.length-14f),0f,1f);
     float path=pattern<2?progress:(float)(.5-.5*Math.cos(progress*2*Math.PI));
     float cloud=150*((pattern&1)==0?path:1-path);
-    int width=48+pattern*5;
+    int width=62+pattern*5;
     for(int i=0;i<150;i++){
      float density=Math.clamp(1-Math.abs(i-cloud)/width,0f,1f)*envelope;
-     if(density>0)g.fill(left+i,top,left+i+1,bottom,(Math.round(density*231)<<24)|0x9aafbe);
+     if(density>0)g.fill(left+i,top,left+i+1,bottom,(Math.round(density*250)<<24)|0x9aafbe);
     }
    }
    if(f.fireflies()&&f.active()){
@@ -132,7 +132,7 @@ public final class ReelHud {
     }
    }
   }finally{g.disableScissor();}
-  if(f.mirage()||f.shimmer())g.fill(left-2,y+10,left+2,y+12,0xffadffdf);
+  if(f.mirage())g.fill(left-2,y+10,left+2,y+12,0xffadffdf);
   if(f.reflection()&&f.active()){
    int echo=left+Math.round(switch(pattern){
     case 0->150-pos;

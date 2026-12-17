@@ -6,4 +6,7 @@ Celsius = true
 "Show Food Effects" = false
 
 [Accessibility]
+"Distortion Effects" = true
+"Heatstroke Border Opacity" = 1.0
+"Heatstroke Blur Strength" = 1.0
 "Heatstroke Sway Amount" = 0.0

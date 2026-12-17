@@ -47,6 +47,10 @@ public final class Encounters {
  // Extra forms are transformations, never independent natural spawns.
  private static final Set<String> FORMS=Set.of("door_knight","decaying_zombie","siamese_skeletons","restless_spirit",
   "pumpkin_spirit","decrepit_skeleton","siamese_skeletonsleft","siamese_skeletonsright","seared_spirit_not_despawn");
+ private static void attribute(Mob mob,net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> key,double value){
+  var attribute=mob.getAttribute(key);
+  if(attribute!=null)attribute.setBaseValue(value);
+ }
  private static void tune(Mob mob,double hp,double range){
   var max=mob.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
   if(max!=null&&max.getBaseValue()!=hp){
@@ -61,6 +65,15 @@ public final class Encounters {
   if(!(ev.getEntity() instanceof Mob mob))return;
   if(mob instanceof Crawler){ev.setCanceled(true);return;}
   var id=BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());
+  if(!ev.getLevel().isClientSide()){
+   if(id.toString().equals("alexsmobs:bone_serpent")){
+    attribute(mob, net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, 8);
+   }else if(id.toString().equals("luminous_nether:guzzleghast")){
+    attribute(mob, net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, 8);
+    attribute(mob, net.minecraft.world.entity.ai.attributes.Attributes.FLYING_SPEED, 0.32);
+    attribute(mob, net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.27);
+   }
+  }
   if(id.getNamespace().equals("arphex")){
    if(!ALLOWED.contains(id.getPath()))ev.setCanceled(true);
    else if(id.getPath().equals("spider_prowler"))tune(mob,200,35);

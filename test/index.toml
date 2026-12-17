@@ -807,7 +807,7 @@ hash = "0fc339481f99f77eb35a86d4f243d98e3ae5bb5fa0b2bb5d5501d401c1bb8221"
 
 [[files]]
 file = "configureddefaults/config/coldsweat/client.toml"
-hash = "79fd9963865ac7ea2973a52f36eebd98757954ad15528729cb109fae295f996c"
+hash = "3ce5588a4e87ea9abed31ca8fd67fd0da0d6560120d06ecd18d7fe48cc9fd554"
 
 [[files]]
 file = "configureddefaults/config/create_avionics-client.toml"
@@ -1964,7 +1964,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-client-preferences.pw.toml"
-hash = "839204288f5599bb97696f8e424c6d7dfa6087a3f600746af1bdd6ed5419cde7"
+hash = "70596dab05e8088a22f27f58e86586a4bc4322fb50d9e8426fffd9d59fdd8e53"
 metafile = true
 
 [[files]]
@@ -1978,7 +1978,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-maritime-weather.pw.toml"
-hash = "3f52546096b2a764b85401436b02deedb5e5e243dd44f3a065240e31a8dd25fe"
+hash = "a4115961380e1b241513bd2974108f5d81b530b4e02603036892b431987285b9"
 metafile = true
 
 [[files]]
@@ -4838,7 +4838,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "e6b9c86a2fa9a14e581368c5928263dd44f4b55dd9a05a57c4fca6266303ee0f"
+hash = "6d215f408551594f3c780fe895b818dfa7bab9972d246878aca69d4ec92474a8"
 metafile = true
 
 [[files]]
