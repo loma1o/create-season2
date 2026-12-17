@@ -18,6 +18,9 @@ public class NatureCheck {
   for(String id:new String[]{"centipede_stalker","silverfish_spectre","millipede_marauder","beetle_bulwark","moth_moontracker"})
    check(Arthropods.mob("arphex",id),"ArPhEx coverage");
   check(Arthropods.mob("friends_nature_compat","cave_centipede")&&Arthropods.mob("naturalist","desert_scorpion"),"untagged mobs");
+  check(Arthropods.familiar("alexsmobs","leafcutter_ant")&&Arthropods.familiar("naturalist","ant"),"ant exemptions before tags");
+  check(!Arthropods.sound("alexsmobs","leafcutter_ant_queen_hurt")&&!Arthropods.sound("naturalist","entity.ant.step"),"ant sounds");
+  check(Arthropods.mob("arphex","ant")&&Arthropods.mob("minecraft","spider")&&Arthropods.sound("minecraft","entity.spider.step"),"keep other filters");
   check(!Arthropods.mob("naturalist","mammoth")&&!Arthropods.mob("bookofdragons","skrill"),"not arthropods");
   check(Arthropods.sound("arphex","creepy")&&Arthropods.sound("minecraft","entity.silverfish.step")&&Arthropods.sound("northstar","venus_scorpion_die"),"sounds");
   check(!Arthropods.sound("minecraft","entity.player.hurt")&&!Arthropods.sound("naturalist","entity.mammoth.ambient"),"preserve sounds");
