@@ -292,3 +292,5 @@ Test 0.6.63 · Nature 1.6.39. LoadedChunks.java зависит от Deeper, Whal
 Test 0.6.64 · Maritime Weather 1.1.76, Nature 1.6.40. WeatherClock обновляется в начале GameRenderer.render. Проверка tests/WeatherClockCheck.java принимает путь к ComplementaryReimagined_r5.10.zip. В игре сравнить после длинного тика с шейдерами и без, проверить смещение относительно корабля.
 
 Test 0.6.65 · Maritime Weather 1.1.77, Nature 1.6.41. Скорость облаков соответствует WindState.advance из Advanced Weather 0.1.4. При обновлении сверить формулу и обе сигнатуры Logger.info в Northstar Structures. WeatherClockCheck проверяет 20 секунд чередующихся поправок.
+
+Test 0.6.66 · Nature 1.6.42. Локальный /fishtest воспроизводит kind, seed и бонус через Tension и ReelHud. ReelTrialCheck проверяет 12 сценариев. Тестовые вводы отделены от Reel.Move. Для диагностики нужен raw-код из чата и описание действий игрока.

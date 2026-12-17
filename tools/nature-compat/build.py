@@ -12,7 +12,7 @@ classes=work/'classes';classes.mkdir(exist_ok=True)
 args=work/'compile.args'
 args.write_text('-encoding UTF-8 -proc:none -cp "'+cp+'" -d "'+classes.as_posix()+'" '+' '.join('"'+p.as_posix()+'"' for p in sorted(root.glob('src/**/*.java'))))
 subprocess.run(['D:/tool/prism/java/java-runtime-delta/bin/javac.exe','@'+str(args)],check=True)
-out=root.parents[1]/'artifacts/friends-nature-compat-1.6.41.jar'
+out=root.parents[1]/'artifacts/friends-nature-compat-1.6.42.jar'
 with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
  for base in [classes,root/'resources']:
   for p in sorted(base.rglob('*')):

@@ -12,6 +12,11 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public final class ReelHud {
  static final String[] names={"Спокойная","Юркая","Сильная","Хитрая","Упрямая"};
  static final int[] colors={0xffeeeeee,0xff67e2c6,0xffffca65,0xffc7a6ff};
+ @SubscribeEvent public static void tests(RegisterClientCommandsEvent e){ReelTrialCommands.register(e);}
+ @SubscribeEvent public static void leave(ClientPlayerNetworkEvent.LoggingOut e){
+  ReelTrialCommands.preview=null;
+  ReelTrialCommands.lastCatch=ReelTrialCommands.previous=null;
+ }
  static int record;
  static final String[] metals={"Старт","Бронза","Серебро","Золото","Жемчуг","Прилив","Бездна"};
  static final int[] edges={0,0xffd18a58,0xffc7dae6,0xffffca59,0xffffcfea,0xff47efdc,0xffa790ff};
@@ -46,6 +51,8 @@ public final class ReelHud {
    else if(mc.player!=null&&old>0)mc.player.displayClientMessage(Component.literal("Серия прервана · "+old),true);
    return;
   }
+  ReelTrialCommands.preview=null;
+  ReelTrialCommands.lastCatch=new ReelTrial(v.kind(),v.a(),v.c());
   fish=null;id=v.id();old=v.b();run=0;
 
   arm=0;awaitResult=0;fish=new Tension(v.kind(),v.a(),v.c());last=mc.options.keyUse.isDown();block=last;move(last?1:0);
@@ -53,15 +60,15 @@ public final class ReelHud {
  @SubscribeEvent public static void use(InputEvent.InteractionKeyMappingTriggered e){
   var mc=Minecraft.getInstance();
   if(!e.isUseItem()||mc.player==null)return;
-  if(fish!=null||arm>0||block){e.setCanceled(true);e.setSwingHand(false);return;}
+  if(fish!=null||ReelTrialCommands.preview!=null||arm>0||block){e.setCanceled(true);e.setSwingHand(false);return;}
   if(mc.player.fishing!=null&&mc.player.getItemInHand(e.getHand()).getItem() instanceof FishingRodItem)arm=40;
  }
  @SubscribeEvent public static void tick(ClientTickEvent.Post e){
   var mc=Minecraft.getInstance();
-  if(mc.player==null||!mc.player.isAlive()){fish=null;arm=0;block=false;return;}
+  if(mc.player==null||!mc.player.isAlive()){fish=null;ReelTrialCommands.preview=null;arm=0;block=false;return;}
   boolean down=mc.options.keyUse.isDown();
   if(!down){arm=0;block=false;}else if(arm>0)arm--;
-  if(fish==null)return;
+  if(fish==null){ReelTrialCommands.tick(down);return;}
   if(mc.screen!=null||!mc.isWindowActive())down=false;
   if(last!=down){last=down;move(down?1:0);}
   if(fish.age<fish.length)fish.step(down);
@@ -71,11 +78,12 @@ public final class ReelHud {
   }
  }
  @SubscribeEvent public static void draw(RenderGuiEvent.Post event){
-  var f=fish;var mc=Minecraft.getInstance();
+  var f=fish==null?ReelTrialCommands.preview:fish;var mc=Minecraft.getInstance();
   if(f==null||mc.options.hideGui||mc.screen!=null)return;
   var g=event.getGuiGraphics();int x=g.guiWidth()/2,y=g.guiHeight()/2+17;
   g.fill(x-89,y-2,x+89,y+39,0xde0b202b);
   border(g,x-90,y-3,180,43);
+  if(fish==null)g.drawCenteredString(mc.font,"ТЕСТ",x,y-13,0xff67e2c6);
   int grade=Tension.grade(f.good,f.length);
   g.drawCenteredString(mc.font,names[f.kind]+" · "+f.good+"/"+f.length+(grade==2?" · Идеал":grade==1?" · Хорошо":""),x,y+1,grade==2?0xffffca59:grade==1?0xff67e2c6:tint());
   g.fill(x-75,y+13,x+76,y+20,0xff375460);
@@ -155,6 +163,6 @@ public final class ReelHud {
   }
   float age=Math.max(0,f.age-1+alpha);
   g.fill(x-75,y+24,x-75+Math.round(150*(f.length-age)/f.length),y+25,tint());
-  g.drawCenteredString(mc.font,f.bonus()?(f.won()?"Бонус  +1 XP":"Золотая метка  ·  +1 XP"):f.eclipse()?"Затмение · между краями":f.fireflies()?"Светлячки":f.ripple()?"Рябь · по центру":f.reflection()?"Веди цельный ползунок":f.mist()?"Дымка":f.mirage()?"Цель с отметкой сверху":switch(f.variation()){case 1->"Сужение в середине";case 2->"Течение в середине";case 3->"Затишье в середине";default->"Зажми →   ·   ← Отпусти";},x,y+28,0xffe6f4f4);
+  g.drawCenteredString(mc.font,f.bonus()&&fish==null?(f.won()?"Метка взята":"Золотая метка"):f.bonus()?(f.won()?"Бонус  +1 XP":"Золотая метка  ·  +1 XP"):f.eclipse()?"Затмение · между краями":f.fireflies()?"Светлячки":f.ripple()?"Рябь · по центру":f.reflection()?"Веди цельный ползунок":f.mist()?"Дымка":f.mirage()?"Цель с отметкой сверху":switch(f.variation()){case 1->"Сужение в середине";case 2->"Течение в середине";case 3->"Затишье в середине";default->"Зажми →   ·   ← Отпусти";},x,y+28,0xffe6f4f4);
  }
 }
