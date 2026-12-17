@@ -1,0 +1,12 @@
+name = "AeroEngine"
+filename = "AeroEngine-1.3.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/CRh10iJF/versions/eqi1VZul/AeroEngine-1.3.0.jar"
+hash-format = "sha256"
+hash = "5d9f86d8345beb25189e21044ecd19c9140c77c6e9010fb1a7f2250fde775e05"
+
+[update.modrinth]
+mod-id = "CRh10iJF"
+version = "eqi1VZul"

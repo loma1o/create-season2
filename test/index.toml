@@ -319,7 +319,7 @@ hash = "7aac944a8ca716b5efed14b259b2415f6f96321a032cac8f26e508c18c3e0786"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_iron_small.json.patch"
-hash = "ba91a4d25fd0a2035e020b32e480363013361aa1dbd3aa6b1125216e566c5d84"
+hash = "cdcfb1f482e7a5e897d682b2d90ccd29e86e3fb1d98752259ef6e5f80736d2dc"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_iron_upper.json.patch"
@@ -1988,7 +1988,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-ore-guide.pw.toml"
-hash = "3d75d3ac649253ce7a00264f7db7a7e1cfdf4e345e358c843710eca20083bae0"
+hash = "88eb20113df060353f5d6cc767562a3e97eca09ccdaf62929d5f0c2d4b7a0753"
 metafile = true
 
 [[files]]
@@ -5688,9 +5688,22 @@ hash = "b27f00231c75d77c4566e4809f542afdd96ae0f90f4a5f462ecb4621ffb48fd4"
 
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/overworld_netherite_ore/worldgen/placed_feature/deepslate_ancient_debris_ore.json"
-hash = "71a69a8fed3c23a4494e48075e03542c9dd8665a774b12bbdc92bc8cb3a65744"
+hash = "32e1e3577ef231bba1c6a13ee2b8d65887d8edce9c47fb81544ac11d710b2314"
 
 [[files]]
 file = "mods/skys-overworld-netherite.pw.toml"
 hash = "479d787bdeef6c72708c873cc69708e9f66642b554d470fbfd16b8c7603072f8"
+metafile = true
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/recipe/aviation_from_create_engines.json"
+hash = "9055fe4fe29117a1bef23e1897045b82bf1f81ec09b0fc5def4b39c835094a4c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/recipe/aviation_from_petrochem.json"
+hash = "0c485d1b3db3f413a7f3538f4eb52e6fd2ecf62e94fc8acf33812315ce1d1a49"
+
+[[files]]
+file = "mods/aeroengine.pw.toml"
+hash = "e174a3e150314d51fb0607a0968b6589bae3940fb9e9d36ace660dd5c99b03e7"
 metafile = true

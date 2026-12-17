@@ -36,13 +36,14 @@ def generate():
         if record:
             bands.setdefault(ore, []).append([lo, hi, weight / count if rare else weight * count, kind])
 
-    # Preserve the original background and add three shallow-to-deep rolls.
+    # Add seven rolls confined to the deep mining band.
     place("minecraft:ore_iron_small", [
-        ("/placement/0/count", 13),
+        ("/placement/0/count", 20),
         ("/placement/2/height", {"type": "minecraft:weighted_list", "distribution": [
             {"weight": 10, "data": height("uniform", -256, 160)},
-            {"weight": 3, "data": height("uniform", -256, 255)}]})])
-    bands["iron"] = [[-256, 160, 10, "uniform"], [-256, 255, 3, "uniform"]]
+            {"weight": 3, "data": height("uniform", -256, 255)},
+            {"weight": 7, "data": height("uniform", -256, 64)}]})])
+    bands["iron"] = [[-256, 160, 10, "uniform"], [-256, 255, 3, "uniform"], [-256, 64, 7, "uniform"]]
     band("iron", "minecraft:ore_iron_middle", 16, 176, 11)
     iron_upper = [(8, 128, 520), (1, 480, 928)]
     span("minecraft:ore_iron_upper", 2, {"type": "minecraft:weighted_list", "distribution": [
@@ -116,7 +117,7 @@ def generate():
                                     ("/placement/0/count", count)])
     place("northstar:mars_ore_iron_small", [("/placement/2/height/max_inclusive", {"absolute": 319})])
 
-    bands["sky"] = [[-232, -184, 1/16, "uniform"]]
+    bands["sky"] = [[-232, -184, 1/4, "uniform"]]
     items = {
         "sky": ("overworld_netherite_ore", ["deepslate_ancient_debris_ore", "ancientdebrispiece", "large_ancient_shard"]),
         "iron": ("minecraft", ["iron_ore", "deepslate_iron_ore", "raw_iron", "iron_ingot"]),
@@ -146,7 +147,7 @@ def generate():
         peak = lo + chances.index(max(chances))
         text = f"Y {lo}…{hi} · пик {peak}"
         if ore == "sky":
-            text = "Y −232…−184 · в среднем 1 проба на 16 чанков"
+            text = "Y −232…−184 · в среднем 1 проба на 4 чанка"
         elif ore == "gold":
             text = f"Y −248…48 · пик {peak} в обычных биомах\nВ холодных больше серебра. Бесплодные земли · ещё Y 112…416"
         elif ore in ("diamond", "platinum"):

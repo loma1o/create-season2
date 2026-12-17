@@ -2,7 +2,7 @@
   {
     "op": "replace",
     "path": "/placement/0/count",
-    "value": 13
+    "value": 20
   },
   {
     "op": "replace",
@@ -31,6 +31,18 @@
             },
             "max_inclusive": {
               "absolute": 255
+            }
+          }
+        },
+        {
+          "weight": 7,
+          "data": {
+            "type": "minecraft:uniform",
+            "min_inclusive": {
+              "absolute": -256
+            },
+            "max_inclusive": {
+              "absolute": 64
             }
           }
         }

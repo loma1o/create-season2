@@ -5,12 +5,12 @@
       "overworld_netherite_ore:ancientdebrispiece",
       "overworld_netherite_ore:large_ancient_shard"
     ],
-    "text": "Y −232…−184 · в среднем 1 проба на 16 чанков",
+    "text": "Y −232…−184 · в среднем 1 проба на 4 чанка",
     "bands": [
       [
         -232,
         -184,
-        0.0625,
+        0.25,
         "uniform"
       ]
     ]
@@ -34,6 +34,12 @@
         -256,
         255,
         3,
+        "uniform"
+      ],
+      [
+        -256,
+        64,
+        7,
         "uniform"
       ],
       [
