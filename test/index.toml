@@ -315,11 +315,11 @@ hash = "d0ac36d20beaa3b61ce1d3cc0f9a43e28a95c2ffca7d2cc852cc5af5c30c8854"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_iron_middle.json.patch"
-hash = "c967ba14a38b5c867d607121b4e358480080cceb530f0561d6318011222b8160"
+hash = "7aac944a8ca716b5efed14b259b2415f6f96321a032cac8f26e508c18c3e0786"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_iron_small.json.patch"
-hash = "e2c08a104e7a57172569d75db98a591ed4e9246af69ba09779a6717d4f831b71"
+hash = "ba91a4d25fd0a2035e020b32e480363013361aa1dbd3aa6b1125216e566c5d84"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/minecraft/worldgen/placed_feature/ore_iron_upper.json.patch"
@@ -1988,7 +1988,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-ore-guide.pw.toml"
-hash = "cf7fd03c3af5e33c6bf321f0511c57796689c709e08f77156f79832ef33caf31"
+hash = "d58f0c03e61908030aea4ccfc7cd146db6789b95b58236bfea21f2346aef0e82"
 metafile = true
 
 [[files]]
@@ -4848,7 +4848,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "cd6a6498c63eb73ab9506ca008ed3840d9e42a78becc0086339fc93103d01c35"
+hash = "4fd708264b74649fb5b5f915ee5cb35b3274c736e0f51f84628fd10770b0b901"
 metafile = true
 
 [[files]]

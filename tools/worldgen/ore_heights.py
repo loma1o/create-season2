@@ -36,8 +36,14 @@ def generate():
         if record:
             bands.setdefault(ore, []).append([lo, hi, weight / count if rare else weight * count, kind])
 
-    band("iron", "minecraft:ore_iron_small", -256, 160, 10, "uniform")
-    band("iron", "minecraft:ore_iron_middle", 16, 176, 10)
+    # Preserve the original background and add three shallow-to-deep rolls.
+    place("minecraft:ore_iron_small", [
+        ("/placement/0/count", 13),
+        ("/placement/2/height", {"type": "minecraft:weighted_list", "distribution": [
+            {"weight": 10, "data": height("uniform", -256, 160)},
+            {"weight": 3, "data": height("uniform", -256, 255)}]})])
+    bands["iron"] = [[-256, 160, 10, "uniform"], [-256, 255, 3, "uniform"]]
+    band("iron", "minecraft:ore_iron_middle", 16, 176, 11)
     iron_upper = [(8, 128, 520), (1, 480, 928)]
     span("minecraft:ore_iron_upper", 2, {"type": "minecraft:weighted_list", "distribution": [
         {"weight": w, "data": height("trapezoid", lo, hi)} for w, lo, hi in iron_upper]})

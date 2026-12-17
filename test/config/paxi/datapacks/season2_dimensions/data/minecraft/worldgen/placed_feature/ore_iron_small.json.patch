@@ -1,20 +1,40 @@
 [
   {
     "op": "replace",
-    "path": "/placement/2/height",
-    "value": {
-      "type": "minecraft:uniform",
-      "min_inclusive": {
-        "absolute": -256
-      },
-      "max_inclusive": {
-        "absolute": 160
-      }
-    }
+    "path": "/placement/0/count",
+    "value": 13
   },
   {
     "op": "replace",
-    "path": "/placement/0/count",
-    "value": 10
+    "path": "/placement/2/height",
+    "value": {
+      "type": "minecraft:weighted_list",
+      "distribution": [
+        {
+          "weight": 10,
+          "data": {
+            "type": "minecraft:uniform",
+            "min_inclusive": {
+              "absolute": -256
+            },
+            "max_inclusive": {
+              "absolute": 160
+            }
+          }
+        },
+        {
+          "weight": 3,
+          "data": {
+            "type": "minecraft:uniform",
+            "min_inclusive": {
+              "absolute": -256
+            },
+            "max_inclusive": {
+              "absolute": 255
+            }
+          }
+        }
+      ]
+    }
   }
 ]

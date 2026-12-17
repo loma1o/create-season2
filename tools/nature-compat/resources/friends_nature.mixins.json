@@ -4,6 +4,7 @@
   "package": "friends.nature.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "AlbumRewardMixin",
     "BrushBreakMixin",
     "CaveRadiusMixin",
     "SpiderPursuitMixin",
@@ -87,6 +88,7 @@
     "defaultRequire": 1
   },
   "client": [
+    "AlbumRevealMixin",
     "FloatWaveMixin",
     "DeeperFlashMixin",
     "GravelJadeMixin",
