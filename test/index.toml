@@ -807,7 +807,7 @@ hash = "0fc339481f99f77eb35a86d4f243d98e3ae5bb5fa0b2bb5d5501d401c1bb8221"
 
 [[files]]
 file = "configureddefaults/config/coldsweat/client.toml"
-hash = "f6da4610cfbc5da7f5830326c372ff0082885e8722713cba3050d86fb65cd765"
+hash = "79fd9963865ac7ea2973a52f36eebd98757954ad15528729cb109fae295f996c"
 
 [[files]]
 file = "configureddefaults/config/create_avionics-client.toml"
@@ -1964,7 +1964,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-client-preferences.pw.toml"
-hash = "a7b1ebcd6906b1e133a908a39cba17440d1514da7778c5b14faa65818e53d928"
+hash = "839204288f5599bb97696f8e424c6d7dfa6087a3f600746af1bdd6ed5419cde7"
 metafile = true
 
 [[files]]

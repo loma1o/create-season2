@@ -40,6 +40,7 @@ public final class ClientPreferences extends BuiltInLanguageLoader {
             migrate(game, "fancymenu/options.txt", "fancymenu", ClientPreferences::fancyMenu);
             migrate(game, "coldsweat/client.toml", "coldsweat", ClientPreferences::coldSweat);
             migrate(game, "coldsweat/client.toml", "coldsweat-water-particles", ClientPreferences::disableWaterParticles);
+            migrate(game, "coldsweat/client.toml", "coldsweat-heat-sway", ClientPreferences::disableHeatSway);
             migrate(game, "DistantHorizons.toml", "dh-chat-warnings", ClientPreferences::distantHorizons);
             migrate(game, "terralith.json", "terralith-intro", ClientPreferences::terralith);
             migrate(game, "iris.properties", "complementary-r5.10", ClientPreferences::selectTestShader);
@@ -175,6 +176,14 @@ public final class ClientPreferences extends BuiltInLanguageLoader {
         Matcher group = Pattern.compile("(?m)^" + Pattern.quote(header) + "[ \\t]*$").matcher(text);
         if (group.find()) return group.replaceFirst(Matcher.quoteReplacement(header + newline + line));
         return text + newline + header + newline + line + newline;
+    }
+
+    private static String disableHeatSway(String text) {
+        var config = new TomlParser().parse(text);
+        String key = "Accessibility.Heatstroke Sway Amount";
+        if (config.get(key) instanceof Number n && n.doubleValue() == 0.0) return text;
+        config.set(key, 0.0);
+        return new TomlWriter().writeToString(config);
     }
 
     private static String coldSweat(String text) {

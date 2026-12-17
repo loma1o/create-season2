@@ -4,3 +4,6 @@ Celsius = true
 
 [HUD]
 "Show Food Effects" = false
+
+[Accessibility]
+"Heatstroke Sway Amount" = 0.0

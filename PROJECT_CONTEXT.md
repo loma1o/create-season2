@@ -268,3 +268,5 @@ Test 0.6.51 · Железо между 0.6.46 и 0.6.49, JEI 1.2.6. Менять
 Test 0.6.52 · Touch’n Motion и EMF Compat Core только на клиенте. FA Player Extension подключён через test/config/paxi/resourcepacks как метафайл packwiz. Проверить анимации в игре.
 
 Test 0.6.53 · Nature 1.6.31. При смене Animal Husbandry проверить обе сверки типа в FlowerHooks и перенос данных при стрижке Moobloom. Friends & Foes 5.0.8 закреплён. Touch’n Motion на обеих сторонах. Проверить в игре пикирующих гастов, разведение, жесты и метки рыбалки.
+
+Test 0.6.54 · Client Preferences 1.3.2. Для отключения качания при жаре используем Accessibility.Heatstroke Sway Amount = 0.0 и одноразовую миграцию coldsweat-heat-sway.
