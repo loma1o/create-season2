@@ -1,0 +1,3 @@
+[
+  {"op": "replace", "path": "/result", "value": {"id": "supplementaries:ash", "count": 4}}
+]

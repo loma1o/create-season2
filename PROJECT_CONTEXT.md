@@ -280,3 +280,5 @@ Test 0.6.57 · Nature 1.6.34. Поддерживать Temperaments.java вме�
 Test 0.6.58 · Northstar. Патчи season2_dimensions для placed_feature и biome зависят от порядка placement и spawners в Northstar Redux 0.6.6 и расширениях Марса и Венеры. При обновлении сверять ID по индексам.
 
 Test 0.6.59 · Проверять versionRange Nature при обновлении Maritime Weather на обеих сторонах. Сверять метаданные активных JAR до публикации.
+
+Test 0.6.60 · CloudIndexMixin зависит от единственного вызова RecipeHolder.id в buildIndexes CloudWorks 1.0.4 и ветки пропуска null. При обновлении перепроверять их и итоговые счётчики индекса AppleSeed.
