@@ -4838,7 +4838,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "19224fbc13db35348e59598f3d5b54ec6916146d6e0bcc003cdcdb115b645853"
+hash = "dc49b6129ee6a2f2584229f1d53d884b4ac2e78fa84f9b058cdba52143374fad"
 metafile = true
 
 [[files]]
@@ -5707,3 +5707,27 @@ hash = "0c485d1b3db3f413a7f3538f4eb52e6fd2ecf62e94fc8acf33812315ce1d1a49"
 file = "mods/aeroengine.pw.toml"
 hash = "e174a3e150314d51fb0607a0968b6589bae3940fb9e9d36ace660dd5c99b03e7"
 metafile = true
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/c/tags/fluid/kerosene.json"
+hash = "9410fb782473bbe96385f7db82dce1288a52f88f062e3fca69f9447a21f0806b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/createpropulsion/thruster_fuels/friends_aeroengineering.json"
+hash = "dbb6043f5303f7870b4ed948fac2fcfe9cd46c149e3564eab9c9923cbafb4a6c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/createpropulsion/thruster_fuels/friends_create_engines.json"
+hash = "83b496ec00f9b19e4ec69e7d74f91da557e13c4e69607e5159a07609779ed26e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/createpropulsion/thruster_fuels/friends_petrochem.json"
+hash = "bc5c6c2a363a91810c7ad0b4ec229a71f357aaa8f4c483cec1c6b17470f41efd"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/recipe/silver_to_caverns_and_chasms.json"
+hash = "b6ed84f6892a2a22f5751a052e731d32e8e09da5e53cc00336bed5be03ac854a"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/recipe/silver_to_occultism.json"
+hash = "e39a1adbd08f9d06f33f03887585d9a09d5cf59d71a93b3f9cf2fcc65b98a77d"

@@ -4,6 +4,7 @@
   "package": "friends.nature.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "KeroseneMixin",
     "AlbumRewardMixin",
     "AlbumStackMixin",
     "AlbumTransferMixin",

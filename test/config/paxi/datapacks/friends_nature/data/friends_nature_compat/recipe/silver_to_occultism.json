@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "caverns_and_chasms:silver_ingot"
+  },
+  "result": {
+    "id": "occultism:silver_ingot",
+    "count": 1
+  }
+}
