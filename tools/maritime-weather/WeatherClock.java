@@ -10,7 +10,8 @@ public final class WeatherClock {
     public static double driftX() { return x; }
     public static double driftZ() { return z; }
 
-    public static void frame(Object level, long now, boolean paused, double target, double windX, double windZ) {
+    public static void frame(Object level, long now, boolean paused, double target, double windX, double windZ,
+                             double velocityX, double velocityZ) {
         if (world != level) {
             world = level;
             time = target;
@@ -21,9 +22,13 @@ public final class WeatherClock {
             double dt = Math.clamp((now - last) * 1e-9, 0.0, 0.1);
             time += dt;
             time += dt * Math.clamp((target - time) * 0.4, -0.10, 0.10);
-            // AW transmits accumulated displacement, including corrections between packets.
+            // Integrate the prevailing wind independently of AW packet corrections.
+            // A stale position can trim at most 15% of motion, never reverse it.
+            x += velocityX * dt;
+            z += velocityZ * dt;
             double dx = windX - x, dz = windZ - z;
-            double blend = Math.min(-Math.expm1(-dt * 5), dt * 32 / Math.max(1e-9, Math.hypot(dx, dz)));
+            double limit = 0.15 * Math.hypot(velocityX, velocityZ) * dt;
+            double blend = Math.min(-Math.expm1(-dt * 0.5), limit / Math.max(1e-9, Math.hypot(dx, dz)));
             x += dx * blend;
             z += dz * blend;
         }

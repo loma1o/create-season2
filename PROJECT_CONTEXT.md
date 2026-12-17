@@ -290,3 +290,5 @@ Test 0.6.62 · Муравьи Alex’s Mobs и Naturalist исключены и�
 Test 0.6.63 · Nature 1.6.39. LoadedChunks.java зависит от Deeper, Whale, CrestParticles, LocalSea и GNKinetics. Проверять повторным Spark под нагрузкой, отдельно соединение на границе чанков. F8 использует touchnmotion.enabled в клиентском EMF Compat Core. Исчезновение игрока и источник пустых ItemStack требуют проверки.
 
 Test 0.6.64 · Maritime Weather 1.1.76, Nature 1.6.40. WeatherClock обновляется в начале GameRenderer.render. Проверка tests/WeatherClockCheck.java принимает путь к ComplementaryReimagined_r5.10.zip. В игре сравнить после длинного тика с шейдерами и без, проверить смещение относительно корабля.
+
+Test 0.6.65 · Maritime Weather 1.1.77, Nature 1.6.41. Скорость облаков соответствует WindState.advance из Advanced Weather 0.1.4. При обновлении сверить формулу и обе сигнатуры Logger.info в Northstar Structures. WeatherClockCheck проверяет 20 секунд чередующихся поправок.
