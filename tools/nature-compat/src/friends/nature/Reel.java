@@ -155,6 +155,7 @@ public final class Reel {
     d.putInt("run",run);d.putInt("best",Math.max(run,d.getInt("best")));
    }
   }
+  AnglerPouch.award(p,grade);
   int xp=grade==2?r.xp:grade==1?(r.xp+p.getRandom().nextInt(2))/2:0;
   if(r.fish.won())xp++;
   if(xp>0)p.giveExperiencePoints(xp);

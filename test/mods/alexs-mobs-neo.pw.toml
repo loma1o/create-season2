@@ -1,0 +1,12 @@
+name = "Alex's Mobs Neo"
+filename = "alexsmobs-1.22.10.jar"
+side = "both"
+
+[download]
+url = "https://edge.forgecdn.net/files/9585/134/alexsmobs-1.22.10.jar"
+hash-format = "sha256"
+hash = "6c4bb0e4978f18e4a89e7e9f566c193d2824396149b4f1d1dda96432ff41dc2b"
+
+[update.curseforge]
+project-id = 1613387
+file-id = 9585134

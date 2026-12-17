@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "nether_wastes",
+    "basalt_deltas"
+  ],
+  "spawners": {
+    "type": "luminous_nether:glider",
+    "weight": 5,
+    "minCount": 1,
+    "maxCount": 2
+  }
+}

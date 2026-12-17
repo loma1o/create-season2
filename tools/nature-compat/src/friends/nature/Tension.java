@@ -10,6 +10,17 @@ public final class Tension {
  public final float radius;
  public Tension(int kind,int seed){this(kind,seed,0);}
  public Tension(int kind,int seed,int bonus){radius=RADIUS+1.5f*Math.max(0,Math.min(3,bonus));this.kind=kind;this.seed=seed;length=48+Math.floorMod(seed,29);prevCenter=center();}
+ // One cue per round, visible for a few ticks before it affects control.
+ public int variation(){
+  if(kind==0||bonus()||mirage()||shimmer())return 0;
+  return 1+Math.floorMod(seed/13,3);
+ }
+ public float squeeze(){
+  if(variation()!=1)return 1;
+  return 1-.22f*Math.max(0,1-Math.abs(age-length*.5f)/12f);
+ }
+ public boolean surge(){return variation()==2 && age>=length/2 && age<length/2+8;}
+ public boolean slack(){return variation()==3 && Math.abs(age-length/2)<6;}
  public float center(){
   double t=age*.105+Math.floorMod(seed,63)*.1;
   double f=switch(kind){
@@ -19,6 +30,10 @@ public final class Tension {
    case 4->.98*Math.sin(t*.65);
    default->.45*Math.sin(t);
   };
+  if(variation()==3){
+   double envelope=Math.max(0,1-Math.abs(age-length*.5)/12);
+   f=f*(1-envelope*.85);
+  }
   return 50+(radius==RADIUS?(int)(f*29):(float)(f*29));
  }
  // Shared seed keeps optional cues deterministic on client and server.
@@ -31,9 +46,9 @@ public final class Tension {
  public boolean won(){return bonus() && treasureTicks>=6;}
  public void step(boolean hold){
   prevPos=pos;prevCenter=center();
-  pos=Math.max(0,Math.min(100,pos+(hold?5:-4)-(kind==2?2:0)));
+  pos=Math.max(0,Math.min(100,pos+(hold?5:-4)-(kind==2?2:0)+(surge()?(kind==2?1:-1):0)));
   age++;
-  if(Math.abs(pos-center())<=radius)good++;
+  if(Math.abs(pos-center())<=radius*squeeze())good++;
   if(bonus() && active() && !won() && Math.abs(pos-gold())<=7)treasureTicks++;
  }
  public static int grade(int hits,int ticks){return hits*3>=ticks*2?2:hits*3>=ticks?1:0;}

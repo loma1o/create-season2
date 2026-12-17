@@ -1,0 +1,12 @@
+name = "Luminous Nether"
+filename = "Luminous Nether V1.3.4 - NeoForge 1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://edge.forgecdn.net/files/8995/853/Luminous%20Nether%20V1.3.4%20-%20NeoForge%201.21.1.jar"
+hash-format = "sha256"
+hash = "55fb45cbdc4b093f8eefa21b919e4853a862daeb0415c7a6cdfd7e3e3eafb33b"
+
+[update.curseforge]
+project-id = 1078098
+file-id = 8995853

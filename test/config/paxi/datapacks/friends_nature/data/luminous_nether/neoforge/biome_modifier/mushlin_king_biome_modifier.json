@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "luminous_nether:fungal_plains",
+  "spawners": {
+    "type": "luminous_nether:mushlin_king",
+    "weight": 1,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

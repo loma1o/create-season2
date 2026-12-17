@@ -4838,7 +4838,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "efda49aab6264961019a7dfdebd07c484673df11ae3bf55e4b97ff2959bb1e3f"
+hash = "cac61e5c54048adee6196c3b0fca381308f05c563221e212aae2e45cc481bacd"
 metafile = true
 
 [[files]]
@@ -5754,4 +5754,185 @@ hash = "a5f089216834852e7358ee0297dfbb76ea83af643e824f4f160d9f689f2735d6"
 [[files]]
 file = "mods/friends-and-foes.pw.toml"
 hash = "c72365c5adc396d6f085708e47853bfdb4a2e100d9f0d3e5b58ac912d90d436c"
+metafile = true
+
+[[files]]
+file = "config/alexsmobs.toml"
+hash = "adc8158666849453db87b87d8577e69e8c2281febdd4cd6f50052205f566fd2d"
+
+[[files]]
+file = "config/monsterplus-common.toml"
+hash = "78b5334ed6b93f159a86f0223d996d8e1e5b71833a56aed01675782b3ff22dd7"
+
+[[files]]
+file = "config/nethermaw.json"
+hash = "752ee3fbd044f9d9a34b8b24e58cac7f2e01110bcfa76e328f2a935049073369"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/alexsmobs/neoforge/biome_modifier/am_leafcutter_ant_spawns.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/luminous_nether/blueprint/modded_biome_slices/ash_forest_slice.json"
+hash = "1175668380329953316131f03c9dcfcc3c37bb20ad72d5bf5c4f4bf78eb122b6"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/luminous_nether/blueprint/modded_biome_slices/fungal_plains_slice.json"
+hash = "81fae390ddf318d2a39e4094aa2ca02bfc696bfa37601c1882e6b04a2e101c5b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/luminous_nether/neoforge/biome_modifier/basalt_executioner_biome_modifier.json"
+hash = "53bf78e879a03301cc37db6426376b84e2866826584868e8faf7c294ba406fd2"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/luminous_nether/neoforge/biome_modifier/crimson_walker_biome_modifier.json"
+hash = "55c11d808dfa0b8667f2643f9ac36c7e8c27c4633c65b975d0651ec632ff85b6"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/luminous_nether/neoforge/biome_modifier/cultist_rider_biome_modifier.json"
+hash = "f3c01ac2439125444b5c49ab0da99b72b6b3370aee50ffa93089aab9fbb76a6b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/luminous_nether/neoforge/biome_modifier/glider_biome_modifier.json"
+hash = "2a88dab870e8eb7945eceda548122ea75a0a438784c838ebcaa8c100a9e7e8b6"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/luminous_nether/neoforge/biome_modifier/guzzleghast_biome_modifier.json"
+hash = "713e2490741c94bcba84c5925d90c6f22dfecc038f5cc62eb47f384250fee0f6"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/luminous_nether/neoforge/biome_modifier/mushlin_bumper_biome_modifier.json"
+hash = "e3c3b0dbe6d48732ae9643d16a4aeaa8cb366b895bc4fb41f3438da2d58d07f6"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/luminous_nether/neoforge/biome_modifier/mushlin_king_biome_modifier.json"
+hash = "1deff33704a30372845c59d76978a0fe3caea699f0baefb27ed395bf21ab9b3e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/luminous_nether/neoforge/biome_modifier/piglin_cultist_biome_modifier.json"
+hash = "48c4826cf3d65b99c9d5148c7fc366ae4983a962d4406e68744825c7233cc98f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/luminous_nether/neoforge/biome_modifier/piglin_cultist_leader_biome_modifier.json"
+hash = "5a07fe6702d4751b132e1f725abe7a88d1e24f39e0aab15a2fade38baabdcdd1"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/luminous_nether/neoforge/biome_modifier/piglin_executioner_biome_modifier.json"
+hash = "71d8a34f37e03ca36fc5f862ebd805747e27d23d3f1c2a896c5d381bbcb50358"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/luminous_nether/neoforge/biome_modifier/revenant_skeleton_biome_modifier.json"
+hash = "85b8824ce658bc0635f4ab452e612580354ab79dfae7ae15deda9290ee705da3"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/luminous_nether/neoforge/biome_modifier/soul_furnace_biome_modifier.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/luminous_nether/neoforge/biome_modifier/spirit_biome_modifier.json"
+hash = "4a43f54f4debd516891235a9efeaaccc25fb8bdf06f96edcbba1de79a527668a"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/luminous_nether/neoforge/biome_modifier/the_furnace_biome_modifier.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/luminous_nether/neoforge/biome_modifier/zombie_cultist_rider_biome_modifier.json"
+hash = "349bfb0500e63f54fb37e81e254ec588a169865ef9d71b72f3a16aea024c9acb"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/luminous_nether/neoforge/biome_modifier/zombie_piglin_cultist_biome_modifier.json"
+hash = "bce14e61ab461a16b6ae30b37d9c5e56ee7a3c3ca0151c54fbd55daa03407310"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/luminous_nether/neoforge/biome_modifier/zombie_piglin_cultist_leader_biome_modifier.json"
+hash = "df57ad672ae54bd3a46308c96129baac5f2d29ac069a8deabef155487f02968b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/luminous_nether/worldgen/biome/ash_forest.json"
+hash = "d485c89b543ab2c074bfe6886f7f255008d2d71224b3bf6293394a273707aa19"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/monsterplus/neoforge/biome_modifier/abyssologer.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/monsterplus/neoforge/biome_modifier/ancient_hero.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/monsterplus/neoforge/biome_modifier/crystal_zombie.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/monsterplus/neoforge/biome_modifier/demon_eye.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/monsterplus/neoforge/biome_modifier/desert_acolyte.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/monsterplus/neoforge/biome_modifier/desert_sorceress.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/monsterplus/neoforge/biome_modifier/ender_eye.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/monsterplus/neoforge/biome_modifier/glow_skeleton.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/monsterplus/neoforge/biome_modifier/lava_squid.json"
+hash = "2272f29182284621a0e7e61ca398c0e95d224a46d26258b69a8d84679379ec04"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/monsterplus/neoforge/biome_modifier/mother_lava_squid.json"
+hash = "dff55eaa2b7e1f2e5f728e7154f79e221bec662d85d658cca4b41de341211590"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/monsterplus/neoforge/biome_modifier/overgrown_skeleton.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/monsterplus/neoforge/biome_modifier/soul.json"
+hash = "52d31261c5b59a0aa3187be67bfc6353706609126e2ee4959a776654147e8a4e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/monsterplus/neoforge/biome_modifier/spectral_skull.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/monsterplus/neoforge/biome_modifier/swamp_zombie.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/monsterplus/neoforge/biome_modifier/wisp.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "mods/alexs-mobs-neo.pw.toml"
+hash = "5d47b3049bfae86658c95dcc8802441b22b6d20227b10702756a280dda152784"
+metafile = true
+
+[[files]]
+file = "mods/citadel-neo.pw.toml"
+hash = "3cc071feecef123968c9714ccb74bff06c975fae92743e516a31e9d69c853d5f"
+metafile = true
+
+[[files]]
+file = "mods/luminous-nether.pw.toml"
+hash = "b47c5131ce022fe1cce89e1f4d1fe5b39bbb9570e13192795a934786b01486c9"
+metafile = true
+
+[[files]]
+file = "mods/monster-plus.pw.toml"
+hash = "305be48f77e621840e8bc367d0ee8b4375e5f969c00d42e42b2f294f8271e0d8"
+metafile = true
+
+[[files]]
+file = "mods/the-nethermaw.pw.toml"
+hash = "a6e0c3036c8db79dc25895c849319853f2aa15bc851db2387375395010470461"
 metafile = true

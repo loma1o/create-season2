@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "luminous_nether:fungal_plains",
+  "spawners": {
+    "type": "luminous_nether:cultist_rider",
+    "weight": 5,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

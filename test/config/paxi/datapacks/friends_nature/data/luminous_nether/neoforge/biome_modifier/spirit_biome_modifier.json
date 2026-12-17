@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "luminous_nether:ash_forest",
+  "spawners": {
+    "type": "luminous_nether:spirit",
+    "weight": 14,
+    "minCount": 1,
+    "maxCount": 2
+  }
+}

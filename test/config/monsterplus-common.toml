@@ -1,0 +1,17 @@
+[spawnconfig]
+do_abyssologer_darkness = false
+spawn_abyssologer = false
+spawn_crystal_zombie = false
+spawn_swamp_zombie = false
+spawn_glow_skeleton = false
+spawn_lava_squid = true
+spawn_mother_lava_squid = true
+spawn_overgrown_skeleton = false
+spawn_demon_eye = false
+spawn_ender_eye = false
+spawn_ancient_hero = false
+spawn_wisp = false
+spawn_soul = true
+spawn_spectral_skull = false
+spawn_desert_acolyte = false
+spawn_desert_sorceress = false

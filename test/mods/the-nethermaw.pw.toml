@@ -1,0 +1,12 @@
+name = "The Nethermaw"
+filename = "nethermaw-neoforge-1.21.1-3.0.0.jar"
+side = "both"
+
+[download]
+url = "https://edge.forgecdn.net/files/9110/224/nethermaw-neoforge-1.21.1-3.0.0.jar"
+hash-format = "sha256"
+hash = "b78a8e073f321ae108d1842ac87dc14e62f80ee80798f6c8c2aab3997e0e6bb3"
+
+[update.curseforge]
+project-id = 1682024
+file-id = 9110224

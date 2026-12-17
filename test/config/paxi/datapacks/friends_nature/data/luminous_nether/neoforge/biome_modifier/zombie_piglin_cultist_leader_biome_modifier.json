@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "luminous_nether:fungal_plains",
+  "spawners": {
+    "type": "luminous_nether:zombie_piglin_cultist_leader",
+    "weight": 2,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

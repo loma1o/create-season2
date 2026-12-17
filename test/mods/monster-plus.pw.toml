@@ -1,0 +1,12 @@
+name = "Monster Plus"
+filename = "MonsterPlus-Neoforge1.21.1-v1.2.0.0.jar"
+side = "both"
+
+[download]
+url = "https://edge.forgecdn.net/files/6052/118/MonsterPlus-Neoforge1.21.1-v1.2.0.0.jar"
+hash-format = "sha256"
+hash = "89d24a9581549600a0a77b248bb428e42b8f75441c2673eb0b78849285bbea1c"
+
+[update.curseforge]
+project-id = 676418
+file-id = 6052118

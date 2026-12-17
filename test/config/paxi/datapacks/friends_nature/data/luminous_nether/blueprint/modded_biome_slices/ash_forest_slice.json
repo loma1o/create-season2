@@ -1,0 +1,38 @@
+{
+  "levels": [
+    "minecraft:the_nether"
+  ],
+  "weight": 2,
+  "provider": {
+    "type": "blueprint:multi_noise",
+    "biomes": [
+      {
+        "biome": "luminous_nether:ash_forest",
+        "parameters": {
+          "temperature": [
+            -0.2,
+            0.5
+          ],
+          "humidity": [
+            -1.0,
+            -0.5
+          ],
+          "continentalness": [
+            -0.5,
+            1.2
+          ],
+          "erosion": [
+            0.5,
+            1.68
+          ],
+          "depth": 0.0,
+          "weirdness": [
+            -0.82,
+            0.6
+          ],
+          "offset": 0.0
+        }
+      }
+    ]
+  }
+}

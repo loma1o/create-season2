@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "luminous_nether:ash_forest",
+  "spawners": {
+    "type": "luminous_nether:piglin_executioner",
+    "weight": 1,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

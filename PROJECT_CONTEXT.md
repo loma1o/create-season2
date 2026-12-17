@@ -270,3 +270,5 @@ Test 0.6.52 · Touch’n Motion и EMF Compat Core только на клиен�
 Test 0.6.53 · Nature 1.6.31. При смене Animal Husbandry проверить обе сверки типа в FlowerHooks и перенос данных при стрижке Moobloom. Friends & Foes 5.0.8 закреплён. Touch’n Motion на обеих сторонах. Проверить в игре пикирующих гастов, разведение, жесты и метки рыбалки.
 
 Test 0.6.54 · Client Preferences 1.3.2. Для отключения качания при жаре используем Accessibility.Heatstroke Sway Amount = 0.0 и одноразовую миграцию coldsweat-heat-sway.
+
+Test 0.6.55 · Nature 1.6.32. Таблица Prizes, CatchCheck, мешочек, три варианта вываживания. Конфиги Nethermaw и Alex’s Mobs, выборочные спавны Monster Plus и Luminous через friends_nature. Для обновлений проверить BroodMixin и MawMixin, два среза Blueprint в новых чанках и варку зелий Alex’s Mobs. Проверки без запуска игры.

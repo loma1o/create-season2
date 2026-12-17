@@ -91,7 +91,7 @@ public final class ReelHud {
   g.pose().translate(center,0,0);
   g.pose().pushPose();
   g.pose().translate(x-75,0,0);
-  g.pose().scale(f.radius*1.5f,1,1);
+  g.pose().scale(f.radius*f.squeeze()*1.5f,1,1);
   int a=f.shimmer() && f.active()?Math.round(177+78*(float)Math.cos((f.age-1+alpha)*.32)):255;
   g.fill(-1,y+13,1,y+20,(a<<24)|0x39b694);
   g.pose().popPose();
@@ -107,6 +107,6 @@ public final class ReelHud {
   }
   float age=Math.max(0,f.age-1+alpha);
   g.fill(x-75,y+24,x-75+Math.round(150*(f.length-age)/f.length),y+25,tint());
-  g.drawCenteredString(mc.font,f.bonus()?(f.won()?"Бонус  +1 XP":"Золотая метка  ·  +1 XP"):f.mirage()?"Цель с отметкой сверху":"Зажми →   ·   ← Отпусти",x,y+28,0xffe6f4f4);
+  g.drawCenteredString(mc.font,f.bonus()?(f.won()?"Бонус  +1 XP":"Золотая метка  ·  +1 XP"):f.mirage()?"Цель с отметкой сверху":switch(f.variation()){case 1->"Сужение в середине";case 2->"Течение в середине";case 3->"Затишье в середине";default->"Зажми →   ·   ← Отпусти";},x,y+28,0xffe6f4f4);
  }
 }

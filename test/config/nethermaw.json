@@ -1,0 +1,6 @@
+{
+  "maxPerWorld": 2147483647,
+  "spawnExclusionRadius": 300.0,
+  "warningSeconds": 10.0,
+  "spawnCooldownSeconds": 240.0
+}
