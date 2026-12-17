@@ -383,23 +383,23 @@ hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/mercury_basins.json.patch"
-hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
+hash = "c3776629ca4800740e6e94439c9b687256e7234a6d35db046b1fdb00725d66a5"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/mercury_hills.json.patch"
-hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
+hash = "c3776629ca4800740e6e94439c9b687256e7234a6d35db046b1fdb00725d66a5"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/mercury_icy_caverns.json.patch"
-hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
+hash = "c3776629ca4800740e6e94439c9b687256e7234a6d35db046b1fdb00725d66a5"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/mercury_magmatic_caverns.json.patch"
-hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
+hash = "c3776629ca4800740e6e94439c9b687256e7234a6d35db046b1fdb00725d66a5"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/venus_fungal_caverns.json.patch"
-hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
+hash = "24e1141a3d0c64cf1b0328c01c6e56ea1f2b93e173935b643c1b8d0b0a950580"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/venus_lava_caves.json.patch"
@@ -407,11 +407,11 @@ hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/venus_sulfuric_caverns.json.patch"
-hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
+hash = "bb0b3c133939188c3a6a6168fde67924c8ccaf1ac4446d54f5e4230b1e3235fd"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/venusian_plains.json.patch"
-hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
+hash = "24e1141a3d0c64cf1b0328c01c6e56ea1f2b93e173935b643c1b8d0b0a950580"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/venusian_wastes.json.patch"
@@ -443,15 +443,15 @@ hash = "cb35743662450f3c84d37c5d6da7fa2e1150b092505a24b786acac0be473c979"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/placed_feature/mars_ore_diamond.json.patch"
-hash = "f8d975878c4790c8936e18d18f3f07c9ac06c8ada84a074a4a33e878a479f0ad"
+hash = "345d5742ad20e01d6242f66af4908a1ed5f3212d0a95b7d789d8cb5a5c2dd455"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/placed_feature/mars_ore_iron_small.json.patch"
-hash = "4438c1fd0da4c26168b32809e4d6d90abaaa5fb177c65625acc999d212f170ed"
+hash = "e565c2b09171c79d356f3afadd51ecb5fa5def5d63ba5c23c5182e93149b912a"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/placed_feature/mercury_ore_diamond.json.patch"
-hash = "bc41cfc9714de9c328094448e573258a45d52a348512de8167ea7005e4be27f1"
+hash = "4e5233be966e7e1bfb50ad4a681fc8bd80e9c2f92d3a321f4f25cee88b79e728"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/placed_feature/mercury_ore_tungsten.json.patch"
@@ -467,7 +467,7 @@ hash = "5caeea670d66ae4ed90e31a4ba8bec6f10fa42383de1d3dbc9a66e14e5186c75"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/placed_feature/venus_ore_diamond.json.patch"
-hash = "345d5742ad20e01d6242f66af4908a1ed5f3212d0a95b7d789d8cb5a5c2dd455"
+hash = "5caeea670d66ae4ed90e31a4ba8bec6f10fa42383de1d3dbc9a66e14e5186c75"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/nullscape/worldgen/density_function/base/continents.json.patch"
@@ -647,11 +647,11 @@ hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/venusislands/worldgen/biome/volcanic_plains.json.patch"
-hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
+hash = "0a8981f85b6f5c0589909bfa41b4bb88c3dd34f75d12816b3d386c75145b0aca"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/venusislands/worldgen/biome/wilter_jungle.json.patch"
-hash = "60608de6af3d48fd53f9a3f7b8da93413c61f166386666e65f6651323c626442"
+hash = "0a8981f85b6f5c0589909bfa41b4bb88c3dd34f75d12816b3d386c75145b0aca"
 
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/venusislands/worldgen/configured_feature/sky_island.json.patch"
@@ -5940,3 +5940,83 @@ metafile = true
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/alexsmobs/recipe/tendon_whip.json"
 hash = "280ce5d8894af3236a1e6c4e4b39d752b5c217c9e1a962a8a9075f5beefdb2ad"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/martian_aeolian_dunes.json.patch"
+hash = "f79058be0faa9483988536fa5a62a6bd050e896c7a7798ff6c8cf7fd48366241"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/martian_basalt_flats.json.patch"
+hash = "f79058be0faa9483988536fa5a62a6bd050e896c7a7798ff6c8cf7fd48366241"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/martian_canyons.json.patch"
+hash = "f79058be0faa9483988536fa5a62a6bd050e896c7a7798ff6c8cf7fd48366241"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/martian_crimsite_caverns.json.patch"
+hash = "f79058be0faa9483988536fa5a62a6bd050e896c7a7798ff6c8cf7fd48366241"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/martian_dunes.json.patch"
+hash = "f79058be0faa9483988536fa5a62a6bd050e896c7a7798ff6c8cf7fd48366241"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/martian_garden.json.patch"
+hash = "5cf1e148731186a8fefadc61c0beae344b716091965c18a0a8fd2951e59ee996"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/martian_highlands.json.patch"
+hash = "f79058be0faa9483988536fa5a62a6bd050e896c7a7798ff6c8cf7fd48366241"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/martian_magmatic_caves.json.patch"
+hash = "f79058be0faa9483988536fa5a62a6bd050e896c7a7798ff6c8cf7fd48366241"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/martian_overgrown_caverns.json.patch"
+hash = "f79058be0faa9483988536fa5a62a6bd050e896c7a7798ff6c8cf7fd48366241"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/biome/martian_peaks.json.patch"
+hash = "f79058be0faa9483988536fa5a62a6bd050e896c7a7798ff6c8cf7fd48366241"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/placed_feature/mars_ore_copper.json.patch"
+hash = "52affa00f04b44b27ac00de1d08be26220db765b4868be5e311a268852e3a6f5"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/placed_feature/mars_ore_copper_large.json.patch"
+hash = "def38b0efac45f8c5d85309509e7624f5ecf511829dc593b9fe354e150b6f3f5"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/placed_feature/mars_ore_iron.json.patch"
+hash = "52affa00f04b44b27ac00de1d08be26220db765b4868be5e311a268852e3a6f5"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/placed_feature/mars_ore_iron_large.json.patch"
+hash = "3801aa6b6467318744cab60e86e3b34b558c626b92559a2036e5adde69979610"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/placed_feature/mars_ore_titanium.json.patch"
+hash = "4cb0a02caca2256b32cd68f428508c37d8a173ab5f42f14d107e34132d177ac4"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/placed_feature/mercury_ore_gold.json.patch"
+hash = "6ba2bb38b1cfe611843f76695e49ac52d0984bd8b5e848af69c1aaddcc879007"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/placed_feature/mercury_ore_titanium.json.patch"
+hash = "d7fd37c850194f70de9885bcdfaf675835cb8cd1b97e8780d7b9dbbe5e69c105"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/placed_feature/moon_ore_diamond.json.patch"
+hash = "d7fd37c850194f70de9885bcdfaf675835cb8cd1b97e8780d7b9dbbe5e69c105"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/northstar/worldgen/placed_feature/moon_ore_titanium.json.patch"
+hash = "7369d2844c4623d9e359397fa1bcd2e468867f1625b6eb930014aed67db68870"
+
+[[files]]
+file = "config/paxi/datapacks/season2_dimensions/data/venusislands/worldgen/placed_feature/venus_ancient_debris.json.patch"
+hash = "6e0f6b83384efa498787b7d4ed75268bc5456ff9bb45b551e88baf03d72c8a8a"

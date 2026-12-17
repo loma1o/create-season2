@@ -5,5 +5,10 @@
     "value": {
       "absolute": 319
     }
+  },
+  {
+    "op": "replace",
+    "path": "/placement/0/count",
+    "value": 24
   }
 ]

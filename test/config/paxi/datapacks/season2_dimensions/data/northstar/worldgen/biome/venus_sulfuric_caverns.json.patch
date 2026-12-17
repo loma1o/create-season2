@@ -8,5 +8,25 @@
     "op": "replace",
     "path": "/carvers/air/1",
     "value": "season2:isolated/cave"
+  },
+  {
+    "op": "replace",
+    "path": "/spawners/monster/0/weight",
+    "value": 67
+  },
+  {
+    "op": "replace",
+    "path": "/spawners/monster/1/weight",
+    "value": 7
+  },
+  {
+    "op": "replace",
+    "path": "/spawners/monster/2/weight",
+    "value": 27
+  },
+  {
+    "op": "replace",
+    "path": "/spawners/monster/3/weight",
+    "value": 45
   }
 ]

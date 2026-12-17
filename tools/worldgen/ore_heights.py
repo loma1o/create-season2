@@ -115,10 +115,20 @@ def generate():
         half = (upper + 80) // 2
         total = (half + 1) * (upper + 80 - half + 1)
         valid = sum(1 + min(y + 80, upper - y) for y in range(upper + 1))
-        count = round(old_count * valid / total)
+        count = {"mars_ore_diamond": 4, "venus_ore_diamond": 6, "mercury_ore_diamond": 5}.get(name, round(old_count * valid / total))
         place("northstar:" + name, [("/placement/2/height/min_inclusive", {"above_bottom": 0}),
                                     ("/placement/0/count", count)])
-    place("northstar:mars_ore_iron_small", [("/placement/2/height/max_inclusive", {"absolute": 319})])
+    place("northstar:mars_ore_iron_small", [("/placement/2/height/max_inclusive", {"absolute": 319}), ("/placement/0/count", 24)])
+    place("northstar:moon_ore_titanium", [("/placement/0/count", 8)])
+    place("northstar:moon_ore_diamond", [("/placement/0/count", 5)])
+    place("northstar:mars_ore_titanium", [("/placement/0/count", 7)])
+    place("northstar:mars_ore_copper_large", [("/placement/0/count", 19)])
+    place("northstar:mars_ore_copper", [("/placement/0/count", 22)])
+    place("northstar:mars_ore_iron_large", [("/placement/0/count", 12)])
+    place("northstar:mars_ore_iron", [("/placement/0/count", 22)])
+    place("northstar:mercury_ore_titanium", [("/placement/0/count", 5)])
+    place("northstar:mercury_ore_gold", [("/placement/0/count", 10)])
+    place("venusislands:venus_ancient_debris", [("/placement/0/count", 3)])
 
     bands["sky"] = [[-232, -184, 1/4, "uniform"]]
     items = {

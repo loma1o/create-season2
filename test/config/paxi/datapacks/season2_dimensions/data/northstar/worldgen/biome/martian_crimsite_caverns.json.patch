@@ -1,0 +1,12 @@
+[
+  {
+    "op": "replace",
+    "path": "/spawners/monster/0/weight",
+    "value": 45
+  },
+  {
+    "op": "replace",
+    "path": "/spawners/monster/1/weight",
+    "value": 25
+  }
+]

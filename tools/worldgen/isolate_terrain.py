@@ -87,8 +87,17 @@ def main(vanilla, northstar, nullscape, terralith, preset, mars, venus):
 
     def patch(file, data, **options):
         edits = list(isolate(data, **options))
+        target = ROOT / (file.removeprefix("data/") + ".patch")
+        if options.get("carvers") and target.exists():
+            # Terrain regeneration must preserve the separate Northstar spawn weights.
+            for op in json.loads(target.read_bytes()):
+                if op["path"].startswith("/spawners/"):
+                    value = data
+                    for part in op["path"].split("/")[1:]:
+                        value = value[int(part) if isinstance(value, list) else part]
+                    edits.append(op)
         if edits:
-            write(ROOT / (file.removeprefix("data/") + ".patch"), edits)
+            write(target, edits)
 
     profiles = {"venus": TUNED, "mars": MARS_TUNED}
     for planet, expansion in (("moon", northstar), ("mercury", northstar), ("mars", mars), ("venus", venus)):
