@@ -1,6 +1,6 @@
 name = "Touch'n Motion"
 filename = "touch_n_motion_neoforge_1.21.1_1.0.5.jar"
-side = "client"
+side = "both"
 
 [download]
 url = "https://edge.forgecdn.net/files/9524/859/touch_n_motion_neoforge_1.21.1_1.0.5.jar"

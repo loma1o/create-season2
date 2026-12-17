@@ -266,3 +266,5 @@ Test 0.6.50 · Friends Nature 1.6.30. Проверка AeroEngine через c:k
 Test 0.6.51 · Железо между 0.6.46 и 0.6.49, JEI 1.2.6. Менять через tools/worldgen/ore_heights.py.
 
 Test 0.6.52 · Touch’n Motion и EMF Compat Core только на клиенте. FA Player Extension подключён через test/config/paxi/resourcepacks как метафайл packwiz. Проверить анимации в игре.
+
+Test 0.6.53 · Nature 1.6.31. При смене Animal Husbandry проверить обе сверки типа в FlowerHooks и перенос данных при стрижке Moobloom. Friends & Foes 5.0.8 закреплён. Touch’n Motion на обеих сторонах. Проверить в игре пикирующих гастов, разведение, жесты и метки рыбалки.

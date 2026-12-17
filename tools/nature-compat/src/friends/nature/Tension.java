@@ -21,11 +21,20 @@ public final class Tension {
   };
   return 50+(radius==RADIUS?(int)(f*29):(float)(f*29));
  }
+ // Shared seed keeps optional cues deterministic on client and server.
+ public int treasureTicks;
+ public boolean bonus(){return Math.floorMod(seed,10)==0;}
+ public boolean shimmer(){return !bonus() && (kind==4||kind==1) && (seed&2)==0;}
+ public boolean mirage(){return !bonus() && kind==3 && (seed&1)==0;}
+ public boolean active(){return age>=9 && age<length-6;}
+ public int gold(){return (seed&4)==0?12:88;}
+ public boolean won(){return bonus() && treasureTicks>=6;}
  public void step(boolean hold){
   prevPos=pos;prevCenter=center();
   pos=Math.max(0,Math.min(100,pos+(hold?5:-4)-(kind==2?2:0)));
   age++;
   if(Math.abs(pos-center())<=radius)good++;
+  if(bonus() && active() && !won() && Math.abs(pos-gold())<=7)treasureTicks++;
  }
  public static int grade(int hits,int ticks){return hits*3>=ticks*2?2:hits*3>=ticks?1:0;}
  public static int streak(int old,int grade){return grade==2?old+1:0;}

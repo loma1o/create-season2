@@ -3,7 +3,12 @@
   "minVersion": "0.8",
   "package": "friends.nature.mixin",
   "compatibilityLevel": "JAVA_21",
+  "plugin": "friends.nature.FlowerHooks",
   "mixins": [
+    "FlowerAnimalMixin",
+    "FlowerGenesMixin",
+    "FlowerPenMixin",
+    "FlowerShearMixin",
     "KeroseneMixin",
     "AlbumRewardMixin",
     "AlbumStackMixin",

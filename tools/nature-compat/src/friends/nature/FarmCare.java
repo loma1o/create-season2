@@ -6,6 +6,12 @@ import org.athisworkshop.animalhusbandry.registry.ModAttachments;
 import org.athisworkshop.animalhusbandry.registry.neoforge.ModAttachmentsImpl;
 
 public final class FarmCare {
+    public static boolean flower(Animal a) {
+        return "friendsandfoes:moobloom".equals(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(a.getType()).toString());
+    }
+    public static net.minecraft.world.entity.EntityType<?> careType(Animal a) {
+        return flower(a) ? net.minecraft.world.entity.EntityType.COW : a.getType();
+    }
     private FarmCare() {}
 
     // Do not create Animal Husbandry data for unrelated modded mobs.

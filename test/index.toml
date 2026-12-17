@@ -4838,7 +4838,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "dc49b6129ee6a2f2584229f1d53d884b4ac2e78fa84f9b058cdba52143374fad"
+hash = "efda49aab6264961019a7dfdebd07c484673df11ae3bf55e4b97ff2959bb1e3f"
 metafile = true
 
 [[files]]
@@ -5744,5 +5744,14 @@ metafile = true
 
 [[files]]
 file = "mods/touch-n-motion.pw.toml"
-hash = "2991e7f3664e03bc8ace8eede652713574d2e23f36eb99ad88a19b1e0387d44e"
+hash = "e7fdbf220fec179c5377ef3691b8acd76d59184d254fa6011451913306695fb3"
+metafile = true
+
+[[files]]
+file = "config/friendsandfoes.json"
+hash = "a5f089216834852e7358ee0297dfbb76ea83af643e824f4f160d9f689f2735d6"
+
+[[files]]
+file = "mods/friends-and-foes.pw.toml"
+hash = "c72365c5adc396d6f085708e47853bfdb4a2e100d9f0d3e5b58ac912d90d436c"
 metafile = true

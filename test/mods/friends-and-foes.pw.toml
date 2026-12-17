@@ -1,0 +1,12 @@
+name = "Friends & Foes"
+filename = "friendsandfoes-neoforge-5.0.8+mc1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/BOCJKD49/versions/bWRbidVc/friendsandfoes-neoforge-5.0.8%2Bmc1.21.1.jar"
+hash-format = "sha1"
+hash = "1372a22c8948e1caf075dcdab16b7c13bb89d056"
+
+[update.modrinth]
+mod-id = "BOCJKD49"
+version = "bWRbidVc"
