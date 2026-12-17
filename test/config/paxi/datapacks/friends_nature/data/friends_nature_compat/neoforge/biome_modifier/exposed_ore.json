@@ -3,7 +3,8 @@
   "biomes": "#minecraft:is_overworld",
   "features": [
     "friends_nature_compat:exposed_diamond",
-    "friends_nature_compat:exposed_platinum"
+    "friends_nature_compat:exposed_platinum",
+    "friends_nature_compat:exposed_mithril"
   ],
   "step": "underground_decoration"
 }

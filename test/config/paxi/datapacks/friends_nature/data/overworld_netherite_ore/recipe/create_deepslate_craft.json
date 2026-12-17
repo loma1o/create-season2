@@ -1,0 +1,30 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "overworld_netherite_ore:deepslate_ancient_debris_ore"
+    }
+  ],
+  "results": [
+    {
+      "id": "overworld_netherite_ore:ancientdebrispiece"
+    },
+    {
+      "chance": 0.1,
+      "id": "overworld_netherite_ore:ancientdebrispiece"
+    },
+    {
+      "chance": 0.3,
+      "id": "overworld_netherite_ore:large_ancient_shard"
+    },
+    {
+      "chance": 0.75,
+      "id": "create:experience_nugget"
+    },
+    {
+      "chance": 0.125,
+      "id": "minecraft:cobbled_deepslate"
+    }
+  ],
+  "processing_time": 650
+}

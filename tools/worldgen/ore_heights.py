@@ -116,7 +116,9 @@ def generate():
                                     ("/placement/0/count", count)])
     place("northstar:mars_ore_iron_small", [("/placement/2/height/max_inclusive", {"absolute": 319})])
 
+    bands["sky"] = [[-232, -184, 1/16, "uniform"]]
     items = {
+        "sky": ("overworld_netherite_ore", ["deepslate_ancient_debris_ore", "ancientdebrispiece", "large_ancient_shard"]),
         "iron": ("minecraft", ["iron_ore", "deepslate_iron_ore", "raw_iron", "iron_ingot"]),
         "copper": ("minecraft", ["copper_ore", "deepslate_copper_ore", "raw_copper", "copper_ingot"]),
         "coal": ("minecraft", ["coal_ore", "deepslate_coal_ore", "coal"]),
@@ -143,12 +145,14 @@ def generate():
                 chances[y-lo] += attempts*prob
         peak = lo + chances.index(max(chances))
         text = f"Y {lo}…{hi} · пик {peak}"
-        if ore == "gold":
+        if ore == "sky":
+            text = "Y −232…−184 · в среднем 1 проба на 16 чанков"
+        elif ore == "gold":
             text = f"Y −248…48 · пик {peak} в обычных биомах\nВ холодных больше серебра. Бесплодные земли · ещё Y 112…416"
         elif ore in ("diamond", "platinum"):
             text = "Y −256…−16 · ровный слой −256…−129\nНа открытых стенах ещё 2 пробы на чанк от −256 до −120"
         elif ore == "mithril":
-            text = "Y −63…−38 и −232…−128 · 4:3 в среднем"
+            text = "Y −63…−38 и −232…−128 · 4:3 в среднем\nСтены −224…−160 · ещё 1 проба на 4 чанка"
         pages.append({"items": [ns+":"+n for n in names], "text": text, "bands": rows})
     write(GUIDE, pages)
 

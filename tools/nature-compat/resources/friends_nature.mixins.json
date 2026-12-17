@@ -5,6 +5,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "AlbumRewardMixin",
+    "AlbumStackMixin",
+    "AlbumTransferMixin",
     "BrushBreakMixin",
     "CaveRadiusMixin",
     "SpiderPursuitMixin",
@@ -89,6 +91,7 @@
   },
   "client": [
     "AlbumRevealMixin",
+    "SeasonLeavesMixin",
     "FloatWaveMixin",
     "DeeperFlashMixin",
     "GravelJadeMixin",

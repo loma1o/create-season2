@@ -34,7 +34,7 @@ abstract class AlbumRevealMixin {
     var old=PackAlbum.existing(album,card,slot);
     String key=card.category()+"#"+slot;
     if(book.isEmpty())label="Без альбома";
-    else if(!old.isEmpty())label=old.is(stack.getItem())?"Дубль":"Слот занят";
+    else if(!old.isEmpty())label=ItemStack.isSameItemSameComponents(old,stack)?(old.getCount()>=old.getMaxStackSize()?"Дубль · нет места":"Дубль · в альбоме "+old.getCount()):"Слот занят";
     else label=known.add(key)?"Новая":"Повтор";
    }
    friends$labels.add(label);

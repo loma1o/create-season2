@@ -1,0 +1,9 @@
+{
+  "asset_name": "diamond_darker",
+  "ingredient": "irons_spellbooks:mithril_ingot",
+  "item_model_index": 0.8,
+  "description": {
+    "text": "Мифрил",
+    "color": "#6ABED5"
+  }
+}

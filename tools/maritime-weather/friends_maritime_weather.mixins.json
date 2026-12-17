@@ -10,8 +10,6 @@
     "InlandWaveProbeMixin",
     "BiomeWaveForceCapMixin",
     "DhQueueBackoffMixin",
-    "JetStartupSoundMixin",
-    "JetLowThrottleMixin",
     "IndependentCreepersMixin",
     "CreeperSourceMixin",
     "ExplosionAudioPacketMixin",

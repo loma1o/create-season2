@@ -1,0 +1,12 @@
+name = "Sky's Overworld Netherite"
+filename = "Sky's Overworld Netherite 2.8 1.21.1 NeoForge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/EvuYS8gZ/versions/2nJXycoE/Sky%27s%20Overworld%20Netherite%202.8%201.21.1%20NeoForge.jar"
+hash-format = "sha256"
+hash = "de1fa4368b07146fc65655d3d4650b439f0d703a0170b40fef19509cb13ca56d"
+
+[update.modrinth]
+mod-id = "EvuYS8gZ"
+version = "2nJXycoE"

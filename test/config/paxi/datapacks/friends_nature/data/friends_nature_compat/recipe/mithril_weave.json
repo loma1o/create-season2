@@ -1,0 +1,62 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "friends_nature_compat:incomplete_mithril_weave"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "irons_spellbooks:mithril_weave"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "friends_nature_compat:incomplete_mithril_weave"
+        },
+        {
+          "item": "irons_spellbooks:mithril_ingot"
+        }
+      ],
+      "results": [
+        {
+          "id": "friends_nature_compat:incomplete_mithril_weave"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "friends_nature_compat:incomplete_mithril_weave"
+        },
+        {
+          "item": "irons_spellbooks:mithril_ingot"
+        }
+      ],
+      "results": [
+        {
+          "id": "friends_nature_compat:incomplete_mithril_weave"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "friends_nature_compat:incomplete_mithril_weave"
+        }
+      ],
+      "results": [
+        {
+          "id": "friends_nature_compat:incomplete_mithril_weave"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "friends_nature_compat:incomplete_mithril_weave"
+  }
+}

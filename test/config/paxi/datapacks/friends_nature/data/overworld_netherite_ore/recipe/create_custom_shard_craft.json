@@ -1,0 +1,26 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "overworld_netherite_ore:ancient_debris_ore"
+    }
+  ],
+  "results": [
+    {
+      "id": "overworld_netherite_ore:ancientdebrispiece"
+    },
+    {
+      "chance": 0.25,
+      "id": "overworld_netherite_ore:large_ancient_shard"
+    },
+    {
+      "chance": 0.75,
+      "id": "create:experience_nugget"
+    },
+    {
+      "chance": 0.125,
+      "id": "minecraft:cobblestone"
+    }
+  ],
+  "processing_time": 450
+}

@@ -22,7 +22,7 @@ public final class NatureCompat {
         public Type<Results> type(){return ID;}
     }
     private final Map<ServerPlayer,Integer> last=new WeakHashMap<>();
-    public NatureCompat(IEventBus bus){ProwlerNest.REGISTRY.register(bus);RodStand.register(bus);Colossus.register(bus);DeepHunter.register(bus);bus.addListener(this::register);}
+    public NatureCompat(IEventBus bus){ProwlerNest.REGISTRY.register(bus);RodStand.ITEMS.register("incomplete_mithril_weave",()->new net.minecraft.world.item.Item(new net.minecraft.world.item.Item.Properties()));RodStand.register(bus);Colossus.register(bus);DeepHunter.register(bus);bus.addListener(this::register);}
     private void register(RegisterPayloadHandlersEvent event) {
         var registrar=event.registrar("9");
         Reel.register(registrar);

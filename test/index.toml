@@ -1978,7 +1978,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-maritime-weather.pw.toml"
-hash = "37b85a74b22f9adbb9a1030f1566298183c9c447dbe600ad6c31befd97bc44f0"
+hash = "7684698444309f4659f638cbe828d51aa2c3c4b938632cd1a3ac234ffdd3af43"
 metafile = true
 
 [[files]]
@@ -1988,7 +1988,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-ore-guide.pw.toml"
-hash = "d58f0c03e61908030aea4ccfc7cd146db6789b95b58236bfea21f2346aef0e82"
+hash = "3d75d3ac649253ce7a00264f7db7a7e1cfdf4e345e358c843710eca20083bae0"
 metafile = true
 
 [[files]]
@@ -2099,11 +2099,6 @@ metafile = true
 [[files]]
 file = "mods/jei.pw.toml"
 hash = "01ed42f0c4fe18e7679155d51583c6ed2329b2ac736206197d221f6d31970d24"
-metafile = true
-
-[[files]]
-file = "mods/jet-chamber.pw.toml"
-hash = "39d2cf944ade298f74f65acfd16fe0e56e15e7265f8ffab6320dcfb1e9cbbfd8"
 metafile = true
 
 [[files]]
@@ -2403,11 +2398,6 @@ metafile = true
 [[files]]
 file = "mods/simple-discord-rpc.pw.toml"
 hash = "8c0f6227af0d858f45ab483e903310c0df816c0d637be03bbba5880d7a04267e"
-metafile = true
-
-[[files]]
-file = "mods/simulated-jet-engines.pw.toml"
-hash = "f7301b4d402be487c914d5d42a7b05d8c1380688323c7ea4248243f08debc8a1"
 metafile = true
 
 [[files]]
@@ -4848,7 +4838,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "4fd708264b74649fb5b5f915ee5cb35b3274c736e0f51f84628fd10770b0b901"
+hash = "19224fbc13db35348e59598f3d5b54ec6916146d6e0bcc003cdcdb115b645853"
 metafile = true
 
 [[files]]
@@ -5602,7 +5592,7 @@ metafile = true
 
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/neoforge/biome_modifier/exposed_ore.json"
-hash = "9adb8ced454d8acf03bcf26e9f1ba045ef022734a17f1b20626d3018f025272c"
+hash = "6af68508c8e0ea6f12a178021ff6df0cd24ea8fc7ba7e87133657a6904b80a49"
 
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/worldgen/configured_feature/exposed_diamond.json"
@@ -5651,3 +5641,56 @@ hash = "01aaa46ea306f2eb791bbac96a8347407baa76115dd0ebd38c4c4e5c08c0653a"
 [[files]]
 file = "config/paxi/datapacks/season2_dimensions/data/irons_spellbooks/worldgen/placed_feature/ore_mithril_placement.json.patch"
 hash = "88ec7433522834fe86f17171f2b330e113fec02b77a535aa6f05d72b9e2556a5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/recipe/mithril_blank.json"
+hash = "fff625e22545e4db5982c06fa578b65959047e53ffb4fbd63f665958bde3d4f7"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/recipe/mithril_weave.json"
+hash = "9619092c6055f7438946918e7ae9b58ee8bc519ae2abf8894a02ec3545aa9c5f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/trim_material/mithril.json"
+hash = "5166298b9db6200abb340181b6a943cde9cef4a7c10230734f86ef238869631d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/worldgen/configured_feature/exposed_mithril.json"
+hash = "b8d21b9f8bf74e6c39a986dd61453fe4388548f3f7692b4318b813988877f66a"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/worldgen/placed_feature/exposed_mithril.json"
+hash = "5f772cd7a6a940e807802f3854dee22484ae54fc19004ada045eea8c23cf9b24"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/minecraft/tags/item/trim_materials.json"
+hash = "86097b131440b0a1ea0b619b4523c8ffb3067f3ea1cc3e7fca9b7706ed29e5d2"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/overworld_netherite_ore/neoforge/biome_modifier/ancient_debris_ore_biome_modifier.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/overworld_netherite_ore/neoforge/biome_modifier/deepslate_ancient_debris_ore_biome_modifier.json"
+hash = "06bc4a848c686d15dda0d4d124996e80bf657c4dac1b72005b399fd41697e442"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/overworld_netherite_ore/recipe/create_custom_shard_craft.json"
+hash = "2eb16e3f839bc036b3c4c0fe5e93017641020d30514ab9d95aee9e3a21e1d6c4"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/overworld_netherite_ore/recipe/create_deepslate_craft.json"
+hash = "4e08fa4ecd8b99a3355032e86499d9541e65410773abf214b3098d7ff1380407"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/overworld_netherite_ore/worldgen/configured_feature/deepslate_ancient_debris_ore.json"
+hash = "b27f00231c75d77c4566e4809f542afdd96ae0f90f4a5f462ecb4621ffb48fd4"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/overworld_netherite_ore/worldgen/placed_feature/deepslate_ancient_debris_ore.json"
+hash = "71a69a8fed3c23a4494e48075e03542c9dd8665a774b12bbdc92bc8cb3a65744"
+
+[[files]]
+file = "mods/skys-overworld-netherite.pw.toml"
+hash = "479d787bdeef6c72708c873cc69708e9f66642b554d470fbfd16b8c7603072f8"
+metafile = true
