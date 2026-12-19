@@ -3,6 +3,9 @@ package friends.nature;
 import friends.nature.mixin.GhastGoalsAccess;
 import java.util.EnumSet;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
+import net.minecraft.world.Difficulty;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -79,6 +82,7 @@ public final class ChargingGhasts {
         @Override public void start() {
             age = 0;
             ghast.setCharging(true);
+            target.displayClientMessage(Component.translatable("friends_nature_compat.ghast.windup"), true);
             level.playSound(null, ghast.blockPosition(), SoundEvents.GHAST_WARN, SoundSource.HOSTILE, 3f, .8f);
         }
 
@@ -90,10 +94,22 @@ public final class ChargingGhasts {
 
         @Override public void tick() {
             if (target == null) return;
-            ghast.getLookControl().setLookAt(target, 30f, 30f);
-            Vec3 delta = target.getEyePosition().subtract(ghast.getBoundingBox().getCenter());
+            Vec3 origin = ghast.getBoundingBox().getCenter();
+            Vec3 delta = target.getEyePosition().subtract(origin);
+            Vec3 direction = delta.normalize();
+            face(direction);
             if (++age <= WINDUP_TICKS) {
                 ghast.setDeltaMovement(Vec3.ZERO);
+                if (age % 5 == 0) {
+                    Vec3 mouth = origin.add(direction.scale(1.7));
+                    level.sendParticles(ParticleTypes.FLAME, mouth.x, mouth.y, mouth.z,
+                        5 + age / 4, .45, .3, .45, .025);
+                    level.sendParticles(ParticleTypes.SMOKE, mouth.x, mouth.y, mouth.z,
+                        3, .22, .2, .22, .012);
+                }
+                if (age == WINDUP_TICKS) {
+                    level.playSound(null, ghast.blockPosition(), SoundEvents.GHAST_SHOOT, SoundSource.HOSTILE, 3f, .9f);
+                }
                 return;
             }
             if (delta.lengthSqr() <= 2.8 * 2.8) {
@@ -101,7 +117,15 @@ public final class ChargingGhasts {
                 ghast.discard();
                 return;
             }
-            ghast.setDeltaMovement(delta.normalize().scale(.48));
+            ghast.setDeltaMovement(direction.scale(.48));
+        }
+
+        private void face(Vec3 direction) {
+            if (direction.horizontalDistanceSqr() < 1e-8) return;
+            float yaw = (float)(Mth.atan2(direction.z, direction.x) * (180.0 / Math.PI)) - 90f;
+            ghast.setYRot(yaw);
+            ghast.setYHeadRot(yaw);
+            ghast.setYBodyRot(yaw);
         }
 
         private void burst() {
@@ -112,8 +136,11 @@ public final class ChargingGhasts {
             for (ServerPlayer player : level.players()) {
                 double distance = center.distanceTo(player.getBoundingBox().getCenter());
                 if (distance < 4 && eligible(player) && ghast.hasLineOfSight(player)) {
-                    player.hurt(source, (float)(12 - 2 * distance));
-                    player.knockback(.6, center.x - player.getX(), center.z - player.getZ());
+                    float limit = level.getDifficulty() == Difficulty.HARD ? 12.5f : 18f;
+                    float damage = Math.min(limit, (float)(24 - 4 * distance));
+                    if (player.hurt(source, damage)) {
+                        player.knockback(.6, center.x - player.getX(), center.z - player.getZ());
+                    }
                 }
             }
         }

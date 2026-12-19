@@ -302,3 +302,5 @@ Test 0.6.68 · Nature 1.6.44. LoadedFlightTarget отсеивает недост
 Test 0.6.69 · Spark 1.10.124, side=both. Клиентский /sparkc подтверждён в NeoForgeClientSparkPlugin. README описывает ручное сохранение профиля и сопоставимый замер frame time. Серверный /spark использует прежний JAR.
 
 Test 0.6.70 · Nature 1.6.45, Maritime 1.1.79, Client Preferences 1.3.3. Для облаков использовать независимые локальные секунды, для волн сохранять ограниченную синхронизацию. Проверить настройки Cold Sweat и эффекты в Iris. Листорезы используют окрашенную текстуру для совместимости с шейдерами.
+
+Test 0.6.71 · Nature 1.6.46, Maritime 1.1.80. Coastal anchor in friends-sea.glsl keeps fitted water edges. Verify calm inland water and open ocean plus beach and DH transitions. ChargingGhasts uses explicit body rotation and tagged summon for diagnostics.

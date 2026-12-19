@@ -143,6 +143,12 @@ bool friendsMoveSea(inout vec3 pos, float skyLight) {
         nearMask = mix(max(max(a.r,b.r),max(c.r,d.r)), 1.0, smoothstep(32.0,46.0,distanceXZ));
     }
     float waterGain = friendsRegionMask(pos.xz);
+    // Keep the water mesh attached to non-beach shores. Shared vertices use the same columns.
+    float waterCorners = a.r + b.r + c.r + d.r;
+    float beach = max(max(a.g,b.g),max(c.g,d.g));
+    float coastalAnchor = mix(smoothstep(2.0,4.0,waterCorners),1.0,
+                            smoothstep(32.0,46.0,distanceXZ));
+    float tideGain = smoothstep(1.0/3.0, 1.0, waterGain) * coastalAnchor;
     if (nearMask <= 0.0) return false;
     #ifndef DH_WATER
     friendsIceDamping=distanceXZ<46.0?friendsIceEdge(vertex,distanceXZ):1.0;
@@ -150,14 +156,16 @@ bool friendsMoveSea(inout vec3 pos, float skyLight) {
     #endif
     // Same geometry filter in vanilla and DH: no jump at the renderer boundary.
     vec4 shape = friendsSpectrum(pos.xz, max(1.0,length(pos.xz)/64.0));
-    float h = friendsSeaFrame.w + shape.x * waterGain;
+    float tide = friendsSeaFrame.w * tideGain * nearMask;
+    nearMask *= max(coastalAnchor, beach * (1.0-smoothstep(32.0,46.0,distanceXZ)));
+    float wave = shape.x * waterGain;
     friendsSeaBase = vec3(pos.xz,1.0);
     friendsSeaSurface = vec4(shape.yz * nearMask * waterGain, friendsCrest(shape) * nearMask * waterGain, nearMask * waterGain);
-    pos.y += h * nearMask;
+    pos.y += wave * nearMask + tide;
     vec2 inland = vec2(b.g + d.g - a.g - c.g, c.g + d.g - a.g - b.g);
-    if (h > 0.0 && dot(inland,inland) > 0.1) {
+    if (wave > 0.0 && dot(inland,inland) > 0.1) {
         inland = normalize(inland);
-        float reach = min(2.5, 2.0 * h) * nearMask * (1.0-smoothstep(32.0,46.0,distanceXZ));
+        float reach = min(2.5, 2.0 * wave) * nearMask * (1.0-smoothstep(32.0,46.0,distanceXZ));
         float allowed = 0.0;
         for (int stepIndex = 1; stepIndex <= 6; ++stepIndex) {
             float stepLength = reach * float(stepIndex) / 6.0;
