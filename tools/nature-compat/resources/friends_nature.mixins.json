@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "friends.nature.FlowerHooks",
   "mixins": [
+    "CraterLookupMixin",
     "DirectBlockRead", "DirectItemRead",
     "VillagerSearchMixin",
     "FaunaGroups", "GentleForage", "GentlePollination", "QuietPotoo",

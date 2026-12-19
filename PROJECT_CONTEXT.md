@@ -310,3 +310,5 @@ Test 0.6.72 · Maritime 1.1.81, Nature 1.6.47, Client Preferences 1.3.4. Compare
 Test 0.6.73 · Nature 1.6.48. ArPhEx 6.0.5c client effects reuse only empty 125-block searches within a tick and 50 ms. Check the animation marker on every target after upgrades with ArphexVisualCheck using the original ArPhEx jar plus MixCheck's merged jar. Active results must keep native ordering and full frame rate.
 
 Test 0.6.74 · Nature 1.6.49. NeoForge 21.1.256 LevelRenderer:1040 checks the entity pass before AFTER_ENTITIES. Look for [FriendsPose] before attributing the client crash to a mod. Re-run EntityPoseCheck on the NeoForge client and merged jars and verify the original root, nested passes, Sodium recycling and the three vanilla checks after updates.
+
+Test 0.6.75 · Nature 1.6.50. Explosion Overhaul 0.2.3.0 ServerExplosionHandler.onExplosion:124 checks List.contains inside a Set of unique crater positions. CraterLookupMixin indexes only the filtered vanilla list at the first check. Recheck ordinal, uniqueness and ordering on updates with CraterLookupCheck and a stacked TNT rail test.
