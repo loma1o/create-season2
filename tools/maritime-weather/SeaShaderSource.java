@@ -37,6 +37,10 @@ public final class SeaShaderSource {
         try {
             if (!matches(text, "25ccf0f9e333f20ffb78a26e546dbc67ce11a8f932eb69695db1ef8e48202b58")) return text;
             return text.replace("    float syncedTime =", "    uniform float friendsCloudTime;\n#define FRIENDS_CLOUD_CLOCK friendsCloudTime\n    float syncedTime =")
+                // Change only the defaults. Iris still parses the original option lists and overrides.
+                .replace("const float shadowDistance = 192.0;", "const float shadowDistance = 128.0;")
+                .replace("#define LIGHTSHAFT_QUALI_DEFINE 2 //", "#define LIGHTSHAFT_QUALI_DEFINE 1 //")
+                .replace("#define BLOCK_REFLECT_QUALITY 3 //", "#define BLOCK_REFLECT_QUALITY 1 //")
                 .replace("    float cloudHeightM = isnan(cloudHeight)",
                     "#ifdef OVERWORLD\n"
                     + "    uniform float friendsCloudAltitude;\n"

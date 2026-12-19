@@ -43,6 +43,8 @@ public final class ClientPreferences extends BuiltInLanguageLoader {
             migrate(game, "coldsweat/client.toml", "coldsweat-heat-sway", ClientPreferences::disableHeatSway);
             migrate(game, "coldsweat/client.toml", "coldsweat-heat-visuals", ClientPreferences::restoreHeatVisuals);
             migrate(game, "DistantHorizons.toml", "dh-chat-warnings", ClientPreferences::distantHorizons);
+            migrate(game, "DistantHorizons.toml", "dh-single-cloud-layer",
+                    text -> disableTomlSetting(text, "client.advanced.graphics.genericRendering.enableMultiLayerClouds"));
             migrate(game, "terralith.json", "terralith-intro", ClientPreferences::terralith);
             migrate(game, "iris.properties", "complementary-r5.10", ClientPreferences::selectTestShader);
             migrate(game, "vista-client.toml", "vista-optional-video", text -> vistaVideo(game, text));

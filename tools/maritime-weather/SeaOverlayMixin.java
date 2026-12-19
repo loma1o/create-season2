@@ -7,7 +7,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
+import dev.ashok.sablewaves.util.LongMap;
+import friends.maritime.WaveColumns;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import net.minecraft.client.multiplayer.ClientLevel;
 import dev.ashok.sablewaves.client.WaveOverlayRenderer;
 import dev.ashok.sablewaves.ocean.OceanConditions;
@@ -23,6 +28,46 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = WaveOverlayRenderer.class, remap = false)
 abstract class SeaOverlayMixin {
     @org.spongepowered.asm.mixin.Shadow private double smoothTime;
+    @Unique private final WaveColumns friends$window = new WaveColumns();
+
+    @Redirect(method = {"columnSurface", "borrowNeighbor"}, require = 2, allow = 2,
+        at = @At(value = "INVOKE", target = "Ldev/ashok/sablewaves/util/LongMap;get(J)Ljava/lang/Object;"))
+    private Object friends$columnRead(LongMap<?> source, long key) {
+        return friends$window.read(source, key);
+    }
+
+    @Redirect(method = "columnSurface", require = 1, allow = 1,
+        at = @At(value = "INVOKE", target = "Ldev/ashok/sablewaves/util/LongMap;put(JLjava/lang/Object;)V"))
+    private void friends$columnWrite(LongMap<Object> source, long key, Object value) {
+        friends$window.write(source, key, value);
+    }
+
+    @Redirect(method = {"render", "columnSurface"}, require = 2, allow = 2,
+        at = @At(value = "INVOKE", target = "Ldev/ashok/sablewaves/util/LongMap;clear()V"))
+    private void friends$clearColumns(LongMap<?> source) {
+        source.clear();
+        friends$window.clear();
+    }
+
+    @ModifyExpressionValue(method = "render", at = @At(value = "FIELD",
+        target = "Ldev/ashok/sablewaves/WavesConfig;waveOverlayCullBehind:Z"))
+    private boolean friends$cullBehind(boolean enabled, @Local(argsOnly = true) RenderLevelStageEvent event) {
+        return WaveColumns.cullBehind(enabled, event.getCamera().getXRot());
+    }
+
+    // Pinned 2.31.0 local 87 is (cell centre - camera).horizontalDistanceSquared.
+    // Dry land alone takes this branch. Leave a block of slack for subdivided cells.
+    @ModifyExpressionValue(method = "render", require = 1, allow = 1, at = @At(value = "FIELD",
+        target = "Ldev/ashok/sablewaves/WavesConfig;waveOverlayBeachFoam:Z"))
+    private boolean friends$nearbyBeach(boolean enabled, @Local(index = 87) double distanceSquared) {
+        return WaveColumns.visibleSwash(enabled, distanceSquared);
+    }
+
+    @ModifyVariable(method = "beachSwash", at = @At("HEAD"), argsOnly = true, ordinal = 3)
+    private double friends$swashFadeStart(double start) { return Math.min(27.0, start); }
+
+    @ModifyVariable(method = "beachSwash", at = @At("HEAD"), argsOnly = true, ordinal = 4)
+    private double friends$swashFadeLength(double length) { return Math.min(9.0, length); }
 
     @org.spongepowered.asm.mixin.injection.Redirect(method = "render", require = 2,
         at = @At(value = "FIELD", opcode = org.objectweb.asm.Opcodes.PUTFIELD,

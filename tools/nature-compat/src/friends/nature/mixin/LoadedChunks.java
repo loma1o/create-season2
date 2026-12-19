@@ -34,7 +34,9 @@ abstract class WhaleWater {
     }
 }
 
-@Mixin(targets="dev.ashok.sablewaves.visual.CrestParticles",remap=false)
+// Both visual probes return NaN when the column has no visible water. Use that
+// same path for a missing chunk, before the first of up to 25 fluid queries.
+@Mixin(targets={"dev.ashok.sablewaves.visual.CrestParticles","dev.ashok.sablewaves.visual.OceanEffects"},remap=false)
 abstract class LoadedCrests {
     @Inject(method="findWaterSurface",at=@At("HEAD"),cancellable=true,require=1)
     private static void friends$skipUnloaded(ServerLevel level,double x,double y,double z,CallbackInfoReturnable<Double> cir){

@@ -14,6 +14,16 @@ public final class FlowerHooks implements IMixinConfigPlugin {
  public List<String> getMixins(){return null;}
  public void preApply(String t,ClassNode c,String m,IMixinInfo i){}
  public void postApply(String t,ClassNode c,String m,IMixinInfo info){
+  if(m.endsWith(".LegacyArmorMixin")){
+   guardLegacyArmor(c);
+   return;
+  }
+  if(m.endsWith(".DirectBlockRead") || m.endsWith(".DirectItemRead")){
+   boolean folded=DirectReadHooks.fold(c,m.endsWith(".DirectItemRead"));
+   System.getLogger("Create Friends").log(System.Logger.Level.INFO,
+      (folded?"Direct GNKinetics remap enabled for ":"Kept native owner getter for ")+t);
+   return;
+  }
   if(!m.endsWith(".FlowerAnimalMixin"))return;
   int count=0;
   for(MethodNode fn:c.methods){
@@ -29,5 +39,34 @@ public final class FlowerHooks implements IMixinConfigPlugin {
    }
   }
   if(count!=2)throw new IllegalStateException("Animal Husbandry 0.8.0 cow checks: "+count);
+ }
+
+ // Iceberg 1.3.2 probes two legacy AzureLib renderers per armor draw. AzureLib
+ // 3.2.10 has neither class. Only guard this exact reflection-only callback.
+ static void guardLegacyArmor(ClassNode c){
+  for(MethodNode fn:c.methods){
+   if(!fn.name.endsWith("$icebergStoreBufferSource") || !fn.desc.endsWith(")V")
+      || fn.tryCatchBlocks.size()!=2)continue;
+   var constants=new ArrayList<Object>();
+   var calls=new ArrayList<String>();
+   int ops=0;
+   for(var op:fn.instructions){
+    if(op.getOpcode()>=0)ops++;
+    if(op instanceof LdcInsnNode x)constants.add(x.cst);
+    if(op instanceof MethodInsnNode x)calls.add(x.owner+"."+x.name);
+   }
+   if(ops!=47 || !constants.equals(List.of(LegacyArmor.V2,"bufferSource",LegacyArmor.V3,"bufferSource")))continue;
+   var reflection=List.of("java/lang/Class.forName","java/lang/Class.getDeclaredField",
+      "java/lang/reflect/Field.setAccessible","java/lang/reflect/Field.set");
+   if(calls.size()!=8 || !calls.subList(0,4).equals(reflection) || !calls.subList(4,8).equals(reflection))continue;
+   // Keep the entire original handler when either legacy class is present.
+   var start=new LabelNode();
+   var guard=new InsnList();
+   guard.add(new FieldInsnNode(Opcodes.GETSTATIC,"friends/nature/LegacyArmor","PRESENT","Z"));
+   guard.add(new JumpInsnNode(Opcodes.IFNE,start));
+   guard.add(new InsnNode(Opcodes.RETURN));
+   guard.add(start);
+   fn.instructions.insert(guard);
+  }
  }
 }

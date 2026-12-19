@@ -31,12 +31,24 @@ public final class TrackShadows {
             ShadowRenderer.visibleBlockEntities.removeIf(be -> track(be)
                 && dev.ryanhcode.sable.Sable.HELPER.getContainingClient(be) != null);
         }
-        for (var ship : SubLevelContainer.getContainer(mc.level).getAllSubLevels()) {
+        var ships = SubLevelContainer.getContainer(mc.level);
+        if (ships == null) return;
+        double range = Math.min(80.0, ShadowRenderer.renderDistance * 16.0 + 32.0);
+        double padded = range + 16.0; // logical bounds can lead the interpolated render pose
+        var world = new org.joml.Vector3d();
+        var inverse = new Matrix4f();
+        var eye = new Vector3f();
+        for (var ship : ships.getAllSubLevels()) {
             var data = ship.getRenderData();
             if (data == null) continue;
+            var box = ship.boundingBox();
+            if (box.maxX() < camera.x - padded || box.minX() > camera.x + padded
+                    || box.maxZ() < camera.z - padded || box.minZ() > camera.z + padded
+                    || box.maxY() < camera.y - padded || box.minY() > camera.y + padded) continue;
             var transform = data.getTransformation(camera.x, camera.y, camera.z);
-            var origin = ship.renderPose().rotationPoint();
-            var localCamera = transform.invert(new Matrix4f()).transformPosition(new Vector3f());
+            var pose = ship.renderPose();
+            var origin = pose.rotationPoint();
+            var localCamera = transform.invert(inverse).transformPosition(eye.zero());
             extension.sable$setCameraPosition(new Vec3(localCamera.x + origin.x(),
                 localCamera.y + origin.y(), localCamera.z + origin.z()));
             poses.pushPose();
@@ -46,9 +58,8 @@ public final class TrackShadows {
                     for (var be : holder.getChunk().getBlockEntities().values()) {
                         if (!track(be) || be.isRemoved()) continue;
                         var pos = be.getBlockPos();
-                        var world = new org.joml.Vector3d(pos.getX() + .5, pos.getY() + .5, pos.getZ() + .5);
-                        ship.renderPose().transformPosition(world);
-                        double range = ShadowRenderer.renderDistance * 16.0 + 32.0;
+                        world.set(pos.getX() + .5, pos.getY() + .5, pos.getZ() + .5);
+                        pose.transformPosition(world);
                         if (world.distanceSquared(camera.x, camera.y, camera.z) > range * range) continue;
                         poses.pushPose();
                         try {

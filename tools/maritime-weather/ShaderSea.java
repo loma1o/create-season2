@@ -21,7 +21,8 @@ public final class ShaderSea {
     private static final Vector4f pattern = new Vector4f();
     private static final Vector4f region = new Vector4f();
     private static final Vector4f appearance = new Vector4f();
-    private static String lastStatus;
+    private static String lastPack;
+    private static int lastFlags = -1;
     private static OceanConditions ocean;
     private static ClientLevel lastLevel;
     private static int localRevision, remoteRevision;
@@ -58,18 +59,21 @@ public final class ShaderSea {
     public static void update(DeltaTracker tracker) {
         var mc = Minecraft.getInstance();
         var level = mc.level;
-        replacing = Wind.active(level) && SeaShaderSource.supported && SeaVisualConfig.SHADER_WAVES.get()
-                && SeaShaderSource.PACK.equals(Iris.getCurrentPackName()) && IrisApi.getInstance().isShaderPackInUse();
+        String pack = level == null ? null : Iris.getCurrentPackName();
+        boolean enabled = level != null && SeaVisualConfig.SHADER_WAVES.get();
+        replacing = Wind.active(level) && SeaShaderSource.supported && enabled
+                && SeaShaderSource.PACK.equals(pack) && IrisApi.getInstance().isShaderPackInUse();
         if (level != null) {
-            String status = "active=" + replacing + ", shader=" + Iris.getCurrentPackName()
-                    + ", supportedSource=" + SeaShaderSource.supported
-                    + ", distantSource=" + SeaShaderSource.distantSupported
-                    + ", groundSource=" + SeaShaderSource.terrainSupported
-                    + ", enabled=" + SeaVisualConfig.SHADER_WAVES.get()
-                    + ", nativeOverlay=" + SableWavesMod.config().waveOverlayEnabled;
-            if (!status.equals(lastStatus)) {
-                com.mojang.logging.LogUtils.getLogger().info("Friends shader sea: {}", status);
-                lastStatus = status;
+            boolean overlay = SableWavesMod.config().waveOverlayEnabled;
+            int flags = (replacing ? 1 : 0) | (SeaShaderSource.supported ? 2 : 0)
+                    | (SeaShaderSource.distantSupported ? 4 : 0) | (SeaShaderSource.terrainSupported ? 8 : 0)
+                    | (enabled ? 16 : 0) | (overlay ? 32 : 0);
+            if (flags != lastFlags || !java.util.Objects.equals(pack, lastPack)) {
+                com.mojang.logging.LogUtils.getLogger().info("Friends shader sea: active={}, shader={}, supportedSource={}, distantSource={}, groundSource={}, enabled={}, nativeOverlay={}",
+                        replacing, pack, SeaShaderSource.supported, SeaShaderSource.distantSupported,
+                        SeaShaderSource.terrainSupported, enabled, overlay);
+                lastFlags = flags;
+                lastPack = pack;
             }
         }
         if (!replacing) {

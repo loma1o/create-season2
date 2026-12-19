@@ -37,6 +37,11 @@ public class SeaShaderSourceCheck {
             }
             String common = new String(zip.getInputStream(zip.getEntry("shaders/lib/common.glsl")).readAllBytes(),StandardCharsets.UTF_8);
             String patchedCommon = SeaShaderSource.patchClouds(common);
+            for (String marker : new String[]{"const float shadowDistance = 128.0; //[",
+                    "#define SHADOW_QUALITY 2 //", "#define LIGHTSHAFT_QUALI_DEFINE 1 //",
+                    "#define BLOCK_REFLECT_QUALITY 1 //", "#define WATER_REFLECT_QUALITY 2 //",
+                    "#define ENTITY_SHADOW 1 //", "#define CLOUD_QUALITY 2 //"})
+                if (!patchedCommon.contains(marker)) throw new AssertionError("Missing default " + marker);
             if(!patchedCommon.contains("const float rainTexOpacity = 0.65;")
                     || !patchedCommon.contains("const float rainTexOpacity = pow(0.65,")
                     || !patchedCommon.contains("const float snowTexOpacity = 0.5;"))throw new AssertionError("Rain opacity or snow regression");

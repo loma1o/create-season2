@@ -2,6 +2,11 @@ package friends.nature.mixin;
 
 import com.slainlight.mimicry.MimicEntity;
 import friends.nature.RadarRules;
+import friends.nature.RadarEquipment;
+import io.redspace.ironsspellbooks.registries.ItemRegistry;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
@@ -14,31 +19,37 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.*;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.lang.ref.WeakReference;
 
-@Mixin(targets="xaero.hud.minimap.radar.state.RadarList",remap=false)
+@Mixin(targets="xaero.hud.minimap.radar.state.RadarStateUpdater",remap=false)
 abstract class RadarFilterMixin {
  @Unique private static WeakReference<ClientLevel> friends$lastLevel=new WeakReference<>(null);
  @Unique private static BlockPos friends$lastPos;
  @Unique private static long friends$lastTick;
  @Unique private static int friends$radius;
- @Inject(method="add(Lnet/minecraft/world/entity/Entity;)Z",at=@At("HEAD"),cancellable=true,require=1)
- private void friends$filter(Entity entity,CallbackInfoReturnable<Boolean> ci){
-  if(!(entity instanceof Mob mob))return;
+ @WrapMethod(method="update")
+ private void friends$scan(ClientLevel level, Entity camera, Player viewer, Operation<Void> original){
+  try(var ignored=RadarEquipment.open(viewer,ItemRegistry.INVISIBILITY_RING.get())){
+   original.call(level,camera,viewer);
+  }
+ }
+
+ // Xaero 26.6.0 skips nulls immediately after Iterator.next. Filter at that guard
+ // before invisibility, category matching, list limits and repeated Curios queries.
+ @ModifyExpressionValue(method="update",require=1,allow=1,
+  at=@At(value="INVOKE",target="Ljava/util/Iterator;next()Ljava/lang/Object;"))
+ private Object friends$filter(Object entity){
+  if(!(entity instanceof Mob mob))return entity;
   if((mob instanceof TamableAnimal t && t.isTame()) ||
      (mob instanceof AbstractHorse h && h.isTamed()) ||
-     (mob instanceof OwnableEntity o && o.getOwnerUUID()!=null))return;
-  if(mob instanceof friends.nature.Colossus g&&g.dormant()){ci.setReturnValue(false);return;}
-  if(mob instanceof MimicEntity m && (m.isDormant() || m.isOpenAsChest())){
-   ci.setReturnValue(false);
-   return;
-  }
+     (mob instanceof OwnableEntity o && o.getOwnerUUID()!=null))return entity;
+  if(mob instanceof friends.nature.Colossus g&&g.dormant())return null;
+  if(mob instanceof MimicEntity m && (m.isDormant() || m.isOpenAsChest()))return null;
   var mc=Minecraft.getInstance();
   Player player=mc.player;
   ClientLevel level=mc.level;
-  if(player==null || level==null || level!=entity.level())return;
-  if(!RadarRules.within(friends$range(level,player.blockPosition()),player.distanceToSqr(mob)))ci.setReturnValue(false);
+  if(player==null || level==null || level!=mob.level())return entity;
+  return RadarRules.within(friends$range(level,player.blockPosition()),player.distanceToSqr(mob))?entity:null;
  }
  @Unique private static int friends$range(ClientLevel level,BlockPos pos){
   // The permanent Nether ceiling must not suppress the whole dimension.

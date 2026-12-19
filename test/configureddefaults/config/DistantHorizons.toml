@@ -3,6 +3,9 @@ _version = 5
 [client.advanced.autoUpdater]
 enableAutoUpdater = false
 
+[client.advanced.graphics.genericRendering]
+enableMultiLayerClouds = false
+
 [common.logging.warning]
 showLowMemoryWarningOnStartup = false
 showPoolInsufficientMemoryWarning = false

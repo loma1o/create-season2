@@ -5,6 +5,8 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "friends.nature.FlowerHooks",
   "mixins": [
+    "DirectBlockRead", "DirectItemRead",
+    "VillagerSearchMixin",
     "FaunaGroups", "GentleForage", "GentlePollination", "QuietPotoo",
     "GhastGoalsAccess", "DeeperHat", "WhaleWater", "LoadedCrests", "LoadedWind", "LoadedGears", "LoadedFlightTarget", "TemplateImport",
     "CloudIndexMixin",
@@ -126,6 +128,11 @@
     "CaveWidgetsMixin",
     "MiniOptionMixin",
     "MiniSettingsMixin",
-    "RadarFilterMixin"
+    "RadarFilterMixin",
+    "RadarRingMixin",
+    "LegacyArmorMixin",
+    "BrushableParticlesMixin",
+    "MapWriterBudgetMixin",
+    "MapUploadBudgetMixin"
   ]
 }
