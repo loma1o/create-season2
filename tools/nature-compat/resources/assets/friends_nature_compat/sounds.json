@@ -1,0 +1,144 @@
+{
+  "thunder_near": {
+    "sounds": [
+      {
+        "name": "friends_nature_compat:weather/thunder_near0",
+        "attenuation_distance": 512
+      },
+      {
+        "name": "friends_nature_compat:weather/thunder_near1",
+        "attenuation_distance": 512
+      },
+      {
+        "name": "friends_nature_compat:weather/thunder_near2",
+        "attenuation_distance": 512
+      },
+      {
+        "name": "friends_nature_compat:weather/thunder_near3",
+        "attenuation_distance": 512
+      }
+    ],
+    "subtitle": "subtitles.entity.lightning_bolt.thunder"
+  },
+  "thunder_far": {
+    "sounds": [
+      {
+        "name": "friends_nature_compat:weather/thunder_far0",
+        "attenuation_distance": 512
+      },
+      {
+        "name": "friends_nature_compat:weather/thunder_far1",
+        "attenuation_distance": 512
+      },
+      {
+        "name": "friends_nature_compat:weather/thunder_far2",
+        "attenuation_distance": 512
+      },
+      {
+        "name": "friends_nature_compat:weather/thunder_far3",
+        "attenuation_distance": 512
+      },
+      {
+        "name": "friends_nature_compat:weather/thunder_far4",
+        "attenuation_distance": 512
+      }
+    ],
+    "subtitle": "subtitles.entity.lightning_bolt.thunder"
+  },
+  "surf": {
+    "sounds": [
+      {
+        "name": "friends_nature_compat:weather/surf0",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "friends_nature_compat:weather/surf1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "friends_nature_compat:weather/surf2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "roof_wood": {
+    "sounds": [
+      {
+        "name": "friends_nature_compat:weather/roof_wood0",
+        "attenuation_distance": 18
+      },
+      {
+        "name": "friends_nature_compat:weather/roof_wood1",
+        "attenuation_distance": 18
+      }
+    ]
+  },
+  "roof_metal": {
+    "sounds": [
+      {
+        "name": "friends_nature_compat:weather/roof_metal0",
+        "attenuation_distance": 18
+      },
+      {
+        "name": "friends_nature_compat:weather/roof_metal1",
+        "attenuation_distance": 18
+      }
+    ]
+  },
+  "drip": {
+    "sounds": [
+      {
+        "name": "friends_nature_compat:weather/drip0",
+        "attenuation_distance": 18
+      },
+      {
+        "name": "friends_nature_compat:weather/drip1",
+        "attenuation_distance": 18
+      },
+      {
+        "name": "friends_nature_compat:weather/drip2",
+        "attenuation_distance": 18
+      }
+    ]
+  },
+  "creak": {
+    "sounds": [
+      {
+        "name": "friends_nature_compat:weather/creak0",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "friends_nature_compat:weather/creak1",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "friends_nature_compat:weather/creak2",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "bird": {
+    "sounds": [
+      {
+        "name": "friends_nature_compat:weather/bird0",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "friends_nature_compat:weather/bird1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "friends_nature_compat:weather/bird2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "friends_nature_compat:weather/bird3",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "friends_nature_compat:weather/bird4",
+        "attenuation_distance": 24
+      }
+    ]
+  }
+}
