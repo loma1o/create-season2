@@ -1,0 +1,2 @@
+# Network tracking only. Keep the physics solver and occupied vessels unchanged.
+sub_level_tracking_range = 288.0

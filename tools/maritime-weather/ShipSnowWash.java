@@ -21,10 +21,15 @@ public final class ShipSnowWash {
         if (!(event.getLevel() instanceof ServerLevel level)) return;
         var container = SubLevelContainer.getContainer(level);
         if (container == null) return;
-        for (var ship : List.copyOf(container.getAllSubLevels())) {
-            if (ship.isRemoved() || Math.floorMod(level.getGameTime() + ship.getUniqueId().hashCode(), 10) != 0) continue;
-            wash(level, ship);
+        // Snapshot only the due ships before the first block mutation.
+        java.util.ArrayList<ServerSubLevel> due = null;
+        long tick = level.getGameTime();
+        for (var ship : container.getAllSubLevels()) {
+            if (ship.isRemoved() || Math.floorMod(tick + ship.getUniqueId().hashCode(), 10) != 0) continue;
+            if (due == null) due = new java.util.ArrayList<>();
+            due.add(ship);
         }
+        if (due != null) for (var ship : due) if (!ship.isRemoved()) wash(level, ship);
     }
 
     private static void wash(ServerLevel level, ServerSubLevel ship) {

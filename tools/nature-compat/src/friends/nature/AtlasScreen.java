@@ -46,7 +46,7 @@ public final class AtlasScreen extends Screen {
     private final Map<String,List<Row>> records=new HashMap<>();
     private final Map<String,ItemStack> icons=new HashMap<>();
     private List<Atlas.Fish> visible=Atlas.ALL;
-    private int x,y,selected,age,period,current,first,weather,zone,metric,delay;
+    private int x,y,selected,age,period,current,first,weather,zone,metric,delay,retry=30;
     private String query="";
     private EditBox search;
     private boolean reel,stats,waiting=true,missing;
@@ -101,7 +101,7 @@ static void receive(String data) {
     private void request(){age=0;waiting=true;PacketDistributor.sendToServer(new NatureCompat.Request(period));}
     @Override public void tick(){
         if(delay>0){if(--delay==0)request();}
-        else if(waiting&&++age>=30)request();
+        else if(waiting&&++age>=retry){retry=Math.min(240,retry*2);request();}
     }
     @Override public boolean isPauseScreen(){return false;}
     @Override public void onClose(){minecraft.setScreen(parent);}
@@ -111,7 +111,7 @@ static void receive(String data) {
     }
     private void period(int value){
         if(current==0||value==period)return;
-        period=value;waiting=true;delay=3;
+        period=value;waiting=true;delay=3;retry=30;
     }
     private void shift(int step){
         if(current==0)return;

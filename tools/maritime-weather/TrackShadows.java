@@ -24,16 +24,16 @@ public final class TrackShadows {
         float partialTick = CapturedRenderingState.INSTANCE.getTickDelta();
         var dispatcher = mc.getBlockEntityRenderDispatcher();
         var extension = (BlockEntityRenderDispatcherExtension) dispatcher;
-        var poses = new PoseStack();
-        poses.mulPose(ShadowRenderer.MODELVIEW);
         // Iris collects ordinary world block entities. Plot addresses need the ship transform.
         if (ShadowRenderer.visibleBlockEntities != null) {
             ShadowRenderer.visibleBlockEntities.removeIf(be -> track(be)
                 && dev.ryanhcode.sable.Sable.HELPER.getContainingClient(be) != null);
         }
         var ships = SubLevelContainer.getContainer(mc.level);
-        if (ships == null) return;
-        double range = Math.min(80.0, ShadowRenderer.renderDistance * 16.0 + 32.0);
+        if (ships == null || ships.getAllSubLevels().isEmpty()) return;
+        var poses = new PoseStack();
+        poses.mulPose(ShadowRenderer.MODELVIEW);
+        double range = Math.min(64.0, ShadowRenderer.renderDistance * 16.0 + 32.0);
         double padded = range + 16.0; // logical bounds can lead the interpolated render pose
         var world = new org.joml.Vector3d();
         var inverse = new Matrix4f();

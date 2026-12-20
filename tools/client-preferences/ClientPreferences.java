@@ -45,6 +45,9 @@ public final class ClientPreferences extends BuiltInLanguageLoader {
             migrate(game, "DistantHorizons.toml", "dh-chat-warnings", ClientPreferences::distantHorizons);
             migrate(game, "DistantHorizons.toml", "dh-single-cloud-layer",
                     text -> disableTomlSetting(text, "client.advanced.graphics.genericRendering.enableMultiLayerClouds"));
+            migrate(game, "DistantHorizons.toml", "dh-lod-ssao",
+                    text -> disableTomlSetting(text, "client.advanced.graphics.enableSsao"));
+            migrate(game, "create-client.toml", "create-factory-detail", ClientPreferences::factoryDetail);
             migrate(game, "terralith.json", "terralith-intro", ClientPreferences::terralith);
             migrate(game, "iris.properties", "complementary-r5.10", ClientPreferences::selectTestShader);
             migrate(game, "vista-client.toml", "vista-optional-video", text -> vistaVideo(game, text));
@@ -138,6 +141,20 @@ public final class ClientPreferences extends BuiltInLanguageLoader {
             }
         }
         return false;
+    }
+
+    private static String factoryDetail(String text) {
+        var config = new TomlParser().parse(text);
+        boolean changed=false;
+        for (String key : List.of("client.fanParticleDensity", "client.filterItemRenderDistance")) {
+            boolean fan=key.endsWith("Density");
+            Object value=config.get(key);
+            if(value==null || (value instanceof Number n && n.doubleValue()==(fan?0.5:10.0))){
+                config.set(key,fan?0.30:8.0);
+                changed=true;
+            }
+        }
+        return changed?new TomlWriter().writeToString(config):text;
     }
 
     private static String disableTomlSetting(String text, String key) {

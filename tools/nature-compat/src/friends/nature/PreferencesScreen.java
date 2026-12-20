@@ -8,7 +8,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 final class PreferencesScreen extends Screen {
  private static final String MOTION="touchnmotion.enabled";
- private Button filter,cards,motion;
+ private Button filter,cards,motion,probe,profile;
  PreferencesScreen(){super(Component.literal("Личные настройки"));}
  private static Component option(String title,boolean on){
   return Component.literal(title+"   "+(on?"§aВкл":"§7Выкл"));
@@ -24,8 +24,15 @@ final class PreferencesScreen extends Screen {
    EMFCompatConfig.setBoolean(MOTION,!EMFCompatConfig.getBooleanRaw(MOTION,true));
    EMFCompatConfig.save();
   }).bounds(left,top+82,220,20).build());
+  probe=addRenderableWidget(Button.builder(Component.literal("Замер 60 с"),b->ClientProbe.click(false))
+    .bounds(left,top+120,108,20).build());
+  profile=addRenderableWidget(Button.builder(Component.literal("Замер + JFR"),b->ClientProbe.click(true))
+    .bounds(left+112,top+120,108,20).build());
  }
  public void render(GuiGraphics g,int mx,int my,float delta){
+  probe.setMessage(Component.literal(ClientProbe.running()?"Завершить":ClientProbe.saving()?"Сохранение…":"Замер 60 с"));
+  probe.active=!ClientProbe.saving();
+  profile.active=probe.active&&!ClientProbe.running();
   filter.setMessage(option("Арахнофобия",CaveClient.hide));
   cards.setMessage(option("Коллекционные карточки",CaveClient.packs));
   motion.setMessage(option("Анимации Touch’n Motion",EMFCompatConfig.getBooleanRaw(MOTION,true)));
@@ -36,7 +43,7 @@ final class PreferencesScreen extends Screen {
   g.drawCenteredString(font,"розовыми слизнями и убирает их звуки",x,y-29,0xffffcee1);
   g.drawCenteredString(font,"Новые паки с монстров и из сундуков",x,y+8,0xffb3e8df);
   g.drawCenteredString(font,"Жесты и позы игроков на этом клиенте",x,y+44,0xffbbdafa);
-  g.drawCenteredString(font,"Esc  ·  Закрыть",x,y+64,0xffcccccc);
+  g.drawCenteredString(font,"Диагностика  ·  архив на этом ПК",x,y+82,0xffcccccc);
  }
  public boolean isPauseScreen(){return false;}
 }
