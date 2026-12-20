@@ -12,7 +12,6 @@ import net.minecraft.tags.*;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
@@ -24,7 +23,7 @@ import sereneseasons.api.season.*;
 @EventBusSubscriber(value=Dist.CLIENT, modid="friends_nature_compat")
 public final class WeatherAudio {
     private static final RandomSource random=RandomSource.create();
-    private static int shore,roof,wild,hull;
+    private static int shore,wild,hull;
     private static long last=-1000;
     private static java.lang.ref.WeakReference<ClientLevel> previous=new java.lang.ref.WeakReference<>(null);
 
@@ -62,11 +61,10 @@ public final class WeatherAudio {
         long now=level.getGameTime();
         if(previous.get()!=level || now<last) {
             previous=new java.lang.ref.WeakReference<>(level);
-            shore=roof=hull=0; wild=3;
+            shore=hull=0; wild=3;
         }
         last=now;
         if(shore>0)shore--;
-        if(roof>0)roof--;
         if(wild>0)wild--;
         if(hull>0)hull--;
         var eye=BlockPos.containing(player.getEyePosition());
@@ -74,22 +72,6 @@ public final class WeatherAudio {
         var rain=level.getRainLevel(1);
         var wind=AtmosphereCurve.breeze(ClientWind.localKmh());
         int light=level.getBrightness(LightLayer.SKY,eye);
-        if(roof==0 && rain>0.1f){
-            for(int i=1;i<=8;i++){
-                var p=eye.above(i);
-                var state=level.getBlockState(p);
-                if(state.isAir()) continue;
-                if(level.isRainingAt(p.above()) && !state.is(BlockTags.LEAVES)){
-                    var s=state.getSoundType(level,p,null);
-                    boolean metal=s==SoundType.METAL || s==SoundType.COPPER || s==SoundType.ANVIL;
-                    if(metal || s==SoundType.WOOD || state.is(BlockTags.PLANKS) || state.is(BlockTags.LOGS)){
-                        at(level,p,metal?"roof_metal":"roof_wood",SoundSource.WEATHER,0.33f*rain);
-                        roof=5;
-                    }
-                }
-                break;
-            }
-        }
         if(light<5 && !level.canSeeSky(eye)){
             if(wild==0){
                 wild=10+random.nextInt(19);

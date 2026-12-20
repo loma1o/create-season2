@@ -105,7 +105,7 @@
     "defaultRequire": 1
   },
   "client": [
-    "ThunderRollMixin",
+    "ThunderRollMixin", "CabinSoundMixin",
     "ChestAtlasMixin",
     "ExplosionPreloadMixin",
     "ParticlePreloadMixin",
