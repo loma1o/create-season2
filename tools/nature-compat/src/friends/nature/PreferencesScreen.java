@@ -14,7 +14,7 @@ final class PreferencesScreen extends Screen {
   return Component.literal(title+"   "+(on?"§aВкл":"§7Выкл"));
  }
  protected void init(){
-  int left=width/2-110,top=height/2-78;
+  int left=width/2-110,top=height/2-61;
   filter=addRenderableWidget(Button.builder(Component.empty(),b->CaveClient.toggle())
     .bounds(left,top,220,20).build());
   cards=addRenderableWidget(Button.builder(Component.empty(),b->{
@@ -24,26 +24,10 @@ final class PreferencesScreen extends Screen {
    EMFCompatConfig.setBoolean(MOTION,!EMFCompatConfig.getBooleanRaw(MOTION,true));
    EMFCompatConfig.save();
   }).bounds(left,top+82,220,20).build());
-  addRenderableWidget(Button.builder(Component.literal("Вернуть подсказки блоков Jade"),b->{
-   var config=snownee.jade.Jade.CONFIG.get();
-   var general=config.getGeneral();
-   general.setDisplayTooltip(true);
-   general.setDisplayBlocks(true);
-   general.setDisplayMode(snownee.jade.api.config.IWailaConfig.DisplayMode.TOGGLE);
-   general.setBossBarOverlapMode(snownee.jade.api.config.IWailaConfig.BossBarOverlapMode.PUSH_DOWN);
-   var overlay=config.getOverlay();
-   overlay.setOverlayPosX(0.5f);
-   overlay.setOverlayPosY(1f);
-   overlay.setAnchorX(0.5f);
-   overlay.setAnchorY(0f);
-   overlay.setOverlayScale(1f);
-   snownee.jade.Jade.CONFIG.save();
-   b.setMessage(Component.literal("§aПодсказки Jade включены"));
-  }).bounds(left,top+117,220,20).build());
   probe=addRenderableWidget(Button.builder(Component.literal("Замер 60 с"),b->ClientProbe.click(false))
-    .bounds(left,top+141,108,20).build());
+    .bounds(left,top+120,108,20).build());
   profile=addRenderableWidget(Button.builder(Component.literal("Замер + JFR"),b->ClientProbe.click(true))
-    .bounds(left+112,top+141,108,20).build());
+    .bounds(left+112,top+120,108,20).build());
  }
  public void render(GuiGraphics g,int mx,int my,float delta){
   probe.setMessage(Component.literal(ClientProbe.running()?"Завершить":ClientProbe.saving()?"Сохранение…":"Замер 60 с"));
@@ -53,13 +37,13 @@ final class PreferencesScreen extends Screen {
   cards.setMessage(option("Коллекционные карточки",CaveClient.packs));
   motion.setMessage(option("Анимации Touch’n Motion",EMFCompatConfig.getBooleanRaw(MOTION,true)));
   super.render(g,mx,my,delta);
-  int x=width/2,y=height/2-17;
+  int x=width/2,y=height/2;
   g.drawCenteredString(font,title,x,y-76,0xffffda8b);
   g.drawCenteredString(font,"Жутких членистоногих заменяет",x,y-39,0xffffcee1);
   g.drawCenteredString(font,"розовыми слизнями и убирает их звуки",x,y-29,0xffffcee1);
   g.drawCenteredString(font,"Новые паки с монстров и из сундуков",x,y+8,0xffb3e8df);
   g.drawCenteredString(font,"Жесты и позы игроков на этом клиенте",x,y+44,0xffbbdafa);
-  g.drawCenteredString(font,"Диагностика  ·  архив на этом ПК",x,y+103,0xffcccccc);
+  g.drawCenteredString(font,"Диагностика  ·  архив на этом ПК",x,y+82,0xffcccccc);
  }
  public boolean isPauseScreen(){return false;}
 }

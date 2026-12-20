@@ -338,3 +338,5 @@ Test 0.6.86 | Four client Iris packs. ShaderVariants pins source hashes for Make
 Test 0.6.87 | Nature Compat 1.6.61 accepts Maritime Weather 1.1.85. Run tools/dragons-integration/verify.py --jars DIRECTORY before releases to check both shipped mod descriptors against the dependency range.
 
 Test 0.6.88 | F8 restores local Jade block tooltip settings on demand. Check third-person jump, creative flight, elytra and landing; regression check for PlayerRenderer.setupRotations acos bound.
+
+Test 0.6.89 | Removed F8 Jade reset. Jade defaults on, existing preferences stay. PackProfiles filters exact shaders.properties via Iris readProperties. Run PackProfilesCheck against the four client ZIPs in README order on updates. Check Custom vs preset selection and cloud styles in game.

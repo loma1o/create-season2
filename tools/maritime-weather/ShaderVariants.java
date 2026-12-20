@@ -116,7 +116,9 @@ public final class ShaderVariants {
                     .replace("#define CLOUD_PLANE_CENTER 375.0","#define CLOUD_PLANE_CENTER 504.0")
                     .replace("#define CLOUD_STEPS_AVG", "#else\n" + source.substring(source.indexOf("// Cloud parameters"),source.indexOf("#define CLOUD_STEPS_AVG"))+"\n#endif\n#define CLOUD_STEPS_AVG");
                 case "settings.glsl" -> source.replace("#define CLOUDS_CUMULUS_ALTITUDE 1200.0 // [400.0 ",
-                    "#define CLOUDS_CUMULUS_ALTITUDE 448.0 // [400.0 448.0 ");
+                    "#define CLOUDS_CUMULUS_ALTITUDE 448.0 // [400.0 448.0 ")
+                    .replace("#define BLOCKY_CLOUDS_ALTITUDE 192.0 // [64.0 ",
+                        "#define BLOCKY_CLOUDS_ALTITUDE 448.0 // [448.0 64.0 ");
                 case "lib/common.glsl" -> source.replace("#define VC_HEIGHT 190.0 //[",
                     "#define VC_HEIGHT 448.0 //[448.0 ");
                 default -> source;
