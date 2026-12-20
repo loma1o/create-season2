@@ -1,6 +1,13 @@
 package friends.maritime.mixin;
 
 import friends.maritime.ShaderSea;
+import net.antopfr.advancedweather.client.state.ClientWeatherState;
+import net.antopfr.advancedweather.weather.WeatherTypes;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.FogType;
+import net.irisshaders.iris.gl.uniform.UniformUpdateFrequency;
+import net.irisshaders.iris.gl.uniform.FloatSupplier;
 import net.irisshaders.iris.gl.uniform.UniformHolder;
 import net.irisshaders.iris.uniforms.CommonUniforms;
 import org.spongepowered.asm.mixin.Mixin;
@@ -17,6 +24,20 @@ abstract class SeaUniformsMixin {
     @Inject(method = "generalCommonUniforms", at = @At("TAIL"))
     private static void friends$uniforms(UniformHolder holder, FrameUpdateNotifier frames, PackDirectives pack, CallbackInfo ci) {
         ShaderSea.register(holder);
+        holder.uniform1f(UniformUpdateFrequency.PER_FRAME,"friendsMistAmount",(FloatSupplier)()->{
+            var mc=Minecraft.getInstance();
+            if(mc.level==null || mc.level.dimension()!=Level.OVERWORLD ||
+                mc.gameRenderer.getMainCamera().getFluidInCamera()!=FogType.NONE)return 0f;
+            float t=mc.getTimer().getGameTimeDeltaPartialTick(false);
+            return Math.min(1f,ClientWeatherState.presence(WeatherTypes.FOG,t)
+                    +ClientWeatherState.presence(WeatherTypes.DENSE_FOG,t));
+        });
+        holder.uniform1f(UniformUpdateFrequency.PER_FRAME,"friendsMistFar",
+            (FloatSupplier)()->ClientWeatherState.fogDistanceLerp.getCurrentFar());
+        holder.uniform1f(UniformUpdateFrequency.PER_FRAME,"friendsMistDay",(FloatSupplier)()->{
+            var level=Minecraft.getInstance().level;
+            return level==null?0f:level.getSkyDarken(1f);
+        });
         holder.uniform1f(net.irisshaders.iris.gl.uniform.UniformUpdateFrequency.PER_FRAME,
             "friendsCloudTime", (net.irisshaders.iris.gl.uniform.FloatSupplier)
                 () -> (float)friends.maritime.WeatherClock.cloudSeconds());

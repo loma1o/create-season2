@@ -39,12 +39,44 @@ public final class ShaderVariants {
         return changed;
     }
 
+    // Apply after tone mapping, before the GUI. A sky depth of one also
+    // covers the distant terrain pass, well beyond both AW visibility limits.
+    private static String mist(String source,String uv,String output,String replacement) {
+        int main=source.indexOf("void main()");
+        if(main<0 || !source.contains(output))return source;
+        String uniforms="uniform sampler2D depthtex0;\nuniform mat4 gbufferProjectionInverse;\n";
+        // Complementary already includes both uniforms through lib/common.glsl.
+        if(output.startsWith("gl_FragData") && uv.equals("texCoord"))uniforms="";
+        if(uv.equals("uv"))uniforms="#ifndef DISTANCE_VIEW\n"+uniforms+"#endif\n";
+        String code=uniforms+"""
+            uniform float friendsMistAmount;
+            uniform float friendsMistFar;
+            uniform float friendsMistDay;
+            vec3 friendsMist(vec3 rgb, vec2 st) {
+                if (friendsMistAmount < 0.001) return rgb;
+                float depth = texture2D(depthtex0, st).r;
+                vec4 pos = gbufferProjectionInverse * vec4(st*2.0-1.0, depth*2.0-1.0, 1.0);
+                float dist = length(pos.xyz) / max(abs(pos.w), 0.00001);
+                float height = clamp(pos.y/max(length(pos.xyz),0.001),0.0,1.0);
+                vec3 tint = mix(vec3(0.10,0.14,0.20), vec3(0.70,0.77,0.80), friendsMistDay);
+                float fade = smoothstep(0.12,1.0,dist/max(1.0,friendsMistFar));
+                return mix(rgb, tint*(1.0+0.12*height), fade*friendsMistAmount);
+            }
+            """;
+        if(!uv.equals("texcoord"))code=code.replace("texture2D(", "texture(");
+        return source.substring(0,main)+code+source.substring(main).replace(output,replacement);
+    }
+
     public static String patch(Path path, String source) {
         String key = path.toString().replace('\\','/');
         int root = key.lastIndexOf("shaders/");
         if (root < 0) return source;
         key = key.substring(root + 8);
         String expected = switch (key) {
+            case "program/final.glsl" -> "025ef123b27e3391556a36a276496f9758cf92ad3e582f7915785663381a8c5a";
+            case "common/final_fragment.glsl" -> "908460e1fa2840be3d5dac40d18f4db4693d71ebc7ccc94b6afb4380972667f4";
+            case "program/final.fsh" -> "6ecc85ecca5994b81cf42c492cd02e5692b6b20ef1f6ea6709d4c938a3b29ea1";
+            case "programs/final.glsl" -> "65cc04ef1b9db10201e6f2c12194f3bc5d0acaf8d84c624a2c5df8e2943d3480";
             case "world0/gbuffers_water.vsh" -> "905e3c821d0bdbe7e323cc6d1ee93e19df5c71746898ea9593b57164f77f4e55";
             case "world0/dh_water.vsh" -> "5f88c5a8dfda31ca95a315d4c98fd2e2de001a665fcf95f5783c1996c47c7306";
             case "src/position_vertex_water.glsl" -> "def2ef5e6943a7719f2d24e0f5d94e2378a62633378f288db27dde3e5a209eb4";
@@ -63,6 +95,10 @@ public final class ShaderVariants {
             byte[] data = source.replace("\r\n","\n").strip().getBytes(StandardCharsets.UTF_8);
             if (!expected.equals(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(data)))) return source;
             return switch (key) {
+                case "program/final.glsl" -> mist(source,"texCoord","gl_FragData[0] = vec4(color,","gl_FragData[0] = vec4(friendsMist(color, texCoord),");
+                case "programs/final.glsl" -> mist(source,"texCoord","gl_FragColor.rgb = color;","gl_FragColor.rgb = friendsMist(color, texCoord);");
+                case "common/final_fragment.glsl" -> mist(source,"texcoord","gl_FragData[0] = vec4(blockColor,","gl_FragData[0] = vec4(friendsMist(blockColor, texcoord),");
+                case "program/final.fsh" -> mist(source,"uv","fragment_color = dither_8bit(fragment_color,","fragment_color = dither_8bit(friendsMist(fragment_color, uv),");
                 case "world0/gbuffers_water.vsh", "world0/dh_water.vsh" -> {
                     boolean dh = key.endsWith("/dh_water.vsh");
                     String header = "\n#define FRIENDS_MAKEUP\n" + (dh ? "#define FRIENDS_DISTANT\n" : "") + geometry();
@@ -108,6 +144,11 @@ public final class ShaderVariants {
                     "if (mat == 10001) friendsMoveSea(position.xyz,lmCoord.y);");
                 // Match AW's 160 + 288, preserving secondary cloud layers.
                 case "lib/config.glsl" -> source
+                    .replace("#define COLOR_SCHEME 1 ", "#define COLOR_SCHEME 6 ")
+                    .replace("#define AOSTEPS 5 ", "#define AOSTEPS 3 ")
+                    .replace("#define REFLECTION_SLIDER 2 ", "#define REFLECTION_SLIDER 1 ")
+                    .replace("#define BLOOM_SAMPLES 3.0 ", "#define BLOOM_SAMPLES 2.0 ")
+                    .replace("#define CLOUD_VOL_STYLE 0 ", "#define CLOUD_VOL_STYLE 1 ")
                     .replace("// Cloud parameters", "// Cloud parameters\n#if !defined NETHER && !defined END && !defined UNKNOWN_DIM")
                     .replace("#define CLOUD_PLANE 319.0","#define CLOUD_PLANE 448.0")
                     .replace("#define CLOUD_PLANE_SUP 380.0","#define CLOUD_PLANE_SUP 509.0")
@@ -118,9 +159,21 @@ public final class ShaderVariants {
                 case "settings.glsl" -> source.replace("#define CLOUDS_CUMULUS_ALTITUDE 1200.0 // [400.0 ",
                     "#define CLOUDS_CUMULUS_ALTITUDE 448.0 // [400.0 448.0 ")
                     .replace("#define BLOCKY_CLOUDS_ALTITUDE 192.0 // [64.0 ",
-                        "#define BLOCKY_CLOUDS_ALTITUDE 448.0 // [448.0 64.0 ");
+                        "#define BLOCKY_CLOUDS_ALTITUDE 448.0 // [448.0 64.0 ")
+                    .replace("#define GRADE_CONTRAST   1.00 ", "#define GRADE_CONTRAST   1.08 ")
+                    .replace("#define GRADE_ORANGE_SAT_BOOST 0.00 ", "#define GRADE_ORANGE_SAT_BOOST 0.20 ")
+                    .replace("#define GRADE_TEAL_SAT_BOOST 0.10 ", "#define GRADE_TEAL_SAT_BOOST 0.30 ")
+                    .replace("#define AIR_FOG_MIE_DENSITY_NOON      0.0001 ", "#define AIR_FOG_MIE_DENSITY_NOON      0.0006 ")
+                    .replace("#define RAIN_OPACITY 0.25 ", "#define RAIN_OPACITY 0.43 ")
+                    .replace("#define CLOUDS_CUMULUS_DENSITY 1.00 ", "#define CLOUDS_CUMULUS_DENSITY 1.15 ");
                 case "lib/common.glsl" -> source.replace("#define VC_HEIGHT 190.0 //[",
-                    "#define VC_HEIGHT 448.0 //[448.0 ");
+                    "#define VC_HEIGHT 448.0 //[448.0 ")
+                    .replace("#define NORMAL_STRENGTH 3.0 ", "#define NORMAL_STRENGTH 6.0 ")
+                    .replace("#define NORMAL_THRESHOLD 0.15 ", "#define NORMAL_THRESHOLD 0.10 ")
+                    .replace("#define FLOODFILL_BRIGHTNESS 1.00 ", "#define FLOODFILL_BRIGHTNESS 1.25 ")
+                    .replace("#define FLOODFILL_RADIUS 1.6 ", "#define FLOODFILL_RADIUS 1.3 ")
+                    .replace("#define BLOOM_STRENGTH_OVERWORLD 1.00 ", "#define BLOOM_STRENGTH_OVERWORLD 0.75 ")
+                    .replace("#define RAIN_PUDDLES_STRENGTH 1.00 ", "#define RAIN_PUDDLES_STRENGTH 1.25 ");
                 default -> source;
             };
         } catch (IOException | NoSuchAlgorithmException ignored) {

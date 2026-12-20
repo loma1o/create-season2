@@ -1,6 +1,7 @@
 package friends.maritime;
 
 import java.io.StringReader;
+import java.nio.file.Path;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.zip.ZipFile;
@@ -10,6 +11,21 @@ public final class PackProfilesCheck {
         if(args.length!=4)throw new IllegalArgumentException("Expected Complementary, MakeUp, Photon, Solas");
         int i=0;
         for(String file:args)try(var zip=new ZipFile(file)){
+            String finalPath="shaders/"+List.of("program/final.glsl","common/final_fragment.glsl",
+                "program/final.fsh","programs/final.glsl").get(i);
+            String shader=new String(zip.getInputStream(zip.getEntry(finalPath)).readAllBytes(),StandardCharsets.UTF_8);
+            String fog=ShaderVariants.patch(Path.of(finalPath),shader);
+            if(!fog.contains("friendsMistAmount") || fog.indexOf("friendsMist(")==fog.lastIndexOf("friendsMist(")
+                || !ShaderVariants.patch(Path.of(finalPath),shader+"// changed").equals(shader+"// changed"))
+                throw new AssertionError(finalPath);
+            String path="shaders/"+List.of("lib/common.glsl","lib/config.glsl","settings.glsl","lib/common.glsl").get(i);
+            String text=new String(zip.getInputStream(zip.getEntry(path)).readAllBytes(),StandardCharsets.UTF_8);
+            String defaults=i==0?SeaShaderSource.patchClouds(text):ShaderVariants.patch(Path.of(path),text);
+            for(String option:List.of("T_VIBRANCE 1.20,T_SATURATION 1.15,TM_CONTRAST 1.10,TM_EXPOSURE 1.05",
+                    "COLOR_SCHEME 6,AOSTEPS 3,REFLECTION_SLIDER 1,BLOOM_SAMPLES 2.0,CLOUD_VOL_STYLE 1",
+                    "GRADE_CONTRAST   1.08,GRADE_TEAL_SAT_BOOST 0.30,GRADE_ORANGE_SAT_BOOST 0.20,RAIN_OPACITY 0.43,CLOUDS_CUMULUS_DENSITY 1.15",
+                    "NORMAL_STRENGTH 6.0,NORMAL_THRESHOLD 0.10,FLOODFILL_BRIGHTNESS 1.25,FLOODFILL_RADIUS 1.3,BLOOM_STRENGTH_OVERWORLD 0.75").get(i).split(","))
+                if(!defaults.contains("#define "+option+" "))throw new AssertionError(file+" "+option);
             String source=new String(zip.getInputStream(zip.getEntry("shaders/shaders.properties")).readAllBytes(),StandardCharsets.ISO_8859_1);
             String edited=PackProfiles.select(source);
             if(!PackProfiles.select(source+" ").equals(source+" "))throw new AssertionError("Unpinned archive");
