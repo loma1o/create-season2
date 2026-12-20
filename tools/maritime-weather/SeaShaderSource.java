@@ -15,7 +15,7 @@ public final class SeaShaderSource {
     private static boolean matches(String text, String fingerprint) throws NoSuchAlgorithmException {
         return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(text.getBytes(StandardCharsets.UTF_8))).equals(fingerprint);
     }
-    private static String resource(String name) throws IOException {
+    static String resource(String name) throws IOException {
         try (var stream = SeaShaderSource.class.getResourceAsStream("/" + name)) {
             if (stream == null) throw new IllegalStateException("Missing " + name);
             return new String(stream.readAllBytes(), StandardCharsets.UTF_8);

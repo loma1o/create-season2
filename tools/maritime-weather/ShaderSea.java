@@ -61,8 +61,8 @@ public final class ShaderSea {
         var level = mc.level;
         String pack = level == null ? null : Iris.getCurrentPackName();
         boolean enabled = level != null && SeaVisualConfig.SHADER_WAVES.get();
-        replacing = Wind.active(level) && SeaShaderSource.supported && enabled
-                && SeaShaderSource.PACK.equals(pack) && IrisApi.getInstance().isShaderPackInUse();
+        replacing = Wind.active(level) && enabled
+                && (SeaShaderSource.PACK.equals(pack) ? SeaShaderSource.supported : ShaderVariants.active(pack)) && IrisApi.getInstance().isShaderPackInUse();
         if (level != null) {
             boolean overlay = SableWavesMod.config().waveOverlayEnabled;
             int flags = (replacing ? 1 : 0) | (SeaShaderSource.supported ? 2 : 0)

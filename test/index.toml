@@ -1978,7 +1978,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-maritime-weather.pw.toml"
-hash = "588279f1eb7695b01c206722f1a100158d2710f01a446617ad7f7e051990c61d"
+hash = "fd2822aa0c52d91a17909ea082d769b6d50a69a5f18c66b8468247386691c64e"
 metafile = true
 
 [[files]]
@@ -6090,3 +6090,18 @@ metafile = true
 [[files]]
 file = "config/sound_physics_remastered/soundphysics.properties"
 hash = "eb8db37eef51c2174b09c40b3b7c76aad83dd2b4f5ae042d69bf411adb798117"
+
+[[files]]
+file = "shaderpacks/makeup-ultra-fast-shaders.pw.toml"
+hash = "67a709507cef142980c4c7ee1d6611b691d333f0b03baa9a49617dc58a5189df"
+metafile = true
+
+[[files]]
+file = "shaderpacks/photon-shader.pw.toml"
+hash = "722a7fb61ff07687a16cc1a3dbfb9b6bddcd2166784ca0cc4755582c1628283d"
+metafile = true
+
+[[files]]
+file = "shaderpacks/solas-shader.pw.toml"
+hash = "f0256807e59c293a9183bf43ccc68bb5e9b6df4202860b3fda280623d8b54a2a"
+metafile = true
