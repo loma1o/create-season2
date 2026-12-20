@@ -12,6 +12,11 @@ import com.llamalad7.mixinextras.sugar.Local;
 import dev.ashok.sablewaves.util.LongMap;
 import friends.maritime.WaveColumns;
 import friends.maritime.WaterView;
+import friends.maritime.WaveBatch;
+import com.mojang.blaze3d.vertex.*;
+import org.joml.Matrix4f;
+import net.minecraft.world.phys.Vec3;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -29,6 +34,59 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = WaveOverlayRenderer.class, remap = false)
 abstract class SeaOverlayMixin {
     @org.spongepowered.asm.mixin.Shadow private double smoothTime;
+    @Unique private final WaveBatch friends$batch = new WaveBatch();
+
+    @Redirect(method={"render","drawOverlayPass"},require=2,allow=2,
+        at=@At(value="INVOKE",target="Lcom/mojang/blaze3d/vertex/Tesselator;begin(Lcom/mojang/blaze3d/vertex/VertexFormat$Mode;Lcom/mojang/blaze3d/vertex/VertexFormat;)Lcom/mojang/blaze3d/vertex/BufferBuilder;"))
+    private BufferBuilder friends$begin(Tesselator tess,VertexFormat.Mode mode,VertexFormat format){
+        BufferBuilder target=tess.begin(mode,format);
+        friends$batch.begin(target,format,mode==VertexFormat.Mode.QUADS && ModList.get().isLoaded("sodium")
+            && (!ModList.get().isLoaded("iris") || !net.irisshaders.iris.api.v0.IrisApi.getInstance().isShaderPackInUse()));
+        return target;
+    }
+
+    @Redirect(method={"waterVertex","floodVertex","drawOverlayPass"},require=3,allow=3,
+        at=@At(value="INVOKE",target="Lcom/mojang/blaze3d/vertex/BufferBuilder;addVertex(Lorg/joml/Matrix4f;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;"))
+    private VertexConsumer friends$vertex(BufferBuilder target,Matrix4f matrix,float x,float y,float z){
+        return friends$batch.vertex(target,matrix,x,y,z);
+    }
+
+    @Redirect(method={"render","drawOverlayPass"},require=2,allow=2,
+        at=@At(value="INVOKE",target="Lcom/mojang/blaze3d/vertex/BufferBuilder;build()Lcom/mojang/blaze3d/vertex/MeshData;"))
+    private MeshData friends$finish(BufferBuilder target){
+        friends$batch.finish();
+        return target.build();
+    }
+
+    @Shadow private float spriteU(double u){throw new AssertionError();}
+    @Shadow private float spriteV(double v){throw new AssertionError();}
+    @Shadow private int waterVertex(BufferBuilder b,Matrix4f pose,Vec3 eye,double x,double y,double z,
+            float u,float v,double height,int ix,int iz,int width,double spacing,double amplitude,
+            int opacity,int tint,boolean foam,double shore,boolean texture,double light,double fade,double memory){
+        throw new AssertionError();
+    }
+
+    // Width, spacing, amplitude, lighting, texture mode, foam mode, pose and eye are
+    // fixed for this draw. Include variable shore and fade inputs at shared edges.
+    @Redirect(method="render",require=4,allow=4,
+        at=@At(value="INVOKE",target="Ldev/ashok/sablewaves/client/WaveOverlayRenderer;waterVertex(Lcom/mojang/blaze3d/vertex/BufferBuilder;Lorg/joml/Matrix4f;Lnet/minecraft/world/phys/Vec3;DDDFFDIIIDDIIZDZDDD)I"))
+    private int friends$corner(WaveOverlayRenderer self,BufferBuilder b,Matrix4f pose,Vec3 eye,
+            double x,double y,double z,float u,float v,double height,int ix,int iz,int width,
+            double spacing,double amplitude,int opacity,int tint,boolean foam,double shore,
+            boolean texture,double light,double fade,double memory){
+        WaveBatch.Corner c=friends$batch.find(ix,iz,x,y,z,height,shore,fade,memory,tint,opacity);
+        if(c!=null && !friends$batch.verify()){
+            VertexConsumer out=friends$batch.vertex(b,pose,(float)(x-eye.x),(float)(y-eye.y),(float)(z-eye.z));
+            if(texture)out.setUv(spriteU(u),spriteV(v));
+            out.setColor(c.rgba>>>24,c.rgba>>>16&255,c.rgba>>>8&255,c.rgba&255);
+            return c.foam;
+        }
+        int result=waterVertex(b,pose,eye,x,y,z,u,v,height,ix,iz,width,spacing,amplitude,opacity,tint,
+                               foam,shore,texture,light,fade,memory);
+        friends$batch.remember(ix,iz,result,c);
+        return result;
+    }
+
     @Unique private final WaveColumns friends$window = new WaveColumns();
     @Unique private final WaterView friends$view = new WaterView();
     @Unique private boolean friends$hidden;
