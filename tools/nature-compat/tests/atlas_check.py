@@ -92,6 +92,11 @@ def check_resources(mods):
 def verify(mods):
     bio, = mods.glob('createbionics-*.jar')
     ex, = mods.glob('explosionoverhaul-*.jar')
+    tt, = mods.glob('thaumaturge-*.jar')
+    with zipfile.ZipFile(tt) as jar:
+        sheets = jar.read('com/leclowndu93150/thaumaturge/client/particle/TTParticleSheets.class')
+        assert b'lambda$onRegisterReloadListeners$1' in sheets
+        assert b'textures/particle' in sheets and b'getTexture' in sheets
     with zipfile.ZipFile(bio) as jar:
         prefix = 'assets/createbionics/textures/'
         available = {'createbionics:' + file[len(prefix):-4] for file in jar.namelist()
@@ -123,6 +128,17 @@ def verify(mods):
         assert b'getTexture' in renderer and b'SpriteSet' not in renderer
         loader = jar.read(client + 'ExplosionTextureManager.class')
         assert b'explosions/' in loader and b'sglow/sglow_' in loader
+        assert b'resourceLocations' in loader and b'loadTexture' in loader
+        assert b'getPixels' not in renderer and b'DynamicTexture' not in renderer
+        preloader = jar.read('com/vinlanx/explosionoverhaul/ExplosionOverhaul$ClientSetup$TexturePreloader.class')
+        assert b'lambda$reload$0' in preloader and b'getTexture' in preloader
+        for group in ('glow', 'glow_2', 'sglow'):
+            for file in SHEETS:
+                sheet = file.replace('sglow', group) + '.png'
+                original = 'assets/explosionoverhaul/explosions/' + sheet
+                assert original in jar.namelist() and original + '.mcmeta' not in jar.namelist()
+                if group == 'sglow':
+                    assert jar.read(original) == jar.read(prefix + sheet), sheet
     for domain, keys in EXTRA.items():
         if domain == 'createbionics':
             continue

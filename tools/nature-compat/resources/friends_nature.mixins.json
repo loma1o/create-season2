@@ -47,6 +47,7 @@
     "BaitMixin",
     "FireRingMixin",
     "EveryCompatMixin",
+    "EveryCompatModulesMixin",
     "FintyMixin",
     "DepositLoginMixin",
     "DepositSnapshotMixin",
@@ -104,6 +105,10 @@
     "defaultRequire": 1
   },
   "client": [
+    "ChestAtlasMixin",
+    "ExplosionPreloadMixin",
+    "ParticlePreloadMixin",
+    "ExplosionSheetMixin",
     "LocalExitMixin",
     "HorizonExitMixin",
     "JerWorkstationMixin",
