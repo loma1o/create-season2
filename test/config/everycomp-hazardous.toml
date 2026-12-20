@@ -1,0 +1,5 @@
+[entryset]
+blacklist = ["handcrafted:bench", "handcrafted:fancy_bed", "handcrafted:couch"]
+
+[module]
+blacklist = ["mcwbridges", "mcwdoors", "mcwroofs", "mcwwindows", "storagedrawers", "quark"]

@@ -4838,7 +4838,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "ffb8b6b7d6874f26d30f05b0c58ff41700cebf16a2fa56da37fe11ba6f3efc87"
+hash = "3e129e6506a4b21425a5d144af1389b93361bdfb45b6ac5cba88591090368797"
 metafile = true
 
 [[files]]
@@ -6060,3 +6060,11 @@ hash = "2040d92df263f947b9b2ca2759a47855ccd6965d468fd50d055bf57493aa45d5"
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/botania/worldgen/placed_feature/mystical_mushrooms.json"
 hash = "6993f609bce9795a74a1193a66f0fa209c40e1530e44f1e41dc9e6ed73b970b7"
+
+[[files]]
+file = "config/everycomp-hazardous.toml"
+hash = "277e7e400fac02b0f40193a87e2d6ec752ea8175a56c4890591631de21f5bc3e"
+
+[[files]]
+file = "config/modernfix-mixins.properties"
+hash = "ca92e91a2d856d42e4a5b1ba1900fbed0e942bcbeddd75c0195a2375ade75695"
