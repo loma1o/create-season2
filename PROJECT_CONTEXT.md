@@ -334,3 +334,5 @@ Test 0.6.84 | WeatherAudio replaces only the first local LightningBolt sound on 
 Test 0.6.85 | CabinAudio uses Level.clip for Sable, local roof coordinates for its moving sound delegate and cached weather attenuation on the client. Check CabinCurveCheck (-ea), compare open deck, canopy and enclosed cabin in rain, including movement and stationary roofs.
 
 Test 0.6.86 | Four client Iris packs. ShaderVariants pins source hashes for MakeUp, Photon and Solas water vertices and cloud defaults. Keep Complementary as default. Pending gameplay checks for shader compilation, surface and DH seam, custom sea height and FPS. No new fragment lighting or snow port.
+
+Test 0.6.87 | Nature Compat 1.6.61 accepts Maritime Weather 1.1.85. Run tools/dragons-integration/verify.py --jars DIRECTORY before releases to check both shipped mod descriptors against the dependency range.

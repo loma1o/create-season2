@@ -1,8 +1,8 @@
 name = "Create Friends Nature Compatibility"
-filename = "friends-nature-compat-1.6.60.jar"
+filename = "friends-nature-compat-1.6.61.jar"
 side = "both"
 
 [download]
-url = "https://loma1o.github.io/create-season2/artifacts/friends-nature-compat-1.6.60.jar"
+url = "https://loma1o.github.io/create-season2/artifacts/friends-nature-compat-1.6.61.jar"
 hash-format = "sha256"
-hash = "a7f226954f180bdbbe1c0205726a37a76b23fc222fe72526d9fa122d097d7485"
+hash = "1066d06283c71e098e363d2a77fc75be4158c2c1fab1a20896cfcd647db2693a"

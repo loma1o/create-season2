@@ -54,7 +54,7 @@ assert json.loads((data / 'pack.mcmeta').read_text('utf-8'))['pack']['pack_forma
 order = json.loads((test / 'config/paxi/datapack_load_order.json').read_text('utf-8'))['loadOrder']
 assert order.count(data.name) == 1 and order[-1] == data.name
 manifest = tomllib.loads((test / 'pack.toml').read_text('utf-8'))
-assert manifest['version'] == '0.6.86'
+assert manifest['version'] == '0.6.87'
 assert manifest['index']['hash'] == sha(test / manifest['index']['file'])
 index = tomllib.loads((test / 'index.toml').read_text('utf-8'))['files']
 assert len({r['file'] for r in index}) == len(index)
@@ -70,3 +70,23 @@ assert control['filename'] == 'friends-dragon-control-1.0.0.jar'
 assert control['download']['hash'] == sha(root / 'artifacts' / control['filename'])
 print(json.dumps({'officialJars': len(locked), 'java21Classes': classes, 'speciesProfilesRetained': species,
                   'packEntries': len(index), 'indexSha256': sha(test / 'index.toml'), 'gameStarted': False}))
+
+# Inspect the actual release pair. A valid packwiz digest does not imply loader compatibility.
+def release_metadata(slug):
+    pin = tomllib.loads((test / 'mods' / (slug + '.pw.toml')).read_text('utf-8'))
+    jar = root / 'artifacts' / pin['filename']
+    assert sha(jar) == pin['download']['hash'], jar
+    with zipfile.ZipFile(jar) as archive:
+        return tomllib.loads(archive.read('META-INF/neoforge.mods.toml').decode('utf-8'))
+
+maritime = release_metadata('friends-maritime-weather')
+nature = release_metadata('friends-nature-compat')
+version, = [mod['version'] for mod in maritime['mods'] if mod['modId'] == 'friends_maritime_weather']
+bounds, = [dep['versionRange'] for dep in nature['dependencies']['friends_nature_compat']
+           if dep['modId'] == 'friends_maritime_weather']
+assert bounds.startswith('[') and bounds.endswith(')'), bounds
+lo, hi = bounds[1:-1].split(',')
+def parts(value):
+    return tuple(map(int, value.split('.')))
+assert parts(lo) <= parts(version) < parts(hi), (version, bounds)
+print('Maritime Weather', version, 'accepted by Nature Compat', bounds)
