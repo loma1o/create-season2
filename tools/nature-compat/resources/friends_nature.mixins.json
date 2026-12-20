@@ -104,6 +104,7 @@
     "defaultRequire": 1
   },
   "client": [
+    "JerWorkstationMixin",
     "EntityPoseFrames", "EntityPoseMixin",
     "ArphexEffectScanMixin", "ArphexAnimationTargetMixin",
     "LeafHue", "MobCompatLabels",

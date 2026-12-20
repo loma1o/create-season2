@@ -11,6 +11,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import dev.ashok.sablewaves.util.LongMap;
 import friends.maritime.WaveColumns;
+import friends.maritime.WaterView;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -29,6 +30,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class SeaOverlayMixin {
     @org.spongepowered.asm.mixin.Shadow private double smoothTime;
     @Unique private final WaveColumns friends$window = new WaveColumns();
+    @Unique private final WaterView friends$view = new WaterView();
+    @Unique private boolean friends$hidden;
 
     @Redirect(method = {"columnSurface", "borrowNeighbor"}, require = 2, allow = 2,
         at = @At(value = "INVOKE", target = "Ldev/ashok/sablewaves/util/LongMap;get(J)Ljava/lang/Object;"))
@@ -52,7 +55,21 @@ abstract class SeaOverlayMixin {
     @ModifyExpressionValue(method = "render", at = @At(value = "FIELD",
         target = "Ldev/ashok/sablewaves/WavesConfig;waveOverlayCullBehind:Z"))
     private boolean friends$cullBehind(boolean enabled, @Local(argsOnly = true) RenderLevelStageEvent event) {
+        friends$view.begin(com.mojang.blaze3d.systems.RenderSystem.getProjectionMatrix(),
+                com.mojang.blaze3d.systems.RenderSystem.getModelViewMatrix(),
+                event.getPoseStack().last().pose(), event.getCamera().getPosition().y);
         return WaveColumns.cullBehind(enabled, event.getCamera().getXRot());
+    }
+
+    // Keep column probes and their refresh order intact. Use the existing early exit
+    // before patch/foam work, never mark a culled water column as a beach.
+    @ModifyExpressionValue(method="render",require=1,allow=1,
+        at=@At(value="INVOKE",target="Ldev/ashok/sablewaves/client/WaveOverlayRenderer$Column;surfaceY()F"))
+    private float friends$outside(float surface,
+            @Local(index=83) double x,@Local(index=85) double z,@Local(index=30) int radius,
+            @Local(index=6) double amplitude) {
+        friends$hidden = !Float.isNaN(surface) && friends$view.outside(x,z,surface,radius,amplitude);
+        return friends$hidden ? Float.NaN : surface;
     }
 
     // Pinned 2.31.0 local 87 is (cell centre - camera).horizontalDistanceSquared.
@@ -60,7 +77,7 @@ abstract class SeaOverlayMixin {
     @ModifyExpressionValue(method = "render", require = 1, allow = 1, at = @At(value = "FIELD",
         target = "Ldev/ashok/sablewaves/WavesConfig;waveOverlayBeachFoam:Z"))
     private boolean friends$nearbyBeach(boolean enabled, @Local(index = 87) double distanceSquared) {
-        return WaveColumns.visibleSwash(enabled, distanceSquared);
+        return !friends$hidden && WaveColumns.visibleSwash(enabled, distanceSquared);
     }
 
     @ModifyVariable(method = "beachSwash", at = @At("HEAD"), argsOnly = true, ordinal = 3)
