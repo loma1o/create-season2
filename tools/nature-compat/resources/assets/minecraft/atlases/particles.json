@@ -1,0 +1,11 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^explosionoverhaul$",
+        "path": "^sglow/(?:64/)?sglow_(?:e_)?sheet_[1-4]$"
+      }
+    }
+  ]
+}

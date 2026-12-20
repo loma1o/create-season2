@@ -4838,7 +4838,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "7f7e8d267974096ef597a18a541b65aa501833fb277a15df32ccd1cead599d11"
+hash = "fbc03aaab8f46caa9d63cf7f80e8aa812226db0da591dd8d871127064b7a9066"
 metafile = true
 
 [[files]]

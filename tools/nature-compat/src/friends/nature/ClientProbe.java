@@ -29,8 +29,9 @@ public final class ClientProbe {
     private static ClientProbe active;
     private static volatile boolean writing;
     private final FrameSeries frames = new FrameSeries();
+    private final ProbeMemory memory = new ProbeMemory();
     private final StringBuilder rows = new StringBuilder(
-        "elapsed_ms,frames,heap_mib,gc_count,gc_ms,entities,ships,render_chunks,shaders,width,height,gpu_free_kib,tcp_in_bytes,tcp_out_bytes,dh_limit,dh_worker_cap\n");
+        "elapsed_ms,frames,heap_mib,gc_count,gc_ms,entities,ships,render_chunks,shaders,width,height,gpu_free_kib,tcp_in_bytes,tcp_out_bytes,dh_limit,dh_worker_cap"+ProbeMemory.COLUMNS+"\n");
     private long start, last, sampled;
     private Recording recording;
     private Meter meter;
@@ -121,7 +122,9 @@ public final class ClientProbe {
                 .append(',').append(mc.options.getEffectiveRenderDistance()).append(',').append(IrisApi.getInstance().isShaderPackInUse())
                 .append(',').append(mc.getWindow().getWidth()).append(',').append(mc.getWindow().getHeight())
                 .append(',').append(free).append(',').append(meter==null?-1:meter.rx).append(',').append(meter==null?-1:meter.tx)
-                .append(',').append(DistantBudget.limit()).append(',').append(DistantBudget.workers()).append('\n');
+                .append(',').append(DistantBudget.limit()).append(',').append(DistantBudget.workers());
+            memory.append(rows,runtime);
+            rows.append('\n');
         }
         if(done)finish("complete");
     }
@@ -155,6 +158,8 @@ public final class ClientProbe {
                 entry(zip,"summary.txt",frames.summary()+"\nstop="+reason+" jfr="+detailed+
                     "\nFrame intervals include menus and shader reloads. 1% low uses mean time of slowest 1%.\n"+
                     "Heap is used Java heap. GC and TCP counts are cumulative. TCP excludes Sable UDP.\n"+
+                    "Heap committed and max are different from process memory. Windows private = private commit (includes committed heap), RSS = resident working set.\n"+
+                    "commit_available = additional Windows commit available to this process. ram_available = available physical memory. Unavailable counters are -1.\n"+
                     "GPU free memory is device-wide NVX. -1 means unavailable. dh_limit (runtime fraction) and dh_worker_cap are 0 when not overridden by Friends.\n");
                 entry(zip,"samples.csv",rows.toString());
                 entry(zip,"frames.csv",frames.csv());

@@ -104,6 +104,8 @@
     "defaultRequire": 1
   },
   "client": [
+    "LocalExitMixin",
+    "HorizonExitMixin",
     "JerWorkstationMixin",
     "EntityPoseFrames", "EntityPoseMixin",
     "ArphexEffectScanMixin", "ArphexAnimationTargetMixin",
