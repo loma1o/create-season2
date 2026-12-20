@@ -113,7 +113,7 @@
     "LocalExitMixin",
     "HorizonExitMixin",
     "JerWorkstationMixin",
-    "EntityPoseFrames", "EntityPoseMixin",
+    "EntityPoseFrames", "EntityPoseMixin", "FlightAngleMixin",
     "ArphexEffectScanMixin", "ArphexAnimationTargetMixin",
     "LeafHue", "MobCompatLabels",
     "AlbumRevealMixin",

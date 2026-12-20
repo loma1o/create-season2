@@ -336,3 +336,5 @@ Test 0.6.85 | CabinAudio uses Level.clip for Sable, local roof coordinates for i
 Test 0.6.86 | Four client Iris packs. ShaderVariants pins source hashes for MakeUp, Photon and Solas water vertices and cloud defaults. Keep Complementary as default. Pending gameplay checks for shader compilation, surface and DH seam, custom sea height and FPS. No new fragment lighting or snow port.
 
 Test 0.6.87 | Nature Compat 1.6.61 accepts Maritime Weather 1.1.85. Run tools/dragons-integration/verify.py --jars DIRECTORY before releases to check both shipped mod descriptors against the dependency range.
+
+Test 0.6.88 | F8 restores local Jade block tooltip settings on demand. Check third-person jump, creative flight, elytra and landing; regression check for PlayerRenderer.setupRotations acos bound.
