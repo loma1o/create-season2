@@ -84,6 +84,7 @@
     "CurrentArrowMixin",
     "SeaShaderReadMixin",
     "PackProfilesMixin",
+    "PackLabelsMixin",
     "SeaUniformsMixin",
     "SeaSamplerMixin",
     "SeaRenderMixin",
