@@ -1,6 +1,8 @@
 package friends.nature;
 
 import com.seibel.distanthorizons.api.DhApi;
+import com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue;
+import com.seibel.distanthorizons.core.config.Config;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -10,32 +12,48 @@ import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 
 @EventBusSubscriber(value=Dist.CLIENT,modid="friends_nature_compat")
 public final class DistantBudget {
-    private static long last;
-    private static int frames, bad, good;
+    private static final String OWNER="Create Friends";
+    private static long last, joined;
+    private static int frames;
     private static double x,z;
-    private static Double owned;
+    private static final HorizonPolicy policy=new HorizonPolicy();
     private static boolean disabled;
 
-    static double limit(){return owned==null?0:owned;}
+    static double limit(){return throttled ? .72 : 0;}
+    static int workers(){return applied;}
+    private static int applied;
+    private static boolean throttled;
     @SubscribeEvent public static void leave(ClientPlayerNetworkEvent.LoggingOut event){reset();}
     private static void reset(){
-        frames=bad=good=0;
-        last=0;
-        if(owned!=null) apply(false);
+        frames=0;
+        last=joined=0;
+        policy.reset();
+        apply(true);
     }
-    private static void apply(boolean low){
+
+    // DH 3.3.3 exposes the writer name only on its backing entry. Respect other
+    // writers even if their override happens to equal ours.
+    private static <T extends Comparable<T>> boolean cap(IDhApiConfigValue<T> value,String writer,T target){
+        T current=value.getApiValue();
+        if(current!=null && !OWNER.equals(writer))return false;
+        if(target==null || value.getTrueValue().compareTo(target)<=0){
+            if(current!=null)value.clearValue();
+            return false;
+        }
+        return target.equals(current) || (value.getCanBeOverrodeByApi() && value.setValue(target,OWNER));
+    }
+    private static void apply(boolean release){
         try {
             var config=DhApi.Delayed.configs;
             if(config==null)return;
-            var ratio=config.multiThreading().threadRuntimeRatio();
-            // Never replace an active Chunky override or raise a user's lower setting.
-            if(owned!=null && !owned.equals(ratio.getApiValue()))owned=null;
-            if(owned!=null && (!low || ratio.getTrueValue()<=owned)){
-                ratio.clearValue();
-                owned=null;
-            }
-            if(low && owned==null && ratio.getApiValue()==null && ratio.getTrueValue()>.72
-                && ratio.getCanBeOverrodeByApi() && ratio.setValue(.72,"Create Friends"))owned=.72;
+            var group=config.multiThreading();
+            var count=group.threadCount();
+            int before=applied;
+            applied=cap(count,Config.Common.MultiThreading.numberOfThreads.getApiUser(),
+                    release ? null : Integer.valueOf(policy.workers)) ? policy.workers : 0;
+            throttled=cap(group.threadRuntimeRatio(),Config.Common.MultiThreading.threadRunTimeRatio.getApiUser(),
+                    release || !policy.throttle ? null : Double.valueOf(.72));
+            if(applied!=before)com.mojang.logging.LogUtils.getLogger().debug("Friends DH worker cap {} effective {}",applied,count.getValue());
         }catch(RuntimeException|LinkageError failure){
             disabled=true;
             com.mojang.logging.LogUtils.getLogger().warn("Adaptive DH budget unavailable",failure);
@@ -44,11 +62,16 @@ public final class DistantBudget {
     @SubscribeEvent public static void frame(RenderFrameEvent.Post event){
         if(disabled)return;
         var mc=Minecraft.getInstance();
-        if(mc.player==null || mc.screen!=null || !mc.isWindowActive() || mc.isPaused()){
-            if(last!=0 || owned!=null)reset();
+        if(mc.player==null || mc.level==null){
+            if(joined!=0)reset();
             return;
         }
         long now=System.nanoTime();
+        if(joined==0){joined=now;apply(false);}
+        if(mc.screen!=null || !mc.isWindowActive() || mc.isPaused()){
+            frames=0;last=0;
+            return;
+        }
         if(last==0){last=now;x=mc.player.getX();z=mc.player.getZ();return;}
         frames++;
         long dt=now-last;
@@ -56,17 +79,8 @@ public final class DistantBudget {
         double dx=mc.player.getX()-x,dz=mc.player.getZ()-z;
         x=mc.player.getX();z=mc.player.getZ();
         double seconds=dt/1e9;
-        boolean fastTravel=dx*dx+dz*dz>144*seconds*seconds;
-        double fps=frames/seconds;
-        if(fps<42 || fastTravel){
-            good=0;
-            if(++bad>=2){apply(true);bad=0;}
-        }else{
-            bad=0;
-            if(fps>=50 || dx*dx+dz*dz<1){
-                if(++good>=3){if(owned!=null)apply(false);good=0;}
-            }else good=0;
-        }
+        policy.sample(now-joined,frames/seconds,dx*dx+dz*dz>144*seconds*seconds);
+        apply(false);
         frames=0;last=now;
     }
 }
