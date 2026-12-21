@@ -51,10 +51,10 @@ public final class PackProfilesCheck {
                 if(!data.contains("CLOUD")||!data.contains("WATER"))throw new AssertionError(data);
             }
             Set<String> expected=switch(i++){
-                case 1->Set.of("shadowless_medium","low","high","Low_Testigo");
-                case 2->Set.of("low","medium","high","High_StylistaLight");
-                case 0->Set.of("LOW","MEDIUM","HIGH","High_RainGlow");
-                default->Set.of("LOW","MEDIUM","HIGH","High_UltraFog");
+                case 1->Set.of("shadowless_medium","high","Low_Testigo");
+                case 2->Set.of("low","medium","High_StylistaLight");
+                case 0->Set.of("LOW","MEDIUM","High_RainGlow");
+                default->Set.of("LOW","MEDIUM","High_UltraFog");
             };
             if(!names.equals(expected))throw new AssertionError(file+names);
             String trial=List.of("High_RainGlow","Low_Testigo","High_StylistaLight","High_UltraFog").get(i-1);
@@ -69,6 +69,8 @@ public final class PackProfilesCheck {
                 String option=List.of("SHADER_STYLE","COLOR_SCHEME","shadowMapResolution","VOXEL_VOLUME_SIZE").get(i-1);
                 if(!List.of("4","6","2048","192").get(i-1).equals(high.getProperty(option)))throw new AssertionError(file+high);
                 if(i==4 && !"true".equals(high.getProperty("REFRACTION")))throw new AssertionError("Solas parent");
+                if(i!=2 && !List.of("192","","true","true").get(i-1).equals(high.getProperty(flag.split("=")[0])))
+                    throw new AssertionError("Wrong default "+file);
             }
             System.out.println(file+" "+names);
         }

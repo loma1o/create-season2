@@ -54,7 +54,10 @@ public final class PackProfiles {
             if(curated==source)return out;
             Properties profiles=new Properties();
             profiles.load(new StringReader(curated));
-            inherit(profiles,profiles.containsKey("profile.HIGH")?"profile.HIGH":"profile.high",out,0);
+            String high=profiles.stringPropertyNames().stream()
+                .filter(k->k.equalsIgnoreCase("profile.high") || k.startsWith("profile.High_"))
+                .findFirst().orElseThrow(IllegalArgumentException::new);
+            inherit(profiles,high,out,0);
             return out;
         }catch(IOException|IllegalArgumentException ex){return new Properties();}
     }
@@ -90,6 +93,8 @@ public final class PackProfiles {
         String result=PROFILE.matcher(source).replaceAll(match -> {
             String name=match.group(1);
             if(!styles.containsKey(name))return "";
+            // Testigo is based on MakeUp High with shadows disabled, not on its native Low.
+            if(name.equals("low") && styles.containsKey("shadowless_medium"))return "";
             var values=new LinkedHashMap<String,String>();
             merge(values,match.group(2));
             merge(values,styles.get(name));
@@ -114,7 +119,8 @@ public final class PackProfiles {
                 delta="LPV_CLOUDY_FOG SHADOW_ENTITIES VL_SAMPLES=12";
             }
             merge(values,delta);
-            return base+"\nprofile."+label+"="+String.join(" ",values.values());
+            String replacement="profile."+label+"="+String.join(" ",values.values());
+            return label.equals("Low_Testigo") ? base+"\n"+replacement : replacement;
         });
         if(styles.containsKey("LOW") && source.contains("dhClouds=off") && source.contains("screen.VANILLA_CLOUDS_CONFIG"))
             result=result.replace("clouds=off","#ifndef VANILLA_CLOUDS\nclouds=off\n#endif");

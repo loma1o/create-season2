@@ -348,3 +348,5 @@ Test 0.6.91 | ShaderVariants and SeaShaderSource tune pinned Iris defaults. SeaU
 Test 0.6.92 | IrisDefaultsMixin seeds absent .zip.txt via pinned PackProfiles HIGH. Keep explicit choices. Dive uses sea-relative camera depth. ShoreMap blue combines ice and hard edges. Check night Photon lakes, log at waterline, flashes and rustle in game.
 
 Test 0.6.93 | PackProfiles adds a fourth variant per pinned pack. Keep HIGH default. Verify Iris profile cycling and FPS in game.
+
+Test 0.6.94 | Three profiles per pack. Named High replaces native High except MakeUp where Testigo replaces Low. Keep fresh() in sync with High_ names and preserve existing files.
