@@ -350,3 +350,5 @@ Test 0.6.92 | IrisDefaultsMixin seeds absent .zip.txt via pinned PackProfiles HI
 Test 0.6.93 | PackProfiles adds a fourth variant per pinned pack. Keep HIGH default. Verify Iris profile cycling and FPS in game.
 
 Test 0.6.94 | Three profiles per pack. Named High replaces native High except MakeUp where Testigo replaces Low. Keep fresh() in sync with High_ names and preserve existing files.
+
+Test 0.6.95 | PF grass to dirt except snow. Native pillager/illager adapters. AW flashTick cleared after triggerFlash, shake preserved. friendsSkyRealm -1 Northstar, +1 overworld. Check solar disk, lightning and lunar sky in game.

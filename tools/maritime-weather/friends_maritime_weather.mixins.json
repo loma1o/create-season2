@@ -4,6 +4,7 @@
   "package": "friends.maritime.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "NativeRaidMixin",
     "LunaScanLogMixin",
     "FishingRecordsMixin",
     "FishingLootMixin",
@@ -86,6 +87,8 @@
     "PackProfilesMixin",
     "IrisDefaultsMixin",
     "SkyFlashMixin",
+    "WeatherFlashMixin",
+    "GrassStepsMixin",
     "PackLabelsMixin",
     "SeaUniformsMixin",
     "SeaSamplerMixin",

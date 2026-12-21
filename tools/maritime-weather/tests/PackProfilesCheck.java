@@ -15,6 +15,21 @@ public final class PackProfilesCheck {
                 "program/final.fsh","programs/final.glsl").get(i);
             String shader=new String(zip.getInputStream(zip.getEntry(finalPath)).readAllBytes(),StandardCharsets.UTF_8);
             String fog=ShaderVariants.patch(Path.of(finalPath),shader);
+            if(i==1 && !fog.contains("blockColor * 0.88"))throw new AssertionError("MakeUp contrast");
+            String[] skies=switch(i){
+                case 0->new String[]{"program/gbuffers_skybasic.glsl","program/gbuffers_skytextured.glsl"};
+                case 1->new String[]{"common/skybasic_fragment.glsl","common/composite_fragment.glsl"};
+                case 2->new String[]{"include/sky/sky.glsl"};
+                default->new String[]{"lib/atmosphere/sunMoon.glsl"};
+            };
+            for(String sky:skies){
+                String fileName="shaders/"+sky;
+                String raw=new String(zip.getInputStream(zip.getEntry(fileName)).readAllBytes(),StandardCharsets.UTF_8);
+                String result=ShaderVariants.patch(Path.of(fileName),raw);
+                if(result.split("friendsSkyRealm",-1).length!=3 ||
+                   !ShaderVariants.patch(Path.of(fileName),raw+"//changed").equals(raw+"//changed"))
+                    throw new AssertionError(fileName);
+            }
             if(!fog.contains("friendsSubmersion") || !fog.contains("friendsMistAmount") || fog.indexOf("friendsMist(")==fog.lastIndexOf("friendsMist(")
                 || !ShaderVariants.patch(Path.of(finalPath),shader+"// changed").equals(shader+"// changed"))
                 throw new AssertionError(finalPath);

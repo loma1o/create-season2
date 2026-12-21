@@ -24,6 +24,12 @@ abstract class SeaUniformsMixin {
     @Inject(method = "generalCommonUniforms", at = @At("TAIL"))
     private static void friends$uniforms(UniformHolder holder, FrameUpdateNotifier frames, PackDirectives pack, CallbackInfo ci) {
         ShaderSea.register(holder);
+        holder.uniform1f(UniformUpdateFrequency.PER_FRAME,"friendsSkyRealm",(FloatSupplier)()->{
+            var level=Minecraft.getInstance().level;
+            if(level==null)return 0f;
+            if(level.dimension()==Level.OVERWORLD)return 1f;
+            return level.dimension().location().getNamespace().equals("northstar") ? -1f : 0f;
+        });
         holder.uniform1f(UniformUpdateFrequency.PER_FRAME,"friendsSubmersion",
             (FloatSupplier)friends.maritime.Dive::density);
         holder.uniform1f(UniformUpdateFrequency.PER_FRAME,"friendsMistAmount",(FloatSupplier)()->{

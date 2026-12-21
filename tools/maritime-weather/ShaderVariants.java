@@ -73,12 +73,45 @@ public final class ShaderVariants {
         return source.substring(0,main)+code+source.substring(main).replace(output,replacement);
     }
 
+    private static String sky(String source) {
+        return "#ifndef FRIENDS_SKY_REALM\n#define FRIENDS_SKY_REALM\nuniform float friendsSkyRealm;\n#endif\n"+source;
+    }
+
+    private static String makeupSun(String source) {
+        return sky(source).replace("uniform sampler2D gaux4;", """
+            uniform sampler2D gaux4;
+            #if MC_VERSION >= 11604 && !defined THE_END && !defined NETHER
+            uniform mat4 gbufferProjectionInverse;
+            uniform vec3 sunPosition;
+            uniform float rainStrength;
+            #endif
+            """).replace("#include \"/src/writebuffers.glsl\"", """
+            #if MC_VERSION >= 11604 && !defined THE_END && !defined NETHER
+            if (friendsSkyRealm > 0.5 && rainStrength < 0.999) {
+                vec2 ndc = gl_FragCoord.xy * vec2(pixelSizeX, pixelSizeY) * 2.0 - 1.0;
+                vec3 ray = normalize((gbufferProjectionInverse * vec4(ndc,1.0,1.0)).xyz);
+                float alignment = dot(ray,normalize(sunPosition));
+                float disk = smoothstep(0.9988,0.99905,alignment);
+                float glow = smoothstep(0.976,1.0,alignment);
+                blockColor.rgb += vec3(1.0,0.86,0.60)*(disk*2.7+glow*glow*0.32)*(1.0-rainStrength);
+            }
+            #endif
+            #include "/src/writebuffers.glsl"
+            """);
+    }
+
     public static String patch(Path path, String source) {
         String key = path.toString().replace('\\','/');
         int root = key.lastIndexOf("shaders/");
         if (root < 0) return source;
         key = key.substring(root + 8);
         String expected = switch (key) {
+            case "program/gbuffers_skybasic.glsl" -> "63b73a024e0372ff694542aaa251b757fce6365562652e12e18cf099076b3be6";
+            case "program/gbuffers_skytextured.glsl" -> "13505563301b2ecef7e3359acdfb31f3d2c60b28a917b0ed962662a3cee89681";
+            case "include/sky/sky.glsl" -> "5029f49e11670a2611f9a0aa08d20a06da48e7a67a3e06a2ef2753a155d99572";
+            case "lib/atmosphere/sunMoon.glsl" -> "1c947e5e59bd0fd4e994ce68508e947a6d23dc32148a9ee6a9984b4346f85980";
+            case "common/skybasic_fragment.glsl" -> "7c021f8d61e2967a2472119f52953fb99cd6cec074bcbfc181d450ff339720a6";
+            case "common/composite_fragment.glsl" -> "dc01d0237cdef01310b58c7db2d110f9626b3c2eb01ba58de32b60d1ed5917b5";
             case "lib/lighting/lightning.glsl" -> "41fd15e26a89b5a3af12824466146f28cc4be7a3cc2123a6efc68f3cc67ee364";
             case "program/final.glsl" -> "025ef123b27e3391556a36a276496f9758cf92ad3e582f7915785663381a8c5a";
             case "common/final_fragment.glsl" -> "908460e1fa2840be3d5dac40d18f4db4693d71ebc7ccc94b6afb4380972667f4";
@@ -102,10 +135,17 @@ public final class ShaderVariants {
             byte[] data = source.replace("\r\n","\n").strip().getBytes(StandardCharsets.UTF_8);
             if (!expected.equals(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(data)))) return source;
             return switch (key) {
+                case "program/gbuffers_skybasic.glsl" -> sky(source.replace("if (absVdotS > sunSizeFactor1) {","if (absVdotS > sunSizeFactor1 && (friendsSkyRealm >= 0.0 || VdotS > 0.0)) {"));
+                case "program/gbuffers_skytextured.glsl" -> sky(source.replace("if (isSun || isMoon) {","if (friendsSkyRealm < 0.0 && isMoon && !isSun) discard; if (isSun || isMoon) {"));
+                case "include/sky/sky.glsl" -> sky(source.replace("vec4 moon = draw_moon(ray_dir);","vec4 moon = friendsSkyRealm < 0.0 ? vec4(0.0) : draw_moon(ray_dir);"));
+                case "lib/atmosphere/sunMoon.glsl" -> sky(source.replace("if (moon > 0.0) {","if (friendsSkyRealm < 0.0) moon = 0.0; if (moon > 0.0) {"));
+                case "common/skybasic_fragment.glsl" -> makeupSun(source);
+                case "common/composite_fragment.glsl" -> sky(source.replace("float volumetricLight = ssGodrays(dither);","float volumetricLight = ssGodrays(dither); if (friendsSkyRealm > 0.5) volumetricLight = min(1.0, volumetricLight * 1.32);"));
                 case "lib/lighting/lightning.glsl" -> source.replace("return lightning;","return 0.0;");
                 case "program/final.glsl" -> mist(source,"texCoord","gl_FragData[0] = vec4(color,","gl_FragData[0] = vec4(friendsMist(color, texCoord),");
                 case "programs/final.glsl" -> mist(source,"texCoord","gl_FragColor.rgb = color;","gl_FragColor.rgb = friendsMist(color, texCoord);");
-                case "common/final_fragment.glsl" -> mist(source,"texcoord","gl_FragData[0] = vec4(blockColor,","gl_FragData[0] = vec4(friendsMist(blockColor, texcoord),");
+                case "common/final_fragment.glsl" -> mist(source.replace("blockColor = custom_sigmoid(blockColor);",
+                    "blockColor = custom_sigmoid(blockColor);\n#if defined SHADOW_CASTING && SHADOW_QTY_SLIDER >= 3\nblockColor = blockColor * 0.88 + vec3(0.047);\n#endif\n"),"texcoord","gl_FragData[0] = vec4(blockColor,","gl_FragData[0] = vec4(friendsMist(blockColor, texcoord),");
                 case "program/final.fsh" -> mist(source,"uv","fragment_color = dither_8bit(fragment_color,","fragment_color = dither_8bit(friendsMist(fragment_color, uv),");
                 case "world0/gbuffers_water.vsh", "world0/dh_water.vsh" -> {
                     boolean dh = key.endsWith("/dh_water.vsh");
