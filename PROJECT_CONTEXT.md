@@ -352,3 +352,5 @@ Test 0.6.93 | PackProfiles adds a fourth variant per pinned pack. Keep HIGH defa
 Test 0.6.94 | Three profiles per pack. Named High replaces native High except MakeUp where Testigo replaces Low. Keep fresh() in sync with High_ names and preserve existing files.
 
 Test 0.6.95 | PF grass to dirt except snow. Native pillager/illager adapters. AW flashTick cleared after triggerFlash, shake preserved. friendsSkyRealm -1 Northstar, +1 overworld. Check solar disk, lightning and lunar sky in game.
+
+Test 0.6.96 | Append pointed_dripstone to Supplementaries ignores_planter_offset. DH auto overdraw 0.12, workers 2/4, one below 42 FPS. Compare Spark during exploration and inspect DH seams in game.

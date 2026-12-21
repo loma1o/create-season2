@@ -46,6 +46,16 @@ public final class DistantBudget {
         try {
             var config=DhApi.Delayed.configs;
             if(config==null)return;
+            var radius=config.graphics().overdrawPreventionRadius();
+            var writer=Config.Client.Advanced.Graphics.Culling.overdrawPrevention.getApiUser();
+            // Only replace DH's automatic radius. Leave explicit choices and other mods alone.
+            if(radius.getApiValue()==null || OWNER.equals(writer)){
+                if(release || radius.getTrueValue()>=0f){
+                    if(OWNER.equals(writer))radius.clearValue();
+                }else if(radius.getApiValue()==null && radius.getCanBeOverrodeByApi()){
+                    radius.setValue(.12f,OWNER);
+                }
+            }
             var group=config.multiThreading();
             var count=group.threadCount();
             int before=applied;
@@ -79,7 +89,7 @@ public final class DistantBudget {
         double dx=mc.player.getX()-x,dz=mc.player.getZ()-z;
         x=mc.player.getX();z=mc.player.getZ();
         double seconds=dt/1e9;
-        policy.sample(now-joined,frames/seconds,dx*dx+dz*dz>144*seconds*seconds);
+        policy.sample(frames/seconds,dx*dx+dz*dz>144*seconds*seconds);
         apply(false);
         frames=0;last=now;
     }
