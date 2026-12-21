@@ -44,7 +44,7 @@ public final class SeasonAir {
         if (player.tickCount%PERIOD!=0) return;
         var eye=player.blockPosition().above();
         target=0;
-        if (!level.hasChunkAt(eye) || player.isUnderWater() || level.getBrightness(net.minecraft.world.level.LightLayer.SKY,eye)<9) return;
+        if (!level.hasChunkAt(eye) || player.isUnderWater()) return;
         var season=SeasonHelper.getSeasonState(level).getSeason();
         long t=Math.floorMod(level.getDayTime(),24000L);
         boolean sky=level.canSeeSky(eye);
@@ -59,16 +59,17 @@ public final class SeasonAir {
             target=AtmosphereCurve.haze(t,strength,wind,level.getRainLevel(1));
         }
         // Probe a small patch twice per second. No world references or loops over loaded chunks.
-        for(int i=0;i<16;i++) {
+        for(int i=0;i<28;i++) {
             var pos=eye.offset(random.nextInt(13)-6,random.nextInt(7)-1,random.nextInt(13)-6);
             if(!level.hasChunkAt(pos)) continue;
             var state=level.getBlockState(pos);
             if(!state.is(BlockTags.LEAVES)) continue;
-            if(wind>0 && cooldown==0 && random.nextFloat()<0.25f+0.65f*wind) {
-                float gain=season==Season.AUTUMN?0.48f:season==Season.WINTER?0.18f:0.34f;
-                level.playLocalSound(pos,RUSTLE,SoundSource.WEATHER,gain*wind,
+            if(level.getBrightness(net.minecraft.world.level.LightLayer.SKY,pos)<6) continue;
+            if(wind>0 && cooldown==0 && random.nextFloat()<0.55f+0.42f*wind) {
+                float gain=season==Season.AUTUMN?0.85f:season==Season.WINTER?0.42f:0.70f;
+                level.playLocalSound(pos,RUSTLE,SoundSource.WEATHER,gain*(float)Math.sqrt(wind),
                         0.72f+random.nextFloat()*0.22f,false);
-                cooldown=25+random.nextInt(28)+(int)((1-wind)*35);
+                cooldown=19+random.nextInt(18)+(int)((1-wind)*25);
             }
             if(!level.isRaining() && wind<0.7f && level.isEmptyBlock(pos.below())
                     && level.getBiome(pos).value().hasPrecipitation()

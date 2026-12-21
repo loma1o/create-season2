@@ -15,12 +15,19 @@ public final class PackProfilesCheck {
                 "program/final.fsh","programs/final.glsl").get(i);
             String shader=new String(zip.getInputStream(zip.getEntry(finalPath)).readAllBytes(),StandardCharsets.UTF_8);
             String fog=ShaderVariants.patch(Path.of(finalPath),shader);
-            if(!fog.contains("friendsMistAmount") || fog.indexOf("friendsMist(")==fog.lastIndexOf("friendsMist(")
+            if(!fog.contains("friendsSubmersion") || !fog.contains("friendsMistAmount") || fog.indexOf("friendsMist(")==fog.lastIndexOf("friendsMist(")
                 || !ShaderVariants.patch(Path.of(finalPath),shader+"// changed").equals(shader+"// changed"))
                 throw new AssertionError(finalPath);
             String path="shaders/"+List.of("lib/common.glsl","lib/config.glsl","settings.glsl","lib/common.glsl").get(i);
             String text=new String(zip.getInputStream(zip.getEntry(path)).readAllBytes(),StandardCharsets.UTF_8);
             String defaults=i==0?SeaShaderSource.patchClouds(text):ShaderVariants.patch(Path.of(path),text);
+            if(i==2 && (!defaults.contains("\n#define GALAXY\n") || defaults.contains("  #define LIGHTNING_FLASH")))
+                throw new AssertionError("Photon sky");
+            if(i==3){
+                String bolt="shaders/lib/lighting/lightning.glsl";
+                String lightning=new String(zip.getInputStream(zip.getEntry(bolt)).readAllBytes(),StandardCharsets.UTF_8);
+                if(!ShaderVariants.patch(Path.of(bolt),lightning).contains("return 0.0;"))throw new AssertionError("Solas flash");
+            }
             for(String option:List.of("T_VIBRANCE 1.20,T_SATURATION 1.15,TM_CONTRAST 1.10,TM_EXPOSURE 1.05",
                     "COLOR_SCHEME 6,AOSTEPS 3,REFLECTION_SLIDER 1,BLOOM_SAMPLES 2.0,CLOUD_VOL_STYLE 1",
                     "GRADE_CONTRAST   1.08,GRADE_TEAL_SAT_BOOST 0.30,GRADE_ORANGE_SAT_BOOST 0.20,RAIN_OPACITY 0.43,CLOUDS_CUMULUS_DENSITY 1.15",
@@ -49,6 +56,15 @@ public final class PackProfilesCheck {
                 default->Set.of("LOW","MEDIUM","HIGH");
             };
             if(!names.equals(expected))throw new AssertionError(file+names);
+            Path ini=Path.of(file+".txt");
+            Properties high=PackProfiles.fresh(ini);
+            if(java.nio.file.Files.exists(ini)){
+                if(!high.isEmpty())throw new AssertionError("Existing changes overwritten");
+            }else{
+                String option=List.of("SHADER_STYLE","COLOR_SCHEME","shadowMapResolution","VOXEL_VOLUME_SIZE").get(i-1);
+                if(!List.of("4","6","2048","192").get(i-1).equals(high.getProperty(option)))throw new AssertionError(file+high);
+                if(i==4 && !"true".equals(high.getProperty("REFRACTION")))throw new AssertionError("Solas parent");
+            }
             System.out.println(file+" "+names);
         }
     }

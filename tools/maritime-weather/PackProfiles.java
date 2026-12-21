@@ -6,6 +6,12 @@ import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Properties;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.zip.ZipFile;
+import java.io.StringReader;
+import java.io.IOException;
 import java.util.regex.Pattern;
 
 /** Only modify the four exact shaders.properties shipped by the pack. */
@@ -33,6 +39,36 @@ public final class PackProfiles {
         };
     }
 
+    // Let Iris persist and subsequently edit the settings in its own file.
+    public static Properties fresh(Path file) {
+        Properties out=new Properties();
+        String key=file.getFileName().toString();
+        if(!key.endsWith(".zip.txt") || Files.exists(file))return out;
+        Path zip=file.resolveSibling(key.substring(0,key.length()-4));
+        if(!Files.isRegularFile(zip))return out;
+        try(var z=new ZipFile(zip.toFile())){
+            var entry=z.getEntry("shaders/shaders.properties");
+            if(entry==null || entry.getSize()<0 || entry.getSize()>1048576)return out;
+            String source=new String(z.getInputStream(entry).readNBytes(1048576),StandardCharsets.ISO_8859_1);
+            String curated=select(source);
+            if(curated==source)return out;
+            Properties profiles=new Properties();
+            profiles.load(new StringReader(curated));
+            inherit(profiles,profiles.containsKey("profile.HIGH")?"profile.HIGH":"profile.high",out,0);
+            return out;
+        }catch(IOException|IllegalArgumentException ex){return new Properties();}
+    }
+
+    private static void inherit(Properties profiles,String key,Properties out,int depth) {
+        if(depth>3)throw new IllegalArgumentException(key);
+        for(String token:profiles.getProperty(key,"").split("\\s+")){
+            if(token.isEmpty())continue;
+            if(token.startsWith("profile.")){inherit(profiles,token,out,depth+1);continue;}
+            String[] pair=token.split("[=:]",2);
+            out.setProperty(pair[0].replaceFirst("^!",""),pair.length==2?pair[1]:Boolean.toString(!token.startsWith("!")));
+        }
+    }
+
     private static void merge(Map<String,String> values, String tokens) {
         for(String token : tokens.trim().split("\\s+")) {
             String key = token.replaceFirst("^!", "").split("[=:]",2)[0];
@@ -57,6 +93,7 @@ public final class PackProfiles {
             var values=new LinkedHashMap<String,String>();
             merge(values,match.group(2));
             merge(values,styles.get(name));
+            if(styles.containsKey("shadowless_medium"))merge(values,"COLOR_SCHEME=6");
             return "profile."+name+"="+String.join(" ",values.values());
         });
         if(styles.containsKey("LOW") && source.contains("dhClouds=off") && source.contains("screen.VANILLA_CLOUDS_CONFIG"))

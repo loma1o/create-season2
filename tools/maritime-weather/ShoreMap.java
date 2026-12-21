@@ -23,6 +23,8 @@ final class ShoreMap {
     private final SeaRegions regions = new SeaRegions();
     private final LevelChunk[] chunks = new LevelChunk[COUNT];
     private final boolean[] ice = new boolean[SIZE*SIZE];
+    private final boolean[] obstacles = new boolean[SIZE*SIZE];
+    private final byte[] obstacleDistance = new byte[SIZE*SIZE];
     private final byte[] iceDistance = new byte[SIZE*SIZE];
     private int windowX,windowZ;
     private DynamicTexture texture;
@@ -40,6 +42,7 @@ final class ShoreMap {
         regions.reset();
         Arrays.fill(chunks, null);
         Arrays.fill(ice, false);
+        Arrays.fill(obstacles, false);
         if (texture != null) {
             texture.close();
             texture = null;
@@ -75,8 +78,10 @@ final class ShoreMap {
                     long key = ((long)cx << 32) | Integer.toUnsignedLong(cz);
                     var chunk = world.getChunkSource().getChunk(cx, cz, ChunkStatus.FULL, false);
                     if (keys[slot] != key || chunks[slot] != chunk) {
-                        for(int row=0;row<16;row++)
+                        for(int row=0;row<16;row++){
                             Arrays.fill(ice,((cz&7)*16+row)*SIZE+(cx&7)*16,((cz&7)*16+row)*SIZE+(cx&7)*16+16,false);
+                            Arrays.fill(obstacles,((cz&7)*16+row)*SIZE+(cx&7)*16,((cz&7)*16+row)*SIZE+(cx&7)*16+16,false);
+                        }
                         if (chunks[slot] != null) {
                             for(int rz=0;rz<16;rz++)for(int rx=0;rx<16;rx++) {
                                 int px=(cx&7)*16+rx,pz=(cz&7)*16+rz;
@@ -91,7 +96,7 @@ final class ShoreMap {
                     if (chunk == null) continue;
                     int distance = dx * dx + dz * dz;
                     if (refreshed[slot] == Long.MIN_VALUE) priority[slot] = distance;
-                    else if (tick - refreshed[slot] >= 100)
+                    else if (tick - refreshed[slot] >= (distance<=2?10:100))
                         priority[slot] = 100 + (int)Math.max(0, 1000 - (tick - refreshed[slot])) + distance;
                 }
             }
@@ -107,9 +112,10 @@ final class ShoreMap {
             if (dirty) {
                 int ox=(centerX-4)*16,oz=(centerZ-4)*16;
                 IceEdges.distances(ice,iceDistance,ox,oz);
+                IceEdges.distances(obstacles,obstacleDistance,ox,oz);
                 for(int z=0;z<SIZE;z++) for(int x=0;x<SIZE;x++) {
                     int px=(x+ox)&127,pz=(z+oz)&127;
-                    int blue=iceDistance[z*SIZE+x]*255/IceEdges.REACH;
+                    int blue=Math.min(iceDistance[z*SIZE+x]*255/IceEdges.REACH,obstacleDistance[z*SIZE+x]*51);
                     image.setPixelRGBA(px,pz,(image.getPixelRGBA(px,pz)&0xff00ffff)|(blue<<16));
                 }
             }
@@ -119,14 +125,21 @@ final class ShoreMap {
         }
     }
 
+    static boolean hardEdge(net.minecraft.world.level.block.state.BlockState state) {
+        return state.blocksMotion() && !state.is(BlockTags.SAND) && !state.is(Blocks.GRAVEL);
+    }
+
     private void scan(LevelChunk chunk, int sea, boolean oceansOnly, NativeImage image) {
         var p = new BlockPos.MutableBlockPos();
         int ox = chunk.getPos().getMinBlockX(), oz = chunk.getPos().getMinBlockZ();
         for (int z = oz; z < oz + 16; z++) {
             for (int x = ox; x < ox + 16; x++) {
                 int top = chunk.getHeight(Heightmap.Types.WORLD_SURFACE, x & 15, z & 15);
-                ice[(z&127)*SIZE+(x&127)]=chunk.getBlockState(p.set(x,sea-1,z)).is(BlockTags.ICE)
-                    || chunk.getBlockState(p.set(x,sea,z)).is(BlockTags.ICE);
+                var surface=chunk.getBlockState(p.set(x,sea-1,z));
+                var above=chunk.getBlockState(p.set(x,sea,z));
+                int slot=(z&127)*SIZE+(x&127);
+                ice[slot]=surface.is(BlockTags.ICE) || above.is(BlockTags.ICE);
+                obstacles[slot]=hardEdge(surface) || hardEdge(above);
                 int color = 0;
                 if (top >= sea - 1 && top <= sea + 1) {
                     var block = chunk.getBlockState(p.set(x, top, z));

@@ -166,6 +166,8 @@ abstract class SeaOverlayMixin {
         BlockPos top = new BlockPos(x, (int) groundY - 1, z);
         BlockState state = level.getBlockState(top);
         if (state.is(Blocks.SNOW)) state = level.getBlockState(top.below());
+        if(Math.abs(groundY-level.getSeaLevel())<=1 && state.blocksMotion()
+                && !state.is(BlockTags.SAND) && !state.is(Blocks.GRAVEL))return Float.NaN;
         return state.is(BlockTags.ICE) || state.is(Blocks.FROSTED_ICE) ? Float.NaN : groundY;
     }
 

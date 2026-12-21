@@ -5,7 +5,7 @@
     "sounds": [
       {
         "name": "advancedweather:wind_light",
-        "volume": 0.18,
+        "volume": 0.045,
         "stream": true
       }
     ]
@@ -16,7 +16,7 @@
     "sounds": [
       {
         "name": "advancedweather:wind_heavy",
-        "volume": 0.16,
+        "volume": 0.04,
         "stream": true
       }
     ]
@@ -27,7 +27,7 @@
     "sounds": [
       {
         "name": "advancedweather:blizzard",
-        "volume": 0.18,
+        "volume": 0.06,
         "stream": true
       }
     ]

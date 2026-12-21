@@ -24,6 +24,8 @@ abstract class SeaUniformsMixin {
     @Inject(method = "generalCommonUniforms", at = @At("TAIL"))
     private static void friends$uniforms(UniformHolder holder, FrameUpdateNotifier frames, PackDirectives pack, CallbackInfo ci) {
         ShaderSea.register(holder);
+        holder.uniform1f(UniformUpdateFrequency.PER_FRAME,"friendsSubmersion",
+            (FloatSupplier)friends.maritime.Dive::density);
         holder.uniform1f(UniformUpdateFrequency.PER_FRAME,"friendsMistAmount",(FloatSupplier)()->{
             var mc=Minecraft.getInstance();
             if(mc.level==null || mc.level.dimension()!=Level.OVERWORLD ||
@@ -36,7 +38,9 @@ abstract class SeaUniformsMixin {
             (FloatSupplier)()->ClientWeatherState.fogDistanceLerp.getCurrentFar());
         holder.uniform1f(UniformUpdateFrequency.PER_FRAME,"friendsMistDay",(FloatSupplier)()->{
             var level=Minecraft.getInstance().level;
-            return level==null?0f:level.getSkyDarken(1f);
+            if(level==null)return 0f;
+            float sun=net.minecraft.util.Mth.cos(level.getSunAngle(1f));
+            return net.minecraft.util.Mth.clamp(0.5f+sun*1.35f,0f,1f);
         });
         holder.uniform1f(net.irisshaders.iris.gl.uniform.UniformUpdateFrequency.PER_FRAME,
             "friendsCloudTime", (net.irisshaders.iris.gl.uniform.FloatSupplier)

@@ -130,7 +130,7 @@ bool friendsMoveSea(inout vec3 pos, float skyLight) {
     #else
         float tolerance = 0.30;
     #endif
-    if (abs(pos.y - friendsSeaFrame.y + 0.11) > tolerance || skyLight < 0.9) return false;
+    if (abs(pos.y - friendsSeaFrame.y + 0.11) > tolerance) return false;
     vec2 grid = pos.xz + friendsSeaFrame.xz;
     ivec2 vertex = ivec2(floor(grid + 0.5));
     vec2 a=vec2(1.0,0.0), b=a, c=a, d=a;
@@ -145,8 +145,11 @@ bool friendsMoveSea(inout vec3 pos, float skyLight) {
     float waterGain = friendsRegionMask(pos.xz);
     // Keep the water mesh attached to non-beach shores. Shared vertices use the same columns.
     float waterCorners = a.r + b.r + c.r + d.r;
+    // On the near mesh the live height map identifies exposed water even
+    // when the pack attenuates its sky light. Keep roofs and distant caves dry.
+    if (skyLight < 0.9 && (distanceXZ >= 46.0 || waterCorners < 4.0)) return false;
     float beach = max(max(a.g,b.g),max(c.g,d.g));
-    float coastalAnchor = mix(smoothstep(2.0,4.0,waterCorners),1.0,
+    float coastalAnchor = mix(smoothstep(3.0,4.0,waterCorners),1.0,
                             smoothstep(32.0,46.0,distanceXZ));
     float tideGain = smoothstep(1.0/3.0, 1.0, waterGain) * coastalAnchor;
     if (nearMask <= 0.0) return false;

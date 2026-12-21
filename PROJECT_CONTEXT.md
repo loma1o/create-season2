@@ -344,3 +344,5 @@ Test 0.6.89 | Removed F8 Jade reset. Jade defaults on, existing preferences stay
 Test 0.6.90 | PackLabelsMixin labels only the Iris entry render field read. Keep filename keys intact. Verify names against test/shaderpacks when updating.
 
 Test 0.6.91 | ShaderVariants and SeaShaderSource tune pinned Iris defaults. SeaUniformsMixin feeds AW mist to four final passes. Check with PackProfilesCheck and full weather transitions on water. Non-Iris DH fog remains separate.
+
+Test 0.6.92 | IrisDefaultsMixin seeds absent .zip.txt via pinned PackProfiles HIGH. Keep explicit choices. Dive uses sea-relative camera depth. ShoreMap blue combines ice and hard edges. Check night Photon lakes, log at waterline, flashes and rustle in game.

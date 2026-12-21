@@ -84,6 +84,8 @@
     "CurrentArrowMixin",
     "SeaShaderReadMixin",
     "PackProfilesMixin",
+    "IrisDefaultsMixin",
+    "SkyFlashMixin",
     "PackLabelsMixin",
     "SeaUniformsMixin",
     "SeaSamplerMixin",

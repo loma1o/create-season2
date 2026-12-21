@@ -50,15 +50,21 @@ public final class ShaderVariants {
         if(uv.equals("uv"))uniforms="#ifndef DISTANCE_VIEW\n"+uniforms+"#endif\n";
         String code=uniforms+"""
             uniform float friendsMistAmount;
+            uniform float friendsSubmersion;
             uniform float friendsMistFar;
             uniform float friendsMistDay;
             vec3 friendsMist(vec3 rgb, vec2 st) {
-                if (friendsMistAmount < 0.001) return rgb;
+                if (friendsMistAmount < 0.001 && friendsSubmersion < 0.001) return rgb;
                 float depth = texture2D(depthtex0, st).r;
                 vec4 pos = gbufferProjectionInverse * vec4(st*2.0-1.0, depth*2.0-1.0, 1.0);
                 float dist = length(pos.xyz) / max(abs(pos.w), 0.00001);
+                if(friendsSubmersion>0.0) {
+                    float haze = friendsSubmersion * (1.0-exp(-0.055*dist));
+                    vec3 transmitted = rgb*exp(-vec3(1.65,0.98,0.74)*friendsSubmersion);
+                    return mix(transmitted,vec3(0.022,0.096,0.138),0.88*haze);
+                }
                 float height = clamp(pos.y/max(length(pos.xyz),0.001),0.0,1.0);
-                vec3 tint = mix(vec3(0.10,0.14,0.20), vec3(0.70,0.77,0.80), friendsMistDay);
+                vec3 tint = mix(vec3(0.064,0.088,0.14), vec3(0.70,0.77,0.80), friendsMistDay);
                 float fade = smoothstep(0.12,1.0,dist/max(1.0,friendsMistFar));
                 return mix(rgb, tint*(1.0+0.12*height), fade*friendsMistAmount);
             }
@@ -73,6 +79,7 @@ public final class ShaderVariants {
         if (root < 0) return source;
         key = key.substring(root + 8);
         String expected = switch (key) {
+            case "lib/lighting/lightning.glsl" -> "41fd15e26a89b5a3af12824466146f28cc4be7a3cc2123a6efc68f3cc67ee364";
             case "program/final.glsl" -> "025ef123b27e3391556a36a276496f9758cf92ad3e582f7915785663381a8c5a";
             case "common/final_fragment.glsl" -> "908460e1fa2840be3d5dac40d18f4db4693d71ebc7ccc94b6afb4380972667f4";
             case "program/final.fsh" -> "6ecc85ecca5994b81cf42c492cd02e5692b6b20ef1f6ea6709d4c938a3b29ea1";
@@ -95,6 +102,7 @@ public final class ShaderVariants {
             byte[] data = source.replace("\r\n","\n").strip().getBytes(StandardCharsets.UTF_8);
             if (!expected.equals(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(data)))) return source;
             return switch (key) {
+                case "lib/lighting/lightning.glsl" -> source.replace("return lightning;","return 0.0;");
                 case "program/final.glsl" -> mist(source,"texCoord","gl_FragData[0] = vec4(color,","gl_FragData[0] = vec4(friendsMist(color, texCoord),");
                 case "programs/final.glsl" -> mist(source,"texCoord","gl_FragColor.rgb = color;","gl_FragColor.rgb = friendsMist(color, texCoord);");
                 case "common/final_fragment.glsl" -> mist(source,"texcoord","gl_FragData[0] = vec4(blockColor,","gl_FragData[0] = vec4(friendsMist(blockColor, texcoord),");
@@ -165,6 +173,8 @@ public final class ShaderVariants {
                     .replace("#define GRADE_TEAL_SAT_BOOST 0.10 ", "#define GRADE_TEAL_SAT_BOOST 0.30 ")
                     .replace("#define AIR_FOG_MIE_DENSITY_NOON      0.0001 ", "#define AIR_FOG_MIE_DENSITY_NOON      0.0006 ")
                     .replace("#define RAIN_OPACITY 0.25 ", "#define RAIN_OPACITY 0.43 ")
+                    .replace("//#define GALAXY\n", "#define GALAXY\n")
+                    .replace("  #define LIGHTNING_FLASH", "  //#define LIGHTNING_FLASH")
                     .replace("#define CLOUDS_CUMULUS_DENSITY 1.00 ", "#define CLOUDS_CUMULUS_DENSITY 1.15 ");
                 case "lib/common.glsl" -> source.replace("#define VC_HEIGHT 190.0 //[",
                     "#define VC_HEIGHT 448.0 //[448.0 ")
