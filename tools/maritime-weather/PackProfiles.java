@@ -94,7 +94,27 @@ public final class PackProfiles {
             merge(values,match.group(2));
             merge(values,styles.get(name));
             if(styles.containsKey("shadowless_medium"))merge(values,"COLOR_SCHEME=6");
-            return "profile."+name+"="+String.join(" ",values.values());
+            if(styles.get(name).contains("BLOCKY_CLOUDS"))merge(values,"!DIRECTIONAL_LIGHTMAPS");
+            if(styles.get(name).contains("PLANAR_CLOUDS"))merge(values,"!LPV_CLOUDY_FOG !SHADOW_ENTITIES");
+            String base="profile."+name+"="+String.join(" ",values.values());
+            if(!name.equalsIgnoreCase("high"))return base;
+            String label;
+            String delta;
+            if(values.containsKey("SHADER_STYLE")){
+                label="High_RainGlow";
+                delta="COLORED_LIGHTING=192 DETAIL_QUALITY=3 RAIN_PUDDLES=2";
+            }else if(values.containsKey("COLOR_SCHEME")){
+                label="Low_Testigo";
+                delta="!COLORED_SHADOW !SHADOW_CASTING COLOR_SCHEME=7 SHADOW_QTY_SLIDER=1 SHADOW_DISTANCE_SLIDER=0 V_CLOUDS=1";
+            }else if(values.containsKey("BLOCKY_CLOUDS")){
+                label="High_StylistaLight";
+                delta="DIRECTIONAL_LIGHTMAPS AIR_FOG_COLORED_LIGHT_SHAFTS COLORED_LIGHTS";
+            }else{
+                label="High_UltraFog";
+                delta="LPV_CLOUDY_FOG SHADOW_ENTITIES VL_SAMPLES=12";
+            }
+            merge(values,delta);
+            return base+"\nprofile."+label+"="+String.join(" ",values.values());
         });
         if(styles.containsKey("LOW") && source.contains("dhClouds=off") && source.contains("screen.VANILLA_CLOUDS_CONFIG"))
             result=result.replace("clouds=off","#ifndef VANILLA_CLOUDS\nclouds=off\n#endif");

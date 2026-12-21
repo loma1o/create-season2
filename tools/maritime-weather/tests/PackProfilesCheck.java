@@ -51,11 +51,16 @@ public final class PackProfilesCheck {
                 if(!data.contains("CLOUD")||!data.contains("WATER"))throw new AssertionError(data);
             }
             Set<String> expected=switch(i++){
-                case 1->Set.of("shadowless_medium","low","high");
-                case 2->Set.of("low","medium","high");
-                default->Set.of("LOW","MEDIUM","HIGH");
+                case 1->Set.of("shadowless_medium","low","high","Low_Testigo");
+                case 2->Set.of("low","medium","high","High_StylistaLight");
+                case 0->Set.of("LOW","MEDIUM","HIGH","High_RainGlow");
+                default->Set.of("LOW","MEDIUM","HIGH","High_UltraFog");
             };
             if(!names.equals(expected))throw new AssertionError(file+names);
+            String trial=List.of("High_RainGlow","Low_Testigo","High_StylistaLight","High_UltraFog").get(i-1);
+            String flag=List.of("COLORED_LIGHTING=192","COLOR_SCHEME=7","DIRECTIONAL_LIGHTMAPS","LPV_CLOUDY_FOG").get(i-1);
+            for(String name:names)if(Arrays.asList(props.getProperty("profile."+name).split(" ")).contains(flag)!=name.equals(trial))
+                throw new AssertionError(name+" "+flag);
             Path ini=Path.of(file+".txt");
             Properties high=PackProfiles.fresh(ini);
             if(java.nio.file.Files.exists(ini)){

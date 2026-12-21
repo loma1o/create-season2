@@ -346,3 +346,5 @@ Test 0.6.90 | PackLabelsMixin labels only the Iris entry render field read. Keep
 Test 0.6.91 | ShaderVariants and SeaShaderSource tune pinned Iris defaults. SeaUniformsMixin feeds AW mist to four final passes. Check with PackProfilesCheck and full weather transitions on water. Non-Iris DH fog remains separate.
 
 Test 0.6.92 | IrisDefaultsMixin seeds absent .zip.txt via pinned PackProfiles HIGH. Keep explicit choices. Dive uses sea-relative camera depth. ShoreMap blue combines ice and hard edges. Check night Photon lakes, log at waterline, flashes and rustle in game.
+
+Test 0.6.93 | PackProfiles adds a fourth variant per pinned pack. Keep HIGH default. Verify Iris profile cycling and FPS in game.
