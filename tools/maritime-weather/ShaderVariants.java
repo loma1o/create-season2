@@ -124,6 +124,10 @@ public final class ShaderVariants {
             case "lib/config.glsl" -> "96d22be9ef5e39dd76b14e253a24f16f186e295aa434ffc8c6e6fac4ca1cdb92";
             case "program/gbuffers_all_translucent.vsh" -> "a885964d5c9a71071b0e0e8a3be995a07b8de5bf23999205013e58bcedb01977";
             case "program/dh_water.vsh" -> "0d9b11f0e709d19aba6e714da5adcf8aec370d9020c22ee49e7b7615491cdf68";
+            case "include/fog/overworld/constants.glsl" -> "9e07cc5d8033145393b4fd8c7b4de431fc7d856e10de545f52851a682a6031eb";
+            case "include/fog/overworld/raymarched.glsl" -> "19268cb9fdaa66a1cd0bddf0b04ab5d6ec65f54acba3374197bfb49993298f06";
+            case "program/dh_water.fsh" -> "7d1e19c8d95675e0af22a24f1a1ad1a313bf130c57d6f5a549651b4a818e3724";
+            case "program/dh_terrain.fsh" -> "47c1812dae8e01941748a8059ee5d4f3231aab1d4598cf5aed38b6d2cdde1aa7";
             case "settings.glsl" -> "810104f9b32ba0e11e4c0a35a5ba18d668328da83983bd926374e20fd80d8ea1";
             case "programs/gbuffers_water.glsl" -> "4b4d8f7b7d5da334dfc88c8236a2d9095520aa2e2e84cc0ffa027e7d4786ebbf";
             case "programs/dh_water.glsl" -> "bd14e5142ca580ba26225031b1704de764252c9391b0935a79ccbff8029159a1";
@@ -204,6 +208,26 @@ public final class ShaderVariants {
                     .replace("#define CLOUD_PLANE_CENTER 335.0","#define CLOUD_PLANE_CENTER 464.0")
                     .replace("#define CLOUD_PLANE_CENTER 375.0","#define CLOUD_PLANE_CENTER 504.0")
                     .replace("#define CLOUD_STEPS_AVG", "#else\n" + source.substring(source.indexOf("// Cloud parameters"),source.indexOf("#define CLOUD_STEPS_AVG"))+"\n#endif\n#define CLOUD_STEPS_AVG");
+                // Scope the 1024 preset datum to air fog. Clouds and water absorption
+                // use their own coordinates. Retain a continuous base under the noise.
+                case "include/fog/overworld/constants.glsl" -> source
+                    .replace("SEA_LEVEL - 24.0", "144.0 - 24.0")
+                    .replace("+ SEA_LEVEL;", "+ 144.0;");
+                case "include/fog/overworld/raymarched.glsl" -> source
+                    .replace("air_fog_volume_bottom, SEA_LEVEL,", "air_fog_volume_bottom, 144.0,")
+                    .replace("density.y *= 4.0 * sqr(noise);", """
+                        float shoreWeight = 1.0 - smoothstep(4.0, 22.0, abs(world_pos.y - 144.0));
+                        density.y *= mix(4.0 * sqr(noise), 0.72 + 0.56 * noise, shoreWeight);
+                        """);
+                // Photon discards LOD fragments independently of DH's own near clip.
+                // Cap both fades together, keeping a nonzero interval at short distances.
+                case "program/dh_water.fsh", "program/dh_terrain.fsh" -> source
+                    .replace("float dh_fade_start_distance", """
+                        float friendsEnd = clamp(far - DH_OVERDRAW_DISTANCE, 2.0, 96.0);
+                        float dh_fade_start_distance""")
+                    .replace("max0(far - DH_OVERDRAW_DISTANCE - DH_OVERDRAW_FADE_LENGTH)",
+                             "max0(friendsEnd - max(1.0, DH_OVERDRAW_FADE_LENGTH))")
+                    .replace("max0(far - DH_OVERDRAW_DISTANCE)", "friendsEnd");
                 case "settings.glsl" -> source.replace("#define CLOUDS_CUMULUS_ALTITUDE 1200.0 // [400.0 ",
                     "#define CLOUDS_CUMULUS_ALTITUDE 448.0 // [400.0 448.0 ")
                     .replace("#define BLOCKY_CLOUDS_ALTITUDE 192.0 // [64.0 ",

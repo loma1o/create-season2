@@ -354,3 +354,5 @@ Test 0.6.94 | Three profiles per pack. Named High replaces native High except Ma
 Test 0.6.95 | PF grass to dirt except snow. Native pillager/illager adapters. AW flashTick cleared after triggerFlash, shake preserved. friendsSkyRealm -1 Northstar, +1 overworld. Check solar disk, lightning and lunar sky in game.
 
 Test 0.6.96 | Append pointed_dripstone to Supplementaries ignores_planter_offset. DH auto overdraw 0.12, workers 2/4, one below 42 FPS. Compare Spark during exploration and inspect DH seams in game.
+
+Test 0.6.97 | Photon 1.4 air fog Y144 and near-shore noise floor. DH terrain/water fade ends by 96 blocks. Verify lake and cached LOD boundary visually.

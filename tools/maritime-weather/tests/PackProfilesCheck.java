@@ -38,6 +38,22 @@ public final class PackProfilesCheck {
             String defaults=i==0?SeaShaderSource.patchClouds(text):ShaderVariants.patch(Path.of(path),text);
             if(i==2 && (!defaults.contains("\n#define GALAXY\n") || defaults.contains("  #define LIGHTNING_FLASH")))
                 throw new AssertionError("Photon sky");
+            if(i==2){
+                for(String part:List.of("program/dh_water.fsh","program/dh_terrain.fsh",
+                    "include/fog/overworld/constants.glsl","include/fog/overworld/raymarched.glsl")){
+                    String entry="shaders/"+part;
+                    String input=new String(zip.getInputStream(zip.getEntry(entry)).readAllBytes(),StandardCharsets.UTF_8);
+                    String patched=ShaderVariants.patch(Path.of(entry),input);
+                    if(part.startsWith("program/") ?
+                        !patched.contains("float dh_fade_end_distance = friendsEnd;") ||
+                        !patched.contains("friendsEnd - max(1.0, DH_OVERDRAW_FADE_LENGTH)") :
+                        patched.contains("SEA_LEVEL") || !patched.contains("144.0") ||
+                        (part.contains("raymarched") && !patched.contains("0.72 + 0.56 * noise")))
+                        throw new AssertionError(entry);
+                    if(!ShaderVariants.patch(Path.of(entry),input+"//custom").equals(input+"//custom"))
+                        throw new AssertionError("custom "+entry);
+                }
+            }
             if(i==3){
                 String bolt="shaders/lib/lighting/lightning.glsl";
                 String lightning=new String(zip.getInputStream(zip.getEntry(bolt)).readAllBytes(),StandardCharsets.UTF_8);
