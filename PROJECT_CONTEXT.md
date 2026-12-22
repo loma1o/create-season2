@@ -356,3 +356,5 @@ Test 0.6.95 | PF grass to dirt except snow. Native pillager/illager adapters. AW
 Test 0.6.96 | Append pointed_dripstone to Supplementaries ignores_planter_offset. DH auto overdraw 0.12, workers 2/4, one below 42 FPS. Compare Spark during exploration and inspect DH seams in game.
 
 Test 0.6.97 | Photon 1.4 air fog Y144 and near-shore noise floor. DH terrain/water fade ends by 96 blocks. Verify lake and cached LOD boundary visually.
+
+Test 0.6.98 | Complementary, MakeUp and Solas cap terrain/water LOD cutoffs at 96 blocks. Test cached shores and full detail overlap, especially MakeUp. No DH cache or generation changes.

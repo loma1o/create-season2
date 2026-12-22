@@ -130,6 +130,10 @@ public final class ShaderVariants {
             case "program/dh_terrain.fsh" -> "47c1812dae8e01941748a8059ee5d4f3231aab1d4598cf5aed38b6d2cdde1aa7";
             case "settings.glsl" -> "810104f9b32ba0e11e4c0a35a5ba18d668328da83983bd926374e20fd80d8ea1";
             case "programs/gbuffers_water.glsl" -> "4b4d8f7b7d5da334dfc88c8236a2d9095520aa2e2e84cc0ffa027e7d4786ebbf";
+            case "program/dh_terrain.glsl" -> "7a343b8272b84626a499ca2baa9f30d30cfe0c2010add45bc07d484f91e7aced";
+            case "common/solid_dh_blocks_fragment.glsl" -> "af67afb4da001fee8bef57dbe9ed6fb606cd0cc70d4e1ef3eea0c4779b568fa9";
+            case "common/solid_dh_water_fragment.glsl" -> "2a16365e8d080dc2a80aa15792729710db3075ca8448a161656138ddd27a7f25";
+            case "programs/dh_terrain.glsl" -> "2759f4745e7c13b5924acf5bd1962b9fb2468a242e40b24e928a4ea36781b944";
             case "programs/dh_water.glsl" -> "bd14e5142ca580ba26225031b1704de764252c9391b0935a79ccbff8029159a1";
             case "lib/common.glsl" -> "284fe64052d1a0c3d8ddb5317a765ae618c96a64ce7232a20b44646e26f43526";
             default -> null;
@@ -190,7 +194,15 @@ public final class ShaderVariants {
                     if (is_water == 1u && friendsMoveSea(scene_pos,light_levels.y))
                         pos = transform(gbufferModelView,scene_pos);
                     """);
-                case "programs/gbuffers_water.glsl", "programs/dh_water.glsl" -> inject(source,
+                case "program/dh_terrain.glsl" -> complementaryFade(source);
+                // MakeUp has a hard LOD cutoff. Leave the vanilla detail pass and
+                // depth checks intact so loaded full-resolution blocks still win.
+                case "common/solid_dh_blocks_fragment.glsl", "common/solid_dh_water_fragment.glsl" ->
+                    source.replace("visibleDistance < dhNearPlane + inf",
+                        "visibleDistance < min(dhNearPlane + inf, 96.0)");
+                case "programs/dh_terrain.glsl" -> solasFade(source);
+                case "programs/gbuffers_water.glsl", "programs/dh_water.glsl" -> inject(
+                    key.endsWith("/dh_water.glsl") ? solasFade(source) : source,
                     "defined OVERWORLD && !defined GBUFFERS_WATER_COLORWHEEL",key.endsWith("/dh_water.glsl"),
                     "Solas Shader V3.9.zip","gl_Position = gl_ProjectionMatrix * gbufferModelView * position;",
                     "if (mat == 10001) friendsMoveSea(position.xyz,lmCoord.y);");
@@ -253,5 +265,14 @@ public final class ShaderVariants {
         } catch (IOException | NoSuchAlgorithmException ignored) {
             return source;
         }
+    }
+
+    static String complementaryFade(String source) {
+        return source.replace("smoothstep(far * 0.4, far * 0.6, lengthCylinder)",
+            "smoothstep(min(far * 0.4, 80.0), min(far * 0.6, 96.0), lengthCylinder)");
+    }
+
+    private static String solasFade(String source) {
+        return source.replace("(dither - 1.0) * 16.0 + far;", "(dither - 1.0) * 16.0 + min(far, 96.0);");
     }
 }

@@ -67,7 +67,8 @@ public final class SeaShaderSource {
         try {
             distantSupported = matches(text, "26a848ad9b6757a061b0fc0ca01a0e1a515fc538a6d6d984cf442772c604eaea");
             if (!distantSupported) return text;
-            return text.replace("#include \"/lib/common.glsl\"", "#include \"/lib/common.glsl\"\n" + resource("friends-sea.glsl"))
+            return ShaderVariants.complementaryFade(text)
+                .replace("#include \"/lib/common.glsl\"", "#include \"/lib/common.glsl\"\n" + resource("friends-sea.glsl"))
                 .replace("gl_Position = dhProjection * gbufferModelView * position;", """
                     #ifdef OVERWORLD
                     friendsSeaSurface = vec4(0.0);

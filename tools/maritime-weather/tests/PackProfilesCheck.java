@@ -15,6 +15,27 @@ public final class PackProfilesCheck {
                 "program/final.fsh","programs/final.glsl").get(i);
             String shader=new String(zip.getInputStream(zip.getEntry(finalPath)).readAllBytes(),StandardCharsets.UTF_8);
             String fog=ShaderVariants.patch(Path.of(finalPath),shader);
+            if(i!=2)for(boolean water:new boolean[]{false,true}){
+                String part=water?"water":"terrain";
+                String name="shaders/"+switch(i){
+                    case 0 -> "program/dh_"+part+".glsl";
+                    case 1 -> "common/solid_dh_"+(water?"water":"blocks")+"_fragment.glsl";
+                    default -> "programs/dh_"+part+".glsl";
+                };
+                String raw=new String(zip.getInputStream(zip.getEntry(name)).readAllBytes(),StandardCharsets.UTF_8);
+                boolean sea=i==0 && water;
+                String result=sea?SeaShaderSource.patchDistant(raw):ShaderVariants.patch(Path.of(name),raw);
+                String marker=switch(i){
+                    case 0 -> "min(far * 0.6, 96.0)";
+                    case 1 -> "min(dhNearPlane + inf, 96.0)";
+                    default -> "16.0 + min(far, 96.0)";
+                };
+                if(!result.contains(marker) || (water && i!=1 && !result.contains("friendsMoveSea(")))
+                    throw new AssertionError(name);
+                String custom=raw+"//modified";
+                if(!(sea?SeaShaderSource.patchDistant(custom):ShaderVariants.patch(Path.of(name),custom)).equals(custom))
+                    throw new AssertionError("custom "+name);
+            }
             if(i==1 && !fog.contains("blockColor * 0.88"))throw new AssertionError("MakeUp contrast");
             String[] skies=switch(i){
                 case 0->new String[]{"program/gbuffers_skybasic.glsl","program/gbuffers_skytextured.glsl"};
