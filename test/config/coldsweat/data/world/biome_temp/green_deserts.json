@@ -1,9 +1,10 @@
 {
   "biomes": [
     "terralith:desert_oasis",
-    "terralith:lush_desert"
+    "terralith:lush_desert",
+    "terralith:red_oasis"
   ],
-  "min_temp": 18,
-  "max_temp": 39,
+  "min_temp": 16,
+  "max_temp": 32,
   "units": "c"
 }

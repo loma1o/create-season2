@@ -4,6 +4,10 @@ enableAsyncCrater = false
 [Ambient]
 enableAmbientExplosions = false
 
+[General]
+enableFallingBlocks = false
+enableDripstoneFalling = false
+
 [Scan]
 enableBlockIndexing = false
 showScanProgressHUD = false

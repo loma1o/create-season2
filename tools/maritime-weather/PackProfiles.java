@@ -98,7 +98,7 @@ public final class PackProfiles {
             var values=new LinkedHashMap<String,String>();
             merge(values,match.group(2));
             merge(values,styles.get(name));
-            if(styles.containsKey("shadowless_medium"))merge(values,"COLOR_SCHEME=6");
+            if(styles.containsKey("shadowless_medium"))merge(values,"COLOR_SCHEME=6 !BLOOM !DOF !MOTION_BLUR AVOID_DARK_LEVEL=0.005 IMAGE_SHARPENING SHARPENING=0.2");
             if(styles.get(name).contains("BLOCKY_CLOUDS"))merge(values,"!DIRECTIONAL_LIGHTMAPS");
             if(styles.get(name).contains("PLANAR_CLOUDS"))merge(values,"!LPV_CLOUDY_FOG !SHADOW_ENTITIES");
             String base="profile."+name+"="+String.join(" ",values.values());

@@ -1,0 +1,23 @@
+{
+  "biomes": [
+    "minecraft:stony_shore",
+    "minecraft:windswept_forest",
+    "minecraft:windswept_gravelly_hills",
+    "minecraft:windswept_hills",
+    "terralith:alpine_highlands",
+    "terralith:basalt_cliffs",
+    "terralith:granite_cliffs",
+    "terralith:highlands",
+    "terralith:shield",
+    "terralith:shield_clearing",
+    "terralith:skylands_autumn",
+    "terralith:skylands_spring",
+    "terralith:steppe",
+    "terralith:temperate_highlands",
+    "terralith:white_cliffs",
+    "terralith:yosemite_cliffs"
+  ],
+  "min_temp": 5,
+  "max_temp": 16,
+  "units": "c"
+}

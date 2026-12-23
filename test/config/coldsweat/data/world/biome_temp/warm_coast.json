@@ -1,0 +1,15 @@
+{
+  "biomes": [
+    "hybrid_aquatic:coral_reef",
+    "hybrid_aquatic:deep_coral_reef",
+    "hybrid_aquatic:deep_warm_ocean",
+    "hybrid_aquatic:tropical_deep_coral_reef",
+    "hybrid_aquatic:warm_trench",
+    "minecraft:warm_ocean",
+    "terralith:deep_warm_ocean"
+  ],
+  "min_temp": 19,
+  "max_temp": 26,
+  "units": "c",
+  "water_temp": 28
+}

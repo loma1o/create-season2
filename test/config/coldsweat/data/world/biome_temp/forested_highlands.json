@@ -1,8 +1,16 @@
 {
   "biomes": [
-    "terralith:forested_highlands"
+    "atmospheric:grimwoods",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:taiga",
+    "terralith:birch_taiga",
+    "terralith:cloud_forest",
+    "terralith:forested_highlands",
+    "terralith:yellowstone",
+    "terralith:yosemite_lowlands"
   ],
   "min_temp": 6,
-  "max_temp": 21,
+  "max_temp": 17,
   "units": "c"
 }

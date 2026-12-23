@@ -1,0 +1,17 @@
+{
+  "biomes": [
+    "atmospheric:dunes",
+    "atmospheric:petrified_dunes",
+    "atmospheric:rocky_dunes",
+    "minecraft:desert",
+    "terralith:ancient_sands",
+    "terralith:bryce_canyon",
+    "terralith:desert_canyon",
+    "terralith:desert_spires",
+    "terralith:sandstone_valley",
+    "terralith:white_mesa"
+  ],
+  "min_temp": 13,
+  "max_temp": 39,
+  "units": "c"
+}

@@ -1,0 +1,13 @@
+{
+  "biomes": [
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "minecraft:windswept_savanna",
+    "terralith:ashen_savanna",
+    "terralith:fractured_savanna",
+    "terralith:savanna_slopes"
+  ],
+  "min_temp": 15,
+  "max_temp": 31,
+  "units": "c"
+}

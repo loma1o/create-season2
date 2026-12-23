@@ -1,0 +1,9 @@
+{
+  "biomes": [
+    "terralith:warped_mesa"
+  ],
+  "min_temp": 13,
+  "max_temp": 32,
+  "units": "c",
+  "water_temp": -21
+}

@@ -42,6 +42,8 @@ abstract class SeaUniformsMixin {
         });
         holder.uniform1f(UniformUpdateFrequency.PER_FRAME,"friendsMistFar",
             (FloatSupplier)()->ClientWeatherState.fogDistanceLerp.getCurrentFar());
+        holder.uniform1f(UniformUpdateFrequency.PER_FRAME,"friendsMorningMist",
+            (FloatSupplier)SeaUniformsMixin::friends$morningMist);
         holder.uniform1f(UniformUpdateFrequency.PER_FRAME,"friendsMistDay",(FloatSupplier)()->{
             var level=Minecraft.getInstance().level;
             if(level==null)return 0f;
@@ -54,6 +56,23 @@ abstract class SeaUniformsMixin {
         holder.uniform1f(net.irisshaders.iris.gl.uniform.UniformUpdateFrequency.PER_FRAME,
             "friendsCloudAltitude", (net.irisshaders.iris.gl.uniform.FloatSupplier)
                 () -> 160.0f + net.antopfr.advancedweather.config.AWClientConfig.get().cloudHeightOffset);
+    }
+
+    @org.spongepowered.asm.mixin.Unique
+    private static float friends$morningMist() {
+        var client = Minecraft.getInstance();
+        var level = client.level;
+        var camera = client.gameRenderer.getMainCamera();
+        if (level == null || level.dimension() != Level.OVERWORLD
+                || camera.getFluidInCamera() != FogType.NONE) return 0f;
+        long distance = Math.abs(Math.floorMod(level.getDayTime() + 11400L, 24000L) - 12000L);
+        float dawn = Math.max(0f, 1f - distance / 2100f);
+        if (dawn == 0f || !level.hasChunkAt(camera.getBlockPosition())
+                || !level.canSeeSky(camera.getBlockPosition())) return 0f;
+        float wind = net.antopfr.advancedweather.client.wind.ClientWind.localKmh();
+        float breeze = Float.isFinite(wind) ? Math.clamp((wind - 3f) / 25f, 0f, 1f) : 0f;
+        return 0.19f * dawn * dawn * (3f - 2f * dawn) * (1f - 0.85f * breeze)
+                * (1f - level.getRainLevel(1f));
     }
 
     // AW publishes cover after the sky pass. Iris' shared custom-uniform cache updates

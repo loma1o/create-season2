@@ -17,15 +17,18 @@ public final class MaritimeWeather {
                 "friends-maritime-weather-client.toml");
         // COMMON configs load after mod construction. Preserve local tuning in existing profiles.
         Path folder = FMLPaths.CONFIGDIR.get().resolve("coldsweat");
-        Path marker = folder.resolve(".friends-season2-rain-v1");
-        if (Files.exists(marker)) return;
+        Path rainMarker = folder.resolve(".friends-season2-rain-v1");
+        Path warmthMarker = folder.resolve(".friends-season2-climate-v2");
+        boolean rainPending = !Files.exists(rainMarker);
+        boolean warmthPending = !Files.exists(warmthMarker);
+        if (!rainPending && !warmthPending) return;
         try {
             Files.createDirectories(folder);
             Path file = folder.resolve("world.toml");
             var config = new TomlParser().parse(Files.exists(file) ? Files.readString(file) : "");
             record Setting(String name, double stock, double season) {}
             boolean changed = false;
-            for (var setting : List.of(new Setting("Dryoff Speed", 0.0015, 0.003),
+            if (rainPending) for (var setting : List.of(new Setting("Dryoff Speed", 0.0015, 0.003),
                                        new Setting("Rain Soak Speed", 0.0125, 0.00625),
                                        new Setting("Max Rain Soak", 0.2, 0.15))) {
                 var key = List.of("Blocks", setting.name());
@@ -34,6 +37,16 @@ public final class MaritimeWeather {
                     config.set(key, setting.season());
                     changed = true;
                 }
+            }
+            if (warmthPending) {
+                boolean trial = Files.exists(folder.resolve(".friends-season2-warmth-v1"));
+                // Cold Sweat interpolates between the three phases and the next season. 1 MC = 25 C.
+                changed |= setSeason(config, "Spring", trial ? List.of(-0.10, 0.18, 0.36) : List.of(-0.2, 0.0, 0.2),
+                        List.of(-0.28, 0.0, 0.08));
+                changed |= setSeason(config, "Summer", trial ? List.of(0.55, 0.75, 0.55) : List.of(0.4, 0.6, 0.4),
+                        List.of(0.24, 0.28, 0.24));
+                changed |= setSeason(config, "Autumn", List.of(0.2, 0.0, -0.2), List.of(0.12, -0.04, -0.32));
+                changed |= setSeason(config, "Winter", List.of(-0.4, -0.6, -0.4), List.of(-0.60, -0.72, -0.60));
             }
             if (changed) {
                 Path tmp = Files.createTempFile(folder, "friends-rain-", ".tmp");
@@ -48,9 +61,21 @@ public final class MaritimeWeather {
                     Files.deleteIfExists(tmp);
                 }
             }
-            Files.writeString(marker, "1\n");
+            if (rainPending) Files.writeString(rainMarker, "1\n");
+            if (warmthPending) Files.writeString(warmthMarker, "1\n");
         } catch (IOException | RuntimeException e) {
-            LogUtils.getLogger().warn("Could not apply the season's Cold Sweat rain settings", e);
+            LogUtils.getLogger().warn("Could not apply the season's Cold Sweat settings", e);
         }
+    }
+
+    private static boolean setSeason(com.electronwill.nightconfig.core.Config config, String season,
+                                     List<Double> stock, List<Double> offsets) {
+        var key = List.of("Compatibility", "Seasons", season);
+        Object value = config.get(key);
+        if (value != null && (!(value instanceof List<?> parts) || parts.size() != stock.size()
+                || !parts.stream().allMatch(Number.class::isInstance)
+                || !parts.stream().map(part -> ((Number) part).doubleValue()).toList().equals(stock))) return false;
+        config.set(key, offsets);
+        return true;
     }
 }

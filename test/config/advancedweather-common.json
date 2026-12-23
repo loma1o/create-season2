@@ -3,7 +3,7 @@
   "coldSweatIntegration": true,
   "coldSweatReplaceStormModifier": true,
   "coldSweatWindChill": true,
-  "coldSweatWeatherStrength": 0.55,
+  "coldSweatWeatherStrength": 0.35,
   "hailDamageCrops": false,
   "hailBreakGlass": false,
   "frostKillsCrops": false,

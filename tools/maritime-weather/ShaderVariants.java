@@ -50,11 +50,12 @@ public final class ShaderVariants {
         if(uv.equals("uv"))uniforms="#ifndef DISTANCE_VIEW\n"+uniforms+"#endif\n";
         String code=uniforms+"""
             uniform float friendsMistAmount;
+            uniform float friendsMorningMist;
             uniform float friendsSubmersion;
             uniform float friendsMistFar;
             uniform float friendsMistDay;
             vec3 friendsMist(vec3 rgb, vec2 st) {
-                if (friendsMistAmount < 0.001 && friendsSubmersion < 0.001) return rgb;
+                if (friendsMistAmount < 0.001 && friendsMorningMist < 0.001 && friendsSubmersion < 0.001) return rgb;
                 float depth = texture2D(depthtex0, st).r;
                 vec4 pos = gbufferProjectionInverse * vec4(st*2.0-1.0, depth*2.0-1.0, 1.0);
                 float dist = length(pos.xyz) / max(abs(pos.w), 0.00001);
@@ -66,7 +67,8 @@ public final class ShaderVariants {
                 float height = clamp(pos.y/max(length(pos.xyz),0.001),0.0,1.0);
                 vec3 tint = mix(vec3(0.064,0.088,0.14), vec3(0.70,0.77,0.80), friendsMistDay);
                 float fade = smoothstep(0.12,1.0,dist/max(1.0,friendsMistFar));
-                return mix(rgb, tint*(1.0+0.12*height), fade*friendsMistAmount);
+                float morning = smoothstep(20.0, 144.0, dist) * friendsMorningMist;
+                return mix(rgb, tint*(1.0+0.12*height), max(fade*friendsMistAmount,morning));
             }
             """;
         if(!uv.equals("texcoord"))code=code.replace("texture2D(", "texture(");
@@ -93,7 +95,7 @@ public final class ShaderVariants {
                 float alignment = dot(ray,normalize(sunPosition));
                 float disk = smoothstep(0.9988,0.99905,alignment);
                 float glow = smoothstep(0.976,1.0,alignment);
-                blockColor.rgb += vec3(1.0,0.86,0.60)*(disk*2.7+glow*glow*0.32)*(1.0-rainStrength);
+                blockColor.rgb += vec3(1.0,0.86,0.60)*(disk*1.1+glow*glow*0.08)*(1.0-rainStrength);
             }
             #endif
             #include "/src/writebuffers.glsl"
@@ -111,7 +113,8 @@ public final class ShaderVariants {
             case "include/sky/sky.glsl" -> "5029f49e11670a2611f9a0aa08d20a06da48e7a67a3e06a2ef2753a155d99572";
             case "lib/atmosphere/sunMoon.glsl" -> "1c947e5e59bd0fd4e994ce68508e947a6d23dc32148a9ee6a9984b4346f85980";
             case "common/skybasic_fragment.glsl" -> "7c021f8d61e2967a2472119f52953fb99cd6cec074bcbfc181d450ff339720a6";
-            case "common/composite_fragment.glsl" -> "dc01d0237cdef01310b58c7db2d110f9626b3c2eb01ba58de32b60d1ed5917b5";
+            case "common/composite_vertex.glsl" -> "0d82fe07371962dfe1c0d79e7fc65af70937d5ff0fcd8e62c8c6f3f013d31c94";
+            case "lib/atmospherics/volumetricLight/volumetricLight.glsl" -> "21da0ec83721d64f8a3a187d86f6dbced060b3b98d558fdd78df5e4e581fa52f";
             case "lib/lighting/lightning.glsl" -> "41fd15e26a89b5a3af12824466146f28cc4be7a3cc2123a6efc68f3cc67ee364";
             case "program/final.glsl" -> "025ef123b27e3391556a36a276496f9758cf92ad3e582f7915785663381a8c5a";
             case "common/final_fragment.glsl" -> "908460e1fa2840be3d5dac40d18f4db4693d71ebc7ccc94b6afb4380972667f4";
@@ -148,12 +151,21 @@ public final class ShaderVariants {
                 case "include/sky/sky.glsl" -> sky(source.replace("vec4 moon = draw_moon(ray_dir);","vec4 moon = friendsSkyRealm < 0.0 ? vec4(0.0) : draw_moon(ray_dir);"));
                 case "lib/atmosphere/sunMoon.glsl" -> sky(source.replace("if (moon > 0.0) {","if (friendsSkyRealm < 0.0) moon = 0.0; if (moon > 0.0) {"));
                 case "common/skybasic_fragment.glsl" -> makeupSun(source);
-                case "common/composite_fragment.glsl" -> sky(source.replace("float volumetricLight = ssGodrays(dither);","float volumetricLight = ssGodrays(dither); if (friendsSkyRealm > 0.5) volumetricLight = min(1.0, volumetricLight * 1.32);"));
+                case "common/composite_vertex.glsl" -> source.replace(
+                    "exposure = (exp(-exposure) * 3.03) + 0.6;",
+                    "exposure = (exp(-exposure) * 0.42) + 0.58;");
+                case "lib/atmospherics/volumetricLight/volumetricLight.glsl" -> source
+                    .replace("vec4 GetVolumetricLight(", "uniform float friendsSubmersion;\nvec4 GetVolumetricLight(")
+                    .replace("volumetricLight.rgb *= vlMult;", """
+                        volumetricLight.rgb *= vlMult;
+                        if (isEyeInWater == 1) {
+                            volumetricLight.rgb *= 1.0 - smoothstep(0.06, 0.38, friendsSubmersion);
+                        }
+                        """);
                 case "lib/lighting/lightning.glsl" -> source.replace("return lightning;","return 0.0;");
                 case "program/final.glsl" -> mist(source,"texCoord","gl_FragData[0] = vec4(color,","gl_FragData[0] = vec4(friendsMist(color, texCoord),");
                 case "programs/final.glsl" -> mist(source,"texCoord","gl_FragColor.rgb = color;","gl_FragColor.rgb = friendsMist(color, texCoord);");
-                case "common/final_fragment.glsl" -> mist(source.replace("blockColor = custom_sigmoid(blockColor);",
-                    "blockColor = custom_sigmoid(blockColor);\n#if defined SHADOW_CASTING && SHADOW_QTY_SLIDER >= 3\nblockColor = blockColor * 0.88 + vec3(0.047);\n#endif\n"),"texcoord","gl_FragData[0] = vec4(blockColor,","gl_FragData[0] = vec4(friendsMist(blockColor, texcoord),");
+                case "common/final_fragment.glsl" -> mist(source,"texcoord","gl_FragData[0] = vec4(blockColor,","gl_FragData[0] = vec4(friendsMist(blockColor, texcoord),");
                 case "program/final.fsh" -> mist(source,"uv","fragment_color = dither_8bit(fragment_color,","fragment_color = dither_8bit(friendsMist(fragment_color, uv),");
                 case "world0/gbuffers_water.vsh", "world0/dh_water.vsh" -> {
                     boolean dh = key.endsWith("/dh_water.vsh");
@@ -212,6 +224,10 @@ public final class ShaderVariants {
                     .replace("#define AOSTEPS 5 ", "#define AOSTEPS 3 ")
                     .replace("#define REFLECTION_SLIDER 2 ", "#define REFLECTION_SLIDER 1 ")
                     .replace("#define BLOOM_SAMPLES 3.0 ", "#define BLOOM_SAMPLES 2.0 ")
+                    .replace("#define BLOOM //", "//#define BLOOM //")
+                    .replace("#define AVOID_DARK_LEVEL 0.030 ", "#define AVOID_DARK_LEVEL 0.005 ")
+                    .replace("// #define IMAGE_SHARPENING", "#define IMAGE_SHARPENING")
+                    .replace("#define SHARPENING 0.5 ", "#define SHARPENING 0.2 ")
                     .replace("#define CLOUD_VOL_STYLE 0 ", "#define CLOUD_VOL_STYLE 1 ")
                     .replace("// Cloud parameters", "// Cloud parameters\n#if !defined NETHER && !defined END && !defined UNKNOWN_DIM")
                     .replace("#define CLOUD_PLANE 319.0","#define CLOUD_PLANE 448.0")

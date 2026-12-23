@@ -1,0 +1,10 @@
+{
+  "biomes": [
+    "terralith:caldera",
+    "terralith:volcanic_crater",
+    "terralith:volcanic_peaks"
+  ],
+  "min_temp": 18,
+  "max_temp": 37,
+  "units": "c"
+}

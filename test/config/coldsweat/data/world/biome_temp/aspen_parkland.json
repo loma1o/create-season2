@@ -1,8 +1,15 @@
 {
   "biomes": [
-    "atmospheric:aspen_parkland"
+    "ars_nouveau:archwood_forest",
+    "atmospheric:aspen_parkland",
+    "atmospheric:laurel_forest",
+    "autumnity:maple_forest",
+    "autumnity:pumpkin_fields",
+    "thaumaturge:eerie",
+    "thaumaturge:magical_forest",
+    "thaumaturge:tainted_lands"
   ],
-  "min_temp": 8,
-  "max_temp": 24,
+  "min_temp": 9,
+  "max_temp": 21,
   "units": "c"
 }

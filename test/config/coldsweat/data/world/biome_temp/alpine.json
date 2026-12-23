@@ -1,0 +1,18 @@
+{
+  "biomes": [
+    "minecraft:stony_peaks",
+    "terralith:alpine_grove",
+    "terralith:cold_shrubland",
+    "terralith:emerald_peaks",
+    "terralith:gravel_desert",
+    "terralith:haze_mountain",
+    "terralith:rocky_mountains",
+    "terralith:rocky_shrubland",
+    "terralith:scarlet_mountains",
+    "terralith:stony_spires",
+    "terralith:windswept_spires"
+  ],
+  "min_temp": -3,
+  "max_temp": 9,
+  "units": "c"
+}

@@ -1,0 +1,11 @@
+{
+  "biomes": [
+    "minecraft:frozen_peaks",
+    "minecraft:jagged_peaks",
+    "terralith:frozen_cliffs",
+    "terralith:glacial_chasm"
+  ],
+  "min_temp": -16,
+  "max_temp": -5,
+  "units": "c"
+}

@@ -1,0 +1,10 @@
+{
+  "biomes": [
+    "hybrid_aquatic:cold_trench",
+    "minecraft:cold_ocean",
+    "minecraft:deep_cold_ocean"
+  ],
+  "min_temp": 3,
+  "max_temp": 12,
+  "units": "c"
+}

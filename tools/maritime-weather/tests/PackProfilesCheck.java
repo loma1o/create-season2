@@ -36,10 +36,18 @@ public final class PackProfilesCheck {
                 if(!(sea?SeaShaderSource.patchDistant(custom):ShaderVariants.patch(Path.of(name),custom)).equals(custom))
                     throw new AssertionError("custom "+name);
             }
-            if(i==1 && !fog.contains("blockColor * 0.88"))throw new AssertionError("MakeUp contrast");
+            if(i==0 || i==1){
+                String entry=i==0 ? "shaders/lib/atmospherics/volumetricLight/volumetricLight.glsl"
+                    : "shaders/common/composite_vertex.glsl";
+                String raw=new String(zip.getInputStream(zip.getEntry(entry)).readAllBytes(),StandardCharsets.UTF_8);
+                String result=ShaderVariants.patch(Path.of(entry),raw);
+                if (!result.contains(i==0 ? "smoothstep(0.06, 0.38, friendsSubmersion)" : "* 0.42) + 0.58;")
+                        || !ShaderVariants.patch(Path.of(entry),raw+"//changed").equals(raw+"//changed"))
+                    throw new AssertionError(entry);
+            }
             String[] skies=switch(i){
                 case 0->new String[]{"program/gbuffers_skybasic.glsl","program/gbuffers_skytextured.glsl"};
-                case 1->new String[]{"common/skybasic_fragment.glsl","common/composite_fragment.glsl"};
+                case 1->new String[]{"common/skybasic_fragment.glsl"};
                 case 2->new String[]{"include/sky/sky.glsl"};
                 default->new String[]{"lib/atmosphere/sunMoon.glsl"};
             };
@@ -51,7 +59,7 @@ public final class PackProfilesCheck {
                    !ShaderVariants.patch(Path.of(fileName),raw+"//changed").equals(raw+"//changed"))
                     throw new AssertionError(fileName);
             }
-            if(!fog.contains("friendsSubmersion") || !fog.contains("friendsMistAmount") || fog.indexOf("friendsMist(")==fog.lastIndexOf("friendsMist(")
+            if(!fog.contains("friendsSubmersion") || !fog.contains("friendsMorningMist") || fog.indexOf("friendsMist(")==fog.lastIndexOf("friendsMist(")
                 || !ShaderVariants.patch(Path.of(finalPath),shader+"// changed").equals(shader+"// changed"))
                 throw new AssertionError(finalPath);
             String path="shaders/"+List.of("lib/common.glsl","lib/config.glsl","settings.glsl","lib/common.glsl").get(i);

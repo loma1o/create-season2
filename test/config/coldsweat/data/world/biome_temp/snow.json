@@ -1,0 +1,30 @@
+{
+  "biomes": [
+    "atmospheric:kousa_jungle",
+    "atmospheric:snowy_scrubland",
+    "hybrid_aquatic:frozen_trench",
+    "minecraft:deep_frozen_ocean",
+    "minecraft:frozen_ocean",
+    "minecraft:frozen_river",
+    "minecraft:grove",
+    "minecraft:ice_spikes",
+    "minecraft:snowy_beach",
+    "minecraft:snowy_plains",
+    "minecraft:snowy_slopes",
+    "minecraft:snowy_taiga",
+    "terralith:alpha_islands_winter",
+    "terralith:ice_marsh",
+    "terralith:siberian_grove",
+    "terralith:siberian_taiga",
+    "terralith:skylands_winter",
+    "terralith:snowy_badlands",
+    "terralith:snowy_cherry_grove",
+    "terralith:snowy_maple_forest",
+    "terralith:snowy_shield",
+    "terralith:wintry_forest",
+    "terralith:wintry_lowlands"
+  ],
+  "min_temp": -12,
+  "max_temp": 0,
+  "units": "c"
+}

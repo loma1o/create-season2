@@ -1,0 +1,13 @@
+{
+  "biomes": [
+    "hybrid_aquatic:red_meadow",
+    "hybrid_aquatic:seagrass_bed",
+    "hybrid_aquatic:tide_pools",
+    "hybrid_aquatic:trench",
+    "minecraft:deep_ocean",
+    "minecraft:ocean"
+  ],
+  "min_temp": 11,
+  "max_temp": 18,
+  "units": "c"
+}

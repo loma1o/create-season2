@@ -14,4 +14,12 @@ abstract class DryDimensionsMixin {
     private static void weatherlessTemperature(ServerLevel level, BlockPos pos, CallbackInfoReturnable<Float> cir) {
         if (Weatherless.in(level)) cir.setReturnValue(0f);
     }
+
+    @Inject(method = "weatherDeltaCelsius", at = @At("RETURN"), cancellable = true)
+    private static void limitWeather(ServerLevel level, BlockPos pos, CallbackInfoReturnable<Float> cir) {
+        if (level.dimension() != net.minecraft.world.level.Level.OVERWORLD) return;
+        // Keep ordinary variation, compress extremes after shelter and wind chill.
+        float delta = cir.getReturnValueF();
+        cir.setReturnValue((float) (6.0 * Math.tanh(delta / 6.0)));
+    }
 }

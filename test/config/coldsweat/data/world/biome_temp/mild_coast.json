@@ -1,0 +1,10 @@
+{
+  "biomes": [
+    "hybrid_aquatic:lukewarm_trench",
+    "minecraft:deep_lukewarm_ocean",
+    "minecraft:lukewarm_ocean"
+  ],
+  "min_temp": 14,
+  "max_temp": 22,
+  "units": "c"
+}

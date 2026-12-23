@@ -1,0 +1,11 @@
+{
+  "biomes": [
+    "minecraft:badlands",
+    "minecraft:eroded_badlands",
+    "minecraft:wooded_badlands"
+  ],
+  "min_temp": 14,
+  "max_temp": 37,
+  "units": "c",
+  "water_temp": 32
+}
