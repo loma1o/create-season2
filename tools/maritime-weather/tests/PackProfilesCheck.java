@@ -12,6 +12,12 @@ public final class PackProfilesCheck {
         if(args.length==5) checkSolstice(args[4]);
         int i=0;
         for(String file:Arrays.copyOf(args,4))try(var zip=new ZipFile(file)){
+            switch(i) {
+                case 0 -> checkStorm(zip,"lib/colors/lightAndAmbientColors.glsl","lib/atmospherics/sky.glsl");
+                case 1 -> checkStorm(zip,"lib/config.glsl","src/hi_sky.glsl");
+                case 2 -> checkStorm(zip,"include/lighting/diffuse_lighting.glsl","include/sky/sky.glsl");
+                case 3 -> checkStorm(zip,"lib/lighting/gbuffersLighting.glsl","programs/deferred1.glsl");
+            }
             String finalPath="shaders/"+List.of("program/final.glsl","common/final_fragment.glsl",
                 "program/final.fsh","programs/final.glsl").get(i);
             String shader=new String(zip.getInputStream(zip.getEntry(finalPath)).readAllBytes(),StandardCharsets.UTF_8);
@@ -87,7 +93,7 @@ public final class PackProfilesCheck {
             if(i==3){
                 String bolt="shaders/lib/lighting/lightning.glsl";
                 String lightning=new String(zip.getInputStream(zip.getEntry(bolt)).readAllBytes(),StandardCharsets.UTF_8);
-                if(!ShaderVariants.patch(Path.of(bolt),lightning).contains("return 0.0;"))throw new AssertionError("Solas flash");
+                if(!ShaderVariants.patch(Path.of(bolt),lightning).contains("return lightning * 0.08;"))throw new AssertionError("Solas flash");
             }
             for(String option:List.of("T_VIBRANCE 1.20,T_SATURATION 1.15,TM_CONTRAST 1.10,TM_EXPOSURE 1.05",
                     "COLOR_SCHEME 6,AOSTEPS 3,REFLECTION_SLIDER 1,BLOOM_SAMPLES 2.0,CLOUD_VOL_STYLE 1",
@@ -137,8 +143,22 @@ public final class PackProfilesCheck {
         }
     }
 
+    private static void checkStorm(ZipFile zip, String... names) throws Exception {
+        for(String name:names) {
+            String path="shaders/"+name;
+            String raw=new String(zip.getInputStream(zip.getEntry(path)).readAllBytes(),StandardCharsets.UTF_8);
+            String patched=ShaderVariants.patch(Path.of(path),raw);
+            boolean declaration=patched.contains("uniform float friendsStormLight;");
+            boolean used=patched.replace("uniform float friendsStormLight;","").contains("friendsStormLight");
+            if(declaration==name.equals("src/hi_sky.glsl") || used==name.equals("lib/config.glsl")
+                    || !ShaderVariants.patch(Path.of(path),raw+"//custom").equals(raw+"//custom"))
+                throw new AssertionError(path);
+        }
+    }
+
     private static void checkSolstice(String file) throws Exception {
         try(var zip=new ZipFile(file)){
+            checkStorm(zip,"lib/lighting.glsl","program/gbuffers_skybasic.fsh","lib/cloud_view.glsl");
             for (String name : List.of("gbuffers_water.vsh", "program/gbuffers_water.vsh", "program/dh_water.vsh",
                     "program/gbuffers_water.fsh", "program/dh_water.fsh", "lib/lighting.glsl", "lib/screen_shadow.glsl")) {
                 String path = "shaders/" + name;

@@ -75,6 +75,10 @@ public final class ShaderVariants {
         return source.substring(0,main)+code+source.substring(main).replace(output,replacement);
     }
 
+    private static String storm(String source) {
+        return "#ifndef FRIENDS_STORM_LIGHT\n#define FRIENDS_STORM_LIGHT\nuniform float friendsStormLight;\n#endif\n" + source;
+    }
+
     private static String sky(String source) {
         return "#ifndef FRIENDS_SKY_REALM\n#define FRIENDS_SKY_REALM\nuniform float friendsSkyRealm;\n#endif\n"+source;
     }
@@ -136,6 +140,14 @@ public final class ShaderVariants {
         if (root < 0) return source;
         key = key.substring(root + 8);
         String expected = switch (key) {
+            case "lib/colors/lightAndAmbientColors.glsl" -> "5e36bf56ae61c2f90abba01b4a7ce3abf162cfd67a5afd3923fad850ec365516";
+            case "lib/atmospherics/sky.glsl" -> "b5a2873e336f9f0d066bc99f86462e423de36be50c5837de70a193175d090501";
+            case "src/hi_sky.glsl" -> "306e00da722a9efaea4e93a199c79a53c1dc71ff5cb520b83e5dd6a06f80f6ec";
+            case "include/lighting/diffuse_lighting.glsl" -> "fe7ecdd68c143a7b1ff9e08f4ee5ccd12b627b0a5c2839a82e82e7833842cc0b";
+            case "programs/deferred1.glsl" -> "60c49b696b3da51ee507408deeef3e5211a213e06295d33d24cbc6858ee35194";
+            case "lib/lighting/gbuffersLighting.glsl" -> "ea576f6cfe29e710aebc7125719e8764d3dd2dfeea29cbb4540af0328c8505b8";
+            case "program/gbuffers_skybasic.fsh" -> "408843531d0eba54aa6b75886e8d98c4d103b14ccaaa11fac21d9fe8c20a735e";
+            case "lib/cloud_view.glsl" -> "d68529b5856b115d293b5982634c0d193d9e1fc6e889b41144c29ec353aea5a1";
             case "gbuffers_water.vsh" -> "d651a09cd013063473b414dfa601052463d668326f825869d5e4a2477cbffb4f";
             case "program/gbuffers_water.vsh" -> "1567b153bbd430ce3651627e818caf64dc139c534b26565fe804005b90f52d2e";
             case "program/gbuffers_water.fsh" -> "7a2416232a42682bbaad042cfaac90af52355c93008c6d91bb22903f91eeb3f3";
@@ -184,17 +196,53 @@ public final class ShaderVariants {
                 return solsticeOptics(source);
             if (!expected.equals(digest)) return source;
             return switch (key) {
+                case "lib/colors/lightAndAmbientColors.glsl" -> storm(source)
+                    .replace("mix(clearAmbientColor, rainAmbientColor, rainFactor);",
+                        "mix(clearAmbientColor, rainAmbientColor, rainFactor) + vec3(0.10, 0.115, 0.15) * friendsStormLight;");
+                case "lib/atmospherics/sky.glsl" -> storm(source)
+                    .replace("vec3 finalSky = mix(upColor, middleColor, VdotUM1);",
+                        "vec3 finalSky = mix(upColor, middleColor, VdotUM1) + vec3(0.095, 0.11, 0.15) * friendsStormLight;");
+                case "src/hi_sky.glsl" -> source
+                    .replace("    zenithSkyColor = rgbToXyz(ZenithSkyColorRGB);",
+                        "    ZenithSkyColorRGB += vec3(0.09, 0.105, 0.14) * friendsStormLight;\n    zenithSkyColor = rgbToXyz(ZenithSkyColorRGB);");
+                case "include/lighting/diffuse_lighting.glsl" -> storm(source)
+                    .replace("lighting += skylight * get_skylight_falloff(light_levels.y);",
+                        "lighting += (skylight + vec3(0.12, 0.14, 0.18) * friendsStormLight) * get_skylight_falloff(light_levels.y);");
+                case "programs/deferred1.glsl" -> storm(source)
+                    .replace("vec3 skyColor = atmosphereColor *",
+                        "vec3 skyColor = vec3(0.05, 0.06, 0.085) * friendsStormLight + atmosphereColor *");
+                case "lib/lighting/gbuffersLighting.glsl" -> storm(source)
+                    .replace("float lightningFlash = 0.0;",
+                        "float lightningFlash = 0.07 * friendsStormLight * lightmap.y;")
+                    .replace("lightningFlash = lightningFlashEffect(lightningBoltPosition, worldPos, lightmap.y, 256.0);",
+                        "lightningFlash += friendsStormLight * lightningFlashEffect(lightningBoltPosition, worldPos, lightmap.y, 256.0);");
+                case "program/gbuffers_skybasic.fsh" -> storm(source)
+                    .replace("if (lightningBoltPosition.w > 0.5) {",
+                        "if (friendsStormLight > 0.0) {")
+                    .replace("sky = min(sky, vec3(0.32, 0.34, 0.40));",
+                        "if (lightningBoltPosition.w < 0.5) dirGlow = 0.35;")
+                    .replace("vec3(0.55, 0.62, 0.90) * (0.12 + 0.88 * dirGlow)",
+                        "vec3(0.11, 0.135, 0.18) * friendsStormLight * (0.55 + 0.45 * dirGlow)");
+                case "lib/cloud_view.glsl" -> storm(source)
+                    .replace("if (lightningBoltPosition.w > 0.5) {",
+                        "if (lightningBoltPosition.w > 0.5 && friendsStormLight > 0.0) {")
+                    .replace("exp(-boltDistance * 0.0035) * 1.6;",
+                        "exp(-boltDistance * 0.0035) * (0.22 * friendsStormLight);");
                 case "gbuffers_water.vsh" -> source.replace("#version 120", "#version 150 compatibility");
                 case "program/gbuffers_water.vsh" -> solsticeWater(source, false);
                 case "program/gbuffers_water.fsh" -> solsticeOptics(source);
-                case "lib/lighting.glsl" -> source
+                case "lib/lighting.glsl" -> storm(source)
+                    .replace("skyAmbient = ambCol * skyLight * 0.95 * ambF;",
+                        "skyAmbient = (ambCol + vec3(0.085, 0.10, 0.14) * friendsStormLight) * skyLight * 0.95 * ambF;")
                     .replace("float ign = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) * 6.2832;", "float ign = 0.3926991;")
                     .replace("ign + float(i) * 2.3999632", "ign + float(i) * (6.2831853 / float(PCSS_FILTER_SAMPLES))")
                     .replace("penumbra * sqrt((float(i) + 0.5) / float(PCSS_FILTER_SAMPLES))", "min(penumbra, 2.0 / texels) * 0.7071068");
                 case "lib/screen_shadow.glsl" -> source.replace("fract(jitter) * 0.5", "0.25");
                 case "program/gbuffers_skybasic.glsl" -> sky(source.replace("if (absVdotS > sunSizeFactor1) {","if (absVdotS > sunSizeFactor1 && (friendsSkyRealm >= 0.0 || VdotS > 0.0)) {"));
                 case "program/gbuffers_skytextured.glsl" -> sky(source.replace("if (isSun || isMoon) {","if (friendsSkyRealm < 0.0 && isMoon && !isSun) discard; if (isSun || isMoon) {"));
-                case "include/sky/sky.glsl" -> sky(source.replace("vec4 moon = draw_moon(ray_dir);","vec4 moon = friendsSkyRealm < 0.0 ? vec4(0.0) : draw_moon(ray_dir);"));
+                case "include/sky/sky.glsl" -> storm(sky(source.replace("vec4 moon = draw_moon(ray_dir);","vec4 moon = friendsSkyRealm < 0.0 ? vec4(0.0) : draw_moon(ray_dir);")))
+                    .replace("result.scattering.xyz + aurora * result.transmittance,",
+                        "result.scattering.xyz + vec3(0.10, 0.12, 0.16) * friendsStormLight + aurora * result.transmittance,");
                 case "lib/atmosphere/sunMoon.glsl" -> sky(source.replace("if (moon > 0.0) {","if (friendsSkyRealm < 0.0) moon = 0.0; if (moon > 0.0) {"));
                 case "common/skybasic_fragment.glsl" -> makeupSun(source);
                 case "common/composite_vertex.glsl" -> source.replace(
@@ -208,7 +256,7 @@ public final class ShaderVariants {
                             volumetricLight.rgb *= 1.0 - smoothstep(0.06, 0.38, friendsSubmersion);
                         }
                         """);
-                case "lib/lighting/lightning.glsl" -> source.replace("return lightning;","return 0.0;");
+                case "lib/lighting/lightning.glsl" -> source.replace("return lightning;","return lightning * 0.08;");
                 case "program/final.glsl" -> mist(source,"texCoord","gl_FragData[0] = vec4(color,","gl_FragData[0] = vec4(friendsMist(color, texCoord),");
                 case "programs/final.glsl" -> mist(source,"texCoord","gl_FragColor.rgb = color;","gl_FragColor.rgb = friendsMist(color, texCoord);");
                 case "common/final_fragment.glsl" -> mist(source,"texcoord","gl_FragData[0] = vec4(blockColor,","gl_FragData[0] = vec4(friendsMist(blockColor, texcoord),");
@@ -265,7 +313,7 @@ public final class ShaderVariants {
                     "Solas Shader V3.9.zip","gl_Position = gl_ProjectionMatrix * gbufferModelView * position;",
                     "if (mat == 10001) friendsMoveSea(position.xyz,lmCoord.y);");
                 // Match AW's 160 + 288, preserving secondary cloud layers.
-                case "lib/config.glsl" -> source
+                case "lib/config.glsl" -> storm(source)
                     .replace("#define COLOR_SCHEME 1 ", "#define COLOR_SCHEME 6 ")
                     .replace("#define AOSTEPS 5 ", "#define AOSTEPS 3 ")
                     .replace("#define REFLECTION_SLIDER 2 ", "#define REFLECTION_SLIDER 1 ")
