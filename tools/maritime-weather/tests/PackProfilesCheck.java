@@ -139,6 +139,30 @@ public final class PackProfilesCheck {
 
     private static void checkSolstice(String file) throws Exception {
         try(var zip=new ZipFile(file)){
+            for (String name : List.of("gbuffers_water.vsh", "program/gbuffers_water.vsh", "program/dh_water.vsh",
+                    "program/gbuffers_water.fsh", "program/dh_water.fsh", "lib/lighting.glsl", "lib/screen_shadow.glsl")) {
+                String path = "shaders/" + name;
+                String raw = new String(zip.getInputStream(zip.getEntry(path)).readAllBytes(), StandardCharsets.UTF_8);
+                String result = ShaderVariants.patch(Path.of(path), raw);
+                if (result.equals(raw) || !ShaderVariants.patch(Path.of(path), raw+"//custom").equals(raw+"//custom"))
+                    throw new AssertionError(path);
+                if (name.startsWith("program/")) {
+                    if (!result.contains("varying vec3 friendsWaterSlope;")) throw new AssertionError(path);
+                    if (name.endsWith(".vsh")) {
+                        boolean dh = name.contains("dh_water");
+                        if (dh != result.contains("#define FRIENDS_DISTANT") || result.contains("pos.xz += inland")
+                                || !result.contains("nearMask *= coastalAnchor;") || !result.contains("mix(1.0/3.0,1.0,value)")
+                                || !result.contains("float wave = shape.x * waterGain;")
+                                || !result.contains("friendsMoveSea("+(dh?"worldPos":"wp")+".xyz, lmcoord.y)")
+                                || result.indexOf("friendsWaterSlope = friendsSeaSurface.xyw") > result.indexOf("gl_Position ="))
+                            throw new AssertionError(path);
+                    } else if (!result.contains("friendsWaterSlope.xy + waves.yz") || !result.contains("friendsWaterSlope.z * shelter"))
+                        throw new AssertionError(path);
+                }
+                if (result.contains("fract(jitter)") || result.contains("gl_FragCoord.xy, vec2(0.06711056"))
+                    throw new AssertionError(path);
+            }
+            if (!ShaderVariants.active("Solstice-v3.1.zip")) throw new AssertionError("Solstice overlay");
             String source=new String(zip.getInputStream(zip.getEntry("shaders/shaders.properties")).readAllBytes(),
                     StandardCharsets.ISO_8859_1);
             Properties original=new Properties();

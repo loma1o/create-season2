@@ -102,12 +102,45 @@ public final class ShaderVariants {
             """);
     }
 
+    private static String solsticeWater(String source, boolean distant) throws IOException {
+        String position = distant ? "worldPos" : "wp";
+        String view = distant ? "viewPos" : "vp";
+        String anchor = distant ? "viewPosV = viewPos.xyz;" : "worldPos = wp.xyz + cameraPosition;";
+        String vertex = source.replace("void main() {", """
+            uniform mat4 gbufferModelView;
+            varying vec3 friendsWaterSlope;
+            void main() {
+                friendsWaterSlope = vec3(0.0, 0.0, 1.0);
+            """);
+        String result = inject(vertex, "!defined WORLD_NETHER && !defined WORLD_END", distant,
+            "Solstice-v3.1.zip", anchor, """
+            if (isWater > 0.5 && friendsMoveSea(%s.xyz, lmcoord.y)) {
+                %s = gbufferModelView * %s;
+                friendsWaterSlope = friendsSeaSurface.xyw;
+            }
+            """.formatted(position, view, position));
+        // Solstice has no matching beach terrain pass. Pin the entire shoreline.
+        return result.replace("max(coastalAnchor, beach * (1.0-smoothstep(32.0,46.0,distanceXZ)))", "coastalAnchor")
+            .replaceFirst("(?s)vec2 inland = .*?return true;", "return true;");
+    }
+
+    private static String solsticeOptics(String source) {
+        return source.replace("varying float isWater;", "varying float isWater;\nvarying vec3 friendsWaterSlope;")
+            .replace("float slopeScale = shelter", "float slopeScale = friendsWaterSlope.z * shelter")
+            .replace("vec2 slope = waves.yz * slopeScale;", "vec2 slope = friendsWaterSlope.xy + waves.yz * slopeScale;");
+    }
+
     public static String patch(Path path, String source) {
         String key = path.toString().replace('\\','/');
         int root = key.lastIndexOf("shaders/");
         if (root < 0) return source;
         key = key.substring(root + 8);
         String expected = switch (key) {
+            case "gbuffers_water.vsh" -> "d651a09cd013063473b414dfa601052463d668326f825869d5e4a2477cbffb4f";
+            case "program/gbuffers_water.vsh" -> "1567b153bbd430ce3651627e818caf64dc139c534b26565fe804005b90f52d2e";
+            case "program/gbuffers_water.fsh" -> "7a2416232a42682bbaad042cfaac90af52355c93008c6d91bb22903f91eeb3f3";
+            case "lib/lighting.glsl" -> "0df522b3c07a47ead986ad7f7920e649a79ccfa7bf2224663db502c41ec614c0";
+            case "lib/screen_shadow.glsl" -> "016c4231763816215283bb95b139d4d6566c445dcdf6d206feb7e26222660722";
             case "program/gbuffers_skybasic.glsl" -> "63b73a024e0372ff694542aaa251b757fce6365562652e12e18cf099076b3be6";
             case "program/gbuffers_skytextured.glsl" -> "13505563301b2ecef7e3359acdfb31f3d2c60b28a917b0ed962662a3cee89681";
             case "include/sky/sky.glsl" -> "5029f49e11670a2611f9a0aa08d20a06da48e7a67a3e06a2ef2753a155d99572";
@@ -144,8 +177,21 @@ public final class ShaderVariants {
         if (expected == null) return source;
         try {
             byte[] data = source.replace("\r\n","\n").strip().getBytes(StandardCharsets.UTF_8);
-            if (!expected.equals(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(data)))) return source;
+            String digest = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(data));
+            if (key.equals("program/dh_water.vsh") && digest.equals("63b707ed8301fc1e372d53b5578ce578e7728624947946e42f7c447444f50399"))
+                return solsticeWater(source, true);
+            if (key.equals("program/dh_water.fsh") && digest.equals("ffdd79d8236b11d480d5182e10171e1e610925fea799f7fa1b8222d9dac549c5"))
+                return solsticeOptics(source);
+            if (!expected.equals(digest)) return source;
             return switch (key) {
+                case "gbuffers_water.vsh" -> source.replace("#version 120", "#version 150 compatibility");
+                case "program/gbuffers_water.vsh" -> solsticeWater(source, false);
+                case "program/gbuffers_water.fsh" -> solsticeOptics(source);
+                case "lib/lighting.glsl" -> source
+                    .replace("float ign = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) * 6.2832;", "float ign = 0.3926991;")
+                    .replace("ign + float(i) * 2.3999632", "ign + float(i) * (6.2831853 / float(PCSS_FILTER_SAMPLES))")
+                    .replace("penumbra * sqrt((float(i) + 0.5) / float(PCSS_FILTER_SAMPLES))", "min(penumbra, 2.0 / texels) * 0.7071068");
+                case "lib/screen_shadow.glsl" -> source.replace("fract(jitter) * 0.5", "0.25");
                 case "program/gbuffers_skybasic.glsl" -> sky(source.replace("if (absVdotS > sunSizeFactor1) {","if (absVdotS > sunSizeFactor1 && (friendsSkyRealm >= 0.0 || VdotS > 0.0)) {"));
                 case "program/gbuffers_skytextured.glsl" -> sky(source.replace("if (isSun || isMoon) {","if (friendsSkyRealm < 0.0 && isMoon && !isSun) discard; if (isSun || isMoon) {"));
                 case "include/sky/sky.glsl" -> sky(source.replace("vec4 moon = draw_moon(ray_dir);","vec4 moon = friendsSkyRealm < 0.0 ? vec4(0.0) : draw_moon(ray_dir);"));
