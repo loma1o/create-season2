@@ -8,9 +8,10 @@ import java.util.zip.ZipFile;
 
 public final class PackProfilesCheck {
     public static void main(String[] args) throws Exception {
-        if(args.length!=4)throw new IllegalArgumentException("Expected Complementary, MakeUp, Photon, Solas");
+        if(args.length!=4 && args.length!=5)throw new IllegalArgumentException("Expected Complementary, MakeUp, Photon, Solas and optional Solstice");
+        if(args.length==5) checkSolstice(args[4]);
         int i=0;
-        for(String file:args)try(var zip=new ZipFile(file)){
+        for(String file:Arrays.copyOf(args,4))try(var zip=new ZipFile(file)){
             String finalPath="shaders/"+List.of("program/final.glsl","common/final_fragment.glsl",
                 "program/final.fsh","programs/final.glsl").get(i);
             String shader=new String(zip.getInputStream(zip.getEntry(finalPath)).readAllBytes(),StandardCharsets.UTF_8);
@@ -133,6 +134,28 @@ public final class PackProfilesCheck {
                     throw new AssertionError("Wrong default "+file);
             }
             System.out.println(file+" "+names);
+        }
+    }
+
+    private static void checkSolstice(String file) throws Exception {
+        try(var zip=new ZipFile(file)){
+            String source=new String(zip.getInputStream(zip.getEntry("shaders/shaders.properties")).readAllBytes(),
+                    StandardCharsets.ISO_8859_1);
+            Properties original=new Properties();
+            original.load(new StringReader(source));
+            original.remove("profile.POTATO");
+            original.remove("profile.ULTRA");
+            Properties selected=new Properties();
+            selected.load(new StringReader(PackProfiles.select(source)));
+            if(!selected.equals(original))throw new AssertionError("Solstice preset contents");
+            Path ini=Path.of(file+".txt");
+            Properties defaults=PackProfiles.fresh(ini);
+            if(java.nio.file.Files.exists(ini)){
+                if(!defaults.isEmpty())throw new AssertionError("Existing Solstice settings");
+            }else if(!"1024".equals(defaults.getProperty("shadowMapResolution"))
+                    || !"96.0".equals(defaults.getProperty("shadowDistance"))){
+                throw new AssertionError("Solstice Medium");
+            }
         }
     }
 }

@@ -14,8 +14,9 @@ import java.io.StringReader;
 import java.io.IOException;
 import java.util.regex.Pattern;
 
-/** Only modify the four exact shaders.properties shipped by the pack. */
+/** Only modify pinned shaders.properties files. */
 public final class PackProfiles {
+    private static final String SOLSTICE = "f86ea3485c451e4335e07ec6f02b59e217eadc6b955c1288cdfe8924cab907ea";
     private static final Pattern PROFILE = Pattern.compile("(?m)^[ \\t]*profile\\.([A-Za-z0-9_]+)[ \\t]*=([^\\r\\n]*)");
     private static Map<String,String> styles(String hash) {
         return switch(hash) {
@@ -54,10 +55,10 @@ public final class PackProfiles {
             if(curated==source)return out;
             Properties profiles=new Properties();
             profiles.load(new StringReader(curated));
-            String high=profiles.stringPropertyNames().stream()
+            String initial=key.equals("Solstice-v3.1.zip.txt") ? "profile.MEDIUM" : profiles.stringPropertyNames().stream()
                 .filter(k->k.equalsIgnoreCase("profile.high") || k.startsWith("profile.High_"))
                 .findFirst().orElseThrow(IllegalArgumentException::new);
-            inherit(profiles,high,out,0);
+            inherit(profiles,initial,out,0);
             return out;
         }catch(IOException|IllegalArgumentException ex){return new Properties();}
     }
@@ -86,6 +87,12 @@ public final class PackProfiles {
             hash=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(source.getBytes(StandardCharsets.ISO_8859_1)));
         } catch(NoSuchAlgorithmException e){throw new IllegalStateException(e);}
+        if (hash.equals(SOLSTICE)) {
+            return PROFILE.matcher(source).replaceAll(match -> switch (match.group(1)) {
+                case "LOW", "MEDIUM", "HIGH" -> match.group();
+                default -> "";
+            });
+        }
         var styles=styles(hash);
         if(styles.isEmpty())return source;
         // Solas inherits LOW -> MEDIUM -> HIGH. Explicit overrides on every tier

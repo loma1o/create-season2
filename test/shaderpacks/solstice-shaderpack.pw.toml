@@ -1,0 +1,12 @@
+name = "Solstice"
+filename = "Solstice-v3.1.zip"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/l2palkeG/versions/J1Iupxy7/Solstice-v3.1.zip"
+hash-format = "sha512"
+hash = "3e181b61d7db5129e6463c9c6494f380cd6791c4213a07645fc72fe01af43829023d0159a4c3a13747dd17e7ac4de14bb427fa0dd395dbc932974bd124c3c1e2"
+
+[update.modrinth]
+mod-id = "l2palkeG"
+version = "J1Iupxy7"

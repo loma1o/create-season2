@@ -1978,7 +1978,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-maritime-weather.pw.toml"
-hash = "44570b3a242c229da9762b3b2e1ee5f95db47efa0017842a1ea6542fe2575187"
+hash = "4fe18ba76da2337dc681997fa3e2774a3af7d0d2bfcdc5209d20702957771d9a"
 metafile = true
 
 [[files]]
@@ -4838,7 +4838,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "0e114e4a25eb0bb3c0e8ecaac9e39df35c17ac4e8394ab72698c9fe94d57dac7"
+hash = "0e5b0aa0e97c022504e7890ff563c3bb26a6d965d6d05292291ba0f88e4c3e3d"
 metafile = true
 
 [[files]]
@@ -6173,3 +6173,8 @@ hash = "2db656955faf5ac059b3ccea6b16e40ab160b535be14857b8bdd8f23744fc444"
 [[files]]
 file = "config/coldsweat/data/world/biome_temp/wetlands.json"
 hash = "246eb038ea7f7db9012048c13e07a7479e646fcfc4df69591c5333e7fe81926b"
+
+[[files]]
+file = "shaderpacks/solstice-shaderpack.pw.toml"
+hash = "ec2d5b210918bc089830d33f99441de4edeaff93a0f377e2cd0efb4a0f816b9f"
+metafile = true

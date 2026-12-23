@@ -14,6 +14,7 @@ abstract class PackLabelsMixin {
     private String friends$label(String name) {
         return switch(name) {
             case "MakeUp-UltraFast-9.6b.zip" -> "[Performance] MakeUp 9.6b";
+            case "Solstice-v3.1.zip" -> "[Performance] Solstice 3.1";
             case "ComplementaryReimagined_r5.10.zip" -> "[Balanced] Complementary r5.10";
             case "photon_v1.4.zip" -> "[Quality] Photon 1.4";
             case "Solas Shader V3.9.zip" -> "[Quality] Solas 3.9";
