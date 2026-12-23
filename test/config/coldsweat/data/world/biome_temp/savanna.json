@@ -8,6 +8,6 @@
     "terralith:savanna_slopes"
   ],
   "min_temp": 15,
-  "max_temp": 31,
+  "max_temp": 30,
   "units": "c"
 }

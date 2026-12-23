@@ -12,6 +12,6 @@
     "terralith:white_mesa"
   ],
   "min_temp": 13,
-  "max_temp": 39,
+  "max_temp": 38,
   "units": "c"
 }

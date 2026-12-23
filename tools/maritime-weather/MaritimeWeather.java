@@ -16,9 +16,12 @@ public final class MaritimeWeather {
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.CLIENT, SeaVisualConfig.SPEC,
                 "friends-maritime-weather-client.toml");
         // COMMON configs load after mod construction. Preserve local tuning in existing profiles.
-        Path folder = FMLPaths.CONFIGDIR.get().resolve("coldsweat");
+        applyClimate(FMLPaths.CONFIGDIR.get().resolve("coldsweat"));
+    }
+
+    static void applyClimate(Path folder) {
         Path rainMarker = folder.resolve(".friends-season2-rain-v1");
-        Path warmthMarker = folder.resolve(".friends-season2-climate-v2");
+        Path warmthMarker = folder.resolve(".friends-season2-climate-v3");
         boolean rainPending = !Files.exists(rainMarker);
         boolean warmthPending = !Files.exists(warmthMarker);
         if (!rainPending && !warmthPending) return;
@@ -39,14 +42,21 @@ public final class MaritimeWeather {
                 }
             }
             if (warmthPending) {
+                boolean previousClimate = Files.exists(folder.resolve(".friends-season2-climate-v2"));
                 boolean trial = Files.exists(folder.resolve(".friends-season2-warmth-v1"));
                 // Cold Sweat interpolates between the three phases and the next season. 1 MC = 25 C.
-                changed |= setSeason(config, "Spring", trial ? List.of(-0.10, 0.18, 0.36) : List.of(-0.2, 0.0, 0.2),
-                        List.of(-0.28, 0.0, 0.08));
-                changed |= setSeason(config, "Summer", trial ? List.of(0.55, 0.75, 0.55) : List.of(0.4, 0.6, 0.4),
-                        List.of(0.24, 0.28, 0.24));
-                changed |= setSeason(config, "Autumn", List.of(0.2, 0.0, -0.2), List.of(0.12, -0.04, -0.32));
-                changed |= setSeason(config, "Winter", List.of(-0.4, -0.6, -0.4), List.of(-0.60, -0.72, -0.60));
+                if (!previousClimate) {
+                    changed |= setSeason(config, "Summer", trial ? List.of(0.55, 0.75, 0.55) : List.of(0.4, 0.6, 0.4),
+                            List.of(0.24, 0.28, 0.24));
+                    changed |= setSeason(config, "Autumn", List.of(0.2, 0.0, -0.2), List.of(0.12, -0.04, -0.32));
+                }
+                var spring = trial ? List.of(-0.10, 0.18, 0.36) : List.of(-0.2, 0.0, 0.2);
+                // Late winter interpolates toward the first spring value.
+                changed |= setSeason(config, "Spring", previousClimate ? List.of(-0.28, 0.0, 0.08) : spring,
+                        List.of(-0.84, 0.0, 0.08));
+                changed |= setSeason(config, "Winter",
+                        previousClimate ? List.of(-0.60, -0.72, -0.60) : List.of(-0.4, -0.6, -0.4),
+                        List.of(-0.88, -0.92, -0.88));
             }
             if (changed) {
                 Path tmp = Files.createTempFile(folder, "friends-rain-", ".tmp");

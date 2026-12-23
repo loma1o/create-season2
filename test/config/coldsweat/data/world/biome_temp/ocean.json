@@ -8,6 +8,6 @@
     "minecraft:ocean"
   ],
   "min_temp": 11,
-  "max_temp": 18,
+  "max_temp": 17,
   "units": "c"
 }

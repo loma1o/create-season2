@@ -18,6 +18,6 @@
     "terralith:yosemite_cliffs"
   ],
   "min_temp": 5,
-  "max_temp": 16,
+  "max_temp": 15,
   "units": "c"
 }

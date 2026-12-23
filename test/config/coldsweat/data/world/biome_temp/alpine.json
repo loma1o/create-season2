@@ -13,6 +13,6 @@
     "terralith:windswept_spires"
   ],
   "min_temp": -3,
-  "max_temp": 9,
+  "max_temp": 8,
   "units": "c"
 }

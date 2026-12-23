@@ -15,6 +15,6 @@
     "terralith:tropical_jungle"
   ],
   "min_temp": 19,
-  "max_temp": 28,
+  "max_temp": 27,
   "units": "c"
 }

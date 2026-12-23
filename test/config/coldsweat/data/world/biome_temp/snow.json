@@ -25,6 +25,6 @@
     "terralith:wintry_lowlands"
   ],
   "min_temp": -12,
-  "max_temp": 0,
+  "max_temp": -1,
   "units": "c"
 }

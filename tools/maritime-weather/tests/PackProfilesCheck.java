@@ -41,7 +41,7 @@ public final class PackProfilesCheck {
                     : "shaders/common/composite_vertex.glsl";
                 String raw=new String(zip.getInputStream(zip.getEntry(entry)).readAllBytes(),StandardCharsets.UTF_8);
                 String result=ShaderVariants.patch(Path.of(entry),raw);
-                if (!result.contains(i==0 ? "smoothstep(0.06, 0.38, friendsSubmersion)" : "* 0.42) + 0.58;")
+                if (!result.contains(i==0 ? "smoothstep(0.06, 0.38, friendsSubmersion)" : "* 1.12) + 0.66;")
                         || !ShaderVariants.patch(Path.of(entry),raw+"//changed").equals(raw+"//changed"))
                     throw new AssertionError(entry);
             }

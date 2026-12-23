@@ -153,7 +153,7 @@ public final class ShaderVariants {
                 case "common/skybasic_fragment.glsl" -> makeupSun(source);
                 case "common/composite_vertex.glsl" -> source.replace(
                     "exposure = (exp(-exposure) * 3.03) + 0.6;",
-                    "exposure = (exp(-exposure) * 0.42) + 0.58;");
+                    "exposure = (exp(-exposure) * 1.12) + 0.66;");
                 case "lib/atmospherics/volumetricLight/volumetricLight.glsl" -> source
                     .replace("vec4 GetVolumetricLight(", "uniform float friendsSubmersion;\nvec4 GetVolumetricLight(")
                     .replace("volumetricLight.rgb *= vlMult;", """

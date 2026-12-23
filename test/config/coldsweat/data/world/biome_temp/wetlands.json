@@ -7,7 +7,7 @@
     "terralith:warm_river"
   ],
   "min_temp": 14,
-  "max_temp": 24,
+  "max_temp": 23,
   "units": "c",
   "water_temp": 26
 }

@@ -11,6 +11,6 @@
     "terralith:yosemite_lowlands"
   ],
   "min_temp": 6,
-  "max_temp": 17,
+  "max_temp": 16,
   "units": "c"
 }

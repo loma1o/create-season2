@@ -5,6 +5,6 @@
     "minecraft:lukewarm_ocean"
   ],
   "min_temp": 14,
-  "max_temp": 22,
+  "max_temp": 21,
   "units": "c"
 }

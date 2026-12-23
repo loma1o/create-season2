@@ -9,7 +9,7 @@
     "terralith:deep_warm_ocean"
   ],
   "min_temp": 19,
-  "max_temp": 26,
+  "max_temp": 25,
   "units": "c",
   "water_temp": 28
 }

@@ -11,6 +11,6 @@
     "terralith:shrubland"
   ],
   "min_temp": 13,
-  "max_temp": 34,
+  "max_temp": 33,
   "units": "c"
 }

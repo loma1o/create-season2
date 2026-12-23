@@ -5,6 +5,6 @@
     "minecraft:deep_cold_ocean"
   ],
   "min_temp": 3,
-  "max_temp": 12,
+  "max_temp": 11,
   "units": "c"
 }

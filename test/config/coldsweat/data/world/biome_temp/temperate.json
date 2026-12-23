@@ -27,6 +27,6 @@
     "terralith:valley_clearing"
   ],
   "min_temp": 10,
-  "max_temp": 22,
+  "max_temp": 21,
   "units": "c"
 }

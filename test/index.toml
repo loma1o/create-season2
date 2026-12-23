@@ -34,19 +34,19 @@ hash = "61a686d3d80495593641fd3e4534ccbc5c308715044d0f7a1b3f0d425dbf4a9e"
 
 [[files]]
 file = "config/coldsweat/data/world/biome_temp/aspen_parkland.json"
-hash = "f72677000ae84b2962e121e17d568d8e88b9b026dee3c91dd900d64a30cab7b1"
+hash = "a8c522190c8d2702447c66fa22f3b06aa61b7ba3c868556ea35c067d0186024c"
 
 [[files]]
 file = "config/coldsweat/data/world/biome_temp/dry_scrub.json"
-hash = "03610dc0e5bf920d23ce7a2c736f9a7ca6a96805b8e3b5b4997c01e3254b164f"
+hash = "bd8e15063609c29dd9673da995f814ba8d496e8b522f689dd0afe97df9539809"
 
 [[files]]
 file = "config/coldsweat/data/world/biome_temp/forested_highlands.json"
-hash = "ef1ac6c07de5f2c6d44cbf7b76d0cac9c088114199aab0c05d33c9dd1c288331"
+hash = "e4673fbff33358e7cef2ccc1ac8288dcb4ba1ef4066401c0824230f3dd6a82fc"
 
 [[files]]
 file = "config/coldsweat/data/world/biome_temp/green_deserts.json"
-hash = "7985b0831fa3ea65c508a98ef4a6ff678fdf57523c95d8f77401bca823b116aa"
+hash = "d3fc4accb6f1140caf1fa31c486ee15f2da904230d0992c5f1f18bef81c56933"
 
 [[files]]
 file = "config/create_submarine-client.toml"
@@ -1978,7 +1978,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-maritime-weather.pw.toml"
-hash = "a3d2ab1e69c14a441098e453a443660a7f40007accb4a3fe67cdfd09867b5dd2"
+hash = "44570b3a242c229da9762b3b2e1ee5f95db47efa0017842a1ea6542fe2575187"
 metafile = true
 
 [[files]]
@@ -4838,7 +4838,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "3664fb44d43f1782e341c0a7ba91e01544d9fecf080a8fbe3b6a9147a7fe5e4c"
+hash = "0e114e4a25eb0bb3c0e8ecaac9e39df35c17ac4e8394ab72698c9fe94d57dac7"
 metafile = true
 
 [[files]]
@@ -6108,7 +6108,7 @@ metafile = true
 
 [[files]]
 file = "config/coldsweat/data/world/biome_temp/temperate_highlands.json"
-hash = "1b7177ac7f041a92048d39b3e6f194241851d4be9d879d1f7e39c474cc5db5bf"
+hash = "65413fab7ca59947097c76f50837080b06c5fa5eb9a33547fb718633f6058be1"
 
 [[files]]
 file = "config/upgrade_aquatic-client.toml"
@@ -6116,60 +6116,60 @@ hash = "d4ae2c3c3c585210d162e8066ac4fae34681f9c69c54ceef48d401a720c939b5"
 
 [[files]]
 file = "config/coldsweat/data/world/biome_temp/alpine.json"
-hash = "9a4c8a3613da21850fa6851d187fac59392b23a06490a004c3532e6f8fd9daa4"
+hash = "f3f57d3344cea2a1065a3561cedbb702bb7373575957912b47bfaf77bc6cf04b"
 
 [[files]]
 file = "config/coldsweat/data/world/biome_temp/badlands.json"
-hash = "3f55b0189a7af246e8031c8d14433a33e2394d72cb172d14c9f9433403368a2f"
+hash = "8322a3d72ba9ece3cf7bab3bbc8ffe9a34660c3d0e27549f52f3e6069095eb3c"
 
 [[files]]
 file = "config/coldsweat/data/world/biome_temp/cold_coast.json"
-hash = "06253b7b52dd8efbcc1f5d9c0fe8d6ab2a918ce6bb437b3a1a5fb931581ee5e1"
+hash = "996d0f9d1d413e0465fae1b3da96e7cb4228e9442a7809ede13f55f394a8a89a"
 
 [[files]]
 file = "config/coldsweat/data/world/biome_temp/desert.json"
-hash = "b1df514685773092fa52b28d39bd0430342754f1f7f9dd9de95f37e7e67d3cf2"
+hash = "e9de4074e7bcb48051432b63d79afb7034d73bac0737f94b86ebddb1cb846849"
 
 [[files]]
 file = "config/coldsweat/data/world/biome_temp/ice.json"
-hash = "e95cba081b212e0d1b14b332f92fa578aa1d923128e4111ff477b8b8976489c8"
+hash = "df001642f7535bdfdcd96fdd8b87b3ae97226904e058fba87bc7236af4b660e6"
 
 [[files]]
 file = "config/coldsweat/data/world/biome_temp/mild_coast.json"
-hash = "6fdeff79997246cfa1db235de5757f6f98a4c9b24470b6d16e38117f7f4333bb"
+hash = "71d26515631cd655d82d2d40078d5269f2f3b1cabdc113b0c99d8beb628e2205"
 
 [[files]]
 file = "config/coldsweat/data/world/biome_temp/ocean.json"
-hash = "3c2d7affb0441f0c8f09ac1d4358c97b64d1d9c94319606061ad596288a93d15"
+hash = "fcc1b8ad97826e224e9e371712922c43ceb366ce1acdb3cdbb8bd029f46be726"
 
 [[files]]
 file = "config/coldsweat/data/world/biome_temp/savanna.json"
-hash = "3b689c7aa0f75a7e9eff80394c5380c55ab92cc6248f0551e29433d4179ae01d"
+hash = "4d1d9e421a454aea31da1fa56f9734dabfb8d648b4941df8917cd230686b2343"
 
 [[files]]
 file = "config/coldsweat/data/world/biome_temp/snow.json"
-hash = "50ca268e58f0b7a0d8722427b6fa9a44096aed622901db3fc4f36023dfab612c"
+hash = "90a60def2a55df9a17619e870c5bdad32059e93aa745296d224c649c224b4c61"
 
 [[files]]
 file = "config/coldsweat/data/world/biome_temp/temperate.json"
-hash = "0aa376f00302abed399c572d47f160c2b7f9edf55d36cc0ea64b7a229950cdc9"
+hash = "c1027289603b2f3c03dc0ecfb71616f40c73cc95255428332d693136da4f7b6a"
 
 [[files]]
 file = "config/coldsweat/data/world/biome_temp/tropical.json"
-hash = "30f0037857b54af6aea40b54229fa0e3150e17f4eb097d8acbe7d803068b9d05"
+hash = "b3fbf358f268788a4d7f2cb347f89879f911b0f97efaeb9f11a9b8edcaa5ff60"
 
 [[files]]
 file = "config/coldsweat/data/world/biome_temp/volcanic.json"
-hash = "31e407fc36ed497409d5614c4de1157b03bd5e6f1131cc606d8b3a5120be91a9"
+hash = "1ec96f74a4fef44571ec884cd4987f19aa80a1279f4790f682c2178f5af909a3"
 
 [[files]]
 file = "config/coldsweat/data/world/biome_temp/warm_coast.json"
-hash = "f3aee5e33c62da9ab8ab0b1943b23f9844854cc416abe68e5c977a0b2ad97d46"
+hash = "2571fc3242fd58bd664f936bbde99a5fa7b8ca5523ee336cfe100c740e72a768"
 
 [[files]]
 file = "config/coldsweat/data/world/biome_temp/warped_mesa.json"
-hash = "ce36a51fbc23ec55eca9549951747451857594f313be9be9d9904fae0f770f1e"
+hash = "2db656955faf5ac059b3ccea6b16e40ab160b535be14857b8bdd8f23744fc444"
 
 [[files]]
 file = "config/coldsweat/data/world/biome_temp/wetlands.json"
-hash = "77ddb0dfa2326ed1ee85240247d11e1c0c93549037656a6a81c6eb9e8e00fec0"
+hash = "246eb038ea7f7db9012048c13e07a7479e646fcfc4df69591c5333e7fe81926b"

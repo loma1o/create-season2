@@ -10,6 +10,6 @@
     "thaumaturge:tainted_lands"
   ],
   "min_temp": 9,
-  "max_temp": 21,
+  "max_temp": 20,
   "units": "c"
 }

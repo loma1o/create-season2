@@ -5,7 +5,7 @@
     "minecraft:wooded_badlands"
   ],
   "min_temp": 14,
-  "max_temp": 37,
+  "max_temp": 36,
   "units": "c",
   "water_temp": 32
 }

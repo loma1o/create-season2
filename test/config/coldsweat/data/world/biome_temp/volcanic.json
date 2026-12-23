@@ -5,6 +5,6 @@
     "terralith:volcanic_peaks"
   ],
   "min_temp": 18,
-  "max_temp": 37,
+  "max_temp": 36,
   "units": "c"
 }
