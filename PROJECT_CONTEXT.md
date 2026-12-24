@@ -364,3 +364,5 @@ Test 0.7.0 | Start at tools/balance/README.md. Recheck fuels.py and meals.py wit
 Test 0.7.1 | Maritime 1.2.1 and Nature 1.7.1 ship together, protocol 10. Follow tools/balance/README.md for the F8 wind frame switch, local Cold Sweat air paths, 48-frame depth dial and two diet ranks. Retest moving cabins and plated servings in game. Count successful bites in overworld friends_meals by player UUID and food id. Avoid counting hunger effects twice. Keep death retention separate from scores.
 
 Test 0.7.2 | Nature 1.7.2 protocol 11, update client and server together. MealLedger persists up to 250 recent servings per UUID in friends_meals.dat. Legacy totals remain. Only favorite summaries are sent to PantryScreen. TableRanksCheck covers ties, 250/251, reload and pagination.
+
+Test 0.7.3 | Nature 1.7.3 protocol 12. Cookbook uses one five-row page with two orders. TableRanks joins both ranks, totals and favorite by UUID. Check TableRanksCheck for opposite ranks, 5/6 diners, bar fractions and pinned viewer. No saved data migration.

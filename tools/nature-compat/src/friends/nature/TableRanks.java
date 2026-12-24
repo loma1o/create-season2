@@ -16,10 +16,12 @@ public final class TableRanks {
         }
         public boolean empty(){return sample==0;}
     }
-    public record Row(int rank,String name,long score,boolean self,Favorite favorite){}
-    public record Board(int page,int size,long ownServings,int ownDishes,int servingRank,int dishRank,
-                        List<Row> servings,List<Row> dishes,Favorite favorite){
+    public record Row(String name,long servings,int dishes,int servingRank,int dishRank,boolean self,Favorite favorite){
+        public int rank(boolean byKinds){return byKinds?dishRank:servingRank;}
+    }
+    public record Board(int page,int size,Row own,List<Row> servings,List<Row> dishes){
         public int pages(){return pageCount(size);}
+        public List<Row> rows(boolean byKinds){return byKinds?dishes:servings;}
     }
     public static int pageCount(int players){return Math.max(1,1+(players-1)/PAGE);}
     static final class Diner {
@@ -53,15 +55,12 @@ public final class TableRanks {
             return plain.isEmpty()?"?":plain.toString();
         }
     }
-    private record Score(UUID id,String name,long value,int rank){}
+    private record Score(UUID id,String name,long value){}
     private record Order(List<Score> rows,Map<UUID,Integer> ranks){
         List<Row> slice(int page,UUID viewer,Book book){
             int start=page*PAGE;
             var shown=new ArrayList<Row>(PAGE);
-            for(int i=start;i<rows.size()&&i-start<PAGE;i++){
-                var row=rows.get(i);
-                shown.add(new Row(row.rank,row.name,row.value,row.id.equals(viewer),book.favorite(row.id)));
-            }
+            for(int i=start;i<rows.size()&&i-start<PAGE;i++)shown.add(book.row(rows.get(i).id,viewer));
             return List.copyOf(shown);
         }
     }
@@ -71,7 +70,7 @@ public final class TableRanks {
         private void invalidate(){total=null;kinds=null;}
         private Order order(boolean distinct){
             var scores=new ArrayList<Score>();
-            diners.forEach((id,d)->scores.add(new Score(id,d.name,distinct?d.dishes.size():d.count,0)));
+            diners.forEach((id,d)->scores.add(new Score(id,d.name,distinct?d.dishes.size():d.count)));
             scores.sort(Comparator.comparingLong(Score::value).reversed()
                 .thenComparing(Score::name,String.CASE_INSENSITIVE_ORDER).thenComparing(Score::id));
             var ranks=new HashMap<UUID,Integer>();
@@ -79,7 +78,6 @@ public final class TableRanks {
             for(int i=0;i<scores.size();i++){
                 var s=scores.get(i);
                 if(i==0||scores.get(i-1).value!=s.value)rank=i+1;
-                scores.set(i,new Score(s.id,s.name,s.value,rank));
                 ranks.put(s.id,rank);
             }
             return new Order(scores,ranks);
@@ -104,15 +102,18 @@ public final class TableRanks {
             invalidate();
             return true;
         }
+        // Join by player, never by position. The two leaders may be different people.
+        private Row row(UUID id,UUID viewer){
+            var d=diners.get(id);
+            if(d==null)return new Row("",0,0,0,0,true,Favorite.NONE);
+            return new Row(d.name,d.count,d.dishes.size(),total.ranks.get(id),kinds.ranks.get(id),id.equals(viewer),d.favorite());
+        }
         public Board read(UUID viewer,int requested){
             if(total==null)total=order(false);
             if(kinds==null)kinds=order(true);
             int size=diners.size();
             int page=Math.clamp(requested,0,pageCount(size)-1);
-            Diner d=diners.get(viewer);
-            return new Board(page,size,d==null?0:d.count,d==null?0:d.dishes.size(),
-                    total.ranks.getOrDefault(viewer,0),kinds.ranks.getOrDefault(viewer,0),
-                    total.slice(page,viewer,this),kinds.slice(page,viewer,this),favorite(viewer));
+            return new Board(page,size,row(viewer,viewer),total.slice(page,viewer,this),kinds.slice(page,viewer,this));
         }
         void each(java.util.function.BiConsumer<UUID,Diner> visitor){diners.forEach(visitor);}
         void restore(UUID id,String name,long count,Collection<String> dishes,List<String> recent){

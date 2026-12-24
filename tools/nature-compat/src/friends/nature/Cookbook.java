@@ -1,7 +1,5 @@
 package friends.nature;
 
-import java.util.List;
-
 /** 310 × 220 logical pixels. The same geometry drives rendering, hover and keyboard controls. */
 public final class Cookbook {
     public static final int WIDTH=310,HEIGHT=220;
@@ -25,14 +23,31 @@ public final class Cookbook {
         boolean has(int a,int b){return a>=x&&a<x+w&&b>=y&&b<y+h;}
     }
     public static final Area DIET=new Area(136,7,63,23), STATS=new Area(201,7,77,23),
-        CLOSE=new Area(282,7,19,18), PREV=new Area(220,192,20,17), NEXT=new Area(278,192,20,17),
+        CLOSE=new Area(282,7,19,18), PREV=new Area(188,192,20,17), NEXT=new Area(278,192,20,17),
+        PORTIONS=new Area(106,37,48,21), KINDS=new Area(155,37,31,21),
+        PICKS=new Area(187,37,112,21), OWN=new Area(11,163,288,20),
+        FOOTNOTE=new Area(11,190,174,19), PAGE_NUMBER=new Area(209,192,68,17),
         BENEFITS=new Area(200,158,91,16), FAVORITE=new Area(11,190,288,19);
+    static final int FIRST_ROW=61, STEP=20;
     static int groupAt(int a,int b){
         return a>=12&&a<186&&b>=53&&b<183?(b-53)/26:-1;
     }
     static int recordAt(int a,int b){
-        int n=(b-67)/18;
-        return b>=67&&b<157&&n<TableRanks.PAGE&&((a>=12&&a<151)||(a>=159&&a<298))?n:-1;
+        int dy=b-FIRST_ROW;
+        return a>=11&&a<299&&dy>=0&&dy<STEP*TableRanks.PAGE&&dy%STEP<STEP-1?dy/STEP:-1;
+    }
+    static TableRanks.Row hovered(TableRanks.Board board,boolean byKinds,int x,int y){
+        if(board==null)return null;
+        if(OWN.has(x,y))return board.own();
+        int pos=recordAt(x,y);
+        var rows=board.rows(byKinds);
+        return pos>=0&&pos<rows.size()?rows.get(pos):null;
+    }
+    static boolean paged(TableRanks.Board board){return board!=null&&board.pages()>1;}
+    static int fillWidth(TableRanks.Favorite f,int width){
+        if(f.empty()||width<=0)return 0;
+        int n=Math.round((float)f.hits()/f.sample()*width);
+        return f.hits()==f.sample()?width:Math.clamp(n,1,Math.max(1,width-1));
     }
     private final Canvas g;
     private int mx,my;
@@ -97,12 +112,15 @@ public final class Cookbook {
             box(at,t-1,1,9,over?INK:0xff795c36);box(at-1,t-1,3,1,WOOD);
         }
     }
+    private void heart(int x,int y,int c){
+        box(x+1,y,3,1,c);box(x+6,y,3,1,c);
+        box(x,y+1,10,3,c);box(x+1,y+1,2,1,0xffffac81);
+        for(int i=0;i<4;i++)box(x+1+i,y+4+i,8-2*i,1,c);
+    }
     private void favoriteStrip(TableRanks.Favorite f){
         boolean hover=FAVORITE.has(mx,my);
         if(hover)panel(11,190,288,19,PAPER);
-        box(16,196,3,1,RED);box(21,196,3,1,RED);
-        box(15,197,10,3,RED);box(16,197,2,1,0xffffac81);
-        for(int i=0;i<4;i++)box(16+i,200+i,8-2*i,1,RED);
+        heart(15,196,RED);
         line(tr("favorite"),29,196,85,RED);
         if(f==null||f.empty()){
             line(tr(f==null?"loading":"firstBite"),118,196,177,FADE);
@@ -136,50 +154,86 @@ public final class Cookbook {
         center(tr("all"),203,162,85,over?CREAM:GOLD);
         favoriteStrip(favorite);
     }
-    private void ranks(int x,boolean variety,TableRanks.Board board){
-        int c=variety?GREEN:RED;
-        panel(x,38,139,25,c);
-        g.icon(variety?10:9,x+5,42);
-        center(tr(variety?"kinds":"servings"),x+23,47,111,CREAM);
-        var rows=board==null?List.<TableRanks.Row>of():variety?board.dishes():board.servings();
-        if(rows.isEmpty()){
-            if(board!=null){
-                panel(x+55,80,29,29,PAPER);
-                g.icon(variety?1:0,x+61,86);
-                center(tr(variety?"emptyKinds":"empty"),x+3,117,133,FADE);
-            }else center(tr("loading"),x+4,105,131,FADE);
-        }
-        for(int i=0;i<rows.size();i++){
-            int y=67+18*i;
-            var row=rows.get(i);
-            boolean hover=recordAt(mx,my)==i&&mx>=x&&mx<x+139;
-            if(hover||row.self()||i%2==0)panel(x,y,139,17,hover?0xffe6ce9d:row.self()?0xffd9e3b2:PAPER);
-            if(row.self())box(x,y+2,2,13,GREEN);
-            int medal=switch(row.rank()){case 1->0xffffc250;case 2->0xffbcc9ce;case 3->0xffe49c61;default->0;};
-            if(medal!=0)panel(x+4,y+2,16,13,medal);
-            center(Integer.toString(row.rank()),x+4,y+5,16,INK);
-            String score=Long.toString(row.score());
-            int space=Math.min(48,Math.max(14,score.length()*6));
-            line(row.name(),x+23,y+5,110-space,row.self()?GREEN:INK);
-            center(score,x+136-space,y+5,space,c);
-        }
-        panel(x,161,139,20,0xffecd4a0);
-        long value=board==null?0:variety?board.ownDishes():board.ownServings();
-        int place=board==null?0:variety?board.dishRank():board.servingRank();
-        line(tr("you")+(place>0?"  #"+place:""),x+6,167,84,INK);
-        center(board==null?"...":Long.toString(value),x+92,167,44,c);
+    private void sortLabel(Area area,String key,boolean active){
+        boolean over=area.has(mx,my);
+        panel(area.x,area.y,area.w,area.h,active?RED:over?0xff416450:GREEN);
+        center(tr(key),area.x+1,area.y+6,area.w-2,active||over?GOLD:CREAM);
+        int mid=area.x+area.w/2;
+        if(active){
+            for(int i=0;i<3;i++)box(mid-2+i,area.y+16+i,5-2*i,1,GOLD);
+        }else box(mid-5,area.y+17,10,1,over?GOLD:0xff669579);
     }
-    private void stats(TableRanks.Board board){
-        box(154,39,1,141,LINE);box(155,39,1,141,0xfffffbdf);
-        ranks(12,false,board);ranks(159,true,board);
-        int pages=board==null?1:board.pages(),page=board==null?0:board.page();
-        gem(15,197,EDGE);line(tr("world"),26,196,186,FADE);
-        control(PREV,"<",page>0);control(NEXT,">",page+1<pages);
-        center((page+1)+"/"+pages,241,197,36,INK);
+    private void pick(int y,TableRanks.Favorite f,boolean pinned){
+        if(f.empty()){
+            center("—",PICKS.x,y+6,PICKS.w,FADE);
+            return;
+        }
+        g.dish(f.dish(),PICKS.x+3,y+1);
+        int x=PICKS.x+22,width=PICKS.w-26;
+        if(pinned){
+            line(f.hits()+"/"+f.sample(),x,y+3,width-32,INK);
+            int pct=Math.round(100f*f.hits()/f.sample());
+            String percent=pct==0?"<1%":pct==100&&f.hits()!=f.sample()?">99%":pct+"%";
+            center(percent,x+width-30,y+3,30,GREEN);
+        }else line(g.dishName(f.dish()),x,y+3,width,INK);
+        int w=fillWidth(f,width-2);
+        box(x,y+13,width,4,0xffac9061);
+        box(x+1,y+14,width-2,2,0xffe6ce9d);
+        box(x+1,y+14,w,2,0xffcb7423);
+        box(x+1,y+14,w,1,GOLD);
     }
-    public void draw(int a,int b,Summary summary,boolean records,TableRanks.Board board,TableRanks.Favorite favorite){
+    private void diner(int y,TableRanks.Row row,boolean byKinds,boolean pinned,boolean hover){
+        int h=pinned?OWN.h:STEP-1;
+        if(hover||pinned||row.self()||((y-FIRST_ROW)/STEP)%2==0)
+            panel(11,y,288,h,hover?0xffeed29a:pinned?0xffecd4a0:row.self()?0xffd9e3b2:PAPER);
+        if(row.self())box(11,y+2,2,h-4,GREEN);
+        if(pinned){
+            gem(20,y+7,RED);
+            line(tr("yourRanks"),32,y+6,71,GREEN);
+        }else{
+            int rank=row.rank(byKinds);
+            int medal=switch(rank){case 1->0xffffc250;case 2->0xffbcc9ce;case 3->0xffe49c61;default->0;};
+            if(medal!=0)panel(14,y+3,16,13,medal);
+            center(Integer.toString(rank),13,y+6,18,INK);
+            line(row.name(),32,y+6,71,row.self()?GREEN:INK);
+        }
+        box(PORTIONS.x-1,y+3,1,h-6,LINE);box(KINDS.x-1,y+3,1,h-6,LINE);box(PICKS.x-1,y+3,1,h-6,LINE);
+        center(pinned?place(row.servingRank()):Long.toString(row.servings()),PORTIONS.x+1,y+6,PORTIONS.w-2,byKinds?INK:RED);
+        center(pinned?place(row.dishRank()):Integer.toString(row.dishes()),KINDS.x+1,y+6,KINDS.w-2,byKinds?RED:INK);
+        pick(y,row.favorite(),pinned);
+    }
+    private String place(int rank){return rank==0?"—":"#"+rank;}
+    private void stats(TableRanks.Board board,boolean byKinds){
+        panel(11,37,94,21,DARK);
+        g.icon(0,14,39);
+        line(tr("diner"),32,44,71,CREAM);
+        sortLabel(PORTIONS,"portions",!byKinds);
+        sortLabel(KINDS,"variety",byKinds);
+        panel(PICKS.x,PICKS.y,PICKS.w,PICKS.h,DARK);
+        heart(PICKS.x+10,44,0xffe86e55);
+        center(tr("favorite"),PICKS.x+22,44,PICKS.w-30,CREAM);
+        if(board==null||board.size()==0){
+            panel(141,84,28,28,PAPER);
+            g.icon(1,147,90);
+            center(tr(board==null?"loading":"empty"),12,120,286,FADE);
+        }
+        if(board!=null){
+            var rows=board.rows(byKinds);
+            int over=recordAt(mx,my);
+            for(int i=0;i<rows.size();i++)diner(FIRST_ROW+i*STEP,rows.get(i),byKinds,false,i==over);
+            diner(OWN.y,board.own(),byKinds,true,OWN.has(mx,my));
+        }
+        gem(15,197,EDGE);line(tr("allTime"),26,196,158,FADE);
+        if(paged(board)){
+            control(PREV,"<",board.page()>0);
+            control(NEXT,">",board.page()+1<board.pages());
+            String pages=(board.page()+1)+"/"+board.pages();
+            center(pages.length()>6?pages:tr("page")+" "+pages,PAGE_NUMBER.x,197,PAGE_NUMBER.w,INK);
+        }
+    }
+    public void draw(int a,int b,Summary summary,boolean records,boolean byKinds,TableRanks.Board board,TableRanks.Favorite favorite){
         mx=a;my=b;
         binding(records);
-        if(records)stats(board);else diet(summary,favorite);
+        if(records)stats(board,byKinds);else diet(summary,favorite);
     }
 }

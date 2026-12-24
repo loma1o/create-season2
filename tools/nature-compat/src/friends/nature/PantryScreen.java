@@ -26,8 +26,8 @@ public final class PantryScreen extends AbstractContainerScreen<DietMenu> implem
         Items.HONEY_BOTTLE,Items.MUSHROOM_STEW,Items.GOLDEN_APPLE,Items.IRON_SWORD,Items.FEATHER,
         Items.COOKED_CHICKEN,Items.SWEET_BERRIES).map(ItemStack::new).toArray(ItemStack[]::new);
     private GuiGraphics g;
-    private Button previous,next;
-    private boolean records;
+    private Button previous,next,portions,kinds;
+    private boolean records,byKinds;
     private TableRanks.Board board;
     private TableRanks.Favorite favorite;
     private final Map<String,ItemStack> dishIcons=new HashMap<>();
@@ -53,6 +53,8 @@ public final class PantryScreen extends AbstractContainerScreen<DietMenu> implem
         control(Cookbook.DIET,"diet",()->show(false));
         control(Cookbook.STATS,"stats",()->show(true));
         control(Cookbook.CLOSE,"close",this::onClose);
+        portions=control(Cookbook.PORTIONS,"sortServings",()->sort(false));
+        kinds=control(Cookbook.KINDS,"sortKinds",()->sort(true));
         previous=control(Cookbook.PREV,"back",()->turn(-1));
         next=control(Cookbook.NEXT,"next",()->turn(1));
         controls();
@@ -60,7 +62,8 @@ public final class PantryScreen extends AbstractContainerScreen<DietMenu> implem
         if(!records&&favorite==null)request();
     }
     private void controls(){
-        previous.visible=next.visible=records;
+        portions.visible=kinds.visible=records;
+        previous.visible=next.visible=records&&Cookbook.paged(board);
         previous.active=records&&board!=null&&wanted>0;
         next.active=records&&board!=null&&wanted+1<board.pages();
     }
@@ -68,6 +71,11 @@ public final class PantryScreen extends AbstractContainerScreen<DietMenu> implem
         if(page==records)return;
         records=page;controls();
         if(records){refresh=0;request();}
+    }
+    private void sort(boolean distinct){
+        if(!records||byKinds==distinct)return;
+        byKinds=distinct;
+        if(wanted!=0)turn(-wanted);
     }
     private void turn(int direction){
         if(!records||board==null)return;
@@ -85,7 +93,7 @@ public final class PantryScreen extends AbstractContainerScreen<DietMenu> implem
     }
     static void receive(TableRanks.Board data){
         if(!(Minecraft.getInstance().screen instanceof PantryScreen s))return;
-        s.favorite=data.favorite();
+        s.favorite=data.own().favorite();
         if(!s.records)return;
         if(data.page()!=s.wanted&&s.wanted<data.pages())return;
         s.wanted=data.page();s.board=data;s.refresh=100;s.controls();
@@ -122,7 +130,7 @@ public final class PantryScreen extends AbstractContainerScreen<DietMenu> implem
     }
     @Override protected void renderBg(GuiGraphics gg,float dt,int mx,int my){
         g=gg;
-        try{book.draw(mx-leftPos,my-topPos,summary,records,board,favorite);}
+        try{book.draw(mx-leftPos,my-topPos,summary,records,byKinds,board,favorite);}
         finally{g=null;}
     }
     @Override protected void renderLabels(GuiGraphics gg,int mx,int my){}
@@ -163,23 +171,25 @@ public final class PantryScreen extends AbstractContainerScreen<DietMenu> implem
         int x=mx-leftPos,y=my-topPos;
         var tip=new ArrayList<Component>();
         if(records){
-            if(board!=null){
-                int pos=Cookbook.recordAt(x,y);
-                var rows=x<155?board.servings():board.dishes();
-                if(pos>=0&&pos<rows.size()){
-                    var row=rows.get(pos);
-                    tip.add(Component.literal("#"+row.rank()+"  "+row.name()).withStyle(ChatFormatting.GOLD));
-                    tip.add(Component.literal(tr(x<155?"servings":"kinds")+"  "+row.score()));
-                    favoriteTip(tip,row.favorite());
-                }
-                if(y>=161&&y<181&&((x>=12&&x<151)||(x>=159&&x<298))){
-                    tip.add(Component.literal(tr("you")+"  "+board.ownServings()+" / "+board.ownDishes()));
-                    favoriteTip(tip,board.favorite());
-                }
-            }
-            if(y>=190&&y<211&&x>=10&&x<214){
+            var row=Cookbook.hovered(board,byKinds,x,y);
+            if(row!=null){
+                tip.add(Component.literal(row.name().isEmpty()?tr("you"):row.name()).withStyle(ChatFormatting.GOLD));
+                tip.add(Component.literal(tr("servings")+"  "+row.servings()+(row.servingRank()>0?"  #"+row.servingRank():"")));
+                tip.add(Component.literal(tr("kinds")+"  "+row.dishes()+(row.dishRank()>0?"  #"+row.dishRank():"")));
+                favoriteTip(tip,row.favorite());
+            }else if(Cookbook.PORTIONS.has(x,y)||Cookbook.KINDS.has(x,y)){
+                boolean distinct=Cookbook.KINDS.has(x,y);
+                tip.add(Component.translatable(PREFIX+(distinct?"sortKinds":"sortServings")).withStyle(ChatFormatting.GOLD));
+                tip.add(Component.translatable(PREFIX+(distinct?"identity":"scope")));
+            }else if(Cookbook.PICKS.has(x,y)){
+                tip.add(Component.translatable(PREFIX+"share").withStyle(ChatFormatting.GOLD));
+                tip.add(Component.translatable(PREFIX+"window",TableRanks.WINDOW));
+                tip.add(Component.translatable(PREFIX+"recentTie").withStyle(ChatFormatting.GRAY));
+            }else if(Cookbook.FOOTNOTE.has(x,y)){
                 tip.add(Component.translatable(PREFIX+"scope"));
                 tip.add(Component.translatable(PREFIX+"identity"));
+            }else if(Cookbook.paged(board)&&Cookbook.PAGE_NUMBER.has(x,y)){
+                tip.add(Component.translatable(PREFIX+"pagesTip",TableRanks.PAGE));
             }
         }else{
             int i=Cookbook.groupAt(x,y);

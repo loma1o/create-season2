@@ -96,34 +96,38 @@ public final class MealLedger extends SavedData {
     record Answer(TableRanks.Board board) implements CustomPacketPayload {
         static final Type<Answer> ID=new Type<>(ResourceLocation.parse("friends_nature_compat:table_page"));
         public Type<Answer> type(){return ID;}
+        private static void writeRow(RegistryFriendlyByteBuf buf,TableRanks.Row row){
+            buf.writeUtf(row.name(),32);
+            buf.writeVarLong(row.servings());
+            buf.writeVarInt(row.dishes());
+            buf.writeVarInt(row.servingRank());
+            buf.writeVarInt(row.dishRank());
+            buf.writeBoolean(row.self());
+            writeFavorite(buf,row.favorite());
+        }
+        private static TableRanks.Row readRow(RegistryFriendlyByteBuf buf){
+            return new TableRanks.Row(buf.readUtf(32),buf.readVarLong(),buf.readVarInt(),buf.readVarInt(),
+                buf.readVarInt(),buf.readBoolean(),readFavorite(buf));
+        }
         private static void writeRows(RegistryFriendlyByteBuf buf,List<TableRanks.Row> rows){
             buf.writeVarInt(rows.size());
-            for(var row:rows){
-                buf.writeVarInt(row.rank());
-                buf.writeUtf(row.name(),32);
-                buf.writeVarLong(row.score());
-                buf.writeBoolean(row.self());
-                writeFavorite(buf,row.favorite());
-            }
+            for(var row:rows)writeRow(buf,row);
         }
         private static List<TableRanks.Row> rows(RegistryFriendlyByteBuf buf){
             int count=buf.readVarInt();
             if(count<0||count>TableRanks.PAGE)throw new IllegalArgumentException("Invalid diner count");
             var list=new ArrayList<TableRanks.Row>(count);
-            for(int i=0;i<count;i++)list.add(new TableRanks.Row(buf.readVarInt(),buf.readUtf(32),buf.readVarLong(),buf.readBoolean(),readFavorite(buf)));
+            for(int i=0;i<count;i++)list.add(readRow(buf));
             return List.copyOf(list);
         }
         static void write(RegistryFriendlyByteBuf buf,Answer packet){
             var b=packet.board;
             buf.writeVarInt(b.page());buf.writeVarInt(b.size());
-            buf.writeVarLong(b.ownServings());buf.writeVarInt(b.ownDishes());
-            buf.writeVarInt(b.servingRank());buf.writeVarInt(b.dishRank());
+            writeRow(buf,b.own());
             writeRows(buf,b.servings());writeRows(buf,b.dishes());
-            writeFavorite(buf,b.favorite());
         }
         static Answer read(RegistryFriendlyByteBuf buf){
-            return new Answer(new TableRanks.Board(buf.readVarInt(),buf.readVarInt(),buf.readVarLong(),
-                buf.readVarInt(),buf.readVarInt(),buf.readVarInt(),rows(buf),rows(buf),readFavorite(buf)));
+            return new Answer(new TableRanks.Board(buf.readVarInt(),buf.readVarInt(),readRow(buf),rows(buf),rows(buf)));
         }
     }
     static void register(PayloadRegistrar registrar){
