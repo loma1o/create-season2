@@ -366,3 +366,5 @@ Test 0.7.1 | Maritime 1.2.1 and Nature 1.7.1 ship together, protocol 10. Follow 
 Test 0.7.2 | Nature 1.7.2 protocol 11, update client and server together. MealLedger persists up to 250 recent servings per UUID in friends_meals.dat. Legacy totals remain. Only favorite summaries are sent to PantryScreen. TableRanksCheck covers ties, 250/251, reload and pagination.
 
 Test 0.7.3 | Nature 1.7.3 protocol 12. Cookbook uses one five-row page with two orders. TableRanks joins both ranks, totals and favorite by UUID. Check TableRanksCheck for opposite ranks, 5/6 diners, bar fractions and pinned viewer. No saved data migration.
+
+Test 0.7.4 | Client-only friends-controls 1.0.0. tools/client-controls/resources/friends/controls/profile.tsv defines keyboard defaults, scopes and reset targets. Options.load(true) runs after NeoForge registration. Keep personal bindings, mark migration only after a verified vanilla save. Check the raw input handlers in Ars, walker and magnetic gun alongside the 23 to 0 world overlap test. See tools/client-controls/README.md for play checks. No server mod changes.

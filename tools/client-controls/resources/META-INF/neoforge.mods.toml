@@ -1,0 +1,19 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="friends_controls"
+version="1.0.0"
+displayName="Create Friends Controls"
+description="Client keyboard defaults for the Create Friends playtest."
+
+[[mixins]]
+config="friends_controls.mixins.json"
+
+[[dependencies.friends_controls]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.256,21.2)"
+ordering="NONE"
+side="CLIENT"

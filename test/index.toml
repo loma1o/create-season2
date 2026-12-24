@@ -1968,6 +1968,11 @@ hash = "1cf9cf4fa3c9d62d40fa2371eb88aea9e398d6f7b296accf4588fb174828f0ee"
 metafile = true
 
 [[files]]
+file = "mods/friends-controls.pw.toml"
+hash = "8f2eb53440bc9dd5d020afc3c9cc6609a652615c1b959c8d5c9ba9183809c240"
+metafile = true
+
+[[files]]
 file = "mods/friends-corpse-coordinates-1.0.0.jar"
 hash = "fe6bc920e219de693e443b2e71bab9f92bb388cfcbdfa16f58d741679559cb73"
 

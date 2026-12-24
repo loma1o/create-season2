@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "friends.controls.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["DefaultKeyAccess", "OptionsMixin", "MagneticGunMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
