@@ -7,7 +7,6 @@ import net.minecraft.client.resources.sounds.*;
 import net.minecraft.core.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.*;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.SoundType;
@@ -89,16 +88,16 @@ public final class CabinAudio {
         if(p==null || Sable.HELPER.getContaining(level,p)!=ship){silence(mc);return;}
         var state=level.getBlockState(p);
         var s=state.getSoundType(level,p,null);
-        boolean metal=s==SoundType.METAL || s==SoundType.COPPER || s==SoundType.ANVIL;
-        boolean wood=s==SoundType.WOOD || state.is(BlockTags.PLANKS) || state.is(BlockTags.LOGS);
-        if(!metal && !wood){silence(mc);return;}
-        String id=metal?"roof_metal":"roof_wood";
+        if(s!=SoundType.METAL && s!=SoundType.COPPER && s!=SoundType.ANVIL){
+            silence(mc);
+            return;
+        }
         if(drop!=null){
-            if(drop.getLocation().getPath().equals(id) && Sable.HELPER.getContaining(level,drop.getX(),drop.getZ())==ship)return;
+            if(Sable.HELPER.getContaining(level,drop.getX(),drop.getZ())==ship)return;
             silence(mc);
         }
         // SoundEngineMixin in Sable wraps plot coordinates in MovingSoundInstanceDelegate.
-        var sound=SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("friends_nature_compat",id));
+        var sound=SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("friends_nature_compat","roof_metal"));
         drop=new SimpleSoundInstance(sound,SoundSource.WEATHER,0.33f*rain,1,RandomSource.create(),
                 p.getX()+0.5,p.getY()+0.5,p.getZ()+0.5);
         age=0;
