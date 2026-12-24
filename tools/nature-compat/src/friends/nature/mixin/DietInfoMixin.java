@@ -1,19 +1,22 @@
 package friends.nature.mixin;
 
+import friends.nature.PantryScreen;
+import friends.relaxedaoc.client.ClientEvents;
+import friends.relaxedaoc.client.NutritionScreen;
+import net.neoforged.neoforge.client.event.ScreenEvent;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.Constant;
-import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(targets="friends.relaxedaoc.client.NutritionScreen",remap=false)
+@Mixin(value=ClientEvents.class,remap=false)
 public abstract class DietInfoMixin {
-    @ModifyConstant(method="render",constant=@Constant(stringValue="relaxed_aoc.diet.thresholds"))
-    private String friends$thresholds(String old){return "friends.diet.thresholds";}
-    @ModifyConstant(method="renderBg",constant=@Constant(stringValue="relaxed_aoc.diet.death"))
-    private String friends$death(String old){return "friends.diet.death";}
-    @ModifyConstant(method="renderBg",constant=@Constant(floatValue=.2f))
-    private float friends$first(float old){return .30f;}
-    @ModifyConstant(method="renderBg",constant=@Constant(floatValue=.4f))
-    private float friends$second(float old){return .60f;}
-    @ModifyConstant(method="renderBg",constant=@Constant(floatValue=.6f))
-    private float friends$third(float old){return .90f;}
+    // Reuse the exact inventory/menu selected by the original AppleSeed entry point.
+    @Inject(method="onOpen",at=@At("RETURN"))
+    private static void friends$journal(ScreenEvent.Opening event,CallbackInfo ci){
+        if(event.getNewScreen() instanceof NutritionScreen old){
+            var menu=old.getMenu();
+            event.setNewScreen(new PantryScreen(menu,menu.getPlayer().getInventory()));
+        }
+    }
 }

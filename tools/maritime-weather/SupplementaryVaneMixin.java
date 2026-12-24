@@ -22,7 +22,7 @@ abstract class SupplementaryVaneMixin {
         if(!level.isClientSide || !Wind.active(level))return;
         var vane=(SupplementaryVaneMixin)(Object)tile;
         if(vane.windChargedTicks>0)return;
-        var air=Wind.atInstrument(level,pos);
+        var air=friends.maritime.WindDial.at(level,pos);
         vane.yaw=vane.prevYaw;
         if(air.speedKmh()<0.5f)return;
         var dir=new Vector3d(air.direction().x,0,air.direction().z);

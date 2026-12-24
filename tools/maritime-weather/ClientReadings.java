@@ -46,10 +46,8 @@ public final class ClientReadings {
         return ClientAtmosphereState.getLocalHumidityAt(mc.level,Wind.measurementBlock(mc.level,mc.player.blockPosition()));
     }
     public static float wind(){
-        var mc=Minecraft.getInstance();
-        if(mc.level==null || mc.player==null || !Wind.active(mc.level))return net.antopfr.advancedweather.client.wind.ClientWind.localKmh();
-        return net.antopfr.advancedweather.weather.wind.WindField.sample(mc.level,
-                Wind.measurementBlock(mc.level,mc.player.blockPosition())).speedKmh();
+        var sample=WindDial.inHand();
+        return sample==null?net.antopfr.advancedweather.client.wind.ClientWind.localKmh():sample.speedKmh();
     }
     private static float query(Level level,BlockPos raw,boolean portable){
         var mc=Minecraft.getInstance();

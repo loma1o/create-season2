@@ -16,12 +16,29 @@ public final class Wind {
     }
 
     public static WindSample atInstrument(Level level, BlockPos pos) {
+        return atInstrument(level,pos,false);
+    }
+
+    static WindSample atInstrument(Level level, BlockPos pos, boolean apparent) {
         if (level.getBlockEntity(pos) instanceof WeatherStationBlockEntity station) {
             var sensor = station.getSensor(IWeatherSensor.SensorType.ANEMOMETER);
             if (sensor != null) pos = sensor.pos();
         }
         var point = worldCenter(level, pos);
-        return WindField.sample(level, point.x, point.y, point.z);
+        WindSample air=WindField.sample(level, point.x, point.y, point.z);
+        if(!apparent || !active(level))return air;
+        var ship=SableCompanion.INSTANCE.getContaining(level,pos);
+        return ship==null ? air : relative(air,SableCompanion.INSTANCE.getVelocity(level,ship,pos.getCenter()));
+    }
+
+    static WindSample relative(WindSample air, net.minecraft.world.phys.Vec3 v) {
+        if(!Double.isFinite(v.x) || !Double.isFinite(v.z) || v.x*v.x+v.z*v.z<1e-10)return air;
+        var d=air.direction();
+        var flow=AirVector.apparent(d.x,d.z,air.speedKmh(),v.x,v.z);
+        double kmh=flow.speed();
+        if(!Double.isFinite(kmh))return air;
+        if(kmh<1e-5)return new WindSample(net.minecraft.world.phys.Vec3.ZERO,0,air.gust());
+        return new WindSample(new net.minecraft.world.phys.Vec3(flow.x()/kmh,0,flow.z()/kmh),(float)kmh,air.gust());
     }
 
     public static BlockPos measurementBlock(Level level, BlockPos pos) {
@@ -45,9 +62,8 @@ public final class Wind {
     }
 
     public static int bearing(WindSample air) {
-        if (air.speedKmh() < 0.5f) return -1;
         var dir = air.direction();
-        return Math.floorMod((int)Math.round(Math.toDegrees(Math.atan2(dir.x, -dir.z))), 360);
+        return AirVector.bearing(dir.x,dir.z,air.speedKmh());
     }
 
     public static String label(int bearing) {

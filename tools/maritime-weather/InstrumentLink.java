@@ -34,7 +34,7 @@ public final class InstrumentLink {
             int tick=player.tickCount;
             if(tick-last.getOrDefault(player,-100)<2)return;
             last.put(player,tick);
-            BlockPos raw=probe.portable ? player.blockPosition() : probe.pos;
+            BlockPos raw=probe.portable ? CabinAir.hand(player) : probe.pos;
             if(!level.isInWorldBounds(raw) || !level.hasChunkAt(raw))return;
             BlockPos world=Wind.measurementBlock(level,raw);
             if(!level.isInWorldBounds(world) || !level.hasChunkAt(world) ||
@@ -46,7 +46,7 @@ public final class InstrumentLink {
                      id.getNamespace().equals("create_avionics")))return;
             }
             PacketDistributor.sendToPlayer(player,new Reading(raw,probe.portable,
-                    Readings.temperature(level,world),level.dimension().location()));
+                    Readings.temperature(level,raw),level.dimension().location()));
         });
         registrar.playToClient(Reading.ID,StreamCodec.composite(BlockPos.STREAM_CODEC,Reading::pos,
             ByteBufCodecs.BOOL,Reading::portable,ByteBufCodecs.FLOAT,Reading::temperature,

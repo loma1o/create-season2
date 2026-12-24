@@ -13,7 +13,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(value = SensorScreen.class, remap = false)
-abstract class SensorScreenMixin {
+abstract class SensorScreenMixin implements friends.maritime.WindDial.SensorView {
+    @Override public BlockEntity friends$windSensor(){return sensorBe;}
     @Redirect(method="render",at=@At(value="INVOKE",target=
         "Ljava/lang/String;format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;"))
     private String friends$bars(String text,Object[] args){return friends.maritime.FaceUnits.bar(text,args);}
@@ -42,6 +43,6 @@ abstract class SensorScreenMixin {
     @Redirect(method = "render", at = @At(value = "INVOKE", target =
         "Lnet/antopfr/advancedweather/weather/wind/WindField;sample(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Lnet/antopfr/advancedweather/weather/wind/WindSample;"))
     private WindSample windAtSensor(Level level, BlockPos worldBlock) {
-        return Wind.atInstrument(level, sensorBe.getBlockPos());
+        return friends.maritime.WindDial.at(level, sensorBe.getBlockPos());
     }
 }

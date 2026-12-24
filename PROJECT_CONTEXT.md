@@ -360,3 +360,5 @@ Test 0.6.97 | Photon 1.4 air fog Y144 and near-shore noise floor. DH terrain/wat
 Test 0.6.98 | Complementary, MakeUp and Solas cap terrain/water LOD cutoffs at 96 blocks. Test cached shores and full detail overlap, especially MakeUp. No DH cache or generation changes.
 
 Test 0.7.0 | Start at tools/balance/README.md. Recheck fuels.py and meals.py with --check. Deploy Maritime 1.2.0 and Nature 1.7.0 together. HullClimateCheck covers Copycat fill and conservative dry-cell margins. MealPlanCheck models hunger-based diet, 40% retained on death. Dedicated test should compare actual sensors, ballast and meal cadence. Server audit includes direct indexed JARs.
+
+Test 0.7.1 | Maritime 1.2.1 and Nature 1.7.1 ship together, protocol 10. Follow tools/balance/README.md for the F8 wind frame switch, local Cold Sweat air paths, 48-frame depth dial and two diet ranks. Retest moving cabins and plated servings in game. Count successful bites in overworld friends_meals by player UUID and food id. Avoid counting hunger effects twice. Keep death retention separate from scores.

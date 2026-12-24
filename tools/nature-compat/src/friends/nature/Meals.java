@@ -17,7 +17,8 @@ public final class Meals {
 
     public static void register(net.neoforged.bus.api.IEventBus bus){
         bus.addListener(net.neoforged.bus.api.EventPriority.LOWEST,Meals::prepare);
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Meals::drink);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Meals::finish);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(MealLedger::login);
     }
     private static void prepare(ModifyDefaultComponentsEvent event){
         Map<String,Item> items=new HashMap<>();
@@ -63,9 +64,14 @@ public final class Meals {
         return entry!=null&&entry.kind().equals("sip")&&stack.getFoodProperties(p)==null
             &&stack.getUseAnimation()==UseAnim.DRINK;
     }
-    private static void drink(LivingEntityUseItemEvent.Finish event){
-        // Non-food drinks (no FOOD component) are skipped entirely by AppleSeed.
-        if(event.getEntity() instanceof Player p&&!p.level().isClientSide()&&extraDrink(p,event.getItem()))
-            accept(p,event.getItem().getItem());
+    private static void finish(LivingEntityUseItemEvent.Finish event){
+        if(!(event.getEntity() instanceof net.minecraft.server.level.ServerPlayer p))return;
+        var serving=event.getItem();
+        if(serving.isEmpty())return;
+        // Finished use carries the original serving, even if a bowl or bottle is returned.
+        // Never count a potion, shield, tool or unfinished bite.
+        if(extraDrink(p,serving))accept(p,serving.getItem());
+        else if(serving.getFoodProperties(p)==null)return;
+        MealLedger.consumed(p,serving.getItem());
     }
 }

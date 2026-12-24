@@ -17,7 +17,7 @@ abstract class PowerGridAirMixin {
     private float friends$ambient(Level level,BlockPos raw){
         if(level.dimension()!=Level.OVERWORLD)
             return org.patryk3211.powergrid.electricity.base.ThermalBehaviour.getAmbientTemperature(level,raw);
-        return level instanceof ServerLevel server?Readings.temperature(server,Wind.measurementBlock(level,raw)):
+        return level instanceof ServerLevel server?Readings.temperature(server,raw):
             friends.maritime.ClientReadings.sensor(level,raw);
     }
 }

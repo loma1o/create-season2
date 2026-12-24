@@ -22,7 +22,7 @@ abstract class PlanetDisplayMixin {
         "Lcom/lightning/northstar/world/temperature/NorthstarTemperature;getTemperature(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/Vec3i;)F"))
     private float friends$air(Level l,Vec3i raw){
         return l instanceof ServerLevel server && Wind.active(l)
-            ? Readings.temperature(server,Wind.measurementBlock(l,new BlockPos(raw)))
+            ? Readings.temperature(server,new BlockPos(raw))
             : NorthstarTemperature.getTemperature(l,raw);
     }
 }

@@ -40,7 +40,7 @@ abstract class StationScreenMixin {
             friends.maritime.Readings.stationPos(level,station.getBlockPos(),SensorType.THERMOMETER));
         if (field == displayPressure) return friends.maritime.Readings.inHpa(level,ClientAtmosphereState.getLocalPressureAt(level, friends$position(SensorType.BAROMETER)));
         if (field == displayHumidity) return ClientAtmosphereState.getLocalHumidityAt(level, friends$position(SensorType.HYGROMETER));
-        if (field == displayWind) return Wind.atInstrument(level, station.getBlockPos()).speedKmh();
+        if (field == displayWind) return friends.maritime.WindDial.at(level, station.getBlockPos()).speedKmh();
         return field.getValue(partialTick);
     }
 
@@ -68,7 +68,13 @@ abstract class StationScreenMixin {
         if (Wind.active(station.getLevel()) && Key.t("advancedweather.wind").equals(args.get(4))
                 && !"-".equals(args.get(5))) {
             String value = args.get(5);
-            args.set(5, value + Wind.label(Wind.bearing(Wind.atInstrument(station.getLevel(), station.getBlockPos()))));
+            String reading=value+Wind.label(Wind.bearing(friends.maritime.WindDial.at(station.getLevel(),station.getBlockPos())));
+            args.set(5,reading);
+            var font=net.minecraft.client.Minecraft.getInstance().font;
+            String suffix=args.get(7);
+            int space=(int)args.get(2)-(int)args.get(1)-font.width((String)args.get(4))-font.width(reading)-10;
+            if(font.width(suffix)>space)
+                args.set(7,space>font.width("…")?font.plainSubstrByWidth(suffix,space-font.width("…"))+"…":"");
         }
     }
 }

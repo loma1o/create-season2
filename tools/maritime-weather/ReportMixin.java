@@ -18,8 +18,8 @@ abstract class ReportMixin {
         "Lnet/antopfr/advancedweather/weather/LocalAtmosphere;getLocalTemperature(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)F"),require=1)
     private static float friends$temperature(ServerLevel level,BlockPos pos){
         if(!Wind.active(level))return LocalAtmosphere.getLocalTemperature(level,pos);
-        var world=Wind.measurementBlock(level,pos);
-        return Readings.temperature(level,world);
+        return Readings.temperature(level,Readings.stationPos(level,pos,
+                net.antopfr.advancedweather.content.block.sensor.IWeatherSensor.SensorType.THERMOMETER));
     }
     @Redirect(method="capture",at=@At(value="INVOKE",target=
         "Lnet/antopfr/advancedweather/weather/LocalAtmosphere;getLocalPressure(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)F"),require=1)

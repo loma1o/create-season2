@@ -1,6 +1,6 @@
 package friends.maritime;
 
-import com.momosoftworks.coldsweat.util.world.WorldHelper;
+import dev.ryanhcode.sable.companion.SableCompanion;
 import java.util.*;
 import net.antopfr.advancedweather.content.block.station.WeatherStationBlockEntity;
 import net.antopfr.advancedweather.content.block.sensor.IWeatherSensor;
@@ -9,21 +9,41 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 
-/** All input positions here are already in world coordinates, except stationPos. */
+/** Keep the exact plot address of an instrument until the local air path has been resolved. */
 public final class Readings {
     private Readings(){}
     private record Sample(long tick,float celsius){}
-    private static final Map<ServerLevel,Map<Long,Sample>> air=new WeakHashMap<>();
-    public static float temperature(ServerLevel level,BlockPos world) {
+    private record Address(long world,long local){}
+    private static final Map<ServerLevel,Map<Address,Sample>> air=new WeakHashMap<>();
+    public static float temperature(ServerLevel level,BlockPos raw) {
+        BlockPos world=Wind.measurementBlock(level,raw);
         if(!level.isInWorldBounds(world) || !level.hasChunkAt(world))return 0;
+        // A wall-mounted gauge can occupy a blocked cell. Read the air at the dial face.
+        if(level.hasChunkAt(raw)){
+            var state=level.getBlockState(raw);
+            var id=net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock());
+            if(id.getPath().equals("thermometer") &&
+                (id.getNamespace().equals("advancedweather")||id.getNamespace().equals("create_avionics")) &&
+                state.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)){
+                var front=raw.relative(state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING));
+                if(level.hasChunkAt(front) && level.getBlockState(front).isAir() &&
+                   SableCompanion.INSTANCE.getContaining(level,front)==
+                   SableCompanion.INSTANCE.getContaining(level,raw)){
+                    raw=front;
+                    world=Wind.measurementBlock(level,raw);
+                    if(!level.isInWorldBounds(world) || !level.hasChunkAt(world))return 0;
+                }
+            }
+        }
         var cache=air.computeIfAbsent(level,k->new LinkedHashMap<>());
-        long key=world.asLong(), tick=level.getGameTime();
+        Address key=new Address(world.asLong(),raw.asLong());
+        long tick=level.getGameTime();
         Sample s=cache.get(key);
         if(s!=null && tick>=s.tick && tick-s.tick<20)return s.celsius;
         // Never start a wide Cold Sweat scan at a chunk boundary that is not loaded.
         if(!level.hasChunksAt(world.offset(-32,0,-32),world.offset(32,0,32)))
             return LocalAtmosphere.getLocalTemperature(level,world);
-        float c=(float)(WorldHelper.getTemperatureAt(level,world)*25.0);
+        float c=(float)(CabinAir.temperature(level,world,raw)*25.0);
         if(!Float.isFinite(c))return LocalAtmosphere.getLocalTemperature(level,world);
         if(cache.size()>=512)cache.remove(cache.keySet().iterator().next());
         cache.put(key,new Sample(tick,c));

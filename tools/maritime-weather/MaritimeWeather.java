@@ -23,15 +23,26 @@ public final class MaritimeWeather {
     static void applyClimate(Path folder) {
         Path rainMarker = folder.resolve(".friends-season2-rain-v1");
         Path warmthMarker = folder.resolve(".friends-season2-climate-v3");
+        Path thermostatMarker = folder.resolve(".friends-season2-thermostat-v1");
         boolean rainPending = !Files.exists(rainMarker);
         boolean warmthPending = !Files.exists(warmthMarker);
-        if (!rainPending && !warmthPending) return;
+        boolean thermostatPending = !Files.exists(thermostatMarker);
+        if (!rainPending && !warmthPending && !thermostatPending) return;
         try {
             Files.createDirectories(folder);
             Path file = folder.resolve("world.toml");
             var config = new TomlParser().parse(Files.exists(file) ? Files.readString(file) : "");
             record Setting(String name, double stock, double season) {}
             boolean changed = false;
+            // Migrate once. Administrators may return either block to redstone control later.
+            if (thermostatPending) for (String source : List.of("Hearth","Boiler")) {
+                var key = List.of("Thermal Sources",source,"Automatic "+source);
+                Object value = config.get(key);
+                if (value == null || Boolean.FALSE.equals(value)) {
+                    config.set(key, true);
+                    changed = true;
+                }
+            }
             if (rainPending) for (var setting : List.of(new Setting("Dryoff Speed", 0.0015, 0.003),
                                        new Setting("Rain Soak Speed", 0.0125, 0.00625),
                                        new Setting("Max Rain Soak", 0.2, 0.15))) {
@@ -74,6 +85,7 @@ public final class MaritimeWeather {
             }
             if (rainPending) Files.writeString(rainMarker, "1\n");
             if (warmthPending) Files.writeString(warmthMarker, "1\n");
+            if (thermostatPending) Files.writeString(thermostatMarker, "1\n");
         } catch (IOException | RuntimeException e) {
             LogUtils.getLogger().warn("Could not apply the season's Cold Sweat settings", e);
         }

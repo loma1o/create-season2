@@ -21,6 +21,9 @@ public abstract class CakeServingMixin {
     @Inject(method="eat",at=@At(value="INVOKE",target="Lnet/minecraft/world/food/FoodData;eat(IF)V",shift=At.Shift.AFTER))
     private static void friends$bite(LevelAccessor level,BlockPos pos,BlockState state,Player player,
                                      CallbackInfoReturnable<InteractionResult> result){
-        if(state.is(Blocks.CAKE)||state.getBlock() instanceof CandleCakeBlock)Meals.accept(player,Items.CAKE);
+        if(state.is(Blocks.CAKE)||state.getBlock() instanceof CandleCakeBlock){
+            Meals.accept(player,Items.CAKE);
+            friends.nature.MealLedger.consumed(player,Items.CAKE);
+        }
     }
 }

@@ -24,7 +24,8 @@ public final class NatureCompat {
     private final Map<ServerPlayer,Integer> last=new WeakHashMap<>();
     public NatureCompat(IEventBus bus){ProwlerNest.REGISTRY.register(bus);RodStand.ITEMS.register("incomplete_mithril_weave",()->new net.minecraft.world.item.Item(new net.minecraft.world.item.Item.Properties()));AnglerPouch.register();RodStand.register(bus);Colossus.register(bus);DeepHunter.register(bus);Meals.register(bus);bus.addListener(this::register);}
     private void register(RegisterPayloadHandlersEvent event) {
-        var registrar=event.registrar("9");
+        var registrar=event.registrar("10");
+        MealLedger.register(registrar);
         Reel.register(registrar);
         registrar.playToServer(Request.ID,StreamCodec.composite(ByteBufCodecs.VAR_INT,Request::period,Request::new),(packet,ctx)->{
             if(!(ctx.player() instanceof ServerPlayer player))return;

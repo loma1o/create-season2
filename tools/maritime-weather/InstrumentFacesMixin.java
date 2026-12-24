@@ -29,6 +29,6 @@ abstract class InstrumentFacesMixin {
     @Redirect(method="render",at=@At(value="INVOKE",target=
         "Lnet/antopfr/advancedweather/weather/wind/WindField;sample(Lnet/minecraft/world/level/Level;DDDF)Lnet/antopfr/advancedweather/weather/wind/WindSample;"))
     private WindSample friends$wind(Level l,double x,double y,double z,float partial){
-        return Wind.atInstrument(l,BlockPos.containing(x,y,z));
+        return friends.maritime.WindDial.at(l,BlockPos.containing(x,y,z));
     }
 }

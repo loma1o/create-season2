@@ -25,8 +25,7 @@ abstract class DisplayMixin {
         "Lnet/antopfr/advancedweather/weather/LocalAtmosphere;getLocalTemperature(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)F"),require=1)
     private float friends$temperature(ServerLevel level,BlockPos pos){
         if(!Wind.active(level))return LocalAtmosphere.getLocalTemperature(level,pos);
-        var world=Readings.worldSensor(level,pos,SensorType.THERMOMETER);
-        return Readings.temperature(level,world);
+        return Readings.temperature(level,Readings.stationPos(level,pos,SensorType.THERMOMETER));
     }
     @Redirect(method="provideText",at=@At(value="INVOKE",target=
         "Lnet/antopfr/advancedweather/weather/LocalAtmosphere;getLocalPressure(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)F"),require=1)

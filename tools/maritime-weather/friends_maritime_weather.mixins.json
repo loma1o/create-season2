@@ -4,6 +4,9 @@
   "package": "friends.maritime.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "AvionicsProbeMixin",
+    "LoadedHeaterMixin",
+    "CabinSourcesMixin",
     "RocketSpeedMixin",
     "CurrentReportMixin",
     "FloodedInteriorMixin",
@@ -67,6 +70,8 @@
     "FishingRecipeMixin"
   ],
   "client": [
+    "DepthNeedleMixin",
+    "DepthReadoutMixin",
     "DiveSpeedMixin",
     "CurrentDisplayMixin",
     "ReportUnitsMixin",

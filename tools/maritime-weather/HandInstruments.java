@@ -39,6 +39,9 @@ abstract class HandHygrometerItemMixin {
 @Mixin(value=AnemometerItem.class,remap=false)
 abstract class HandAnemometerItemMixin {
     @Redirect(method={"use","appendHoverText"},at=@At(value="INVOKE",target=
+        "Lnet/antopfr/advancedweather/util/UnitFormat;wind(F)Ljava/lang/String;"))
+    private String friends$flow(float kmh){return friends.maritime.WindDial.handText(kmh);}
+    @Redirect(method={"use","appendHoverText"},at=@At(value="INVOKE",target=
         "Lnet/antopfr/advancedweather/client/wind/ClientWind;localKmh()F"))
     private float friends$wind(){return ClientReadings.wind();}
 }
