@@ -3,14 +3,14 @@ package friends.nature;
 import dev.ryanhcode.sable.Sable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.resources.sounds.*;
-import net.minecraft.core.*;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.*;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.*;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.phys.*;
+import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -20,8 +20,6 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 public final class CabinAudio {
     private static volatile float gain=1;
     private static float target=1;
-    private static SimpleSoundInstance drop;
-    private static int age;
     private static java.lang.ref.WeakReference<ClientLevel> last=new java.lang.ref.WeakReference<>(null);
 
     public static float gain(SoundInstance sound) {
@@ -41,34 +39,23 @@ public final class CabinAudio {
         return result.getType()==HitResult.Type.BLOCK ? result.getBlockPos() : null;
     }
 
-    private static void silence(Minecraft mc){
-        if(drop!=null)mc.getSoundManager().stop(drop);
-        drop=null;
-    }
-
     @SubscribeEvent
     public static void tick(ClientTickEvent.Post event){
         var mc=Minecraft.getInstance();
         var level=mc.level;
         if(last.get()!=level || mc.player==null || level==null || level.dimension()!=Level.OVERWORLD){
             if(last.get()!=level)last=new java.lang.ref.WeakReference<>(level);
-            silence(mc);
             gain=target=1;
             return;
         }
         if(mc.isPaused() || !level.tickRateManager().runsNormally())return;
         gain=CabinCurve.step(gain,target);
-        if(drop!=null && ++age>=84)drop=null;
         if(mc.player.tickCount%5!=0)return;
         target=1;
         var eye=Sable.HELPER.projectOutOfSubLevel(level,mc.player.getEyePosition());
-        if(mc.player.isUnderWater() || !level.hasChunkAt(BlockPos.containing(eye))){
-            silence(mc);
-            return;
-        }
-        var sky=eye.add(0,12,0);
-        var ceiling=hit(mc,eye,sky);
-        if(ceiling==null){silence(mc);return;}
+        if(mc.player.isUnderWater() || !level.hasChunkAt(BlockPos.containing(eye)))return;
+        var ceiling=hit(mc,eye,eye.add(0,12,0));
+        if(ceiling==null)return;
         var ship=Sable.HELPER.getContaining(level,ceiling);
         if(ship!=null){
             int walls=0;
@@ -78,29 +65,5 @@ public final class CabinAudio {
             }
             target=CabinCurve.cover(walls);
         }
-        float rain=level.getRainLevel(1);
-        if(rain<=0.1f || !level.isRainingAt(BlockPos.containing(sky))){
-            silence(mc);
-            return;
-        }
-        // Sample the weather-facing layer, even with an interior ceiling below it.
-        var p=hit(mc,sky,eye);
-        if(p==null || Sable.HELPER.getContaining(level,p)!=ship){silence(mc);return;}
-        var state=level.getBlockState(p);
-        var s=state.getSoundType(level,p,null);
-        if(s!=SoundType.METAL && s!=SoundType.COPPER && s!=SoundType.ANVIL){
-            silence(mc);
-            return;
-        }
-        if(drop!=null){
-            if(Sable.HELPER.getContaining(level,drop.getX(),drop.getZ())==ship)return;
-            silence(mc);
-        }
-        // SoundEngineMixin in Sable wraps plot coordinates in MovingSoundInstanceDelegate.
-        var sound=SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("friends_nature_compat","roof_metal"));
-        drop=new SimpleSoundInstance(sound,SoundSource.WEATHER,0.33f*rain,1,RandomSource.create(),
-                p.getX()+0.5,p.getY()+0.5,p.getZ()+0.5);
-        age=0;
-        mc.getSoundManager().play(drop);
     }
 }
