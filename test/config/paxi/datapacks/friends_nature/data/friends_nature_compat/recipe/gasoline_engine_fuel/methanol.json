@@ -1,0 +1,12 @@
+{
+  "type": "petrochem:gasoline_engine_fuel",
+  "ingredients": [
+    {
+      "type": "neoforge:tag",
+      "tag": "c:methanol",
+      "amount": 1
+    }
+  ],
+  "results": [],
+  "processing_time": 7
+}

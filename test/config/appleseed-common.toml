@@ -4,3 +4,10 @@ fruits_initial = 0.0
 vegetables_initial = 0.0
 proteins_initial = 0.0
 sugars_initial = 0.0
+
+[General_Settings]
+ignore_hunger = false
+default_nutrition_decay_by_hit_multiplier = 0
+default_nutrition_decay_by_hunger_multiplier = 600
+default_nutrition_decay_by_saturation_multiplier = 0
+force_decay_override = true

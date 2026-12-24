@@ -51,6 +51,6 @@ public final class Wind {
     }
 
     public static String label(int bearing) {
-        return bearing < 0 ? "" : " в†’ " + bearing + "В°";
+        return bearing < 0 ? "" : " \u2192 " + bearing + "\u00b0";
     }
 }

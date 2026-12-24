@@ -1,0 +1,20 @@
+{
+  "fluid": "#c:methanol",
+  "sound_pitch": 0.85,
+  "burner_multiplier": 0.7,
+  "normal": {
+    "speed": 104,
+    "strength": 2080,
+    "burn_rate": 0.065
+  },
+  "modular": {
+    "speed": 104,
+    "strength": 3120,
+    "burn_rate": 0.065
+  },
+  "huge": {
+    "speed": 208,
+    "strength": 6240,
+    "burn_rate": 0.065
+  }
+}

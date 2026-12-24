@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "petrochem:oxygen",
+    {
+      "id": "petrochem:flowing_oxygen",
+      "required": false
+    }
+  ]
+}

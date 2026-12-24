@@ -20,6 +20,7 @@ abstract class DryDimensionsMixin {
         if (level.dimension() != net.minecraft.world.level.Level.OVERWORLD) return;
         // Keep ordinary variation, compress extremes after shelter and wind chill.
         float delta = cir.getReturnValueF();
-        cir.setReturnValue((float) (6.0 * Math.tanh(delta / 6.0)));
+        double shelter=1.0-0.92*friends.maritime.RockCover.at(level,pos);
+        cir.setReturnValue((float) (6.0 * Math.tanh(delta / 6.0)*shelter));
     }
 }

@@ -1,0 +1,32 @@
+{
+  "replace": false,
+  "values": {
+    "aeroengineering:aviation_kerosene": {
+      "energy_per_mb": 40,
+      "autoignition_temperature": 2.2,
+      "air_per_mb": 1.55,
+      "cold_sensitivity": 0.85,
+      "preignition_temperature": 3.6,
+      "soot_factor": 0.55,
+      "flammability": 0.5
+    },
+    "createaddition:bioethanol": {
+      "energy_per_mb": 27,
+      "autoignition_temperature": 3.4,
+      "air_per_mb": 1,
+      "cold_sensitivity": 1.8,
+      "charge_cooling": 0.08,
+      "soot_factor": 0,
+      "preignition_temperature": 5,
+      "flammability": 1.5
+    },
+    "northstar:biofuel": {
+      "energy_per_mb": 31,
+      "autoignition_temperature": 1.65,
+      "air_per_mb": 1.6,
+      "cold_sensitivity": 1.1,
+      "soot_factor": 0.9,
+      "flammability": 0.5
+    }
+  }
+}

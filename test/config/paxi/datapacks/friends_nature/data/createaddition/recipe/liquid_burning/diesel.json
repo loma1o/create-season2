@@ -1,0 +1,12 @@
+{
+  "type": "createaddition:liquid_burning",
+  "ingredients": [
+    {
+      "type": "neoforge:tag",
+      "tag": "friends_nature_compat:mineral_diesel",
+      "amount": 1000
+    }
+  ],
+  "results": [],
+  "burn_time": 24000
+}

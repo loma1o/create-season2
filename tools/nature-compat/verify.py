@@ -1,6 +1,6 @@
 """Offline pin/config/data verification. Does not launch Minecraft."""
 from pathlib import Path
-import argparse,hashlib,json,tomllib,zipfile
+import argparse,hashlib,json,re,tomllib,zipfile
 p=argparse.ArgumentParser();p.add_argument('--jars',required=True,type=Path);a=p.parse_args()
 root=Path(__file__).resolve().parents[2];test=root/'test';tool=Path(__file__).parent
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
@@ -40,7 +40,8 @@ for row in catalog:
  assert f'min:{row["min"]},max:{row["max"]}' in text and dispatch.count('function friends_fishing:species/'+row['species']+'\n')==1
  assert 0<row['min']<row['max']<=800
 order=json.loads((test/'config/paxi/datapack_load_order.json').read_text())['loadOrder'];assert order.count('friends_nature')==1 and order[-1]=='friends_dragons_balance'
-manifest=tomllib.loads((test/'pack.toml').read_text());index=tomllib.loads((test/'index.toml').read_text())['files'];assert manifest['version']=='0.6.0' and manifest['index']['hash']==sha(test/'index.toml')
+manifest=tomllib.loads((test/'pack.toml').read_text());index=tomllib.loads((test/'index.toml').read_text())['files'];assert manifest['name'].endswith(' Test') and re.fullmatch(r'\d+\.\d+\.\d+',manifest['version'])
+assert manifest['index']['hash']==sha(test/'index.toml')
 assert len({row['file'] for row in index})==len(index)
 for row in index:assert sha(test/row['file'])==row['hash'],row['file']
 paths={row['file'] for row in index}

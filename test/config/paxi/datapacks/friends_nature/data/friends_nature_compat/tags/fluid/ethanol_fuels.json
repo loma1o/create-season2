@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ethanol",
+    "createaddition:bioethanol",
+    {
+      "id": "createaddition:flowing_bioethanol",
+      "required": false
+    }
+  ]
+}

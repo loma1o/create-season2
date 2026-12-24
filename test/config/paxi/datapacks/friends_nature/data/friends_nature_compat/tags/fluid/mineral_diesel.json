@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "createdieselgenerators:diesel",
+    {
+      "id": "createdieselgenerators:flowing_diesel",
+      "required": false
+    },
+    "create_engines:diesel",
+    {
+      "id": "create_engines:flowing_diesel",
+      "required": false
+    },
+    "petrochem:diesel",
+    {
+      "id": "petrochem:flowing_diesel",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "fluid": "createaddition:bioethanol",
+  "thrust_multiplier": 0.95,
+  "consumption_multiplier": 1
+}

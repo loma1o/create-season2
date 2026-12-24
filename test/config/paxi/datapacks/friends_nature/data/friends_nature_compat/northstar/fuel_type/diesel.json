@@ -1,0 +1,8 @@
+{
+  "fluids": [
+    "create_engines:diesel",
+    "petrochem:diesel"
+  ],
+  "combustion_engine_rpm": 32,
+  "combustion_engine_use": 0.04
+}

@@ -1,0 +1,7 @@
+{
+  "fluids": [
+    "create_engines:methanol"
+  ],
+  "combustion_engine_rpm": 24,
+  "combustion_engine_use": 0.075
+}

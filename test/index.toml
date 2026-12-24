@@ -1978,7 +1978,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-maritime-weather.pw.toml"
-hash = "c7c66481f0f7465acc42e6bb7f6344e6d9b2dd64e49cf6a58c7d512a2b303e19"
+hash = "a6dc244f0711d8bf0e14c15342fe80adb2f52c694f4bb4aeffebe015515e3810"
 metafile = true
 
 [[files]]
@@ -4838,7 +4838,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "c96813459b29f38ed9d1204c6bae69765ea09554d498602c00513a3255e4d7d7"
+hash = "dd09469a26cdb32d382010692af098b06db2e27eb2d671272b35b6038c3968f7"
 metafile = true
 
 [[files]]
@@ -4987,7 +4987,7 @@ hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
 
 [[files]]
 file = "config/appleseed-common.toml"
-hash = "1a2d7b6eefeb38a91071f39984efb04c7b8abf4a602c763bd9a4ef13c03a64a8"
+hash = "c318c38f8170751e7aadccd6b1dfd6ec7d8efe8e8cad882e9e4407a43658141a"
 
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/appleseed/diet/groups/fruits.json"
@@ -5710,11 +5710,11 @@ metafile = true
 
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/c/tags/fluid/kerosene.json"
-hash = "9410fb782473bbe96385f7db82dce1288a52f88f062e3fca69f9447a21f0806b"
+hash = "1118a37608a6e7168afe98c70f8fd73048d165cf3d2d0530964ff648520ab98f"
 
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/createpropulsion/thruster_fuels/friends_aeroengineering.json"
-hash = "dbb6043f5303f7870b4ed948fac2fcfe9cd46c149e3564eab9c9923cbafb4a6c"
+hash = "9aa085d52e2ec23827397af6bfe57a7eb6e70079c104d218e31c5421aa235328"
 
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/createpropulsion/thruster_fuels/friends_create_engines.json"
@@ -6178,3 +6178,175 @@ hash = "246eb038ea7f7db9012048c13e07a7479e646fcfc4df69591c5333e7fe81926b"
 file = "shaderpacks/solstice-shaderpack.pw.toml"
 hash = "ec2d5b210918bc089830d33f99441de4edeaff93a0f377e2cd0efb4a0f816b9f"
 metafile = true
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/c/tags/fluid/hydrogen.json"
+hash = "8297521630a35f735a43604299bc9b6c13c4faa2196a3f0368e9208a6cf67fc4"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/c/tags/fluid/oxygen.json"
+hash = "03b735a406bf25e8844da480c557e8e8f02dc1e44876d39f8c719d605db96d0b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/create_engines/data_maps/fluid/fuel.json"
+hash = "e55d690f90744087b1b91547c601ff4d2363363c5b6012f06095022cc7062630"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/createaddition/recipe/liquid_burning/biofuel.json"
+hash = "693781b4303838b283e38d6a3cc93dffb4a3afe8871f1c848fd8e648683a10ff"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/createaddition/recipe/liquid_burning/diesel.json"
+hash = "d6580f053b14b350afb13d0ee4c7337499e019cb8fdb52a2b3b4ae6c6179f935"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/createdieselgenerators/createdieselgenerators/fuel_type/diesel.json"
+hash = "b4540e88e3e1d7156496dbc7b65c166b0e745f3781f1303d56ec2e412aa015b7"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/createdieselgenerators/createdieselgenerators/fuel_type/ethanol.json"
+hash = "b0eb29298ce24280394f948a9c31a620bc70f99ea7010292154980511fbe4d44"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/createmetalwork/recipe/crushing/crushed_netherite_scrap_from_scrap.json"
+hash = "15ce6b48be0ec6a97370f9fe14fba9efb9f06b90e23e7c5feca448a726bb3fc5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/createpropulsion/thruster_fuels/friends_bioethanol.json"
+hash = "56b7a9427dc485e214a42cf49e910c60c07342765fc901d5c4da9dc67edc7b82"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/createpropulsion/thruster_fuels/friends_create_engines_diesel.json"
+hash = "e7d33d327a727c4edb0168387c8b7be8d8bef3c91a6a93e7328a4f0dd8703e33"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/createpropulsion/thruster_fuels/friends_create_engines_gasoline.json"
+hash = "557642bf9c4e56f8a24dbb19f7af2d864491b95357d446c9d31a133762edbabc"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/createpropulsion/thruster_fuels/friends_ethanol.json"
+hash = "31437c33cb05840dbc0d97700fb17908f59c0300269fff64c9ab81dcf935c1ce"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/createpropulsion/thruster_fuels/friends_high_skies_hydrogen.json"
+hash = "a1484a469c66dd6b41daa5e88b7e684236ea5fe55ae3e2042a107cd98397c6ef"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/createpropulsion/thruster_fuels/friends_methanol.json"
+hash = "08a74ac03ca4befb1a5ab30abda6f9de191b9e3a33612fa689f446ed6dc8bdc5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/createpropulsion/thruster_fuels/friends_northstar_hydrogen.json"
+hash = "6c3e812c136558a205888c26ecdfc99378f5e69b6fbf53b59e386a186e044ef7"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/createpropulsion/thruster_fuels/friends_petrochem_diesel.json"
+hash = "f6bade5f3d6cd94c453358a159ac269a91c95824d2bdfa91923eeae68d9103e4"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/createpropulsion/thruster_fuels/friends_petrochem_gasoline.json"
+hash = "572da18d604dff8a8f6e156c79f03121f078e3d2195bc5d719cf36d3726195e6"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/createpropulsion/thruster_fuels/friends_petrochem_hydrogen.json"
+hash = "fe33a5861c82d868c81c04cc32f30bbbf6e7802eee0fcf719b63df44e26cabba"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/createpropulsion/thruster_fuels/friends_plant_oil.json"
+hash = "3f82ee2e174674b51f513e68db06f5c39a0f0a5ac44e9184b29274155b46bc72"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/createpropulsion/thruster_fuels/friends_seed_oil.json"
+hash = "242d12ba0f7a12cdfb08c7b4b90f8de4df3c102fea961adf5bd18023ad5c6bfa"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/createdieselgenerators/fuel_type/aviation.json"
+hash = "3d742fd9244599812607f9655e2aadb0cf6028ccc9329b19cb7ab83d3ca37406"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/createdieselgenerators/fuel_type/biofuel.json"
+hash = "95a8d036984efc9e66c4e97b20a0e5d3d0b3ef801394de5ac38f5c63d7137df9"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/createdieselgenerators/fuel_type/kerosene.json"
+hash = "a11a3426242e5c0c705a8b6ce70b3ce5fe283d164d9da792cd2e2a65bc4cee40"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/createdieselgenerators/fuel_type/methanol.json"
+hash = "e0fe67b57b6ea8b9af1a0cadb5c169938f41dbbe67b92a330ab46a9f7398c9f9"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/northstar/fuel_type/aviation.json"
+hash = "f0e29bd53e39dc1455d96a81809b2e9dddee632f96ffadef1ae3db7c6f315b90"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/northstar/fuel_type/diesel.json"
+hash = "f49c6a14fe87c2fe35442f94f55a9ec0517cfebf5dd8a3800c885eec6a8de270"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/northstar/fuel_type/ethanol.json"
+hash = "bef2dba1647c6da09022aa99206bde49da3b60b318e58e90a4643dfb8fa4e165"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/northstar/fuel_type/gasoline.json"
+hash = "08c02bc1f999f07ad56ecf55375afc76aa2f0592a1abd71ff0febdac33500708"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/northstar/fuel_type/kerosene.json"
+hash = "6f2eef79469e24c450b905549ab60ea36eea969306a65eff83783c100bce7cfd"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/northstar/fuel_type/methanol.json"
+hash = "59ad90e5e577c226c4cd611652ba88538d6a694f159d02f2006491ea91f6e273"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/northstar/fuel_type/plant_oil.json"
+hash = "7ed9d36c0948f2541d9ba7e2a30e0993b5104d21f4ccfa7e83c9d94eb8667c1b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/recipe/diesel_engine_fuel/biofuel.json"
+hash = "5e0a36fbece0ef8d9ee0e42bd75c527fa156fb38428db1d2a83bb754ab6a40df"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/recipe/gasoline_engine_fuel/alcohol.json"
+hash = "0f370eac536aa90aa4cccb576e7506089dac6c77e21300ee1bff09dc9a62593f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/recipe/gasoline_engine_fuel/methanol.json"
+hash = "bc463ba4236030be0d2a21c009f2b1e4d1d5e7fd0c7956823537c9a6d544f260"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/recipe/liquid_burning/biogas.json"
+hash = "56ddff35ee0abcb5c1cff60d2aac1d2fe273db02e0c8f54d5618fa1480b600a0"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/recipe/liquid_burning/kerosene.json"
+hash = "d4cff0cb9d4db01f060d7e63717bcba9f84b34f2981d52c3c558822db730c505"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/recipe/liquid_burning/methanol.json"
+hash = "60c4d9d3d606236111bb5e28863ecb58ed8c177b7e1d40b7e2dabc45d8371905"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/tags/fluid/aviation.json"
+hash = "1118a37608a6e7168afe98c70f8fd73048d165cf3d2d0530964ff648520ab98f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/tags/fluid/ethanol_fuels.json"
+hash = "df73c6a3f28ce2dcf3e410bcc9585bc14674b7ad074aaadb54c026d5251e5efc"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/tags/fluid/mineral_diesel.json"
+hash = "774ed2e4fd78e7d4e1b4dd1812cc918af5f9b3c6b4ecd42283aa8b0845d52538"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/friends_nature_compat/tags/fluid/standard_kerosene.json"
+hash = "60fb2d0d8a34d4e9fe5ef1b5fdebe85c1a34da9419486975baad2a4e84f750d7"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/high_skies/tags/fluid/hydrogen.json"
+hash = "1d463a64486057bb9702d56fa96460b19a52a166baa4811fabe2f66beea7c82c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_startup_fixes/data/simplymore/recipe/matterbane_clean.json"
+hash = "7f4c5b39fc3ff59a04e483c1615530442c167100da1e00e18b46a2c8ce2d07a5"

@@ -358,3 +358,5 @@ Test 0.6.96 | Append pointed_dripstone to Supplementaries ignores_planter_offset
 Test 0.6.97 | Photon 1.4 air fog Y144 and near-shore noise floor. DH terrain/water fade ends by 96 blocks. Verify lake and cached LOD boundary visually.
 
 Test 0.6.98 | Complementary, MakeUp and Solas cap terrain/water LOD cutoffs at 96 blocks. Test cached shores and full detail overlap, especially MakeUp. No DH cache or generation changes.
+
+Test 0.7.0 | Start at tools/balance/README.md. Recheck fuels.py and meals.py with --check. Deploy Maritime 1.2.0 and Nature 1.7.0 together. HullClimateCheck covers Copycat fill and conservative dry-cell margins. MealPlanCheck models hunger-based diet, 40% retained on death. Dedicated test should compare actual sensors, ballast and meal cadence. Server audit includes direct indexed JARs.

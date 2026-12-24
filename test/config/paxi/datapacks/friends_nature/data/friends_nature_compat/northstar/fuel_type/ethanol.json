@@ -1,0 +1,8 @@
+{
+  "fluids": [
+    "create_engines:ethanol",
+    "createdieselgenerators:ethanol"
+  ],
+  "combustion_engine_rpm": 24,
+  "combustion_engine_use": 0.06
+}

@@ -1,0 +1,13 @@
+{
+  "type": "createaddition:liquid_burning",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createaddition:bioethanol",
+      "amount": 1000
+    }
+  ],
+  "results": [],
+  "burn_time": 24000,
+  "superheated": true
+}

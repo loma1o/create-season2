@@ -1,0 +1,9 @@
+{
+  "fluids": [
+    "create_engines:plant_oil",
+    "createdieselgenerators:plant_oil",
+    "createaddition:seed_oil"
+  ],
+  "combustion_engine_rpm": 16,
+  "combustion_engine_use": 0.075
+}

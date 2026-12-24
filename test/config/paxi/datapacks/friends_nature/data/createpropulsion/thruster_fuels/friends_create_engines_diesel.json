@@ -1,0 +1,5 @@
+{
+  "fluid": "create_engines:diesel",
+  "thrust_multiplier": 1.1,
+  "consumption_multiplier": 0.85
+}

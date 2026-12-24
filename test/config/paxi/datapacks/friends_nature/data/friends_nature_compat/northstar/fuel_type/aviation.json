@@ -1,0 +1,8 @@
+{
+  "fluids": [
+    "aeroengineering:aviation_kerosene"
+  ],
+  "combustion_engine_rpm": 40,
+  "combustion_engine_use": 0.045,
+  "gj_per_mb": 1
+}

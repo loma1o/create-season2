@@ -1,0 +1,20 @@
+{
+  "fluid": "#friends_nature_compat:mineral_diesel",
+  "sound_pitch": 0.9,
+  "burner_multiplier": 0.6,
+  "normal": {
+    "speed": 96,
+    "strength": 6144,
+    "burn_rate": 0.05
+  },
+  "modular": {
+    "speed": 96,
+    "strength": 8192,
+    "burn_rate": 0.05
+  },
+  "huge": {
+    "speed": 224,
+    "strength": 16384,
+    "burn_rate": 0.05
+  }
+}

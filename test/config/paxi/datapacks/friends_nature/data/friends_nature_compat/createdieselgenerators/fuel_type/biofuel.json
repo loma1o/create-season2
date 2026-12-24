@@ -1,0 +1,23 @@
+{
+  "fluid": [
+    "northstar:biofuel",
+    "northstar:flowing_biofuel"
+  ],
+  "sound_pitch": 0.8,
+  "burner_multiplier": 0.55,
+  "normal": {
+    "speed": 80,
+    "strength": 3200,
+    "burn_rate": 0.055
+  },
+  "modular": {
+    "speed": 80,
+    "strength": 4480,
+    "burn_rate": 0.055
+  },
+  "huge": {
+    "speed": 192,
+    "strength": 8960,
+    "burn_rate": 0.055
+  }
+}

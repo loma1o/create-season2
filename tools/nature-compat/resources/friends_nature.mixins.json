@@ -5,6 +5,10 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "friends.nature.FlowerHooks",
   "mixins": [
+    "RationMixin",
+    "CakeServingMixin",
+    "DietCurveMixin",
+    "AviationUseMixin",
     "CraterLookupMixin",
     "DirectBlockRead", "DirectItemRead",
     "VillagerSearchMixin",
@@ -105,6 +109,7 @@
     "defaultRequire": 1
   },
   "client": [
+    "DietInfoMixin",
     "ThunderRollMixin", "CabinSoundMixin",
     "ChestAtlasMixin",
     "ExplosionPreloadMixin",

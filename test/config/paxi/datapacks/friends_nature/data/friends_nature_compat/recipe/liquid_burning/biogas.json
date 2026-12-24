@@ -1,0 +1,12 @@
+{
+  "type": "createaddition:liquid_burning",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "ratatouille:bio_gas",
+      "amount": 1000
+    }
+  ],
+  "results": [],
+  "burn_time": 4800
+}

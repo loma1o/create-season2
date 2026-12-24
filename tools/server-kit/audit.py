@@ -25,9 +25,14 @@ def audit(repo, caches):
         with zipfile.ZipFile(io.BytesIO(data)) as jar:
             if 'META-INF/neoforge.mods.toml' in jar.namelist():
                 info = tomllib.loads(jar.read('META-INF/neoforge.mods.toml').decode('utf-8-sig'))
-                for mod in info.get('mods', []):
-                    all_ids.add(mod['modId'])
+                owners = {mod['modId'] for mod in info.get('mods', [])}
+                all_ids.update(owners)
                 for mod, deps in info.get('dependencies', {}).items():
+                    # The loader binds dependencies to declared mods in this file.
+                    # Keep stray template sections visible without installing their dependencies.
+                    if mod not in owners:
+                        report['warnings'].append({'source': source, 'undeclared_dependency_owner': mod})
+                        continue
                     for dep in deps:
                         required = dep['type'] == 'required' if 'type' in dep else dep.get('mandatory', True)
                         if required and dep.get('side', 'BOTH') != 'CLIENT':
@@ -35,6 +40,26 @@ def audit(repo, caches):
             if 'META-INF/jarjar/metadata.json' in jar.namelist():
                 for nested in json.loads(jar.read('META-INF/jarjar/metadata.json')).get('jars', []):
                     inspect(jar.read(nested['path']), source + '!' + nested['path'])
+
+    # The Test index also carries local JARs directly, without a .pw.toml.
+    # Only inspect indexed entries, never stray files from the build directory.
+    index = tomllib.loads((repo / 'test/index.toml').read_text('utf-8'))
+    for entry in index['files']:
+        relative = Path(entry['file'])
+        if relative.parent != Path('mods') or relative.suffix != '.jar' or entry.get('metafile'):
+            continue
+        path = repo / 'test' / relative
+        if not path.is_file():
+            report['missing'].append(relative.name)
+            continue
+        raw = path.read_bytes()
+        algorithm = entry.get('hash-format', index['hash-format'])
+        if hashlib.new(algorithm, raw).hexdigest() != entry['hash']:
+            report['missing'].append(relative.name)
+            continue
+        inspect(raw, relative.name)
+        report['included'].append({'file': relative.name, 'metafile': None,
+                                   'sha256': hashlib.sha256(raw).hexdigest()})
 
     for metafile, meta in sorted(metas):
         if meta.get('side', 'both') == 'client':
@@ -72,6 +97,6 @@ if __name__ == '__main__':
     result = audit(Path(__file__).resolve().parents[2], args.cache)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8', newline='\n')
-    print(json.dumps({key: len(result[key]) for key in ['included', 'excluded_client', 'missing', 'required_dependency_errors']}))
+    print(json.dumps({key: len(result[key]) for key in ['included', 'excluded_client', 'missing', 'required_dependency_errors', 'warnings']}))
     print(json.dumps({'missing': result['missing'], 'dependencies': result['required_dependency_errors']}))
     raise SystemExit(bool(result['missing'] or result['required_dependency_errors']))

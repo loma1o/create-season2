@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "createmetalwork:enabled",
+      "id": "netherite_scrap_dust"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:netherite_scrap"
+    }
+  ],
+  "processing_time": 400,
+  "results": [
+    {
+      "id": "createmetalwork:netherite_scrap_dust"
+    }
+  ]
+}

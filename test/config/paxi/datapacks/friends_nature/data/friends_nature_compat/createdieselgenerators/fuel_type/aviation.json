@@ -1,0 +1,20 @@
+{
+  "fluid": "#friends_nature_compat:aviation",
+  "sound_pitch": 1.1,
+  "burner_multiplier": 0.9,
+  "normal": {
+    "speed": 128,
+    "strength": 5120,
+    "burn_rate": 0.045
+  },
+  "modular": {
+    "speed": 128,
+    "strength": 7168,
+    "burn_rate": 0.045
+  },
+  "huge": {
+    "speed": 256,
+    "strength": 12800,
+    "burn_rate": 0.045
+  }
+}

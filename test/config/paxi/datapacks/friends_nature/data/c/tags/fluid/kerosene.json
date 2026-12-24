@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
-    "aeroengineering:aviation_kerosene"
+    "aeroengineering:aviation_kerosene",
+    {
+      "id": "aeroengineering:flowing_aviation_kerosene",
+      "required": false
+    }
   ]
 }

@@ -15,6 +15,9 @@ import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
 @Mixin(value = WeatherStationScreen.class, remap = false)
 abstract class StationScreenMixin {
+    @Redirect(method="render",at=@At(value="INVOKE",target=
+        "Ljava/lang/String;format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;"))
+    private String friends$bars(String text,Object[] args){return friends.maritime.FaceUnits.bar(text,args);}
     @Shadow @Final private WeatherStationBlockEntity station;
 
     @Shadow @Final private Smoothed displayTemp;
@@ -33,8 +36,9 @@ abstract class StationScreenMixin {
         "Lnet/antopfr/advancedweather/compat/catnip/Smoothed;getValue(F)F"), require = 4)
     private float instrumentValue(Smoothed field, float partialTick) {
         var level = station.getLevel();
-        if (field == displayTemp) return ClientAtmosphereState.getLocalTemperatureAt(level, friends$position(SensorType.THERMOMETER));
-        if (field == displayPressure) return ClientAtmosphereState.getLocalPressureAt(level, friends$position(SensorType.BAROMETER));
+        if (field == displayTemp) return friends.maritime.ClientReadings.sensor(level,
+            friends.maritime.Readings.stationPos(level,station.getBlockPos(),SensorType.THERMOMETER));
+        if (field == displayPressure) return friends.maritime.Readings.inHpa(level,ClientAtmosphereState.getLocalPressureAt(level, friends$position(SensorType.BAROMETER)));
         if (field == displayHumidity) return ClientAtmosphereState.getLocalHumidityAt(level, friends$position(SensorType.HYGROMETER));
         if (field == displayWind) return Wind.atInstrument(level, station.getBlockPos()).speedKmh();
         return field.getValue(partialTick);

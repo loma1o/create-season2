@@ -1,0 +1,12 @@
+{
+  "type": "createaddition:liquid_burning",
+  "ingredients": [
+    {
+      "type": "neoforge:tag",
+      "tag": "c:methanol",
+      "amount": 1000
+    }
+  ],
+  "results": [],
+  "burn_time": 7000
+}
