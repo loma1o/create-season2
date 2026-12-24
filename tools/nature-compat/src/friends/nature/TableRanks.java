@@ -2,14 +2,23 @@ package friends.nature;
 
 import java.util.*;
 
-/** World-wide totals. Only dish ids and player identity survive a restart.
+/** Lifetime ranks and a bounded, chronological window of the last actual servings per player.
  * A change of name, model, component or stack size is not a new dish. */
 public final class TableRanks {
     private TableRanks(){}
     public static final int PAGE=5;
-    public record Row(int rank,String name,long score,boolean self){}
+    public static final int WINDOW=250;
+    public record Favorite(String dish,int hits,int sample){
+        public static final Favorite NONE=new Favorite("",0,0);
+        public Favorite {
+            if(sample<0||sample>WINDOW||hits<0||hits>sample||(sample==0)!=(hits==0)||(sample==0)!=dish.isEmpty())
+                throw new IllegalArgumentException("Invalid favorite serving counts");
+        }
+        public boolean empty(){return sample==0;}
+    }
+    public record Row(int rank,String name,long score,boolean self,Favorite favorite){}
     public record Board(int page,int size,long ownServings,int ownDishes,int servingRank,int dishRank,
-                        List<Row> servings,List<Row> dishes){
+                        List<Row> servings,List<Row> dishes,Favorite favorite){
         public int pages(){return pageCount(size);}
     }
     public static int pageCount(int players){return Math.max(1,1+(players-1)/PAGE);}
@@ -17,7 +26,26 @@ public final class TableRanks {
         String name;
         long count;
         final SortedSet<String> dishes=new TreeSet<>();
+        final Deque<String> recent=new ArrayDeque<>();
+        private Favorite cached=Favorite.NONE;
         Diner(String name){this.name=clean(name);}
+        void remember(String food){
+            if(recent.size()==WINDOW)recent.removeFirst();
+            recent.addLast(food);
+            cached=null;
+        }
+        Favorite favorite(){
+            if(cached!=null)return cached;
+            var frequencies=new HashMap<String,Integer>();
+            String winner="";
+            int best=0;
+            // Oldest first: the last dish to reach the winning count wins a tie.
+            for(String food:recent){
+                int n=frequencies.merge(food,1,Integer::sum);
+                if(n>=best){winner=food;best=n;}
+            }
+            return cached=new Favorite(winner,best,recent.size());
+        }
         private static String clean(String name){
             StringBuilder plain=new StringBuilder();
             name.codePoints().filter(c->!Character.isISOControl(c)&&c!=167&&Character.getType(c)!=Character.FORMAT)
@@ -27,12 +55,12 @@ public final class TableRanks {
     }
     private record Score(UUID id,String name,long value,int rank){}
     private record Order(List<Score> rows,Map<UUID,Integer> ranks){
-        List<Row> slice(int page,UUID viewer){
+        List<Row> slice(int page,UUID viewer,Book book){
             int start=page*PAGE;
             var shown=new ArrayList<Row>(PAGE);
             for(int i=start;i<rows.size()&&i-start<PAGE;i++){
                 var row=rows.get(i);
-                shown.add(new Row(row.rank,row.name,row.value,row.id.equals(viewer)));
+                shown.add(new Row(row.rank,row.name,row.value,row.id.equals(viewer),book.favorite(row.id)));
             }
             return List.copyOf(shown);
         }
@@ -62,7 +90,12 @@ public final class TableRanks {
             d.name=Diner.clean(name);
             if(d.count<Long.MAX_VALUE)d.count++;
             d.dishes.add(food);
+            d.remember(food);
             invalidate();
+        }
+        public Favorite favorite(UUID player){
+            var diner=diners.get(player);
+            return diner==null?Favorite.NONE:diner.favorite();
         }
         public boolean rename(UUID id,String name){
             var d=diners.get(id);
@@ -79,14 +112,20 @@ public final class TableRanks {
             Diner d=diners.get(viewer);
             return new Board(page,size,d==null?0:d.count,d==null?0:d.dishes.size(),
                     total.ranks.getOrDefault(viewer,0),kinds.ranks.getOrDefault(viewer,0),
-                    total.slice(page,viewer),kinds.slice(page,viewer));
+                    total.slice(page,viewer,this),kinds.slice(page,viewer,this),favorite(viewer));
         }
         void each(java.util.function.BiConsumer<UUID,Diner> visitor){diners.forEach(visitor);}
-        void restore(UUID id,String name,long count,Collection<String> dishes){
+        void restore(UUID id,String name,long count,Collection<String> dishes,List<String> recent){
             if(count<=0)return;
             var d=new Diner(name);
             for(String key:dishes)if(!key.isBlank())d.dishes.add(key);
             d.count=Math.max(count,d.dishes.size());
+            // An old world has aggregate counts but no timeline. Never infer one from a sorted set.
+            int keep=(int)Math.min(d.count,WINDOW);
+            for(int i=Math.max(0,recent.size()-keep);i<recent.size();i++){
+                String key=recent.get(i);
+                if(d.dishes.contains(key))d.remember(key);
+            }
             diners.put(id,d);
             invalidate();
         }

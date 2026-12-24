@@ -16,6 +16,8 @@ public final class Cookbook {
         void rect(int x,int y,int width,int height,int colour);
         void text(String label,int x,int y,int width,int colour,boolean centered);
         void icon(int icon,int x,int y);
+        void dish(String id,int x,int y);
+        String dishName(String id);
         String tr(String key);
     }
     public record Summary(float[] groups,int tier,String[] bonuses){}
@@ -24,7 +26,7 @@ public final class Cookbook {
     }
     public static final Area DIET=new Area(136,7,63,23), STATS=new Area(201,7,77,23),
         CLOSE=new Area(282,7,19,18), PREV=new Area(220,192,20,17), NEXT=new Area(278,192,20,17),
-        BENEFITS=new Area(200,158,91,16);
+        BENEFITS=new Area(200,158,91,16), FAVORITE=new Area(11,190,288,19);
     static int groupAt(int a,int b){
         return a>=12&&a<186&&b>=53&&b<183?(b-53)/26:-1;
     }
@@ -95,7 +97,23 @@ public final class Cookbook {
             box(at,t-1,1,9,over?INK:0xff795c36);box(at-1,t-1,3,1,WOOD);
         }
     }
-    private void diet(Summary summary){
+    private void favoriteStrip(TableRanks.Favorite f){
+        boolean hover=FAVORITE.has(mx,my);
+        if(hover)panel(11,190,288,19,PAPER);
+        box(16,196,3,1,RED);box(21,196,3,1,RED);
+        box(15,197,10,3,RED);box(16,197,2,1,0xffffac81);
+        for(int i=0;i<4;i++)box(16+i,200+i,8-2*i,1,RED);
+        line(tr("favorite"),29,196,85,RED);
+        if(f==null||f.empty()){
+            line(tr(f==null?"loading":"firstBite"),118,196,177,FADE);
+            return;
+        }
+        g.dish(f.dish(),116,191);
+        line(g.dishName(f.dish()),136,196,110,INK);
+        panel(249,192,48,15,hover?DARK:GREEN);
+        center(f.hits()+"/"+f.sample(),250,196,46,hover?GOLD:CREAM);
+    }
+    private void diet(Summary summary,TableRanks.Favorite favorite){
         line(tr("levels"),14,39,147,GREEN);
         gem(173,41,0xffb27a2d);
         box(189,40,1,142,LINE);box(190,40,1,142,0xfffffbdf);
@@ -116,7 +134,7 @@ public final class Cookbook {
         boolean over=BENEFITS.has(mx,my);
         panel(200,158,91,16,over?0xff416450:DARK);
         center(tr("all"),203,162,85,over?CREAM:GOLD);
-        gem(16,197,EDGE);line(tr("retained"),27,196,270,FADE);
+        favoriteStrip(favorite);
     }
     private void ranks(int x,boolean variety,TableRanks.Board board){
         int c=variety?GREEN:RED;
@@ -159,9 +177,9 @@ public final class Cookbook {
         control(PREV,"<",page>0);control(NEXT,">",page+1<pages);
         center((page+1)+"/"+pages,241,197,36,INK);
     }
-    public void draw(int a,int b,Summary summary,boolean records,TableRanks.Board board){
+    public void draw(int a,int b,Summary summary,boolean records,TableRanks.Board board,TableRanks.Favorite favorite){
         mx=a;my=b;
         binding(records);
-        if(records)stats(board);else diet(summary);
+        if(records)stats(board);else diet(summary,favorite);
     }
 }

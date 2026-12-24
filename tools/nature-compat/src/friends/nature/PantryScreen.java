@@ -10,7 +10,9 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.resources.language.I18n;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.*;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -27,6 +29,8 @@ public final class PantryScreen extends AbstractContainerScreen<DietMenu> implem
     private Button previous,next;
     private boolean records;
     private TableRanks.Board board;
+    private TableRanks.Favorite favorite;
+    private final Map<String,ItemStack> dishIcons=new HashMap<>();
     private int wanted,cooldown,refresh;
     private Cookbook.Summary summary;
     private NutritionRules.Benefits effects;
@@ -53,6 +57,7 @@ public final class PantryScreen extends AbstractContainerScreen<DietMenu> implem
         next=control(Cookbook.NEXT,"next",()->turn(1));
         controls();
         updateDiet();
+        if(!records&&favorite==null)request();
     }
     private void controls(){
         previous.visible=next.visible=records;
@@ -72,11 +77,16 @@ public final class PantryScreen extends AbstractContainerScreen<DietMenu> implem
     }
     private void request(){
         if(cooldown>0)return;
-        PacketDistributor.sendToServer(new MealLedger.Request(wanted));
-        cooldown=5;refresh=board==null||board.page()!=wanted?25:100;
+        PacketDistributor.sendToServer(new MealLedger.Request(records?wanted:MealLedger.Request.PERSONAL));
+        cooldown=5;refresh=!records||board==null||board.page()!=wanted?25:100;
+    }
+    static void receiveFavorite(TableRanks.Favorite data){
+        if(Minecraft.getInstance().screen instanceof PantryScreen s&&s.board==null)s.favorite=data;
     }
     static void receive(TableRanks.Board data){
-        if(!(Minecraft.getInstance().screen instanceof PantryScreen s)||!s.records)return;
+        if(!(Minecraft.getInstance().screen instanceof PantryScreen s))return;
+        s.favorite=data.favorite();
+        if(!s.records)return;
         if(data.page()!=s.wanted&&s.wanted<data.pages())return;
         s.wanted=data.page();s.board=data;s.refresh=100;s.controls();
     }
@@ -88,7 +98,10 @@ public final class PantryScreen extends AbstractContainerScreen<DietMenu> implem
         super.containerTick();
         if(cooldown>0)cooldown--;
         if(records){if(--refresh<=0)request();}
-        else updateDiet();
+        else{
+            updateDiet();
+            if(favorite==null&&--refresh<=0)request();
+        }
     }
     private static String num(double value){
         double v=Math.round(value*100.0)/100.0;
@@ -109,7 +122,7 @@ public final class PantryScreen extends AbstractContainerScreen<DietMenu> implem
     }
     @Override protected void renderBg(GuiGraphics gg,float dt,int mx,int my){
         g=gg;
-        try{book.draw(mx-leftPos,my-topPos,summary,records,board);}
+        try{book.draw(mx-leftPos,my-topPos,summary,records,board,favorite);}
         finally{g=null;}
     }
     @Override protected void renderLabels(GuiGraphics gg,int mx,int my){}
@@ -122,6 +135,29 @@ public final class PantryScreen extends AbstractContainerScreen<DietMenu> implem
         g.drawString(font,visible,leftPos+x+(align?(width-font.width(visible))/2:0),topPos+y,c,false);
     }
     @Override public void icon(int icon,int x,int y){g.renderFakeItem(icons[icon],leftPos+x,topPos+y);}
+    private ItemStack stack(String id){
+        return dishIcons.computeIfAbsent(id,key->{
+            var location=ResourceLocation.tryParse(key);
+            return location==null?ItemStack.EMPTY:
+                BuiltInRegistries.ITEM.getOptional(location).map(ItemStack::new).orElse(ItemStack.EMPTY);
+        });
+    }
+    @Override public void dish(String id,int x,int y){
+        var item=stack(id);
+        g.renderFakeItem(item.isEmpty()?icons[5]:item,leftPos+x,topPos+y);
+    }
+    @Override public String dishName(String id){
+        var item=stack(id);
+        return item.isEmpty()?id:item.getHoverName().getString();
+    }
+    private void favoriteTip(List<Component> tip,TableRanks.Favorite f){
+        if(f==null)return;
+        if(f.empty())tip.add(Component.translatable(PREFIX+"noFavorite").withStyle(ChatFormatting.GRAY));
+        else{
+            tip.add(Component.literal(tr("favorite")+" · "+dishName(f.dish())).withStyle(ChatFormatting.GOLD));
+            tip.add(Component.translatable(PREFIX+"frequency",f.hits(),f.sample()));
+        }
+    }
     @Override public void render(GuiGraphics gg,int mx,int my,float dt){
         super.render(gg,mx,my,dt);
         int x=mx-leftPos,y=my-topPos;
@@ -134,8 +170,12 @@ public final class PantryScreen extends AbstractContainerScreen<DietMenu> implem
                     var row=rows.get(pos);
                     tip.add(Component.literal("#"+row.rank()+"  "+row.name()).withStyle(ChatFormatting.GOLD));
                     tip.add(Component.literal(tr(x<155?"servings":"kinds")+"  "+row.score()));
+                    favoriteTip(tip,row.favorite());
                 }
-                if(y>=161&&y<=181)tip.add(Component.literal(tr("you")+"  "+board.ownServings()+" / "+board.ownDishes()));
+                if(y>=161&&y<181&&((x>=12&&x<151)||(x>=159&&x<298))){
+                    tip.add(Component.literal(tr("you")+"  "+board.ownServings()+" / "+board.ownDishes()));
+                    favoriteTip(tip,board.favorite());
+                }
             }
             if(y>=190&&y<211&&x>=10&&x<214){
                 tip.add(Component.translatable(PREFIX+"scope"));
@@ -157,6 +197,12 @@ public final class PantryScreen extends AbstractContainerScreen<DietMenu> implem
                 for(int n=0;n<vals.length;n++)
                     tip.add(Component.translatable("attribute.name.generic."+ATTR[n]).append("  "+plus(vals[n],n==2||n==3)));
                 tip.add(Component.translatable(PREFIX+"groupHint").withStyle(ChatFormatting.GRAY));
+                tip.add(Component.translatable(PREFIX+"retained").withStyle(ChatFormatting.GRAY));
+            }
+            if(Cookbook.FAVORITE.has(x,y)){
+                favoriteTip(tip,favorite);
+                tip.add(Component.translatable(PREFIX+"window",TableRanks.WINDOW).withStyle(ChatFormatting.GRAY));
+                tip.add(Component.translatable(PREFIX+"recentTie").withStyle(ChatFormatting.GRAY));
             }
         }
         if(!tip.isEmpty())gg.renderComponentTooltip(font,tip,mx,my);
