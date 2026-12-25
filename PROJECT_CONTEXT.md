@@ -2,6 +2,7 @@
 
 Minecraft Java 1.21.1 / NeoForge 21.1.256 / JDK 21. Packwiz Test distribution is under `test/`; `test/pack.toml` is the release version authority. Origin: https://github.com/loma1o/create-season2.git.
 
+- Test 0.7.6 / Friends Russian 1.0.1 adds Russian Shift hints for CC:Tweaked computers and turtles. Keep CraftOS input and ROM intact (byte-wide terminal). The Create Deep Dark template uses an intentional empty line after the title. Check pinned inline editor labels when updating Gadgets & Gizmos.
 - Test 0.7.5 adds client-only Russian localization in `tools/russian/`. See its README for resource layers and binding checks. Keep mod names, command literals and guide links intact. OPAC tooltip defaults need Java argument checks. Offline loading and language switching passed. In-game layout still needs a visual check.
 - `tools/maritime-weather/` builds the custom weather compatibility mod. `artifacts/` holds shipped JARs. Build from the parent workspace with `python -B outputs/prism-season2-pilot/tools/maritime-weather/build.py work/test0314-sea/compile.txt work/test046/cameramonitoring-neoforge-1.21.1-1.6.8.jar`; requires JDK 21 on PATH and that machine-specific pinned dependency classpath. Build updates the mod metafile; refresh index file hashes and pack index hash afterwards.
 - `SEZON-2-AUDIT-RU.txt` is the shared season plan. Detailed historical local notes and the Russian handoff are in the parent workspace's `PROJECT_CONTEXT.md` and `outputs/CREATE-FRIENDS-HANDOFF-RU.md`.

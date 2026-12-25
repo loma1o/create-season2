@@ -68,6 +68,13 @@ public final class PrintedTest {
         check(PrintedText.notice(Component.translatable("chat.type.text",person,notice)).getSiblings().isEmpty(),"Chat");
         var event = Component.literal("Your ant queen died, and the colony is now no longer able to repopulate.");
         check(PrintedText.notice(event).getString().contains("муравьиная матка"), "Missing system message");
+        var market = Component.literal("Market Day is over. The stalls are packed up until next week.");
+        check(PrintedText.notice(market).getString().startsWith("Рыночный день закончился."), "MCA market");
+        var clickable = market.copy().setStyle(Style.EMPTY.withClickEvent(
+                new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, "/help")));
+        check(PrintedText.notice(clickable) == clickable, "Clickable alert changed");
+        var danger = Component.literal("§cBeware... this boss can be destructive to terrain");
+        check(PrintedText.notice(danger).getString().startsWith("§cОсторожно!"), "Boss warning color");
         var composite = event.copy().append(person);
         check(PrintedText.notice(composite)==composite,"Unsafe partial match");
         var systemName = event.copy().setStyle(Style.EMPTY.withInsertion("player"));

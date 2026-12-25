@@ -3,6 +3,7 @@ package friends.russian;
 import net.minecraft.client.resources.language.ClientLanguage;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackLocationInfo;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PackType;
@@ -19,6 +20,26 @@ import java.util.TreeMap;
 
 /** Offline. Takes original resource layers followed by the extracted Russian resourcepack. */
 public final class LanguageTest {
+    private static void computerHelp() {
+        for (String id : List.of("computer_normal", "computer_advanced", "computer_command",
+                "pocket_computer_normal", "pocket_computer_advanced", "turtle_normal", "turtle_advanced")) {
+            var lines = new ArrayList<Component>();
+            PrintedText.computerHelp(ResourceLocation.fromNamespaceAndPath("computercraft", id), lines);
+            var expected = List.of("programs", "help index", id.startsWith("turtle_") ? "help turtle" : "help programming",
+                    "edit hello", "hello");
+            if (lines.size() != expected.size()) throw new AssertionError(id);
+            for (int i = 0; i < lines.size(); i++) {
+                var text = lines.get(i).getString();
+                if (!text.startsWith(expected.get(i) + " — ") || !text.matches(".*[а-яё].*"))
+                    throw new AssertionError(id + " " + text);
+            }
+        }
+        var untouched = new ArrayList<Component>();
+        PrintedText.computerHelp(ResourceLocation.fromNamespaceAndPath("computercraft", "monitor_normal"), untouched);
+        PrintedText.computerHelp(ResourceLocation.fromNamespaceAndPath("example", "computer_normal"), untouched);
+        if (!untouched.isEmpty()) throw new AssertionError("Unexpected computer hint");
+    }
+
     public static void main(String[] args) throws Exception {
         var packs = new ArrayList<PackResources>();
         for (String folder : args) {
@@ -57,6 +78,7 @@ public final class LanguageTest {
 
             var previous = Language.getInstance();
             var label = ScreenText.label(Component.literal("Discovered Essences"));
+            var newFile = ScreenText.label(Component.literal("New File"));
             var nexus = ScreenText.label(Component.literal("Warp Nexus"));
             var effect = Component.translatable("effect.simplyswords.gloam_grasp");
             var reader = Component.translatable("block.create_optical.beam_reader");
@@ -65,6 +87,15 @@ public final class LanguageTest {
                 for (var language : List.of(en, ru, en, ru)) {
                     Language.inject(language);
                     boolean russian = language == ru;
+                    if (!newFile.getString().equals(russian ? "Новый файл" : "New File"))
+                        throw new AssertionError("Script editor label " + newFile.getString());
+                    if (russian) {
+                        computerHelp();
+                        String echo = "item.create_deep_dark.echo_upgrade_smithing_template.description_";
+                        if (!"§7Эхо-улучшение".equals(ru.getOrDefault(echo + "0", ""))
+                                || !"".equals(ru.getOrDefault(echo + "1", "missing")))
+                            throw new AssertionError("Duplicate or missing Echo template header");
+                    }
                     if (!label.getString().equals(russian ? "Открытые эссенции" : "Discovered Essences"))
                         throw new AssertionError("Cached label " + label.getString());
                     if (!nexus.getString().equals(russian ? "Узел телепортации" : "Warp Nexus"))

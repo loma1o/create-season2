@@ -52,6 +52,9 @@ def signature(text):
 
 CLAIM_HINT = "gui.xaero_pac_player_config_tooltip_playerConfig."
 CLAIM_GROUP = CLAIM_HINT + "claims.protection.exceptions.groups."
+# Create Deep Dark adds both entries to the list. Its English second line is a
+# spacer, but the upstream Russian file repeats the title in English there.
+ECHO_SPACER = "item.create_deep_dark.echo_upgrade_smithing_template.description_1"
 
 
 def source_signature(key, text):
@@ -103,7 +106,7 @@ def check(resources=RESOURCES, sources=()):
                 languages.add(match[1])
                 for key, text in data.items():
                     require(key not in language, f"Ambiguous language key {key}")
-                    require(text, f"Empty translation {key}")
+                    require(text or key == ECHO_SPACER, f"Empty translation {key}")
                     language[key] = text
             else:
                 require(PATCHOULI.fullmatch(asset) and isinstance(data.get("name"), str),
@@ -128,6 +131,7 @@ def check(resources=RESOURCES, sources=()):
     require(len(lookups["screens"]) >= 200 and all(v in language for v in lookups["screens"].values()),
             "Missing translations for screen labels")
     require("friends_russian.active" in language, "Missing RU activation marker")
+    require(language.get(ECHO_SPACER) == "", "Echo template spacer must suppress the duplicate title")
     hints = {k: v for k, v in language.items() if k.startswith(CLAIM_HINT)}
     require(len(hints) == 98 and sum(k.startswith(CLAIM_GROUP) for k in hints) == 20,
             "Check OPAC option comments and argument lists")

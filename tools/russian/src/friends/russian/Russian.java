@@ -1,7 +1,9 @@
 package friends.russian;
 
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
@@ -47,6 +49,9 @@ public final class Russian {
     private static void tooltip(ItemTooltipEvent event) {
         var stack = event.getItemStack();
         if (!active()) return;
+        if (event.getEntity() != null && Screen.hasShiftDown()) {
+            PrintedText.computerHelp(BuiltInRegistries.ITEM.getKey(stack.getItem()), event.getToolTip());
+        }
         var data = stack.get(DataComponents.CUSTOM_DATA);
         if (data != null && data.contains("reelrivals")) {
             PrintedText.equipment(event.getToolTip(), stack.has(DataComponents.CUSTOM_NAME));

@@ -190,7 +190,7 @@ import org.spongepowered.asm.mixin.injection.At;
 })
 abstract class ScreenLabelsMixin {
     @ModifyExpressionValue(method = {
-            "<clinit>", "<init>*", "addBehaviours", "addMouseOverText", "addMultiSelectionContextMenuItems",
+            "<clinit>", "<init>*", "accept", "action", "addBehaviours", "addMouseOverText", "addMultiSelectionContextMenuItems",
             "addThrusterDetails", "addToTooltip", "addWidgets", "appendHoverText", "appendTooltip", "assemble",
             "browserEntryTooltip", "build", "buildCategory", "buildContents", "buildContribution",
             "buildDetail", "buildGroup", "buildListScreen", "buildTooltip", "capture", "closeEditor",
@@ -198,7 +198,7 @@ abstract class ScreenLabelsMixin {
             "createFortuneDetails", "createHeader", "createItemLoreRecipe", "createRemoveLoreRecipe",
             "createSusRecipe", "depositsCategory", "dimensionsButton", "draw", "drawComputeAdviceButton",
             "drawHudContents", "drawImageReference", "drawMonitor", "drawTextPopups", "execute*",
-            "expressionBox", "fail", "find", "format", "general", "generateCraterTable", "getAdvancementTitle",
+            "export", "expressionBox", "fail", "find", "format", "general", "generateCraterTable", "getAdvancementTitle",
             "getAltTitle", "getConditionNotMetMessage", "getCustomTooltip", "getDefaultAdditionalTooltip",
             "getDisplay", "getDisplayName", "getError", "getName", "getSpellContextAdditionalTooltip",
             "getTitle", "init", "initChannels", "initSprings", "itemRow", "lambda$bool$184",

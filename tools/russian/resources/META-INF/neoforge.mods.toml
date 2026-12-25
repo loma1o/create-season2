@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="friends_russian"
-version="1.0.0"
+version="1.0.1"
 displayName="Create Friends Russian"
 description="Русские названия, справочники и подсказки для Create Friends. Активны при выборе русского языка."
 

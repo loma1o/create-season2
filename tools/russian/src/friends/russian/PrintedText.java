@@ -1,7 +1,9 @@
 package friends.russian;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.PlainTextContents;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,6 +30,29 @@ public final class PrintedText {
     }
 
     private PrintedText() {}
+
+    // CraftOS uses a byte-wide terminal. Keep its ROM, shell and input unchanged.
+    static void computerHelp(ResourceLocation item, List<Component> lines) {
+        if (!"computercraft".equals(item.getNamespace())) return;
+        boolean turtle;
+        switch (item.getPath()) {
+            case "computer_normal", "computer_advanced", "computer_command",
+                    "pocket_computer_normal", "pocket_computer_advanced" -> turtle = false;
+            case "turtle_normal", "turtle_advanced" -> turtle = true;
+            default -> { return; }
+        }
+        command(lines, "programs", "programs");
+        command(lines, "index", "help index");
+        if (turtle) command(lines, "turtle", "help turtle");
+        else command(lines, "programming", "help programming");
+        command(lines, "edit", "edit hello");
+        command(lines, "run", "hello");
+    }
+
+    private static void command(List<Component> lines, String key, String input) {
+        var literal = Component.literal(input).withStyle(ChatFormatting.AQUA);
+        lines.add(Component.translatable("friends_russian.cc." + key, literal).withStyle(ChatFormatting.GRAY));
+    }
 
     public static Component advancement(Component source) {
         if (!Russian.active() || !(source.getContents() instanceof PlainTextContents text) || text.text().isEmpty()) {

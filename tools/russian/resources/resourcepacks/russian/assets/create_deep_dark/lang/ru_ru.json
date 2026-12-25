@@ -1,11 +1,12 @@
 {
   "item.create_deep_dark.echo_upgrade_smithing_template": "Кузнечный шаблон",
   "item.create_deep_dark.echo_upgrade_smithing_template.description_0": "§7Эхо-улучшение",
+  "item.create_deep_dark.echo_upgrade_smithing_template.description_1": "",
   "item.create_deep_dark.echo_upgrade_smithing_template.description_2": "§7Применяется к:",
-  "item.create_deep_dark.echo_upgrade_smithing_template.description_3": "§9Незеритовое снаряжение",
+  "item.create_deep_dark.echo_upgrade_smithing_template.description_3": "§9 Незеритовое снаряжение",
   "item.create_deep_dark.echo_upgrade_smithing_template.description_4": "§7Материалы:",
-  "item.create_deep_dark.echo_upgrade_smithing_template.description_5": "§9слиток эха",
-  "item.create_deep_dark.echo_upgrade_smithing_template.description_6": "§9слиток эха",
-  "item.create_deep_dark.echo_upgrade_smithing_template.description_7": "§9слиток эха",
+  "item.create_deep_dark.echo_upgrade_smithing_template.description_5": "§9 Слиток эха",
+  "item.create_deep_dark.echo_upgrade_smithing_template.description_6": "§9 Слиток эха",
+  "item.create_deep_dark.echo_upgrade_smithing_template.description_7": "§9 Слиток эха",
   "item_group.create_deep_dark.create_deep_dark": "Create: Deep Dark"
 }
