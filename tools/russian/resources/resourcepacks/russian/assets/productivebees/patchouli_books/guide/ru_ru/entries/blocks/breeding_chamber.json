@@ -1,0 +1,12 @@
+{
+  "name": "Камера разведения",
+  "icon": "productivebees:breeding_chamber",
+  "category": "productivebees:blocks",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "productivebees:breeding_chamber",
+      "text": "В камере разведения пчёлы в безопасности. Поместите внутрь двух пчёл и нужные каждому виду предметы для размножения. Подведите энергию и запаситесь пустыми клетками для потомства. Улучшения скорости ускорят процесс."
+    }
+  ]
+}

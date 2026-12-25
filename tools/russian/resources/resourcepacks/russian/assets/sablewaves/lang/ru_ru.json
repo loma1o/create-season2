@@ -1,0 +1,8 @@
+{
+  "block.sablewaves.anchor": "Якорь",
+  "block.sablewaves.barometer": "Барометр",
+  "block.sablewaves.current_locator": "Определитель течения",
+  "block.sablewaves.tide_clock": "Приливные часы",
+  "item.sablewaves.sea_almanac": "Морской альманах",
+  "itemGroup.sablewaves": "Sable Waves"
+}

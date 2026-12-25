@@ -1,0 +1,10 @@
+{
+  "block.createdieselgenerators.andesite_girder_strut": "Распорка андезитовой балки",
+  "createdieselgenerators.actionbar.distillation_controller.too_short": "Башня перегонки слишком низкая! Минимальная высота: %s",
+  "createdieselgenerators.display_source.pumpjack_oil_amount": "Количество нефти",
+  "createdieselgenerators.hint.distiller_full": "Похоже, что у этой _Башни для дистилляции_ полный выходной бак. Убедитесь, что у каждого _Танка_ достаточно места для выходов.",
+  "createdieselgenerators.hint.distiller_full.title": "Выходной бак полон",
+  "item.createdieselgenerators.lighter.tooltip.behaviour3": "Меняет _облик_ зажигалки.",
+  "item.createdieselgenerators.lighter.tooltip.condition3": "При переименовании",
+  "itemGroup.cdg_creative_tab": "Create: Diesel Generators"
+}

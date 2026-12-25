@@ -1,0 +1,7 @@
+{
+  "despawntweaks.configuration.Structures": "Структуры",
+  "despawntweaks.configuration.StructuresMods": "СтруктурыМодов",
+  "despawntweaks.configuration.allowEquipmentDrops": "Разрешить выпадение экипировки",
+  "despawntweaks.configuration.allowMobsSpawnedBySpawnersToDespawn": "Разрешить исчезновение мобов, спавненных спавнерами",
+  "despawntweaks.configuration.enableLetMeDespawnOptimization": "Включить оптимизацию «Позвольте мне исчезнуть»"
+}

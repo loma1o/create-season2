@@ -1,0 +1,9 @@
+{
+  "balm.configuration.exampleCategory": "Пример категории",
+  "config.jade.plugin_balm.jade": "Balm",
+  "disconnect.balm.mod_missing_on_client": "У вас не установлен %s. Пожалуйста, установите версию %s версии %s для игры на этом сервере.",
+  "disconnect.balm.mod_missing_on_server": "На сервере не установлен %s. Пожалуйста, удалите мод из вашей игры или установите его также на сервере.",
+  "disconnect.balm.mod_version_mismatch": "Несоответствие версий для %s. Сервер ожидает версию %s, но у вас сейчас установлена %s. Пожалуйста, установите правильную версию.",
+  "tag.item.c.chests.chests": "Деревянные сундуки",
+  "tag.item.c.cooking_oil": "Кулинарное масло"
+}

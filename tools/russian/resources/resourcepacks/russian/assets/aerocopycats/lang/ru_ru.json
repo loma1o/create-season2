@@ -1,0 +1,12 @@
+{
+  "aerocopycats.configuration.items": "Список предметов",
+  "aerocopycats.configuration.logDirtBlock": "Логировать блок земли",
+  "aerocopycats.configuration.magicNumber": "Магическое число",
+  "aerocopycats.configuration.magicNumberIntroduction": "Текст магического числа",
+  "aerocopycats.configuration.section.aerocopycats.common.toml": "aero_copycats Настройки",
+  "aerocopycats.configuration.section.aerocopycats.common.toml.title": "aero_copycats Настройки",
+  "aerocopycats.configuration.title": "aero_copycats Настройки",
+  "block.aerocopycats.example_block": "Блок для примера",
+  "item.aerocopycats.example_item": "Пример предмета",
+  "itemGroup.aerocopycats": "Примеры предметов"
+}

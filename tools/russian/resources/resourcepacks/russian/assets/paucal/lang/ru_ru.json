@@ -1,0 +1,16 @@
+{
+  "command.paucal.contributor": "%s — соучастник! Уровень патрона: %s. Разработчик: %s. Всего записей: %s.",
+  "command.paucal.contributor.not_contributor": "%s не является соучастником",
+  "command.paucal.patSelf.bad_count": "Должно было совпасть ровно с 1 игроком, но вместо этого получено %s",
+  "command.paucal.patSelf.disabled": "Голова поглаживания отключена в конфигурации.",
+  "command.paucal.patSelf.err": "%s не был соучастником или не имел звука поглаживания головы",
+  "command.paucal.patSelf.ok": "Воспроизведён звук поглаживания для %s",
+  "command.paucal.reload": "Перезагрузка соучастников...",
+  "command.paucal.reload.disabled": "Соучастники отключены в конфигурации.",
+  "dedented": ">>> |    Это тест многострочного текста! ура. ура. Поехали. |    Lorem ipsum dolor sic amet foobar foobar hunoz |    Ядовитые яблоки ядовитые черви",
+  "gamerule.paucal:allowHeadpats": "[PAUCAL] Разрешить поглаживание головы",
+  "message.paucal.patron": "Привет, %s! Спасибо за поддержку меня на §6Patreon§r и помощь в создании новых замечательных модов Minecraft. :] --petrak@",
+  "paucal.subtitles.pet": "Игрок получает поглаживание головы",
+  "stat.paucal.headpats_gotten": "Получено поглаживаний",
+  "stat.paucal.players_patted": "Выдано поглаживаний"
+}

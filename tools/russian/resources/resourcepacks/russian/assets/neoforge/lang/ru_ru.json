@@ -1,0 +1,7 @@
+{
+  "neoforge.configgui.forgeLightPipelineEnabled": "NeoForge Световой трубопровод",
+  "neoforge.controlsgui.alt": "ALT + %s",
+  "neoforge.controlsgui.control": "CTRL + %s",
+  "neoforge.controlsgui.control.mac": "CMD + %s",
+  "neoforge.controlsgui.shift": "SHIFT + %s"
+}

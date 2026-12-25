@@ -1,0 +1,11 @@
+{
+  "block.netherdepthsupgrade.crimson_kelp_plant": "Стебель багровой ламинарии",
+  "block.netherdepthsupgrade.warped_kelp_plant": "Стебель искажённой ламинарии",
+  "entity.netherdepthsupgrade.eyeball_fish": "Рыба-глаз",
+  "item.netherdepthsupgrade.glowdine_spawn_egg": "Яйцо призыва светорыбы",
+  "item.netherdepthsupgrade.lava_pufferfish_spawn_egg": "Яйцо призыва лавобрюха",
+  "item.netherdepthsupgrade.magmacubefish_spawn_egg": "Яйцо призыва рыбы-магмакуба",
+  "item.netherdepthsupgrade.searing_cod_spawn_egg": "Яйцо призыва огненной трески",
+  "itemGroup.netherdepthsupgrade_fish": "Nether Depths Upgrade • Рыба",
+  "itemGroup.netherdepthsupgrade_food": "Nether Depths Upgrade • Еда"
+}

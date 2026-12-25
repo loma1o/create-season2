@@ -1,0 +1,15 @@
+{
+  "block.mcavillagejobs.feed_trough": "Кормушка",
+  "block.mcavillagejobs.lumber_bench": "Верстак лесоруба",
+  "block.mcavillagejobs.miner_bench": "Верстак шахтёра",
+  "block.mcavillagejobs.watch_post": "Сторожевой пост",
+  "entity.minecraft.villager.lumberjack": "Дровосек",
+  "entity.minecraft.villager.mcavillagejobs.lumberjack": "Дровосек",
+  "entity.minecraft.villager.mcavillagejobs.miner": "Шахтёр",
+  "entity.minecraft.villager.mcavillagejobs.night_watch": "Ночной караул",
+  "entity.minecraft.villager.mcavillagejobs.rancher": "Пастух",
+  "entity.minecraft.villager.miner": "Шахтёр",
+  "entity.minecraft.villager.night_watch": "Ночной караул",
+  "entity.minecraft.villager.rancher": "Пастух",
+  "itemGroup.mcavillagejobs.main": "MCA Village Jobs"
+}

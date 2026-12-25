@@ -1,0 +1,15 @@
+{
+  "commands.aerocouriers.help.line": "/couriers %s — %s",
+  "ui.aerocouriers.admin.player.xp_add": "Опыт +100",
+  "ui.aerocouriers.admin.player.xp_set": "Опыт = 500",
+  "ui.aerocouriers.coin.bevel.en": "Фаска",
+  "ui.aerocouriers.coin.cog.en": "Ког",
+  "ui.aerocouriers.coin.crown.en": "Корона",
+  "ui.aerocouriers.coin.sprocket.en": "Звёздочка",
+  "ui.aerocouriers.coin.spur.en": "Шпора",
+  "ui.aerocouriers.coin.sun.en": "Солнце",
+  "ui.aerocouriers.create.xaero_picker": "▤ Xaero",
+  "ui.aerocouriers.profile.xp_fraction": "%s / %s опыта",
+  "ui.aerocouriers.tasks.rank.step": "%s / %s опыта",
+  "ui.aerocouriers.tutorial.xp": "+%s опыта"
+}

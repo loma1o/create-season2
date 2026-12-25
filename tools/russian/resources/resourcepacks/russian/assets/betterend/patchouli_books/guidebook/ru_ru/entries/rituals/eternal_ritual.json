@@ -1,0 +1,44 @@
+{
+  "name": "Ритуал вечности",
+  "icon": "betterend:eternal_pedestal",
+  "read_by_default": true,
+  "category": "betterend:rituals",
+  "pages": [
+    {
+      "type": "text",
+      "text": "«Домой, в Верхний мир, можно вернуться и трудным путём». $(br2)Путешествуя по Краю, вы можете наткнуться на древние руины."
+    },
+    {
+      "type": "image",
+      "text": "В центре стоит рама из $(bold)рунного флаволита$(), иногда полуразрушенная. Вокруг неё — шесть пьедесталов.",
+      "border": false,
+      "images": [
+        "betterend:textures/images/eternal_ritual/portal_structure.png"
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Это остатки величественных порталов, некогда соединявших Край и Верхний мир.$(br2)Если рама повреждена, сначала восстановите её."
+    },
+    {
+      "type": "image",
+      "text": "Затем расставьте на пьедесталах 6 $(bold)кристаллов Вечности$().",
+      "border": false,
+      "images": [
+        "betterend:textures/images/eternal_ritual/portal_frame_full.png"
+      ]
+    },
+    {
+      "type": "image",
+      "text": "Как только вы поставите последний кристалл, портал откроется.",
+      "border": false,
+      "images": [
+        "betterend:textures/images/eternal_ritual/ritual_finished.png"
+      ]
+    },
+    {
+      "type": "text",
+      "text": "$(bold)Рунный флаволит$() для ремонта рамы и $(bold)кристаллы Вечности$() можно получить с помощью $(l:rituals/infusion_ritual)ритуала наполнения$(/l)."
+    }
+  ]
+}

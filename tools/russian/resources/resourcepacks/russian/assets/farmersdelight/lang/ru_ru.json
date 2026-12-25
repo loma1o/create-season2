@@ -1,0 +1,7 @@
+{
+  "advancements.farmersdelight.root.title": "Farmer's Delight",
+  "farmersdelight.configuration.enableStackableSoupItems.tooltip": "Предметы BowlFoodItem из этого списка можно будет складывать в стопки по 16 штук, как блюда из Farmer's Delight.",
+  "farmersdelight.configuration.generateFDCropsOnVillageFarms.tooltip": "На деревенских грядках вместо обычных культур иногда будут расти культуры из Farmer's Delight.",
+  "farmersdelight.configuration.title": "Настройки Farmer's Delight",
+  "itemGroup.farmersdelight": "Farmer's Delight"
+}

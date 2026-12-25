@@ -1,0 +1,20 @@
+{
+  "aeronautics.ponder.burner_pressure.header": "Влияние давления воздуха на горелки аэростатов",
+  "aeronautics.ponder.envelope.header": "Построение аэростатов",
+  "aeronautics.ponder.gyro_pressure.header": "Влияние давления воздуха на гироскопические пропеллерные подшипники",
+  "aeronautics.ponder.gyroscopic_propeller_bearing_island.header": "Стабилизация с помощью перевёрнутых гироскопических пропеллерных подшипников",
+  "aeronautics.ponder.gyroscopic_propeller_bearing_redstone.header": "Управление гироскопическими пропеллерными подшипниками с помощью редстоун-сигнала",
+  "aeronautics.ponder.gyroscopic_propeller_bearing_stabilize.header": "Стабилизация вертолётов с помощью гироскопических пропеллерных подшипников",
+  "aeronautics.ponder.hot_air_burner.header": "Создание подъёмной силы с помощью горелки аэростата",
+  "aeronautics.ponder.levitite.header": "Левитация штуковин при помощи левитита",
+  "aeronautics.ponder.levitite_blend.header": "Кристаллизация левититовой смеси в левитит",
+  "aeronautics.ponder.miniprop_pressure.header": "Влияние давления воздуха на проппелеры",
+  "aeronautics.ponder.mounted_potato_cannon.header": "Использование стационарной картофельной пушки",
+  "aeronautics.ponder.propeller_bearing_size.header": "Конструирование пропеллеров с использованием пропеллерных подшипников",
+  "aeronautics.ponder.propeller_bearing_thrust.header": "Перемещение физических штуковин с помощью пропеллеров",
+  "aeronautics.ponder.propeller_pressure.header": "Влияние давления воздуха на пропеллерные подшипники",
+  "aeronautics.ponder.steam_vent.header": "Создание подъёмной силы с помощью парового сопла",
+  "aeronautics.ponder.vent_pressure.header": "Влияние давления воздуха на паровые сопла",
+  "aeronautics.simulated_section.aeronautics": "Аэронавтика",
+  "jukebox_song.aeronautics.cloud_skipper": "Starlotte - Cloud Skipper"
+}

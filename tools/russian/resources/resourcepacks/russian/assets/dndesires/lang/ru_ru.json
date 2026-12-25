@@ -1,0 +1,18 @@
+{
+  "block.dndesires.spud_sentry": "Картофельная турель",
+  "dndesires.keyinfo.drill_active": "Действие активного ручного бурения",
+  "dndesires.keyinfo.saw_active": "Действие ручной пилы",
+  "dndesires.spud_sentry.filter_mode": "Режим фильтра",
+  "dndesires.spud_sentry.filter_mode.anything": "Любое",
+  "dndesires.spud_sentry.filter_mode.foes": "Противники",
+  "dndesires.spud_sentry.filter_mode.neutral": "Нейтральные",
+  "dndesires.spud_sentry.filter_mode.passive": "Пассивные",
+  "dndesires.spud_sentry.filter_mode.players": "Игроки",
+  "dndesires.spud_sentry.target_mode": "Режим цели",
+  "dndesires.spud_sentry.target_mode.closest": "Ближайший",
+  "dndesires.spud_sentry.target_mode.farthest": "Дальний",
+  "dndesires.spud_sentry.target_mode.least_health": "Меньше здоровья",
+  "dndesires.spud_sentry.target_mode.most_health": "Больше здоровья",
+  "dndesires.spud_sentry.target_mode.random": "Случайный",
+  "item.dndesires.handheld_drill": "Ручная дрель"
+}

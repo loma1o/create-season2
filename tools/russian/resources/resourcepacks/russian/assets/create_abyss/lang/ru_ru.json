@@ -1,0 +1,23 @@
+{
+  "block.create_abyss.abyss_ceiling": "Свод Бездны",
+  "block.create_abyss.burning_sand": "Раскалённый песок",
+  "block.create_abyss.burning_wood": "Горящая древесина",
+  "block.create_abyss.deepslate_geothermal_vent": "Геотермальный источник в глубинном сланце",
+  "block.create_abyss.foam_rock_geothermal_vent": "Геотермальный источник в пористом камне",
+  "block.create_abyss.geothermal_vent": "Геотермальный источник",
+  "block.create_abyss.magma": "Поток магмы",
+  "create_abyss.command.no_liana_ground": "Над вами нет твердой почвы для лиан.",
+  "create_abyss.command.queue_terrain_lianas": "Очередь %s подводных лиан на местности в радиусе %s",
+  "entity.create_abyss.abyssal_cuttlefish": "Глубоководная каракатица",
+  "entity.create_abyss.isopod": "Гигантский изопод",
+  "entity.create_abyss.magmatic_snail": "Магматическая улитка",
+  "entity.create_abyss.pelican_eel": "Большерот",
+  "entity.create_abyss.segment_hitbox": "Сегмент существа",
+  "item.create_abyss.abyssal_cuttlefish_spawn_egg": "Яйцо призыва глубоководной каракатицы",
+  "item.create_abyss.isopod_spawn_egg": "Яйцо призыва гигантского изопода",
+  "item.create_abyss.magmatic_snail_spawn_egg": "Яйцо призыва магматической улитки",
+  "item.create_abyss.pelican_eel_spawn_egg": "Яйцо призыва большерота",
+  "itemGroup.create_abyss.abyss_tab": "The Abyss",
+  "jukebox_song.create_abyss.seafoam": "Канер Кребс — Морская пена",
+  "jukebox_song.create_abyss.snells_window": "Канер Кребс — Окно Снелла"
+}

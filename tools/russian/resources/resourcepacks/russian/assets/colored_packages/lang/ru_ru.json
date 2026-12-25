@@ -1,0 +1,12 @@
+{
+  "block.colored_packages.dyed_packager": "Окрашенный упаковщик",
+  "block.colored_packages.dyed_repackager": "Окрашенный переупаковщик",
+  "colored_packages.ponder.colored_packages.header": "Create Colored Packages — все варианты оформления посылок",
+  "colored_packages.ponder.dye_depot_packages.header": "Create Colored Packages — все варианты посылок Dye Depot",
+  "colored_packages.ponder.dyed_packager.header": "Create Colored Packages — цветные посылки",
+  "colored_packages.ponder.dyed_packager.text_1": "По умолчанию упаковщики создают обычные посылки.",
+  "colored_packages.ponder.dyed_packager.text_2": "Нажмите ПКМ красителем по упаковщику или переупаковщику, чтобы покрасить его.",
+  "colored_packages.ponder.dyed_packager.text_3": "Новые посылки будут цвета выбранного красителя.",
+  "colored_packages.ponder.dyed_packager.text_4": "Ведро или бутылочка воды вернёт упаковщику исходный цвет.",
+  "entity.colored_packages.colored_package": "Цветная посылка"
+}

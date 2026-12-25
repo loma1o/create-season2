@@ -1,0 +1,15 @@
+{
+  "gadgetsngizmos.configuration.lua": "Lua",
+  "gadgetsngizmos.configuration.lua.runtime": "Lua Время выполнения",
+  "gadgetsngizmos.configuration.lua.runtime.CC_TWEAKED_AUTO": "CC:Tweaked/Авто",
+  "gadgetsngizmos.configuration.lua.runtime.LUAJ": "LuaJ (Внутренний)",
+  "gadgetsngizmos.configuration.lua.runtime.tooltip": "Выберите двигатель ACC Lua. Перезагрузите мир для применения.",
+  "gadgetsngizmos.configuration.overlay": "Управление наложениями",
+  "gadgetsngizmos.configuration.overlay.showCursorHints": "Показывать подсказки курсора",
+  "gadgetsngizmos.controller.discovery.upgrade_module": "Обновить модуль",
+  "gadgetsngizmos.controller.discovery.upgrade_module.summary": "Связанная группа модулей обновления.",
+  "gadgetsngizmos.docking.binding": "Док корабля: %s (Коннектор %s)",
+  "gadgetsngizmos.overlay.hide_cursor_hints": "Скрывать подсказки курсора",
+  "gadgetsngizmos.overlay.show_cursor_hints": "Показывать подсказки курсора",
+  "key.gadgetsngizmos.tutorial": "Повторить обучающую экскурсию"
+}

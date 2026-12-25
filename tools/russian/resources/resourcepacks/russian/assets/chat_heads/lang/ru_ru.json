@@ -1,0 +1,7 @@
+{
+  "text.autoconfig.chat_heads.option.detectNameAliases": "Автоопределение алиасов имен",
+  "text.autoconfig.chat_heads.option.detectNameAliases.@Tooltip": "Это будет искать ответы на команды /realname на\nсерверах EssentialsX и автоматически добавлять для них алиас.",
+  "text.autoconfig.chat_heads.option.drawShadow": "Рендер тени",
+  "text.autoconfig.chat_heads.option.threeDeeNess": "Объёмность",
+  "text.autoconfig.chat_heads.option.threeDeeNess.@Tooltip": "Рендерит слой шляпки немного больше\nчтобы головы чата выглядели менее плоскими.\nЭто может вызвать некоторые проблемы с рендерингом."
+}

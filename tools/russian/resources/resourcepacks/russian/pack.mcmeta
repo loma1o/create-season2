@@ -1,0 +1,14 @@
+{
+  "pack": {
+    "pack_format": 34,
+    "description": "Create Friends • Русский перевод"
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "^(?:cmpackagecouriers|fintastic|mowziesmobs)$",
+        "path": "^lang/ru_ru[.]json$"
+      }
+    ]
+  }
+}

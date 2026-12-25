@@ -1,0 +1,7 @@
+{
+  "config.framedblocks.client.showCamoCraftingInJei": "Показывать рецепты камуфляжа в JEI",
+  "desc.framedblocks.framed_axe.retain_camo": "Разбитые этим топором блоки рам сохраняют камуфляж вместо того, чтобы падать отдельно",
+  "framedblocks.key.categories.framedblocks": "FramedBlocks",
+  "item.framedblocks.framed_axe": "Каркасный топор",
+  "tooltip.framedblocks.powered_saw.energy": "%s / %s FE"
+}

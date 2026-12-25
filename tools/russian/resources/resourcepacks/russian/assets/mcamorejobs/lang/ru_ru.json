@@ -1,0 +1,18 @@
+{
+  "block.mcamorejobs.apiary_table": "Стол пасечника",
+  "block.mcamorejobs.cooking_pot": "Кухонный котёл",
+  "block.mcamorejobs.fishing_rack": "Рыбацкая стойка",
+  "block.mcamorejobs.school_desk": "Школьная парта",
+  "block.mcamorejobs.training_dummy": "Тренировочный манекен",
+  "entity.minecraft.villager.cook": "Повар",
+  "entity.minecraft.villager.fisher": "Рыбак",
+  "entity.minecraft.villager.guard_captain": "Капитан охраны",
+  "entity.minecraft.villager.mcamorejobs.beekeeper": "Пчеловод",
+  "entity.minecraft.villager.mcamorejobs.cook": "Повар",
+  "entity.minecraft.villager.mcamorejobs.fisher": "Рыбак",
+  "entity.minecraft.villager.mcamorejobs.guard_captain": "Капитан охраны",
+  "entity.minecraft.villager.mcamorejobs.teacher": "Учитель",
+  "entity.minecraft.villager.teacher": "Учитель",
+  "item.mcamorejobs.schedule_book": "Книга расписаний",
+  "itemGroup.mcamorejobs.main": "MCA More Jobs"
+}

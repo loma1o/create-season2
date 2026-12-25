@@ -1,0 +1,54 @@
+{
+  "name": "Простые книги заклинаний",
+  "icon": "irons_spellbooks:iron_spell_book",
+  "category": "irons_spellbooks:root",
+  "sortnum": 1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Книги, которые можно создать",
+      "text": "Многие книги заклинаний можно сделать из обычных и магических материалов. У книг следующего ранга больше ячеек. Часто они ещё и усиливают записанные в них заклинания."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:copper_spell_book",
+      "recipe2": "irons_spellbooks:iron_spell_book"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:gold_spell_book",
+      "recipe2": "irons_spellbooks:diamond_spell_book"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:netherite_spell_book",
+      "recipe2": "irons_spellbooks:dragonskin_spell_book"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Именные книги заклинаний",
+      "text": "По всему миру спрятаны именные книги заклинаний. Тех, кто знает, где искать, ждут особые бонусы."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "irons_spellbooks:rotten_spell_book",
+      "text": "Когда-то эта книга была куда могущественнее. С тех пор страницы сгнили, уцелели лишь три. Даже так она сильнее большинства книг Верхнего мира. Ищите её там, где всё вокруг тоже давно сгнило."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "irons_spellbooks:villager_spell_book",
+      "text": "Обычная книга с толикой благословения хорошо проводит магию Света. Заслужите уважение жителей, особенно спасая пленников архизаклинателя, и рано или поздно такая книга попадёт к вам в руки."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "irons_spellbooks:blaze_spell_book",
+      "text": "Каждый всполох носит при себе такую книгу, сам того не зная. Остаётся убить его и надеяться, что книга не сгорит дотла."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:druidic_spell_book",
+      "text": "В сгнившей книге заклинаний ещё теплится могущественная магия. Подберите лекарство, и книгу удастся благословить заново."
+    }
+  ]
+}

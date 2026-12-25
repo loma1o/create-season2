@@ -1997,6 +1997,11 @@ hash = "21edde930df1b655547b003eaa35b742f43225fcd16ca4d51a46eb2eda9eb204"
 metafile = true
 
 [[files]]
+file = "mods/friends-russian.pw.toml"
+hash = "8eb3f874867e6698b153eb4face116c8d3a0bbe7bbf22a217f877dd01d0f0caf"
+metafile = true
+
+[[files]]
 file = "mods/fruits-delight.pw.toml"
 hash = "906717df86ed8c67d1c4b029f11165cbcca7d102fbcdf882f0b4b5f4ef9454ea"
 metafile = true

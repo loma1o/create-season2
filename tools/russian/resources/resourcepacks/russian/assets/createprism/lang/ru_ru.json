@@ -1,0 +1,8 @@
+{
+  "block.createprism.copper_clear_glass_encased_fluid_pipe": "Медный кожух жидкостной трубы с прозрачным стеклом",
+  "block.createprism.copper_glass_encased_fluid_pipe": "Медный кожух жидкостной трубы со стеклом",
+  "block.createprism.copper_illumination_encased_fluid_pipe": "Медный кожух жидкостной трубы с подсветкой",
+  "block.createprism.steel_clear_glass_casing": "Стальной корпус с прозрачным стеклом",
+  "block.createprism.steel_glass_casing": "Стальной корпус со стеклом",
+  "block.createprism.steel_tinted_glass_casing": "Стальной корпус с тонированным стеклом"
+}

@@ -1,0 +1,19 @@
+{
+  "ars_nouveau.book_offset": "Смещение книги заклинаний по вертикали: ",
+  "ars_nouveau.click_to_add": "Нажмите, чтобы выбрать цвет",
+  "ars_nouveau.gradient_color_2": "Необязательно, ПКМ для удаления.",
+  "ars_nouveau.gradient_mode": "Режим градиентного цвета",
+  "ars_nouveau.particle.property.transparency": "Прозрачность",
+  "ars_nouveau.right_click_to_remove": "ПКМ для удаления",
+  "ars_nouveau.rotating_turret_aims": "Пушка теперь целится в %s",
+  "ars_nouveau.solid_mode": "Режим сплошного цвета",
+  "ars_nouveau.tome_name.ivy_tome": "Ива",
+  "ars_nouveau.tome_name.nikk_tome": "Любовь Суток",
+  "ars_nouveau.transparency": "Прозрачность",
+  "item.ars_nouveau.ars_stencil.desc": "Нувель",
+  "jukebox_song.ars_nouveau.aria_biblio": "Firel - Aria Biblio",
+  "jukebox_song.ars_nouveau.firel_the_wild_hunt": "Firel - The Wild Hunt",
+  "jukebox_song.ars_nouveau.thistle_the_sound_of_glass": "Thistle - The Sound of Glass",
+  "painting.ars_nouveau.resting_drygmy.author": "Гутастик",
+  "painting.ars_nouveau.starbuncle.author": "Гутастик"
+}

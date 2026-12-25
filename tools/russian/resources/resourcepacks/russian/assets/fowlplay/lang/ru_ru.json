@@ -1,0 +1,18 @@
+{
+  "config.spawning.spawnCap": "Лимит появления мобов из категории",
+  "config.spawning.spawnCap.desc": "Когда количество мобов из этой категории превысит указанное число, они перестанут пытаться появиться.",
+  "entity.fowlplay.goose": "Гусь",
+  "entity.fowlplay.scarecrow": "Пугало",
+  "item.fowlplay.goose_spawn_egg": "Яйцо призыва гуся",
+  "item.fowlplay.scarecrow": "Пугало",
+  "soundCategory.fowlplay_birds": "Птицы",
+  "subtitles.entity.canada_goose.call": "Крякает канадская гусыня",
+  "subtitles.entity.canada_goose.hurt": "Канадская гусыня ранит",
+  "subtitles.entity.greylag_goose.call": "Крякает серая гусыня",
+  "subtitles.entity.greylag_goose.hurt": "Серая гусыня ранит",
+  "subtitles.entity.swan_goose.call": "Крякает лебедь-гусь",
+  "subtitles.entity.swan_goose.hurt": "Лебедь-гусь ранит",
+  "tag.item.fowlplay.goose_food": "Еда для гусей",
+  "text.betterf3.line.fowlplay_ambient_birds": "Окружающие птицы",
+  "text.betterf3.line.fowlplay_birds": "Птицы"
+}

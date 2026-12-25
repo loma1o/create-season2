@@ -1,0 +1,8 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "friends.russian.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["ShaderLabelsMixin", "GuideLabelsMixin", "GuideMarkdownMixin", "AlmanacMixin", "AdvancementMixin", "ScreenLabelsMixin"],
+  "injectors": { "defaultRequire": 0 }
+}

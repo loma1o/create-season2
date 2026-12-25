@@ -1,0 +1,41 @@
+{
+  "name": "Начало пути",
+  "icon": "irons_spellbooks:inscription_table",
+  "category": "irons_spellbooks:root",
+  "sortnum": -3,
+  "read_by_default": false,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Обзор",
+      "text": "Поначалу магу пригодятся любопытство и крепкие сапоги. В мире полно волшебных находок, особенно в жилищах чародеев. Только будьте начеку! Маги сильны и гостям не рады."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "irons_spellbooks:scroll",
+      "title": "Свитки",
+      "text": "Первое знакомство с магией начнётся со свитков. Можно потратить свиток на одно заклинание, но лучше сберечь его до постройки начертательного стола. Записанное в книгу заклинание можно применять снова и снова. >>>"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Начертательный стол",
+      "text": "Чтобы заполнить книгу заклинаний, положите её и свиток на начертательный стол. Свиток можно извлечь обратно, но тогда заклинание исчезнет из книги. Для первой книги хватит простых материалов."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:inscription_table",
+      "recipe2": "irons_spellbooks:copper_spell_book"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "irons_spellbooks:arcane_essence",
+      "title": "Основные материалы",
+      "text": "Некоторые из них изредка встречаются и в обычных постройках.$(br2)Соедините кожаную броню с эссенцией волшебства. Получится облачение странствующего мага, которое уже в начале пути увеличит запас маны."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Облачение странствующего мага",
+      "entity": "minecraft:armor_stand{ArmorItems:[{id:'irons_spellbooks:wandering_magician_boots',Count:1b},{id:'irons_spellbooks:wandering_magician_leggings',Count:1b},{id:'irons_spellbooks:wandering_magician_chestplate',Count:1b},{id:'irons_spellbooks:wandering_magician_helmet',Count:1b}],NoBasePlate:1b}"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "text.nowheel.category.advanced": "Расширенные настройки",
+  "text.nowheel.category.general": "Общие",
+  "text.nowheel.distanceCulling": "Отсечение по расстоянию",
+  "text.nowheel.distanceCulling.tooltip": "Отсечь то, что Entity Culling не может отследить. Улучшает производительность на дистанциях рендеринга 8+.",
+  "text.nowheel.forceRemoving": "Принудительное удаление бэкенда",
+  "text.nowheel.forceRemoving.tooltip": "Включать только если производительность значительно ниже, чем в предыдущих версиях Nowheel. Принудительно использует устаревший бэкенд удаления для косвенных бэкендов Flywheel.",
+  "text.nowheel.overrideEntityCulling": "Переопределить лимиты Entity Culling",
+  "text.nowheel.overrideEntityCulling.tooltip": "Переопределить настройки Entity Culling для отсечения штуковин, которые по умолчанию не отсечутся. Может улучшить производительность в конкретных сценариях. Требуется перезапуск.",
+  "text.nowheel.tickCulling": "Отсечение обновлений",
+  "text.nowheel.tickCulling.tooltip": "Пропускать клиентский тик отсеченных машин Create. Улучшает производительность. Отключите, если некоторые вещи не анимируются корректно.",
+  "text.nowheel.title": "Nowheel"
+}

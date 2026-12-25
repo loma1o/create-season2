@@ -1,0 +1,16 @@
+{
+  "Garnishment Guide": "Справочник Create: Garnished",
+  "Have a question about Create: Garnished? More than likely, it can be found here!": "Есть вопрос о Create: Garnished? Скорее всего, ответ найдётся здесь!",
+  "advancement.creategarnished.consume_all_gingerbread_cookies.description": "Съесть все пасхальные пряничные печенья \n§7(Скрытое достижение)",
+  "advancement.creategarnished.consume_all_gingerbread_cookies.title": "С нашими сладкими зубами вместе",
+  "advancement.creategarnished.defeat_anomaly.description": "Получать ресурсы из умерших\n§7(Скрытое достижение)",
+  "advancement.creategarnished.defeat_anomaly.title": "Фасмофобия",
+  "advancement.creategarnished.dejojotheawsome.description": "Даже после редизайна он жив - Спасибо, Dejojo\n§7(Скрытое достижение)",
+  "advancement.creategarnished.dejojotheawsome.title": "Удивительно",
+  "advancement.creategarnished.flapjack.description": "Покормить блинчиков блинчиком\n§7(Скрытое достижение)",
+  "advancement.creategarnished.flapjack.title": "Покойся с миром, Бирб",
+  "advancement.creategarnished.tame_all_squirrel_variants.description": "Завяжите дружбу с каждым видом белки \n§7(Скрытое достижение)",
+  "advancement.creategarnished.tame_all_squirrel_variants.title": "Теперь вы все мои друзья",
+  "entity.creategarnished.squirrel": "Белка",
+  "itemGroup.creategarnished.tab.blocks": "Create: Garnished • Блоки"
+}

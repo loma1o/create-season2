@@ -1,0 +1,9 @@
+{
+  "create_power_loader.ponder.andesite_chunk_loader_basic.header": "Использование андезитового загрузчика чанков",
+  "create_power_loader.ponder.andesite_chunk_loader_redstone.header": "Редстоун и андезитовый загрузчик чанков",
+  "create_power_loader.ponder.brass_chunk_loader_basic.header": "Использование латунного загрузчика чанков",
+  "create_power_loader.ponder.brass_chunk_loader_contraptions.header": "Загрузка чанков вокруг движущихся штуковин",
+  "create_power_loader.ponder.brass_chunk_loader_redstone.header": "Редстоун и латунный загрузчик чанков",
+  "create_power_loader.ponder.brass_chunk_loader_station.header": "Загрузка чанков вокруг железнодорожных станций",
+  "create_power_loader.ponder.empty_chunk_loader_basic.header": "Поимка гастов в пустые загрузчики"
+}

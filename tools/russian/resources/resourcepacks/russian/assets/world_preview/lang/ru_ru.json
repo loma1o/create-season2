@@ -1,0 +1,7 @@
+{
+  "world_preview.preview.title-full": "World Preview",
+  "world_preview.settings.cache.desc": "Управление кэшем World Preview",
+  "world_preview.settings.general.head": "Общие настройки World Preview",
+  "world_preview.settings.general.showplayer.tooltip": "Показывать на внутриигровой карте World Preview ваше положение и точку появления мира\n\n(Только в одиночной игре)",
+  "world_preview.settings.title": "Настройки World Preview"
+}

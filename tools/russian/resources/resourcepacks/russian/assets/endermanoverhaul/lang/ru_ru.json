@@ -1,0 +1,13 @@
+{
+  "config.endermanoverhaul.client.title": "Enderman Overhaul Клиент",
+  "config.endermanoverhaul.clientConfig": "Клиентские настройки",
+  "config.endermanoverhaul.description": "Enderman overhaul добавляет эндерменов, специфичных для биомов!",
+  "config.endermanoverhaul.flashScreen": "Мигание экрана",
+  "config.endermanoverhaul.replaceMekanismBabyEnderman": "Заменить Mekanism детёныша эндермена",
+  "config.endermanoverhaul.title": "Enderman Overhaul",
+  "subtitles.endermanoverhaul.entity.flower_fields_enderman.ambient": "Поля цветов Эндермен вздыхает",
+  "subtitles.endermanoverhaul.entity.flower_fields_enderman.death": "Поля цветов Эндермен погибает",
+  "subtitles.endermanoverhaul.entity.flower_fields_enderman.hurt": "Поля цветов Эндермен ранен",
+  "tooltip.endermanoverhaul.ancient_pearl_1": "Вызывает дружелюбного эндермена, чтобы сражаться за вас",
+  "tooltip.endermanoverhaul.ancient_pearl_2": "Присядьте-ПКМ вызванного эндермена, чтобы забрать жемчужину"
+}

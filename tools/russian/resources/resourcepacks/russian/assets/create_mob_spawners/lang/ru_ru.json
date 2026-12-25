@@ -1,0 +1,5 @@
+{
+  "create_mob_spawners.ponder.tag.mob_spawning": "Спавн мобов",
+  "create_mob_spawners.ponder.tag.mob_spawning.description": "Устройства для поимки и призыва мобов",
+  "itemGroup.create_mob_spawners.main": "Create: Mob Spawners"
+}

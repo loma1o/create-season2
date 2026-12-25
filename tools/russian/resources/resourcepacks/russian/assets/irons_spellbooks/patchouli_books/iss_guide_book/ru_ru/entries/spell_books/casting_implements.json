@@ -1,0 +1,34 @@
+{
+  "name": "Орудия мага",
+  "icon": "irons_spellbooks:graybeard_staff",
+  "category": "irons_spellbooks:root",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Орудия мага",
+      "text": "Возьмите в руку магическое оружие и нажмите ПКМ, чтобы произнести выбранное заклинание. Большинство таких предметов дают владельцу и постоянные бонусы, особенно полезные тем, кто полагается на магию."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:graybeard_staff",
+      "text": "Чтобы сдвинуть хрустальный шар с мёртвой точки, хватит простой палки."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:artificer_cane",
+      "text": "Иногда всё, чего не хватает великому чародею, — немного стиля."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:ice_staff",
+      "text": "По слухам, по Верхнему миру разбросаны части волшебного ледяного посоха. Поищите записи криоманта в его башне."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "irons_spellbooks:blood_staff",
+      "text": "Древнему скипетру нет равных в магии призыва. Чтобы заполучить его, придётся одолеть восставшего из мёртвых владельца."
+    }
+  ]
+}

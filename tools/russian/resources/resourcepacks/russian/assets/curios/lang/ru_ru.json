@@ -1,0 +1,8 @@
+{
+  "curios.name": "Curios",
+  "curios.networking.failed": "Curios Сбой сетевого соединения",
+  "curios.tooltip.inactive": "Неактивная ячейка",
+  "gui.curios.page": "Страница %d из %d",
+  "gui.curios.toggle.cosmetics": "Переключить косметику",
+  "key.curios.category": "Curios"
+}

@@ -1,0 +1,9 @@
+{
+  "block.petrochem.basin_shroud": "Кожух чаши",
+  "block.petrochem.basin_shroud.tooltip": "Чаша-покрывало",
+  "block.petrochem.basin_shroud.tooltip.condition1": "При размещении между чашей и её блоком управления",
+  "block.petrochem.basin_shroud.tooltip.summary": "Запечатывает чашу и её блок управления для безпотерьного газодобытия",
+  "petrochem.hint.basin_unsealed": "Кажется, газ утекает из чаши",
+  "petrochem.hint.basin_unsealed.title": "Чаша протекает",
+  "petrochem.ponder.pumpjack.text_10": "Теперь продукты добычи можно откачать из скважины по трубе."
+}

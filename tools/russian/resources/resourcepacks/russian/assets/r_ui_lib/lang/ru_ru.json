@@ -1,0 +1,12 @@
+{
+  "key.categories.r_ui_lib": "R-Ui Lib",
+  "key.r_ui_lib.dispatch_test_toast": "Показать тестовое уведомление UI Toolkit",
+  "key.r_ui_lib.open_item_slot_example": "Открыть пример ячейки предмета",
+  "key.r_ui_lib.open_ui_playground": "Открыть игровое поле UI Toolkit",
+  "screen.r_ui_lib.item_slot_example": "Пример ячейки предмета R-Ui Lib",
+  "screen.r_ui_lib.item_slot_example.filter_a": "Фильтр А",
+  "screen.r_ui_lib.item_slot_example.filter_b": "Фильтр Б",
+  "screen.r_ui_lib.item_slot_example.instructions": "Нажмите на предмет в инвентаре, чтобы взять его, затем нажмите на ячейку или отпустите над ней. JEI также работает перетаскивание.",
+  "screen.r_ui_lib.item_slot_example.inventory": "Инвентарь игрока",
+  "screen.r_ui_lib.item_slot_example.title": "Тестовый стенд для ячейки предмета"
+}

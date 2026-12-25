@@ -1,0 +1,19 @@
+{
+  "ars_creo.display_link": "Ars Creo: передатчик информации",
+  "ars_creo.display_source.for_source_status": "для статуса источника",
+  "ars_creo.display_source.source_count": "Источник: %s",
+  "ars_creo.display_source.source_jar": "Количество источника",
+  "ars_creo.display_source.turret": "Заклинание",
+  "ars_creo.display_source.turret.for_turret_status": "для статуса турели",
+  "ars_creo.display_source.turret.no_spell": "Заклинание не установлено.",
+  "ars_creo.display_source.turret.not_enough_space": "нет места ",
+  "ars_creo.display_source.turret.spell_name": "Заклинание: %s",
+  "ars_creo.display_source.turret_target": "Чародейская турель",
+  "ars_creo.fluid_tank": "Ars Creo: жидкостный бак",
+  "ars_creo.page.behaviors": "С Ars Creo блоки Ars Nouveau получают особые свойства на движущихся конструкциях. Простая чародейская турель произносит заклинание при взаимодействии с ней, чародейская турель-хронометр — через заданные промежутки времени, а зачарованная чародейская турель — каждый раз, когда перемещается на новый блок. Турели могут расходовать исток из банки для истока на той же конструкции.",
+  "ars_creo.page1.ars_creo.display_link": "Передатчик информации можно прикрепить к банке для истока, чтобы отображать количество источника в банке, или к чародейской турели, чтобы отображать текущее заклинание на механическом табло.",
+  "ars_creo.page1.ars_creo.fluid_tank": "Зелья можно хранить и переносить между резервуаром жидкости Create и баком с помощью труб.",
+  "ars_creo.page1.starbuncle_wheel": "Генерирует вращающую силу для Create. Размещение золотого блока перед колесом увеличит RPM.",
+  "block.ars_creo.starbuncle_wheel": "Колесо звёздоуха",
+  "itemGroup.ars_creo.general": "Ars Creo"
+}

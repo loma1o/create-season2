@@ -1,0 +1,16 @@
+{
+  "name": "Шлем-гнездо",
+  "icon": "productivebees:bee_nest_diamond_helmet",
+  "category": "productivebees:items",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "productivebees:bee_nest_diamond_helmet",
+      "text": "Запрессуйте пчелиное гнездо в алмазный шлем. Будет липко, зато пчёлы привыкнут к вам и, возможно, даже встанут на вашу защиту в минуту опасности. Остальные пчёлы тоже поймут, что вы пришли с миром, и не станут нападать."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "productivebees:bee_nest_helmet"
+    }
+  ]
+}

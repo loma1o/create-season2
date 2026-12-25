@@ -1,0 +1,7 @@
+{
+  "create_aquatic_ambitions.ponder.conduit_processing.header": "Обработка предметов морским источником",
+  "create_aquatic_ambitions.ponder.mechanical_conduit_awaken.header": "Активация клеток морского источника",
+  "create_aquatic_ambitions.ponder.mechanical_conduit_effects.header": "Эффекты клеток морского источника",
+  "create_aquatic_ambitions.ponder.mechanical_conduit_processing.header": "Обработка предметов клеткой морского источника",
+  "tooltip.create_aquatic_ambitions.effect.burning": "Горение"
+}

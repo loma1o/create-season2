@@ -1,0 +1,19 @@
+{
+  "block.pipeorgans.vox_celeste": "Voix Celeste",
+  "key.category.pipeorgans": "Create: Sound of Steam",
+  "pipeorgans.creativetab.pipes": "Create: Sound of Steam",
+  "pipeorgans.ponder.keyboard_relay_setup.header": "Настройка и использование клавиатурного реле",
+  "pipeorgans.ponder.keyboard_relay_setup.text_1": "Клавиатурное реле позволяет играть на органе в реальном времени с помощью MIDI-клавиатуры.",
+  "pipeorgans.ponder.keyboard_relay_setup.text_2": "Нажмите клавишу «%s», чтобы открыть настройки…",
+  "pipeorgans.ponder.keyboard_relay_setup.text_3": "…затем выберите MIDI-клавиатуру и нажмите на значок сохранения.",
+  "pipeorgans.ponder.keyboard_relay_setup.text_4": "Чтобы задать частоту редстоуна для отдельного MIDI-канала, нажмите ПКМ в приседе и поместите предмет в нужную ячейку.",
+  "pipeorgans.ponder.keyboard_relay_setup.text_5": "Включите реле нажатием ПКМ.",
+  "pipeorgans.ponder.keyboard_relay_setup.text_6": "Теперь при нажатии клавиш на MIDI-клавиатуре…",
+  "pipeorgans.ponder.keyboard_relay_setup.text_7": "…будут срабатывать соответствующие редстоуновые передатчики сигнала!",
+  "pipeorgans.ponder.note_link_basics.header": "Основы нотных передатчиков",
+  "pipeorgans.ponder.note_link_cap.header": "Настройка нотных передатчиков с помощью планшета",
+  "pipeorgans.ponder.note_link_cap.text_1": "Как и у редстоуновых передатчиков сигнала, настройки нотных передатчиков можно копировать с помощью планшета.",
+  "pipeorgans.ponder.note_link_cap.text_4": "Возьмите планшет во вторую руку. Когда вы измените настройки нотного передатчика, они автоматически скопируются на планшет.",
+  "pipeorgans.ponder.note_link_cap.text_6": "Пока планшет в руке, каждый следующий установленный передатчик будет звучать на полтона выше.",
+  "pipeorgans.ponder.note_link_cap.text_9": "Установите передатчик в приседе, чтобы понизить звук на полтона."
+}

@@ -1,0 +1,8 @@
+{
+  "text.autoconfig.bettercombat.option.client.isShowingWeaponTrails": "Показывать следы от замаха оружием",
+  "text.autoconfig.bettercombat.option.client.isShowingWeaponTrails.@Tooltip": "Рендерить частицы следа от оружия для атак во всех видах",
+  "text.autoconfig.bettercombat.option.client.isSwingThruGrassSmart": "Умный проход сквозь траву",
+  "text.autoconfig.bettercombat.option.client.isSwingThruGrassSmart.@Tooltip": "Пробивать траву только при наличии врагов в радиусе атаки",
+  "text.autoconfig.bettercombat.option.client.mineWithWeaponWhitelist": "Копать оружием по белому списку",
+  "text.autoconfig.bettercombat.option.client.mineWithWeaponWhitelist.@Tooltip": "Оружие с ID, соответствующим этому регулярному выражению, всегда может добывать блоки, даже когда «Добыча оружием» отключена"
+}

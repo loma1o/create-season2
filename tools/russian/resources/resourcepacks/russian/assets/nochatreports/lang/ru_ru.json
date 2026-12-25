@@ -1,0 +1,9 @@
+{
+  "algorithm.nochatreports.aes_cfb8_base64.name": "AES/CFB8+Base64R",
+  "algorithm.nochatreports.aes_ecb_base64.name": "AES/ECB+Base64R",
+  "algorithm.nochatreports.aes_gcm_base64.name": "AES/GCM+Base64R",
+  "configuration.NoChatReports.config": "No Chat Reports",
+  "gui.nochatreports.encryption_warning.contents": "Для шифрования сообщений нужен секретный ключ. Прочитать сообщения смогут только те, кто знает этот ключ. Если функция включена и указан подходящий ключ, No Chat Reports автоматически расшифрует входящие сообщения.\nПомните об ограничениях шифрования. На стороннем сервере модераторы увидят в чате набор непонятных символов и могут запретить вам писать в чат или заблокировать доступ к серверу. Рекомендуется создать собственный ключ и делиться им только по защищённым каналам связи. Нажмите «Подробнее», чтобы узнать, когда и как пользоваться шифрованием.",
+  "key.nochatreports.cmd": "Команда",
+  "option.NoChatReports.showReloadButton": "Показать кнопку перезагрузки"
+}

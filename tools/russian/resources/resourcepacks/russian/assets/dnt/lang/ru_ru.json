@@ -1,0 +1,21 @@
+{
+  "advancement.dnt.adventure.kill_all_minibosses": "Победите каждого мини-босса из Dungeons and Taverns хотя бы раз",
+  "enchantment.dnt.multishot": "Трёхстрельба",
+  "enchantment.dnt.multishot.desc": "Это просто многострельба, но для луков.",
+  "enchantment.dnt.piercing": "Пробивание",
+  "enchantment.dnt.piercing.desc": "Это просто пробивание, но для луков.",
+  "enchantment.dnt.power": "Мощность",
+  "enchantment.dnt.power.desc": "Это просто мощь, но для арбалетов.",
+  "item.dnt.blindness_lingering_potion": "Туманное зелье слепоты",
+  "item.dnt.levitation_arrow": "Стрела левитации",
+  "item.dnt.levitation_lingering_potion": "Туманное зелье левитации",
+  "item.dnt.levitation_potion": "Зелье левитации",
+  "item.dnt.levitation_splash_potion": "Взрывное зелье левитации",
+  "item.dnt.nausea_arrow": "Стрела головокружения",
+  "item.dnt.nausea_lingering_potion": "Туманное зелье головокружения",
+  "item.dnt.ominous_swamp_village_key": "Ключ зловещего святилища",
+  "item.dnt.wither_arrow": "Стрела иссушения",
+  "item.dnt.wither_lingering_potion": "Туманное зелье иссушения",
+  "item.dnt.wither_potion": "Зелье иссушения",
+  "item.dnt.wither_splash_potion": "Взрывное зелье иссушения"
+}

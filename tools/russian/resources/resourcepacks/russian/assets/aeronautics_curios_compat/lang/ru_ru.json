@@ -1,0 +1,7 @@
+{
+  "curios.identifier.linked_typewriter": "Частотная пишущая машинка",
+  "fml.menu.mods.info.description.aeronautics_curios_compat": "Добавляет ячейку Curios для очков авиатора из Create Aeronautics и отображает их на персонаже. Частотной пишущей машинкой в ячейке Curios можно пользоваться на расстоянии.",
+  "key.aeronautics_curios_compat.remote_use": "Использовать Ручную печатную машинку",
+  "key.categories.aeronautics_curios_compat": "Совместимость Aeronautics Curios",
+  "tag.item.curios.linked_typewriter": "Связанные пишущие машинки"
+}

@@ -1,0 +1,9 @@
+{
+  "iris.keybind.wireframe": "Каркас (только SP)",
+  "iris.keybinds": "Iris",
+  "iris.load.failure.generic": "Iris столкнулся с проблемой при загрузке шейдера; сообщите об этом разработчикам Iris. ",
+  "iris.load.failure.shader": "Шейдерный пакет не удалось загрузить! Сообщите об ошибке разработчику шейдера. ",
+  "iris.shaders.debug.restartNoDebug": "Отладка шейдеров включена; отладка OpenGL не поддерживается на NeoForge.",
+  "options.iris.colorSpace": "Цветовое пространство",
+  "options.iris.colorSpace.sodium_tooltip": "Цветовое пространство для преобразования экрана. Работает поверх пакетов шейдеров. Используйте SRGB, если не уверены."
+}

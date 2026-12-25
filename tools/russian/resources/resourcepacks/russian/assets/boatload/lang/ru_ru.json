@@ -1,0 +1,9 @@
+{
+  "container.boatload.ender_chest_boat": "Лодка с Эндер-сундуком",
+  "container.boatload.ender_chest_minecart": "Вагонетка с Эндер-сундуком",
+  "item.boatload.large_pale_oak_boat": "Большая лодка из бледного дуба",
+  "item.boatload.large_poplar_boat": "Большая лодка из тополя",
+  "item.boatload.pale_oak_furnace_boat": "Лодка из бледного дуба с печью",
+  "item.boatload.poplar_furnace_boat": "Лодка из тополя с печью",
+  "tooltip.boatload.with": "%s с помощью %s"
+}

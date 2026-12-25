@@ -1,0 +1,8 @@
+{
+  "cloth_config.sound_physics_remastered.evaluate_ambient_sounds": "Оценить фоновые звуки",
+  "cloth_config.sound_physics_remastered.evaluate_ambient_sounds.description": "Должны ли фоновые звуки пещер, Незера или подводные иметь физику звука",
+  "cloth_config.sound_physics_remastered.reverb_attenuation_distance": "Дистанция затухания реверберации",
+  "cloth_config.sound_physics_remastered.reverb_attenuation_distance.description": "Дистанция луча, с которой начинается реверберация.\n0.0 отключает затухание реверберации.",
+  "cloth_config.sound_physics_remastered.reverb_distance": "Дистанция реверберации",
+  "cloth_config.sound_physics_remastered.reverb_distance.description": "Дистанция реверберации относительно дистанции звука."
+}

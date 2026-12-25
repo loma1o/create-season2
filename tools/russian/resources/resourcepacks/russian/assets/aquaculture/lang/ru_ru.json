@@ -1,0 +1,16 @@
+{
+  "aquaculture.message25": "Ошибка: Aquaculture.MessageInABottle (String) не может быть пустым.",
+  "aquaculture.shift": "[SHIFT]",
+  "tabs.aquaculture.tab": "Аквакультура",
+  "tag.item.aquaculture.bobber": "Поплавок",
+  "tag.item.aquaculture.fish_mount": "Монтажи рыб",
+  "tag.item.aquaculture.fishing_line": "Леска",
+  "tag.item.aquaculture.hook": "Крючок",
+  "tag.item.aquaculture.tackle_box": "Ящик снастей",
+  "tag.item.aquaculture.tackle_box_green": "Зелёный краситель для ящика снастей",
+  "tag.item.aquaculture.turtle": "Черепаха",
+  "tag.item.aquaculture.turtle_edible": "Съедобная черепаха",
+  "tag.item.c.ingots.neptunium": "Нептуниевые слитки",
+  "tag.item.c.nuggets.neptunium": "Нептуний Nuggets",
+  "tag.item.c.storage_blocks.neptunium": "Блоки хранения нептуния"
+}

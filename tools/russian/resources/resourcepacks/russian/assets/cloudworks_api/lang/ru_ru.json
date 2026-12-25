@@ -1,0 +1,20 @@
+{
+  "cloudworks_api.command.parse.header_fluid": "Найдено %2$s рецептов, производящих жидкость §e%1$s§r:",
+  "cloudworks_api.command.parse.header_item": "Найдено %2$s рецептов, производящих §e%1$s§r:",
+  "cloudworks_api.command.parse.header_recipe": "Разбор рецепта §e%s§r:",
+  "cloudworks_api.command.parse.ingredient_line_fluid": "    §7- %s ×%s mB [%s]§r",
+  "cloudworks_api.command.parse.inputs_header": "  §bВход:§r",
+  "cloudworks_api.command.parse.invalid_id": "Неверный ID: %s",
+  "cloudworks_api.command.parse.no_held_item": "У вас в руках нет предмета.",
+  "cloudworks_api.command.parse.no_recipes_for_fluid": "Не найдено рецептов, производящих жидкость: %s",
+  "cloudworks_api.command.parse.no_recipes_for_item": "Не найдено рецептов, производящих предмет: %s",
+  "cloudworks_api.command.parse.not_enabled": "Модуль RecipeParser не включен. Проверьте конфигурацию мода.",
+  "cloudworks_api.command.parse.not_found": "Рецепт или предмет с ID %s не найдены.",
+  "cloudworks_api.command.parse.outputs_header": "  §cВыход:§r",
+  "cloudworks_api.command.parse.parse_error": "Не удалось разобрать рецепт %s: %s",
+  "cloudworks_api.command.parse.player_only": "Эта команда может выполняться только игроком.",
+  "cloudworks_api.command.parse.product_line_fluid": "    §7- %s ×%s mB [%s]§r",
+  "cloudworks_api.command.parse.product_line_rate_fluid": "    §7- %s ×%s mB [%s] §6(%.0f%%)§r",
+  "cloudworks_api.command.parse.recipe_line": "  §aРецепт:§r %s",
+  "cloudworks_api.command.parse.recipe_not_found": "Рецепт не найден: %s"
+}

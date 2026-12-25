@@ -1,0 +1,5 @@
+{
+  "text.autoconfig.paxi-fabric-1_21.option.general.loadFromBaseDatapacksDirectory": "Загрузить из базовой директории 'datapacks'",
+  "text.autoconfig.paxi-fabric-1_21.option.general.loadFromBaseDatapacksDirectory.@Tooltip": "Определяет, должен ли Paxi также принудительно загружать все пак данных, размещённые в папке 'datapacks' в базовой папке Minecraft. Это для совместимости с новой системой пакетов данных CurseForge.",
+  "text.autoconfig.paxi-fabric-1_21.title": "Paxi"
+}

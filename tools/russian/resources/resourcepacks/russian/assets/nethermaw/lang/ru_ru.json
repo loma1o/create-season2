@@ -1,0 +1,12 @@
+{
+  "commands.nethermaw.none": "В радиусе 128 блоков нет Nethermaw",
+  "commands.nethermaw.state": "Состояние Nethermaw изменено на %s",
+  "entity.nethermaw.nethermaw": "Nethermaw",
+  "entity.nethermaw.nethermaw_segment": "Nethermaw",
+  "item.nethermaw.nethermaw_spawn_egg": "Яйцо призыва Nethermaw",
+  "subtitles.entity.nethermaw.breach": "Nethermaw выныривает",
+  "subtitles.entity.nethermaw.call": "Nethermaw стонет",
+  "subtitles.entity.nethermaw.grumble": "Nethermaw ворчит",
+  "subtitles.entity.nethermaw.rumble": "Низкий гул Nethermaw",
+  "subtitles.entity.nethermaw.warning": "Nethermaw рычит"
+}

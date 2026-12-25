@@ -1,0 +1,13 @@
+{
+  "key.categories.ponder": "Ponder",
+  "key.ponder.ponder": "Ponder",
+  "ponder.ponder.shared.ctrl_and": "Ctrl +",
+  "ponder.ponder.shared.sneak_and": "Приседание +",
+  "ponder.ui.hold_to_ponder": "Удерживайте [%1$s], чтобы посмотреть инструкцию",
+  "ponder.ui.identify_mode": "Определение блоков включено.\nПродолжить показ — [%1$s]",
+  "ponder.ui.index_title": "Указатель Ponder",
+  "ponder.ui.next_up": "Следующая тема",
+  "ponder.ui.pondering": "Как это работает",
+  "ponder.ui.pondering_tag": "Категория",
+  "ponder.ui.welcome": "Добро пожаловать в Ponder!"
+}

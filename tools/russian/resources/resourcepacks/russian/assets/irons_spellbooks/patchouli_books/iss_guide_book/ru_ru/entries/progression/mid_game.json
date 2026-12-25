@@ -1,0 +1,50 @@
+{
+  "name": "Середина пути",
+  "icon": "irons_spellbooks:scroll_forge",
+  "category": "irons_spellbooks:root",
+  "sortnum": -2,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Кузница свитков",
+      "text": "Материалы Незера откроют вам новый способ освоения магии — кузницу свитков.$(br2)Для создания свитка нужны чернила, бумага и средоточие. От чернил зависят редкость и уровень заклинания, а от средоточия — его школа."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:scroll_forge"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Новые книги заклинаний",
+      "text": "Из материалов Незера можно делать книги заклинаний среднего ранга.",
+      "recipe": "irons_spellbooks:gold_spell_book"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:diamond_spell_book",
+      "text": "Кожа хоглина выпадает из хоглинов."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:magic_cloth",
+      "title": "Новые материалы",
+      "text": "Пора сменить одежду на более прочное облачение из магической ткани. Понадобится немало эссенции волшебства. Ищите её в постройках магов."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Облачение пугала",
+      "entity": "minecraft:armor_stand{ArmorItems:[{id:'irons_spellbooks:pumpkin_boots',Count:1b},{id:'irons_spellbooks:pumpkin_leggings',Count:1b},{id:'irons_spellbooks:pumpkin_chestplate',Count:1b},{id:'irons_spellbooks:pumpkin_helmet',Count:1b}],NoBasePlate:1b}"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "irons_spellbooks:blank_rune",
+      "title": "Редкие материалы",
+      "text": "В жилищах магов обращайте внимание на рунные камни. Из них можно сделать ещё более сильную броню. Маги, принадлежащие к одной из школ, всегда оставляют после себя руну своей школы."
+    },
+    {
+      "type": "patchouli:empty",
+      "draw_filler": false
+    }
+  ]
+}

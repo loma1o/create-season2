@@ -1,0 +1,8 @@
+{
+  "container.enchant.reroll.many": "%s Аметистовые осколки",
+  "container.enchant.reroll.one": "1 Аметистовый осколок",
+  "container.invalidBlock": "Невозможно открыть. Разбейте и замените, чтобы использовать.",
+  "tag.block.easymagic.unaltered_enchanting_tables": "Неизменные алтари зельеварения",
+  "tag.item.easymagic.enchanting_catalysts": "Катализаторы зельеварения",
+  "tag.item.easymagic.reroll_catalysts": "Катализаторы перерола"
+}

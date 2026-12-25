@@ -1,0 +1,13 @@
+{
+  "hexcasting.category.casting": "HexCast NEOFORGED",
+  "hexcasting.category.greatwork.desc": "Я видел… столько всего. Я… пережил… уничтожение, распад и воссоздание. Я слышал крик атомов мира, когда их выворачивали наизнанку, ломали их суть и низводили до чистой энергии. Я видел я видел я ви$(k)а вот и палочник, ха-ха/$",
+  "hexcasting.entry.101": "Основы Hex Casting",
+  "hexcasting.entry.interop.pehkui": "Pehkui",
+  "hexcasting.page.101.14.link_text": "Goblin Punch",
+  "hexcasting.page.vectors.1.link_text": "3blue1brown",
+  "hexcasting.page.vectors.3.link_text": "Кодекс Psi",
+  "hexcasting.subtitles.casting.cast.fail": "Заклинание срывается",
+  "item.hexcasting.creative_unlocker.mod_name": "Hexcasting",
+  "itemGroup.hexcasting": "Hexcasting",
+  "itemGroup.hexcasting.creative_tab": "Hexcasting"
+}

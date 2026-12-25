@@ -1,0 +1,8 @@
+{
+  "config.fragmentum.anyReloadWrapper": "%s\n\n§6⚠ Этот параметр требует перезагрузки мира или команды /reload для применения!",
+  "config.fragmentum.format.blocks": "%s блок(а)",
+  "config.fragmentum.format.chunks": "%s чанк(ов)",
+  "config.fragmentum.format.minutes": "%s минут(а)",
+  "config.fragmentum.format.seconds": "%s секунд(а)",
+  "config.fragmentum.worldReloadWrapper": "%s\n\n§6⚠ Этот параметр требует перезагрузки мира для применения!"
+}

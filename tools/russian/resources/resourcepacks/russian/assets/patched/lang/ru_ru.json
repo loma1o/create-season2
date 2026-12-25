@@ -1,0 +1,15 @@
+{
+  "command.patched.dump.file_not_found": "Этот файл не найден.",
+  "command.patched.dump.not_json": "Этот патч не является файлом json. (См. консоль для деталей.)",
+  "command.patched.dump.pack_not_found": "Этот пакет не существует.",
+  "command.patched.dump.patch_not_found": "Этот патч не был найден.",
+  "command.patched.list.pack_not_found": "Этот пакет не существует.",
+  "command.patched.list.packs.multi": "Существует %1$s пакетов с включенным патчингом:",
+  "command.patched.list.packs.single": "Существует 1 пакет с включенным патчингом:",
+  "command.patched.list.packs.verbose": "Кроме того, следующие пакеты не имеют включенной патчинг:",
+  "command.patched.list.patches.dynamic": " (применение к пространствам имен %1$s и путям %2$s)",
+  "command.patched.list.patches.multi": "В модификации %1$s исправлений в %2$s:",
+  "command.patched.list.patches.single": "В %2$s содержится 1 патч:",
+  "command.patched.list.patching_disabled": "Этот пакет не имеет включенных патчей.",
+  "command.patched.list.too_many_packs": "Существует более одного пакета с таким названием."
+}

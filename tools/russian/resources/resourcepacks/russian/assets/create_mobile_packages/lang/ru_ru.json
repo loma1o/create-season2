@@ -1,0 +1,7 @@
+{
+  "create_mobile_packages.ponder.crafter_setup.header": "Настройка сборщика",
+  "create_mobile_packages.ponder.port_to_port.header": "Отправка от порта к порту",
+  "create_mobile_packages.ponder.push_to_chest.header": "Отправка в сундук",
+  "create_mobile_packages.ponder.simple_setup.header": "Простая настройка",
+  "item.create_mobile_packages.portable_stock_ticker.tooltip.behaviour2": "Открывает переносное меню кладовщика."
+}

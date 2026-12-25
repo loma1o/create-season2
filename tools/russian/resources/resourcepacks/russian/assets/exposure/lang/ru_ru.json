@@ -1,0 +1,7 @@
+{
+  "category.exposure": "Exposure",
+  "exposure.configuration.photograph_frame_image_offset": "Каркас для фото - Смещение изображения",
+  "gui.exposure.frame.id": "Id: %s",
+  "item.exposure.film_roll.tooltip.hsb": "HSB: %s",
+  "itemGroup.exposure.exposure": "Exposure"
+}

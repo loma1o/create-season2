@@ -1,0 +1,14 @@
+{
+  "block.create_chocolate_fountain.chocolate_fountain": "Шоколадный фонтан",
+  "create_chocolate_fountain.ponder.chocolate_fountain.header": "Установка шоколадного фонтана",
+  "create_chocolate_fountain.ponder.chocolate_fountain.text_1": "Подайте в шоколадный фонтан жидкий шоколад снизу.",
+  "create_chocolate_fountain.ponder.chocolate_fountain.text_2": "Сигнал редстоуна отключит фонтан.",
+  "create_chocolate_fountain.ponder.chocolate_fountain_bees.header": "Успокаиваем пчёл мёдом",
+  "create_chocolate_fountain.ponder.chocolate_fountain_bees.text_1": "Вместо шоколада в фонтан можно подать мёд.",
+  "create_chocolate_fountain.ponder.chocolate_fountain_bees.text_2": "Вблизи такого фонтана пчёлы не сердятся.",
+  "create_chocolate_fountain.ponder.chocolate_fountain_bees.text_3": "Даже разозлённые пчёлы успокоятся, как только влетят в зону его действия.",
+  "create_chocolate_fountain.ponder.chocolate_fountain_range.header": "Как работает шоколадный фонтан",
+  "create_chocolate_fountain.ponder.chocolate_fountain_range.text_1": "По умолчанию радиус действия фонтана — 10 блоков.",
+  "create_chocolate_fountain.ponder.chocolate_fountain_range.text_2": "Игроки в этом радиусе автоматически подкрепляются шоколадом.",
+  "itemGroup.create_chocolate_fountain.base": "Create Chocolate Fountain"
+}

@@ -1,0 +1,8 @@
+{
+  "ftblibrary.client_settings.tooltips.entity_modname": "Показать название мода в выборе лица сущности GUI",
+  "ftblibrary.gui.loading": "Загрузка...",
+  "ftblibrary.read_only": "только для чтения",
+  "ftblibrary.select_entity.all_entities": "Все живые сущности",
+  "ftblibrary.server_settings": "Серверные настройки",
+  "itemGroup.ftbsuite.creative_tab": "FTB Сьют"
+}

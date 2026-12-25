@@ -1,0 +1,21 @@
+{
+  "biome.terralith.deep_warm_ocean": "Глубокий тёплый океан",
+  "config.terralith.category.modules": "Модули",
+  "config.terralith.default": "По умолчанию: ",
+  "config.terralith.option.custom_structures": "Кастомные структуры",
+  "config.terralith.option.custom_structures.tooltip": "Спавнит пользовательские структуры, такие как укрепленные деревни и башни магов.",
+  "config.terralith.option.fog_tweaks": "Настройки тумана",
+  "config.terralith.option.fog_tweaks.tooltip": "Изменяет дальность и цвет тумана в некоторых биомах, например, в болотах и пещерах.",
+  "config.terralith.option.intro_message": "Вводное сообщение",
+  "config.terralith.option.intro_message.tooltip": "Показывает уведомление при создании нового мира, давая ссылку на Discord и предупреждая о трудностях при попытке деинсталляции.",
+  "config.terralith.option.recipe_changes": "Изменения рецептов",
+  "config.terralith.option.recipe_changes.tooltip": "Позволяет создавать некоторые предметы из гравия с использованием альтернативных камней и добавляет рецепт преобразования каменных плит в гравий.",
+  "config.terralith.option.skylands": "Небесные земли",
+  "config.terralith.option.skylands.tooltip": "Набор из четырех биомах, тематически связанных с сезонами, генерирующихся как небесные острова над глубокими океанами.",
+  "config.terralith.option.terrain_slabs": "Террасные плиты",
+  "config.terralith.option.terrain_slabs.tooltip": "В биомах с поверхностным камнем генерируются каменные плиты для сглаживания местности.",
+  "config.terralith.option.vanilla_stone_gen": "Генерация камня в стиле Vanilla",
+  "config.terralith.option.vanilla_stone_gen.tooltip": "Следует поведению Vanilla и генерирует небольшие скопления гранита, андезита и диорита по всему подземелью.",
+  "config.terralith.text.warning": "Эта настройка универсальна и будет применяться при каждом загрузке в мир, при этом настройки генерации будут действовать в новых загружаемых участках.",
+  "config.terralith.title": "Terralith Конфигурация"
+}

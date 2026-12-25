@@ -1,0 +1,12 @@
+{
+  "zeta.gui.config.default": "Установить по умолчанию",
+  "zeta.gui.config.defaultvalue": "По умолчанию: %s",
+  "zeta.gui.config.discard": "Отменить изменения",
+  "zeta.gui.config.header": "Настройки %s",
+  "zeta.gui.config.missingaddon": "Вам не хватает необходимого дополнения для этой категории",
+  "zeta.gui.config.nchildren": "%d детей",
+  "zeta.gui.config.onechild": "1 ребенок",
+  "zeta.gui.config.save": "Сохранить изменения",
+  "zeta.gui.config.subcategories": "------- Подкатегории -------",
+  "zeta.jei.hint_preamble": "[Zeta]\n"
+}

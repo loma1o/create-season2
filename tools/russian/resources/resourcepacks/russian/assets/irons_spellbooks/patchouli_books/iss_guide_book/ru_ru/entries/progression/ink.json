@@ -1,0 +1,38 @@
+{
+  "name": "Чернила",
+  "icon": "irons_spellbooks:epic_ink",
+  "category": "irons_spellbooks:root",
+  "sortnum": 4,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "irons_spellbooks:common_ink",
+      "text": "Обычные чернила годятся для заклинаний самой низкой редкости. Если даже первый уровень заклинания требует более редких чернил, обычные не подойдут. Это правило действует для всех ступеней редкости."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "irons_spellbooks:uncommon_ink",
+      "text": "Необычные чернила попадаются реже обычных и позволяют создавать чуть более сильные заклинания."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "irons_spellbooks:rare_ink",
+      "text": "Редкие чернила можно найти в сундуках с магическими сокровищами или получить за победу над существом, владеющим магией."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "irons_spellbooks:epic_ink",
+      "text": "Эпические чернила и другие редкие виды чернил лучше всего искать среди магических сокровищ и в добыче с чародеев."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "irons_spellbooks:legendary_ink",
+      "text": "Самые редкие чернила нужны для сильнейших заклинаний. У некоторых заклинаний несколько легендарных уровней. Для дальнейшего повышения понадобится волшебная наковальня."
+    },
+    {
+      "type": "patchouli:empty",
+      "draw_filler": false
+    }
+  ]
+}

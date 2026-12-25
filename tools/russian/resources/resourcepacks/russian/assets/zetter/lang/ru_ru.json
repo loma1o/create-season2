@@ -1,0 +1,14 @@
+{
+  "console.zetter.error.file_write_file": "Не удалось записать файл изображения",
+  "console.zetter.error.file_write_folder": "Не удалось создать папку экспорта",
+  "console.zetter.error.file_write_folder_exists": "Файл с таким же именем уже существует",
+  "console.zetter.error.file_write_folder_unable": "Не удалось создать папку экспорта",
+  "console.zetter.error.unknown": "Произошла непредвиденная ошибка: %1$s",
+  "console.zetter.result.exported_painting_client": "Картина %1$s была сохранена в вашу папку Minecraft",
+  "console.zetter.result.exported_painting_server": "Картина %1$s была сохранена в папку сервера",
+  "console.zetter.result.requested_painting": "Картина %1$s была запрошена с сервера, пожалуйста, подождите",
+  "forge.configgui.zetter.gui.helpButton": "Показать кнопку помощи",
+  "forge.configgui.zetter.painting.resolution": "Разрешение картины",
+  "item.zetter.painting.size": "%1$d×%2$d",
+  "painting.zetter.banned": "Эта картина была заблокирована администраторами сервера, использована альтернатива"
+}

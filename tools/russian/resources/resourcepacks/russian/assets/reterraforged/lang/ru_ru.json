@@ -1,0 +1,7 @@
+{
+  "reterraforged.gui.createWorld.generation.rtf": "ReTerraForged",
+  "reterraforged.gui.enum.edgetype.perlin": "Перлин",
+  "reterraforged.gui.enum.edgetype.perlin2": "Перлин 2",
+  "reterraforged.gui.enum.edgetype.simplex": "Простой",
+  "reterraforged.gui.enum.edgetype.simplex2": "Простой 2"
+}

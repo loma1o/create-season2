@@ -1,0 +1,11 @@
+{
+  "advancement.createsprings.create_spring.description": "Создайте пружину",
+  "advancement.createsprings.create_spring.title": "Первая пружина",
+  "advancement.createsprings.create_springs.description": "Откройте возможности пружин в Create",
+  "advancement.createsprings.create_springs.title": "Create: Springs",
+  "advancement.createsprings.root.desc": "пружин",
+  "createsprings.ponder.catapult_second_target.header": "Типы целей пружинной катапульты",
+  "creativetab.create_springs_main_tab": "Create: Springs",
+  "item.createsprings.unfinished_obsidian_plate": "Необработанная обсидиановая пластина",
+  "key.createsprings.pse_release": "Версия для Steam"
+}

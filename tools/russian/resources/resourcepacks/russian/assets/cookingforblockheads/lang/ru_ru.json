@@ -1,0 +1,12 @@
+{
+  "config.jade.plugin_cookingforblockheads.preservation_chamber": "Камера сохранения",
+  "container.cookingforblockheads.cooking_table": "Кухонный стол",
+  "gui.cookingforblockheads.cooking_pot_obstructed": "Котел для готовки заблокирован",
+  "gui.cookingforblockheads.moved_to_cooking_pot": "Перемещено в котел для готовки",
+  "gui.cookingforblockheads.moved_to_oven": "Перемещено в духовку",
+  "item.cookingforblockheads.no_filter_edition": "Cooking for Blockheads",
+  "itemGroup.cookingforblockheads.cookingforblockheads": "Cooking for Blockheads",
+  "tooltip.cookingforblockheads.kitchen_upgrade": "Улучшение кухни",
+  "tooltip.cookingforblockheads.missing_cooking_pot": "Отсутствует кастрюля для готовки",
+  "tooltip.cookingforblockheads.sort_by_eatenness": "Сортировать по съеденному"
+}

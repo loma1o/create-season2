@@ -1,0 +1,9 @@
+{
+  "item.exposure_create.incomplete_black_and_white_film": "Незавершённая чёрно-белая плёнка",
+  "item.exposure_create.incomplete_camera": "Незавершённая камера",
+  "item.exposure_create.incomplete_color_film": "Незавершённая цветная плёнка",
+  "item.exposure_create.incomplete_high_sensitivity_black_and_white_film": "Незавершённая высокочувствительная чёрно-белая плёнка",
+  "item.exposure_create.incomplete_high_sensitivity_color_film": "Незавершённая высокочувствительная цветная плёнка",
+  "item.exposure_create.incomplete_instant_camera": "Незавершённая камера моментальной печати",
+  "item.exposure_create.incomplete_lens": "Незавершённая линза"
+}

@@ -1,0 +1,23 @@
+{
+  "alarm_type.annoying": "Раздражающий",
+  "alarm_type.basic": "Простой",
+  "alarm_type.buzz": "Зуммер",
+  "alarm_type.silent": "Бесшумный",
+  "alarm_type.warning": "Предупреждение",
+  "block.create_alerted.alarm": "Сирена",
+  "block.create_alerted.alarm.tooltip.summary": "_Настраиваемая_ _сирена_ с управлением от редстоуна и _разными звуками_. Нажмите _ПКМ_, чтобы выбрать _тип сирены_ и _частоту редстоунового передатчика_. Любой _краситель_ меняет цвет лампы.",
+  "block.create_alerted.smoke_detector": "Датчик дыма",
+  "block.create_alerted.smoke_detector.tooltip.summary": "Обнаруживает _огонь_ поблизости, включает _сирену_ и подаёт _сигнал редстоуна_.",
+  "create_alerted.configuration.alarmVolume": "Громкость тревоги",
+  "create_alerted.configuration.smokeDetectorRadius": "Радиус детектора дыма",
+  "screen.alarm.sound_type": "Тип звука",
+  "screen.alarm.visual_type": "Визуальный тип",
+  "subtitles.create_alerted.alarm_annoying": "Тревога сирены",
+  "subtitles.create_alerted.alarm_basic": "Тревога сирены",
+  "subtitles.create_alerted.alarm_buzz": "Звук тревоги",
+  "subtitles.create_alerted.alarm_warning": "Предупреждающая тревога",
+  "subtitles.create_alerted.smoke_detector": "Тревога дымовой сигнализации",
+  "visual_type.blink": "Мигание",
+  "visual_type.flashing": "Мигание",
+  "visual_type.spin": "Вращение"
+}

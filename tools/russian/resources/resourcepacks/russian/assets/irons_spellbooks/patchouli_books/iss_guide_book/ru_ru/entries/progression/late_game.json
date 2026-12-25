@@ -1,0 +1,78 @@
+{
+  "name": "Высшая магия",
+  "icon": "irons_spellbooks:arcane_anvil",
+  "category": "irons_spellbooks:root",
+  "sortnum": -1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Волшебная наковальня",
+      "text": "Раздобудьте незерит и запаситесь основными материалами. Пришло время волшебной наковальни.$(br2)На ней можно повышать уровень свитков, улучшать броню и книги заклинаний, а также наделять оружие заклинаниями."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:arcane_anvil"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Ещё больше книг заклинаний",
+      "text": "Здесь показаны лучшие книги заклинаний из тех, что можно создать. Испорченную книгу ищите в древних городах.",
+      "recipe": "irons_spellbooks:netherite_spell_book"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:dragonskin_spell_book",
+      "text": "Шкура дракона выпадает из эндер-дракона."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:cryomancer_helmet",
+      "recipe2": "irons_spellbooks:pyromancer_helmet",
+      "title": "Доспехи школ магии"
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Пример — доспехи криоманта",
+      "entity": "minecraft:armor_stand{ArmorItems:[{id:'irons_spellbooks:cryomancer_boots',Count:1b},{id:'irons_spellbooks:cryomancer_leggings',Count:1b},{id:'irons_spellbooks:cryomancer_chestplate',Count:1b},{id:'irons_spellbooks:cryomancer_helmet',Count:1b}],NoBasePlate:1b}",
+      "text": "По этой схеме из магической ткани и руны выбранной школы делают доспехи этой школы."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "irons_spellbooks:upgrade_orb",
+      "title": "Улучшения",
+      "text": "Последний шаг — улучшение снаряжения. По умолчанию улучшать можно любую броню и книги заклинаний.$(br2)Чтобы сделать сферу улучшения нужной характеристики, окружите пустую сферу улучшения восемью соответствующими рунами."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:upgrade_orb",
+      "recipe2": "irons_spellbooks:fire_upgrade_orb"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Материалы для улучшений",
+      "enable_visualize": false,
+      "multiblock": {
+        "pattern": [
+          [
+            " D S ",
+            "DA0PF"
+          ]
+        ],
+        "mapping": {
+          "D": "minecraft:deepslate",
+          "A": "irons_spellbooks:deepslate_mithril_ore",
+          "P": "irons_spellbooks:armor_pile",
+          "S": "minecraft:soul_sand",
+          "F": "minecraft:soul_fire"
+        }
+      },
+      "text": "В Create Friends ищите мифрил в Верхнем мире на Y от −63 до −38 или от −232 до −128. На Y от −224 до −160 он иногда выходит на стены пещер. Возьмите незеритовую кирку."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "irons_spellbooks:citadel_keeper",
+      "text": "Пепельная эссенция выпадает из древних рыцарей. Чтобы пробудить их, разбивайте груды доспехов в Незере."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "block.northstar_aeronautics_compat.stellar_navigator": "Звёздный навигатор",
+  "itemGroup.northstar_aeronautics_creative_tab": "Northstar X Aeronautics",
+  "northstar_aeronautics_compat.display_source.navigator.target": "Целевая точка назначения",
+  "northstar_aeronautics_compat.gui.stellar_navigator.not_on_sublevel": "Не на валидном подуровне!",
+  "northstar_aeronautics_compat.gui.stellar_navigator.travel_disabled": "Межпланетные перелеты отключены."
+}

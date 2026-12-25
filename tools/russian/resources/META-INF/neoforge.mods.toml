@@ -1,0 +1,19 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="friends_russian"
+version="1.0.0"
+displayName="Create Friends Russian"
+description="Русские названия, справочники и подсказки для Create Friends. Активны при выборе русского языка."
+
+[[mixins]]
+config="friends_russian.mixins.json"
+
+[[dependencies.friends_russian]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.256,21.2)"
+ordering="NONE"
+side="CLIENT"

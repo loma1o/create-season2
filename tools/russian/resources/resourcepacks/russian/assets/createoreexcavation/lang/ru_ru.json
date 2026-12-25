@@ -1,0 +1,6 @@
+{
+  "createoreexcavation.ponder.drilling.header": "Начало бурения",
+  "createoreexcavation.ponder.find_ores.header": "Поиск рудных жил с помощью детектора",
+  "createoreexcavation.ponder.sample_drill.header": "Поиск существующей рудной жилы",
+  "itemGroup.createoreexcavation.create_ore_excavation": "Create Ore Excavation"
+}
