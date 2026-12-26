@@ -3,7 +3,7 @@
     "text": "Сила коллекционера"
   },
   "description": {
-    "text": "30 разных карт категории от редкой редкости и выше дают первую награду; 30 мифических — усиленную."
+    "text": "30 разных карт мобов от редких до мифических дают +1 к урону. Полный набор из 30 мифических карт повышает бонус до +2."
   },
   "value": {
     "type": "collectorsalbum:config_toggle",
@@ -28,11 +28,11 @@
             "attribute": "minecraft:generic.attack_damage",
             "modifier": {
               "id": "collectorsalbum:mob_strength",
-              "amount": 4.0,
+              "amount": 2.0,
               "operation": "add_value"
             },
             "label": {
-              "text": "+4 урона атаки"
+              "text": "+2 к урону"
             }
           }
         },
@@ -55,11 +55,11 @@
             "attribute": "minecraft:generic.attack_damage",
             "modifier": {
               "id": "collectorsalbum:mob_strength",
-              "amount": 2.0,
+              "amount": 1.0,
               "operation": "add_value"
             },
             "label": {
-              "text": "+2 урона атаки"
+              "text": "+1 к урону"
             }
           }
         }

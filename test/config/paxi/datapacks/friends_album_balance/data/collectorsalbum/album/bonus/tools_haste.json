@@ -3,7 +3,7 @@
     "text": "Быстрые удары"
   },
   "description": {
-    "text": "30 разных карт категории от редкой редкости и выше дают первую награду; 30 мифических — усиленную."
+    "text": "30 разных карт инструментов от редких до мифических повышают скорость атаки на 5%. Полный набор из 30 мифических карт даёт 10%."
   },
   "value": {
     "type": "collectorsalbum:config_toggle",
@@ -28,11 +28,11 @@
             "attribute": "minecraft:generic.attack_speed",
             "modifier": {
               "id": "collectorsalbum:tools_haste",
-              "amount": 0.15,
+              "amount": 0.1,
               "operation": "add_multiplied_total"
             },
             "label": {
-              "text": "+15% скорости атаки"
+              "text": "+10% к скорости атаки"
             }
           }
         },
@@ -55,11 +55,11 @@
             "attribute": "minecraft:generic.attack_speed",
             "modifier": {
               "id": "collectorsalbum:tools_haste",
-              "amount": 0.1,
+              "amount": 0.05,
               "operation": "add_multiplied_total"
             },
             "label": {
-              "text": "+10% скорости атаки"
+              "text": "+5% к скорости атаки"
             }
           }
         }

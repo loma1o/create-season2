@@ -1,8 +1,21 @@
-# Player-directed dragon terrain actions
+# Dragon guide copies and player-directed terrain actions
 
-Friends Dragon Control 1.0.0 accompanies Book of Dragons1.4.2 / FAUNA1.3.
+Friends Dragon Control 1.0.1 accompanies Book of Dragons 1.4.2 / FAUNA 1.3.
 Original JARs remain unchanged. The native three common capability flags are
 true. The adapter limits terrain effects without blocking damage to entities.
+
+The shapeless recipe `friends_dragon_control:book_copy_manual_only` takes
+one Book of Dragons and one ordinary book in any two slots. It returns one
+fresh non-stackable guide and leaves the original in its slot with all item
+components intact. Holding a guide unlocks the recipe. Keep the `_manual_only`
+suffix so Create 6.0.10 skips the recipe in machines that only account for
+item-level crafting remainders. Install the same build on both sides.
+
+Run `BookCopyCheck.verify()` in a test fixture after registering the pinned
+items and serializers. It reads the recipe and advancement from the JAR,
+round-trips the recipe through the native stream codec and checks all 84
+ordered placements across both grid sizes, rejected ingredients and reuse
+of a named original and its copies. The test stays outside the shipped JAR.
 
 The original no-source WorldRules permissions cannot distinguish AI/player
 attacks. `coremod.js` redirects only the pinned explosion, slide ignition and

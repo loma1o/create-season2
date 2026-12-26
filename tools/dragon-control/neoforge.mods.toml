@@ -3,9 +3,9 @@ loaderVersion="[4,)"
 license="MIT"
 [[mods]]
 modId="friends_dragon_control"
-version="1.0.0"
+version="1.0.1"
 displayName="Create Friends Dragon Control"
-description="Allows player-directed dragon terrain effects while containing autonomous terrain damage."
+description="Allows player-directed dragon terrain effects, contains autonomous terrain damage and lets players copy the Book of Dragons."
 
 [[dependencies.friends_dragon_control]]
 modId="minecraft"

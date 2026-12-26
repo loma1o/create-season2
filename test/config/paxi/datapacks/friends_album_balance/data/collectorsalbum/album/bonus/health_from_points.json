@@ -3,7 +3,7 @@
     "text": "Здоровье коллекционера"
   },
   "description": {
-    "text": "От +4 до +8 сердец за 400–900 очков альбома. Применяется только старшая открытая ступень."
+    "text": "За 400 очков альбом даёт 2 дополнительных сердца. К 900 очкам бонус вырастает до 4 сердец. Действует только старшая открытая ступень."
   },
   "value": {
     "type": "collectorsalbum:config_toggle",
@@ -22,11 +22,11 @@
             "attribute": "minecraft:generic.max_health",
             "modifier": {
               "id": "collectorsalbum:health_from_points",
-              "amount": 16,
+              "amount": 8,
               "operation": "add_value"
             },
             "label": {
-              "text": "+8 сердец"
+              "text": "+4 сердца"
             }
           }
         },
@@ -40,11 +40,11 @@
             "attribute": "minecraft:generic.max_health",
             "modifier": {
               "id": "collectorsalbum:health_from_points",
-              "amount": 15,
+              "amount": 7.5,
               "operation": "add_value"
             },
             "label": {
-              "text": "+7.5 сердец"
+              "text": "+3,75 сердца"
             }
           }
         },
@@ -58,11 +58,11 @@
             "attribute": "minecraft:generic.max_health",
             "modifier": {
               "id": "collectorsalbum:health_from_points",
-              "amount": 14,
+              "amount": 7,
               "operation": "add_value"
             },
             "label": {
-              "text": "+7 сердец"
+              "text": "+3,5 сердца"
             }
           }
         },
@@ -76,11 +76,11 @@
             "attribute": "minecraft:generic.max_health",
             "modifier": {
               "id": "collectorsalbum:health_from_points",
-              "amount": 12,
+              "amount": 6,
               "operation": "add_value"
             },
             "label": {
-              "text": "+6 сердец"
+              "text": "+3 сердца"
             }
           }
         },
@@ -94,11 +94,11 @@
             "attribute": "minecraft:generic.max_health",
             "modifier": {
               "id": "collectorsalbum:health_from_points",
-              "amount": 10,
+              "amount": 5,
               "operation": "add_value"
             },
             "label": {
-              "text": "+5 сердец"
+              "text": "+2,5 сердца"
             }
           }
         },
@@ -112,11 +112,11 @@
             "attribute": "minecraft:generic.max_health",
             "modifier": {
               "id": "collectorsalbum:health_from_points",
-              "amount": 8,
+              "amount": 4,
               "operation": "add_value"
             },
             "label": {
-              "text": "+4 сердец"
+              "text": "+2 сердца"
             }
           }
         }

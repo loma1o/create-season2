@@ -2737,7 +2737,7 @@ hash = "c3b193bfe8cf1b2ef1625d06e5976245d09fcac6db2e034ad4acb9d98a09d9c7"
 
 [[files]]
 file = "config/paxi/datapacks/friends_album_balance/data/collectorsalbum/album/bonus/health_from_points.json"
-hash = "b6ccf7235562bb503ffa4c0669d55c897529d1bb2751d83058e0b3c04923a821"
+hash = "678cc4d3639b84828f37741b211b9f29f6be1a7c260352f0cdabbf2a1f692a06"
 
 [[files]]
 file = "config/paxi/datapacks/friends_album_balance/data/collectorsalbum/album/bonus/items_speed.json"
@@ -2745,11 +2745,11 @@ hash = "ece59a062cd989886d995bf282b08a584dad5f12c51ec666fb73f0b08d345170"
 
 [[files]]
 file = "config/paxi/datapacks/friends_album_balance/data/collectorsalbum/album/bonus/mob_strength.json"
-hash = "1185d1a4531b6572157271b9a56e575cd7bfab13ee504dd8aea80c4c3753708d"
+hash = "fd4f27ed3e66226b0a75cd10f69badb4a08acdc58040e2b758f8ff4057acbb56"
 
 [[files]]
 file = "config/paxi/datapacks/friends_album_balance/data/collectorsalbum/album/bonus/tools_haste.json"
-hash = "b844d1610ad89439340fa9558b182b17bac150ea46b410de14cae891f5ce3392"
+hash = "49ca01bb3a6eb0952ac4482573c0012b07ba4a608a0b5ee7f34c29fcdac384dc"
 
 [[files]]
 file = "config/paxi/datapacks/friends_album_balance/data/collectorsalbum/album/bonus/nature_regeneration.json"
@@ -2757,7 +2757,7 @@ hash = "53acb5e80b87b778df790cebbca1894e22bc52ab7fb73e3fc76e01f26fc1f403"
 
 [[files]]
 file = "config/paxi/datapacks/friends_album_balance/data/collectorsalbum/album/bonus/armor_resist.json"
-hash = "7138317af972bcab198fab42920dc38a54bf1b05389795b048c9840ef9834cb9"
+hash = "1eeae4369276386f7f710dec182b9d243041493714e8f7f8ff8592fe4550cc4d"
 
 [[files]]
 file = "config/paxi/datapacks/friends_album_balance/pack.mcmeta"
@@ -4521,7 +4521,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-dragon-control.pw.toml"
-hash = "dc3e7c4b8d7be7e360742bbd5bdc293d0dceb8c4497a3a4f13e27b4e04e112b5"
+hash = "002ae003723ef783fe6c6b26a42029d68ee6b97b3a84635768b1746a4339b961"
 metafile = true
 
 [[files]]

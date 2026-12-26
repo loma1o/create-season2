@@ -3,7 +3,7 @@
     "text": "Защита коллекционера"
   },
   "description": {
-    "text": "30 карт брони от редкой редкости и выше: +2 брони. 30 мифических: +4 брони и сопротивление I."
+    "text": "30 разных карт брони от редких до мифических дают +1 к броне. Полный набор из 30 мифических карт повышает бонус до +2."
   },
   "value": {
     "type": "collectorsalbum:config_toggle",
@@ -24,26 +24,16 @@
             ]
           },
           "item": {
-            "type": "collectorsalbum:list",
-            "items": [
-              {
-                "type": "collectorsalbum:attribute",
-                "attribute": "minecraft:generic.armor",
-                "modifier": {
-                  "id": "collectorsalbum:friends_armor",
-                  "amount": 4.0,
-                  "operation": "add_value"
-                },
-                "label": {
-                  "text": "+4 брони"
-                }
-              },
-              {
-                "type": "collectorsalbum:effect",
-                "effect": "minecraft:resistance",
-                "amplifier": 0
-              }
-            ]
+            "type": "collectorsalbum:attribute",
+            "attribute": "minecraft:generic.armor",
+            "modifier": {
+              "id": "collectorsalbum:friends_armor",
+              "amount": 2.0,
+              "operation": "add_value"
+            },
+            "label": {
+              "text": "+2 к броне"
+            }
           }
         },
         {
@@ -65,11 +55,11 @@
             "attribute": "minecraft:generic.armor",
             "modifier": {
               "id": "collectorsalbum:friends_armor",
-              "amount": 2.0,
+              "amount": 1.0,
               "operation": "add_value"
             },
             "label": {
-              "text": "+2 брони"
+              "text": "+1 к броне"
             }
           }
         }

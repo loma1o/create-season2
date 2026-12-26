@@ -1,0 +1,16 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_guide": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          { "items": "bookofdragons:book_of_dragons" }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": ["friends_dragon_control:book_copy_manual_only"]
+  }
+}
