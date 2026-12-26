@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items": [{"items": ["minecraft:book", "patchouli:guide_book"]}]}
+    }
+  },
+  "rewards": {"recipes": ["friends_guide:field_guide"]}
+}

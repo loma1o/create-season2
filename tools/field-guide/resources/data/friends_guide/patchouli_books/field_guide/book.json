@@ -1,0 +1,17 @@
+{
+  "name": "Полевой путеводитель",
+  "subtitle": "Create Friends",
+  "landing_text": "Щелчок по зелёному названию или значку открывает JEI. На значке работают $(bold)R$() и $(bold)U$().$(br2)Оранжевые ссылки ведут в другие главы, а $(bold)ПКМ$() возвращает назад.",
+  "version": "0",
+  "use_resource_pack": true,
+  "use_blocky_font": true,
+  "book_texture": "patchouli:textures/gui/book_green.png",
+  "model": "patchouli:book_green",
+  "text_color": "35291E",
+  "header_color": "633219",
+  "link_color": "9D420D",
+  "link_hover_color": "BA2718",
+  "show_progress": false,
+  "show_toasts": false,
+  "pause_game": false
+}

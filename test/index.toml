@@ -7073,3 +7073,12 @@ hash = "c38cf1d7f9246cf11f94f3243e1e83d14d9855c080733d731eab3889c95fd2b0"
 [[files]]
 file = "config/paxi/datapacks/season2_deposits/data/createoreexcavation/recipe/drilling/hardened_diamond.json.patch"
 hash = "e7a1138b3b2af6967d3a95ace7d12030d21fb37850a15394b889378c09f2f02b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_fishing/data/reelrivals/advancement/root.json"
+hash = "d6a6fd8ec2062d4836545e718d6cc5a2ca357ca3affb036338f427c7766a4cee"
+
+[[files]]
+file = "mods/friends-field-guide.pw.toml"
+hash = "bb889e278be0801b10e52bd8a24e9c07c661cd8ffbc7ec3b511e3fa2788f75a3"
+metafile = true
