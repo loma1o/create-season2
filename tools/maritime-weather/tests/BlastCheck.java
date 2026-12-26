@@ -14,13 +14,22 @@ public final class BlastCheck {
 
     private static void recover(BlastPulse pulse) {
         float last = 1;
-        for (int i = 0; i <= 60; i++) {
+        for (int i = 0; i <= 200; i++) {
             float amount = pulse.advance();
             check(amount >= 0 && amount <= last, "monotone recovery");
             check(Math.abs(pulse.sample(1) - amount) < 1e-6f, "sound and image must agree");
             last = amount;
         }
         check(last == 0 && !pulse.active() && pulse.sample(0) == 0, "bounded tail");
+    }
+
+    private static int duration(double exposure, double power) {
+        BlastPulse p = new BlastPulse();
+        p.hit(exposure, power, 1);
+        int ticks = 1;
+        while (p.advance() > 0) check(++ticks <= 200, "duration limit");
+        check(p.advance() == 0 && !p.active(), "no tail after interpolation");
+        return ticks;
     }
 
     private static void mesh(int width, int height) {
@@ -45,21 +54,37 @@ public final class BlastCheck {
 
     public static void main(String[] args) {
         BlastPulse p = new BlastPulse();
-        p.hit(Double.NaN, 1);
-        p.hit(1, 0);
-        p.hit(0.01, 1);
+        p.hit(Double.NaN, 4, 1);
+        p.hit(1, Double.NaN, 1);
+        p.hit(1, 0, 1);
+        p.hit(1, 4, 0);
+        p.hit(0.01, 4, 1);
         check(!p.active(), "disabled or negligible");
-        p.hit(1, 1);
+        check(duration(1, 1) == 60 && duration(1, 12) == 200, "three to ten seconds");
+        check(duration(1, 4) == 98 && duration(0.65, 4) == 93, "TNT falloff");
+        for (int power = 2; power <= 20; power++) {
+            int previous = 0;
+            for (int percent = 13; percent <= 100; percent++) {
+                double exposure = percent / 100.0;
+                int n = duration(exposure, power);
+                check(n >= 60 && n >= previous && n >= duration(exposure, power - 1), "monotone severity");
+                previous = n;
+            }
+        }
+        p.hit(1, 12, 1);
         check(p.advance() == 0.5f, "onset");
-        p.hit(0.2, 1);
+        p.hit(0.2, 2, 1);
         check(p.advance() == 1, "weak hit must not interrupt a stronger hit");
+        p.hit(1, 1, 1);
+        for (int i = 0; i < 197; i++) check(p.advance() > 0, "equal peak cannot shorten recovery");
+        check(p.advance() == 0, "no summing durations");
         recover(p);
         for (int i = 0; i < 160; i++) {
-            p.hit(1, 5);
+            p.hit(1, 12, 5);
             check(p.advance() >= 0.5f, "no flickering during a barrage");
         }
         recover(p);
-        p.hit(0.6, 1);
+        p.hit(0.6, 4, 1);
         p.advance();
         p.reset();
         check(!p.active() && p.sample(0.5f) == 0, "world change");

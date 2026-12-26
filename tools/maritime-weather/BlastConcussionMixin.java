@@ -22,7 +22,7 @@ abstract class BlastConcussionMixin {
         double percent = computePercent(power, distance, cave);
         if (cave) percent = Math.min(100, percent * 1.5);
         if (!clear) percent = applyOcclusion(percent);
-        if (percent > 0) BlastClient.hit(percent / 100);
+        if (percent > 0) BlastClient.hit(percent / 100, power);
     }
 
     @Inject(method = "stopAll()V", at = @At("HEAD"))

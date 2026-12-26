@@ -28,12 +28,12 @@ public final class BlastClient {
                 && Config.CLIENT.concussionChanceMultiplier.get() > 0;
     }
 
-    public static void hit(double exposure) {
+    public static void hit(double exposure, float power) {
         var mc = Minecraft.getInstance();
         if (!enabled(mc)) return;
         if (world != mc.level) clear();
         world = mc.level;
-        PULSE.hit(exposure, Config.CLIENT.concussionDurationMultiplier.get());
+        PULSE.hit(exposure, power, Config.CLIENT.concussionDurationMultiplier.get());
     }
 
     @SubscribeEvent
@@ -48,12 +48,13 @@ public final class BlastClient {
         if (trial >= 0) {
             ++trial;
             if (trial == 20) ConcussionAudioEffect.start(4f, 3.0, true, false);
-            if (trial == 1 || trial == 25 || trial == 90) {
+            boolean recovered = trial > 25 && !PULSE.active();
+            if (trial == 1 || trial == 25 || recovered) {
                 var pos = mc.player.getEyePosition().add(mc.player.getLookAngle());
                 world.playLocalSound(pos.x, pos.y, pos.z, SoundEvents.STONE_BUTTON_CLICK_ON,
                         SoundSource.BLOCKS, 0.65f, 0.85f, false);
             }
-            if (trial >= 90) trial = -1;
+            if (recovered) trial = -1;
         }
         float amount = PULSE.advance();
         BlastSound.level = Config.CLIENT.enableLowPass.get() && Config.CLIENT.lowPassChanceMultiplier.get() > 0

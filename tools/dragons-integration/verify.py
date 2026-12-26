@@ -8,6 +8,7 @@ import argparse
 import hashlib
 import json
 import re
+import runpy
 import tomllib
 import zipfile
 
@@ -67,27 +68,10 @@ for path in list(data.rglob('*')) + [test / 'config/bookofdragons-common.toml', 
 assert 'mods/friends-dragon-control.pw.toml' in paths
 control = tomllib.loads((test / 'mods/friends-dragon-control.pw.toml').read_text('utf-8'))
 assert control['side'] == 'both'
-assert control['filename'] == 'friends-dragon-control-1.0.0.jar'
+assert control['filename'] == 'friends-dragon-control-1.0.1.jar'
 assert control['download']['hash'] == sha(root / 'artifacts' / control['filename'])
 print(json.dumps({'officialJars': len(locked), 'java21Classes': classes, 'speciesProfilesRetained': species,
                   'packEntries': len(index), 'indexSha256': sha(test / 'index.toml'), 'gameStarted': False}))
 
-# Inspect the actual release pair. A valid packwiz digest does not imply loader compatibility.
-def release_metadata(slug):
-    pin = tomllib.loads((test / 'mods' / (slug + '.pw.toml')).read_text('utf-8'))
-    jar = root / 'artifacts' / pin['filename']
-    assert sha(jar) == pin['download']['hash'], jar
-    with zipfile.ZipFile(jar) as archive:
-        return tomllib.loads(archive.read('META-INF/neoforge.mods.toml').decode('utf-8'))
-
-maritime = release_metadata('friends-maritime-weather')
-nature = release_metadata('friends-nature-compat')
-version, = [mod['version'] for mod in maritime['mods'] if mod['modId'] == 'friends_maritime_weather']
-bounds, = [dep['versionRange'] for dep in nature['dependencies']['friends_nature_compat']
-           if dep['modId'] == 'friends_maritime_weather']
-assert bounds.startswith('[') and bounds.endswith(')'), bounds
-lo, hi = bounds[1:-1].split(',')
-def parts(value):
-    return tuple(map(int, value.split('.')))
-assert parts(lo) <= parts(version) < parts(hi), (version, bounds)
-print('Maritime Weather', version, 'accepted by Nature Compat', bounds)
+# Release JAR compatibility can also be checked without the optional dragon fixtures.
+runpy.run_path(str(root / 'tools' / 'verify_friends_pins.py'), run_name='__main__')
