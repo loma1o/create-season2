@@ -1,0 +1,16 @@
+[
+  {
+    "op": "replace",
+    "path": "/ingredients/1",
+    "value": {
+      "item": "createfood:glow_berry_jam_bottle"
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/ingredients/2",
+    "value": {
+      "item": "createfood:glow_berry_jam_bottle"
+    }
+  }
+]

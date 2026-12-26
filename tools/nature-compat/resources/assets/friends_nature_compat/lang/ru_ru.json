@@ -58,6 +58,8 @@
   "friends.fuel.pc_gas": "Petrochem · Бензиновый под нагрузкой  %s мВ/с",
   "friends_nature_compat.ghast.windup": "Гаст готовится к тарану!",
   "item.friends_nature_compat.angler_pouch": "Мешочек рыболова",
+  "item.friends_nature_compat.fishing_lure": "Рыболовная приманка",
+  "friends.lure.used": "Сработала приманка «%s»!",
   "key.friends_nature.spiders": "Личные настройки Create Friends",
   "friends_nature.hidden": "Фильтр включён · вместо пауков слизни",
   "friends_nature.visible": "Фильтр выключен · пауки видны",

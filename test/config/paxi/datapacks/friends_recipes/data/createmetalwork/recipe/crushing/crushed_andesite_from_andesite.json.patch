@@ -1,0 +1,12 @@
+[
+  {
+    "op": "replace",
+    "path": "/results",
+    "value": [
+      {
+        "id": "createmetalwork:crushed_andesite",
+        "count": 9
+      }
+    ]
+  }
+]

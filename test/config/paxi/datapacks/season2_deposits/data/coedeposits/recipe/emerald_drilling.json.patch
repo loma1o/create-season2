@@ -1,0 +1,7 @@
+[
+  {
+    "op": "replace",
+    "path": "/output/1/chance",
+    "value": 0.005
+  }
+]

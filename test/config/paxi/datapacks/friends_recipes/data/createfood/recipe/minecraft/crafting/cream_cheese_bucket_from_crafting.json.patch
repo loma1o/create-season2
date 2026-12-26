@@ -1,0 +1,9 @@
+[
+  {
+    "op": "add",
+    "path": "/ingredients/-",
+    "value": {
+      "tag": "c:cream_cheese"
+    }
+  }
+]

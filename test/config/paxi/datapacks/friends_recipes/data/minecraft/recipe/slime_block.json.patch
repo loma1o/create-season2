@@ -1,0 +1,16 @@
+[
+  {
+    "op": "replace",
+    "path": "/key/#",
+    "value": {
+      "type": "neoforge:components",
+      "items": [
+        "minecraft:slime_ball"
+      ],
+      "components": {
+        "minecraft:max_stack_size": 64
+      },
+      "strict": false
+    }
+  }
+]

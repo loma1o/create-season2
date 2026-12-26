@@ -1,0 +1,14 @@
+[
+  {
+    "op": "add",
+    "path": "/ingredients/-",
+    "value": {
+      "tag": "c:cacao_butter"
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/experience",
+    "value": 0.0
+  }
+]

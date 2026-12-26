@@ -24,6 +24,8 @@ public final class RodStand extends Block implements EntityBlock {
  static final String ID="rod_stand";
  static final DeferredRegister.Blocks BLOCKS=DeferredRegister.createBlocks(MOD);
  static final DeferredRegister.Items ITEMS=DeferredRegister.createItems(MOD);
+ // ReelRivals gives each species its own components. Keep the stack out of slime recipes.
+ public static final java.util.function.Supplier<Item> LURE=ITEMS.registerSimpleItem("fishing_lure",new Item.Properties().stacksTo(16));
  static final DeferredRegister<BlockEntityType<?>> TYPES=DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,MOD);
  static final java.util.function.Supplier<RodStand> STAND=BLOCKS.register(ID,()->new RodStand(
      Properties.of().strength(1.5f).sound(SoundType.WOOD).noOcclusion()));

@@ -58,6 +58,8 @@
   "friends.fuel.pc_gas": "Petrochem · Gasoline, full load  %s mB/s",
   "friends_nature_compat.ghast.windup": "A ghast is preparing to charge!",
   "item.friends_nature_compat.angler_pouch": "Angler’s Pouch",
+  "item.friends_nature_compat.fishing_lure": "Fishing Lure",
+  "friends.lure.used": "Your %s worked!",
   "key.friends_nature.spiders": "Create Friends preferences",
   "friends_nature.hidden": "Filter on · spiders look like slimes",
   "friends_nature.visible": "Filter off · spiders visible",

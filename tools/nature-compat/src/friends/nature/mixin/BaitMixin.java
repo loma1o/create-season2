@@ -1,5 +1,6 @@
 package friends.nature.mixin;
 import friends.nature.Reel;
+import friends.nature.RodStand;
 import java.util.function.Predicate;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -17,7 +18,9 @@ abstract class BaitMixin {
   var inv=(Inventory)(Object)this;
   if(max!=1||!(inv.player instanceof ServerPlayer p)||!Reel.tracking(p))return op.call(filter,max,extra);
   var lure=p.getOffhandItem();
-  if(!lure.is(Items.SLIME_BALL)||lure.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getCompound("reelrivals").getString("lure").isEmpty()||!filter.test(lure))return op.call(filter,max,extra);
+  // Old saves can still contain the original, slime-backed lures.
+  if(!(lure.is(RodStand.LURE.get())||lure.is(Items.SLIME_BALL))||!filter.test(lure)||
+     lure.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getCompound("reelrivals").getString("lure").isEmpty())return op.call(filter,max,extra);
   for(int i=0;i<inv.getContainerSize();i++){
    var candidate=inv.getItem(i);
    if(candidate.isEmpty()||!filter.test(candidate))continue;

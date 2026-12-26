@@ -1,0 +1,12 @@
+[
+  {
+    "op": "replace",
+    "path": "/results",
+    "value": [
+      {
+        "id": "createmetalwork:andesite_dust",
+        "count": 1
+      }
+    ]
+  }
+]

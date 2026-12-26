@@ -4840,7 +4840,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "c9f15567993a40b802ffe086adcbc1997d0ed9268c37fa9c95ae21e55e939c0c"
+hash = "6c82b0ca75939e5bf9330dcaacc96722c757b5185eba3d2d7bb33700da923c11"
 metafile = true
 
 [[files]]
@@ -6885,3 +6885,191 @@ hash = "66beea318e68898166321af009c5da7e9b0eb5e9e47766c15c31114926a8ec6f"
 file = "mods/polymorph.pw.toml"
 hash = "e42439df0fc928e8c7a0eb59afc2ea683964bb10ea38d9cc88eafcfc916f0263"
 metafile = true
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/create/mixing/cacao_butter_fluid_from_mixing_heated.json.patch"
+hash = "aa967abe0572ccb779132bb206e08640737619ed7925712c9dccebe691e36a6f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/farmersdelight/cooking/cacao_butter_bucket_from_cooking.json.patch"
+hash = "eb62fdebfc6d6fdd542009fc97ef98c90ef2242ad3ec886f378d203f28b46bfc"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/minecraft/crafting/apple_jam_bucket_from_crafting.json.patch"
+hash = "a8d45c01a1e6e898da40290ac03a66b6961bf9a525b79b63aab62da59755f760"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/minecraft/crafting/berry_jam_bucket_from_crafting.json.patch"
+hash = "aaaee0dced2259b1c0fc8d2d95e73d96daa30b5449fa2fa262fe74396d7ee768"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/minecraft/crafting/chorus_fruit_jam_bucket_from_crafting.json.patch"
+hash = "0b018d0508c0331e6d92591664461d8eb3a15a51a0333089fc53485c28d2989d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/minecraft/crafting/cream_cheese_bucket_from_crafting.json.patch"
+hash = "0ae74775a81841c753f8d445448a81c295e9cfb67dac292181ed0555538259db"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/minecraft/crafting/glow_berry_jam_bucket_from_crafting.json.patch"
+hash = "5e7740beffdc02a318bdd776956b1e6f64ab38ad9d0a09ea029f97507e2e6122"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/minecraft/crafting/melon_jam_bucket_from_crafting.json.patch"
+hash = "540e9e2de4eefa7a35fd323953c016ee4d6ef41e11cc868fb3be080b92f61b12"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createmetalwork/recipe/crushing/andesite_dust_from_crushed.json.patch"
+hash = "d137c255c6ffdbc0e359ad395d98d1f93bd5510d36e4d3e3fc360b9ac94c7ee8"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createmetalwork/recipe/crushing/crushed_andesite_from_andesite.json.patch"
+hash = "16007652cfd0256fd9c936199e6869a9e3d51b12214c41ef53e0b9956abb5dd7"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createmetalwork/recipe/milling/dirty_andesite_dust.json.patch"
+hash = "d8aae9aaf7400bd40498231025dab41ddb395ca7e5178c48866fcf5b8ad0f5b6"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createmetalwork/recipe/splashing/andesite_dust_from_dirty.json.patch"
+hash = "d137c255c6ffdbc0e359ad395d98d1f93bd5510d36e4d3e3fc360b9ac94c7ee8"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/culturaldelights/recipe/avocado_crate.json.patch"
+hash = "8d774eccb419aa6b45d4f45d11aca20f4699fe35d8d32ccec0d959a2303c09a5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/culturaldelights/recipe/cucumber_crate.json.patch"
+hash = "bf160fe385f3503864f37f2ccad079a676c0a092a30334c98aff7a002b021d58"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/culturaldelights/recipe/eggplant_crate.json.patch"
+hash = "0c2e6af4a759605d9e92aa9f31d7c669bed66455540a925639b2b7653b361e1b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/minecraft/recipe/slime_block.json.patch"
+hash = "d70086bc3dfb0d79cd847e64410220b2262e9889e058076e22c16ec8aefd7219"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/reelrivals/function/lure/consume.mcfunction"
+hash = "e81ebbf89a1f4ef80d6f5e6e7041cde4ca4650c2c98e2d0ff9927d04a7cfcb9f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/reelrivals/recipe/lure_abyssal_angler.json.patch"
+hash = "bf1ae410a31f2f68fbb53757a468ca674bddb169e2890e061c3114281bdb8319"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/reelrivals/recipe/lure_ancient_coelacanth.json.patch"
+hash = "bf1ae410a31f2f68fbb53757a468ca674bddb169e2890e061c3114281bdb8319"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/reelrivals/recipe/lure_copper_trout.json.patch"
+hash = "bf1ae410a31f2f68fbb53757a468ca674bddb169e2890e061c3114281bdb8319"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/reelrivals/recipe/lure_coral_empress.json.patch"
+hash = "bf1ae410a31f2f68fbb53757a468ca674bddb169e2890e061c3114281bdb8319"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/reelrivals/recipe/lure_deep_grouper.json.patch"
+hash = "bf1ae410a31f2f68fbb53757a468ca674bddb169e2890e061c3114281bdb8319"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/reelrivals/recipe/lure_ember_snapper.json.patch"
+hash = "bf1ae410a31f2f68fbb53757a468ca674bddb169e2890e061c3114281bdb8319"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/reelrivals/recipe/lure_emperor_arowana.json.patch"
+hash = "bf1ae410a31f2f68fbb53757a468ca674bddb169e2890e061c3114281bdb8319"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/reelrivals/recipe/lure_frostfin_char.json.patch"
+hash = "bf1ae410a31f2f68fbb53757a468ca674bddb169e2890e061c3114281bdb8319"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/reelrivals/recipe/lure_glacier_pike.json.patch"
+hash = "bf1ae410a31f2f68fbb53757a468ca674bddb169e2890e061c3114281bdb8319"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/reelrivals/recipe/lure_golden_bass.json.patch"
+hash = "bf1ae410a31f2f68fbb53757a468ca674bddb169e2890e061c3114281bdb8319"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/reelrivals/recipe/lure_jungle_piranha.json.patch"
+hash = "bf1ae410a31f2f68fbb53757a468ca674bddb169e2890e061c3114281bdb8319"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/reelrivals/recipe/lure_king_sturgeon.json.patch"
+hash = "bf1ae410a31f2f68fbb53757a468ca674bddb169e2890e061c3114281bdb8319"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/reelrivals/recipe/lure_lake_perch.json.patch"
+hash = "bf1ae410a31f2f68fbb53757a468ca674bddb169e2890e061c3114281bdb8319"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/reelrivals/recipe/lure_midnight_eel.json.patch"
+hash = "bf1ae410a31f2f68fbb53757a468ca674bddb169e2890e061c3114281bdb8319"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/reelrivals/recipe/lure_mirror_carp.json.patch"
+hash = "bf1ae410a31f2f68fbb53757a468ca674bddb169e2890e061c3114281bdb8319"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/reelrivals/recipe/lure_moonlit_koi.json.patch"
+hash = "bf1ae410a31f2f68fbb53757a468ca674bddb169e2890e061c3114281bdb8319"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/reelrivals/recipe/lure_mudskip_gar.json.patch"
+hash = "bf1ae410a31f2f68fbb53757a468ca674bddb169e2890e061c3114281bdb8319"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/reelrivals/recipe/lure_silver_herring.json.patch"
+hash = "bf1ae410a31f2f68fbb53757a468ca674bddb169e2890e061c3114281bdb8319"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/reelrivals/recipe/lure_storm_marlin.json.patch"
+hash = "bf1ae410a31f2f68fbb53757a468ca674bddb169e2890e061c3114281bdb8319"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/reelrivals/recipe/lure_sunfin_tuna.json.patch"
+hash = "bf1ae410a31f2f68fbb53757a468ca674bddb169e2890e061c3114281bdb8319"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/reelrivals/recipe/lure_swamp_lurker.json.patch"
+hash = "bf1ae410a31f2f68fbb53757a468ca674bddb169e2890e061c3114281bdb8319"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/reelrivals/recipe/lure_thunderfin.json.patch"
+hash = "bf1ae410a31f2f68fbb53757a468ca674bddb169e2890e061c3114281bdb8319"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/reelrivals/recipe/lure_void_skate.json.patch"
+hash = "bf1ae410a31f2f68fbb53757a468ca674bddb169e2890e061c3114281bdb8319"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/reelrivals/recipe/lure_whiskered_catfish.json.patch"
+hash = "bf1ae410a31f2f68fbb53757a468ca674bddb169e2890e061c3114281bdb8319"
+
+[[files]]
+file = "config/paxi/datapacks/season2_deposits/data/coedeposits/recipe/ancient_debris_drilling.json.patch"
+hash = "6c04b86a5c44904deab9537c9370aefd5c89150196e2893791fd4e7edb7195e4"
+
+[[files]]
+file = "config/paxi/datapacks/season2_deposits/data/coedeposits/recipe/diamond_drilling.json.patch"
+hash = "c38cf1d7f9246cf11f94f3243e1e83d14d9855c080733d731eab3889c95fd2b0"
+
+[[files]]
+file = "config/paxi/datapacks/season2_deposits/data/coedeposits/recipe/emerald_drilling.json.patch"
+hash = "d82730bc9a4e5a692be8d542cd0d0b71fed7f8fa9351e046ea2726e3e9bd7cbc"
+
+[[files]]
+file = "config/paxi/datapacks/season2_deposits/data/coedeposits/recipe/nether_gold_drilling.json.patch"
+hash = "fc4dc619b95f3f1f4b5bd236d690befaf509578adaecef393a310d76063f39a2"
+
+[[files]]
+file = "config/paxi/datapacks/season2_deposits/data/createoreexcavation/recipe/drilling/diamond.json.patch"
+hash = "c38cf1d7f9246cf11f94f3243e1e83d14d9855c080733d731eab3889c95fd2b0"
+
+[[files]]
+file = "config/paxi/datapacks/season2_deposits/data/createoreexcavation/recipe/drilling/hardened_diamond.json.patch"
+hash = "e7a1138b3b2af6967d3a95ace7d12030d21fb37850a15394b889378c09f2f02b"
