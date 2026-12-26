@@ -47,6 +47,11 @@ public final class ProfileTest {
         assert rules.size() == 301;
         assert duplicates(old) == 52 && duplicates(world) == 23;
         assert duplicates(future) == 0;
+        // Shift is an alias on a landed dragon only, never a global second binding.
+        assert rules.get("key.sneak").target().equals(key("left.shift"));
+        assert rules.get("key.bookofdragons.dismount").target().equals(key("g:ALT"));
+        assert future.get(key("left.shift")) == 1;
+        assert rules.get("key.bookofdragons.open_inventory").target().equals(key("g"));
         assert future.size() == 136 && duplicates(next) == 44;
         assert desired.size() == 122 && desired.values().stream().filter(NONE::equals).count() == 40;
         for (String id : List.of("0", "1", "2", "3", "4", "insert", "keypad.3", "keypad.enter", "delete")) {

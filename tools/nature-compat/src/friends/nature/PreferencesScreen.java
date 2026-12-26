@@ -38,7 +38,7 @@ final class PreferencesScreen extends Screen {
   g.drawCenteredString(font,title,x,y-76,0xffffda8b);
   g.drawCenteredString(font,"Жутких членистоногих заменяет",x,y-39,0xffffcee1);
   g.drawCenteredString(font,"розовыми слизнями и убирает их звуки",x,y-29,0xffffcee1);
-  g.drawCenteredString(font,"Новые паки с монстров и из сундуков",x,y+8,0xffb3e8df);
+  g.drawCenteredString(font,"Пачки с мобов, из сундуков и за улов",x,y+8,0xffb3e8df);
   g.drawCenteredString(font,"Жесты и позы игроков на этом клиенте",x,y+44,0xffbbdafa);
   g.drawCenteredString(font,WindDial.hint(),x,y+80,0xffb3e8df);
  }

@@ -8,6 +8,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -115,7 +116,10 @@ public final class Reel {
  }
  static void send(ServerPlayer p,View v){PacketDistributor.sendToPlayer(p,v);}
  public static boolean noPacks(Object player){
-  return player instanceof ServerPlayer p && data(p).getBoolean("noPacks");
+  if(!(player instanceof ServerPlayer p))return false;
+  var settings=data(p);
+  // Old saves already store both choices. Only a missing preference defaults to off.
+  return !settings.contains("noPacks",Tag.TAG_BYTE) || settings.getBoolean("noPacks");
  }
  static void packs(ServerPlayer p){send(p,new View(0,-4,noPacks(p)?0:1,0,0));}
  static void stats(ServerPlayer p){

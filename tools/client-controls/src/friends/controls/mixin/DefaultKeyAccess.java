@@ -15,4 +15,10 @@ public interface DefaultKeyAccess {
 
     @Accessor("keyModifierDefault")
     void friendsControls$setDefaultModifier(KeyModifier modifier);
+
+    @Accessor("clickCount")
+    int friendsControls$queued();
+
+    @Accessor("clickCount")
+    void friendsControls$setQueued(int count);
 }

@@ -27,7 +27,7 @@ import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 public final class CaveClient {
     private static final Path FILTER=FMLPaths.CONFIGDIR.get().resolve("friends-hide-spiders.txt");
     private static final KeyMapping KEY=new KeyMapping("key.friends_nature.spiders",GLFW.GLFW_KEY_F8,"key.categories.misc");
-    public static boolean hide=Files.exists(FILTER),packs=true;
+    public static boolean hide=Files.exists(FILTER),packs=false;
     public static EntityRenderer<net.minecraft.world.entity.Mob> substitute;
     @SubscribeEvent public static void keys(RegisterKeyMappingsEvent event){event.register(KEY);}
     @SubscribeEvent public static void tick(ClientTickEvent.Post event){

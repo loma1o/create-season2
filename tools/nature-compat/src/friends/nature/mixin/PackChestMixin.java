@@ -14,7 +14,8 @@ abstract class PackChestMixin {
  @Inject(method="doApply",at=@At("HEAD"),cancellable=true)
  private void friends$skip(ObjectArrayList<ItemStack> items,LootContext ctx,CallbackInfoReturnable<ObjectArrayList<ItemStack>> cir){
   var table=((AddTableLootModifier)(Object)this).table().location();
-  if(table.getNamespace().equals("friends_album") && table.getPath().startsWith("chests/")
-     && Reel.noPacks(ctx.getParamOrNull(LootContextParams.THIS_ENTITY)))cir.setReturnValue(items);
+  boolean packTable=(table.getNamespace().equals("friends_album") && table.getPath().startsWith("chests/"))
+      || (table.getNamespace().equals("friends_caves") && table.getPath().equals("chests/album"));
+  if(packTable && Reel.noPacks(ctx.getParamOrNull(LootContextParams.THIS_ENTITY)))cir.setReturnValue(items);
  }
 }
