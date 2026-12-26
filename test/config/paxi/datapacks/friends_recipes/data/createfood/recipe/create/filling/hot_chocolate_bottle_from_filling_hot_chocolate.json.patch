@@ -1,0 +1,11 @@
+[
+  {
+    "op": "replace",
+    "path": "/ingredients/1",
+    "value": {
+      "type": "neoforge:single",
+      "amount": 250,
+      "fluid": "createfood:hot_chocolate"
+    }
+  }
+]

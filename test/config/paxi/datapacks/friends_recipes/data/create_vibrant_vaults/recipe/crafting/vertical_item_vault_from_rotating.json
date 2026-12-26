@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "type": "neoforge:components",
+    "items": [
+      "create:item_vault"
+    ],
+    "components": {},
+    "strict": true
+  },
+  "result": {
+    "count": 1,
+    "id": "create_vibrant_vaults:vertical_item_vault"
+  }
+}

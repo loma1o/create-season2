@@ -1,0 +1,9 @@
+[
+  {
+    "op": "replace",
+    "path": "/ingredients/0",
+    "value": {
+      "item": "createfood:chorus_fruit_jam_bottle"
+    }
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "G",
+    "H"
+  ],
+  "key": {
+    "H": {
+      "item": "create:hand_crank"
+    },
+    "G": {
+      "item": "create:cogwheel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "gnkinetics:cog_crank"
+  }
+}

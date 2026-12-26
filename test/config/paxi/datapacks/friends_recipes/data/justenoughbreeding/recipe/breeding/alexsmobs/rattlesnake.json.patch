@@ -1,0 +1,11 @@
+[
+  {
+    "op": "replace",
+    "path": "/inputs",
+    "value": [
+      {
+        "tag": "minecraft:meat"
+      }
+    ]
+  }
+]

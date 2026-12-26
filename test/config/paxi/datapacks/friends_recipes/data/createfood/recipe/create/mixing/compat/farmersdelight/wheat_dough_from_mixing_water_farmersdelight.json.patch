@@ -1,0 +1,22 @@
+[
+  {
+    "op": "replace",
+    "path": "/ingredients",
+    "value": [
+      {
+        "item": "minecraft:wheat"
+      },
+      {
+        "item": "minecraft:wheat"
+      },
+      {
+        "item": "minecraft:wheat"
+      },
+      {
+        "type": "fluid_tag",
+        "amount": 1000,
+        "fluid_tag": "c:water"
+      }
+    ]
+  }
+]

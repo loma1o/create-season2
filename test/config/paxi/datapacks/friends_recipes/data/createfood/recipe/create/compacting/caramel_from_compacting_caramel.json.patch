@@ -1,0 +1,11 @@
+[
+  {
+    "op": "replace",
+    "path": "/ingredients/0",
+    "value": {
+      "type": "neoforge:single",
+      "amount": 500,
+      "fluid": "createfood:caramel"
+    }
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "op": "replace",
+    "path": "/ingredients/0",
+    "value": {
+      "type": "neoforge:components",
+      "items": [
+        "create:item_vault"
+      ],
+      "components": {},
+      "strict": true
+    }
+  }
+]

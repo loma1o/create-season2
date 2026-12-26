@@ -1,0 +1,10 @@
+[
+  {
+    "op": "replace",
+    "path": "/pattern",
+    "value": [
+      " B",
+      "BC"
+    ]
+  }
+]

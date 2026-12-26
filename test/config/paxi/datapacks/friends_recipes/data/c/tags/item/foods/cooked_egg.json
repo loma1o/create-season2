@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "animalhusbandry:fried_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:cooked_egg",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[
+  {
+    "op": "replace",
+    "path": "/key/3",
+    "value": {
+      "type": "neoforge:difference",
+      "base": {
+        "tag": "c:mushrooms"
+      },
+      "subtracted": {
+        "tag": "c:red_mushroom"
+      }
+    }
+  }
+]

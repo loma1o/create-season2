@@ -1,0 +1,11 @@
+[
+  {
+    "op": "replace",
+    "path": "/neoforge:conditions",
+    "value": [
+      {
+        "type": "neoforge:false"
+      }
+    ]
+  }
+]

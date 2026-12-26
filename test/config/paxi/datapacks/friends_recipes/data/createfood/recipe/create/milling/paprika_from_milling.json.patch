@@ -1,0 +1,15 @@
+[
+  {
+    "op": "replace",
+    "path": "/ingredients/0",
+    "value": {
+      "type": "neoforge:difference",
+      "base": {
+        "tag": "c:paprika_ingredient"
+      },
+      "subtracted": {
+        "item": "minecraft:nether_wart"
+      }
+    }
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "c:plates/copper"
+  },
+  "result": {
+    "count": 1,
+    "id": "createdeco:copper_sheet_metal"
+  }
+}

@@ -1,0 +1,11 @@
+[
+  {
+    "op": "replace",
+    "path": "/ingredients/1",
+    "value": {
+      "type": "neoforge:tag",
+      "amount": 250,
+      "tag": "friends:food_caramel"
+    }
+  }
+]

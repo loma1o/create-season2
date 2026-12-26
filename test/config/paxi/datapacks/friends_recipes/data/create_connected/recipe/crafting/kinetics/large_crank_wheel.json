@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HG"
+  ],
+  "key": {
+    "H": {
+      "item": "create:hand_crank"
+    },
+    "G": {
+      "item": "create:large_cogwheel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_connected:large_crank_wheel"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "create_connected:feature_enabled",
+      "tag": "create_connected:large_crank_wheel"
+    }
+  ]
+}

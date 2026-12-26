@@ -1,0 +1,17 @@
+[
+  {
+    "op": "replace",
+    "path": "/type",
+    "value": "minecraft:smoking"
+  },
+  {
+    "op": "replace",
+    "path": "/cookingtime",
+    "value": 100
+  },
+  {
+    "op": "add",
+    "path": "/category",
+    "value": "food"
+  }
+]

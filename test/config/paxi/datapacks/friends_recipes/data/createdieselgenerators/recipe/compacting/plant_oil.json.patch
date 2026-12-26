@@ -1,0 +1,20 @@
+[
+  {
+    "op": "replace",
+    "path": "/ingredients/0",
+    "value": {
+      "type": "neoforge:difference",
+      "base": {
+        "tag": "c:seeds"
+      },
+      "subtracted": [
+        {
+          "item": "minecraft:wheat_seeds"
+        },
+        {
+          "item": "minecraft:beetroot_seeds"
+        }
+      ]
+    }
+  }
+]

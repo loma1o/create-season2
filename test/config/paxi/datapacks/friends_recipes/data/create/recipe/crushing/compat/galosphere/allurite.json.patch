@@ -1,0 +1,15 @@
+[
+  {
+    "op": "replace",
+    "path": "/ingredients/0",
+    "value": {
+      "type": "neoforge:difference",
+      "base": {
+        "tag": "create:stone_types/galosphere/allurite"
+      },
+      "subtracted": {
+        "tag": "minecraft:slabs"
+      }
+    }
+  }
+]

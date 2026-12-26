@@ -1,0 +1,9 @@
+[
+  {
+    "op": "replace",
+    "path": "/key/b",
+    "value": {
+      "item": "minecraft:quartz"
+    }
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "op": "replace",
+    "path": "/input_entity",
+    "value": "alexsmobs:warped_toad"
+  },
+  {
+    "op": "replace",
+    "path": "/inputs/0",
+    "value": {
+      "tag": "alexsmobs:warped_toad_tameables"
+    }
+  }
+]

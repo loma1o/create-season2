@@ -1,0 +1,14 @@
+[
+  {
+    "op": "replace",
+    "path": "/ingredients/0",
+    "value": {
+      "type": "neoforge:components",
+      "items": [
+        "create_connected:fluid_vessel"
+      ],
+      "components": {},
+      "strict": true
+    }
+  }
+]

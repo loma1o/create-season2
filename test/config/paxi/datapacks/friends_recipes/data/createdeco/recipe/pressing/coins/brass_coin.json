@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "create:brass_nugget"
+  },
+  "result": {
+    "id": "createdeco:brass_coin",
+    "count": 1
+  }
+}

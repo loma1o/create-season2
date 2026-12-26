@@ -1,0 +1,14 @@
+[
+  {
+    "op": "replace",
+    "path": "/inputs",
+    "value": [
+      {
+        "tag": "c:foods/raw_meat"
+      },
+      {
+        "tag": "c:foods/cooked_meat"
+      }
+    ]
+  }
+]

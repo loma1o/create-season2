@@ -1,0 +1,9 @@
+[
+  {
+    "op": "replace",
+    "path": "/key/a",
+    "value": {
+      "item": "minecraft:blaze_powder"
+    }
+  }
+]

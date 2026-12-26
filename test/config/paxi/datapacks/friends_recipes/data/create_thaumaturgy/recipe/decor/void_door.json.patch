@@ -1,0 +1,15 @@
+[
+  {
+    "op": "replace",
+    "path": "/ingredients/0",
+    "value": {
+      "type": "neoforge:difference",
+      "base": {
+        "tag": "minecraft:wooden_doors"
+      },
+      "subtracted": {
+        "item": "thaumaturge:door_silverwood"
+      }
+    }
+  }
+]

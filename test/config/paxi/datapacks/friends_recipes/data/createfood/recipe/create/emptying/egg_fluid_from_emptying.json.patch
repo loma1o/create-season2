@@ -1,0 +1,14 @@
+[
+  {
+    "op": "replace",
+    "path": "/ingredients/0",
+    "value": [
+      {
+        "item": "naturalist:duck_egg"
+      },
+      {
+        "item": "autumnity:turkey_egg"
+      }
+    ]
+  }
+]

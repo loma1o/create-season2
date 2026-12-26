@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "c:plates/brass"
+  },
+  "result": {
+    "count": 1,
+    "id": "createdeco:brass_sheet_metal"
+  }
+}

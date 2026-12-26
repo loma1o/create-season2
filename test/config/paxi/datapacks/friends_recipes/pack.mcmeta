@@ -1,0 +1,17 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "description": "Create Friends • рецепты и переработка"
+  },
+  "patched": {
+    "format_version": 1
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "^season2$",
+        "path": "^recipe/pebble_sticks\\.json$"
+      }
+    ]
+  }
+}

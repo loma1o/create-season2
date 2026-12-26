@@ -1,0 +1,28 @@
+[
+  {
+    "op": "replace",
+    "path": "/ingredients/0",
+    "value": {
+      "type": "neoforge:difference",
+      "base": {
+        "type": "neoforge:intersection",
+        "children": [
+          {
+            "tag": "c:glass_panes"
+          },
+          {
+            "tag": "c:dyed"
+          }
+        ]
+      },
+      "subtracted": [
+        {
+          "tag": "createframed:stained_framed_glass_panes"
+        },
+        {
+          "tag": "createframed:stained_tiled_glass_panes"
+        }
+      ]
+    }
+  }
+]

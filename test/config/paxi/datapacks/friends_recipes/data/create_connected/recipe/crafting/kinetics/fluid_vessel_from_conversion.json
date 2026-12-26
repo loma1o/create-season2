@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "type": "neoforge:components",
+    "items": [
+      "create:fluid_tank"
+    ],
+    "components": {},
+    "strict": true
+  },
+  "result": {
+    "count": 1,
+    "id": "create_connected:fluid_vessel"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "create_connected:feature_enabled",
+      "tag": "create:fluid_tank"
+    },
+    {
+      "type": "create_connected:feature_enabled",
+      "tag": "create_connected:fluid_vessel"
+    }
+  ]
+}

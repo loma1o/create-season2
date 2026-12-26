@@ -90,7 +90,7 @@ hash = "c8f7e755df1ee5a9cb19d846ae61baac0a17ec08eac77e8ca7ad8391e7bfe663"
 
 [[files]]
 file = "config/paxi/datapack_load_order.json"
-hash = "76d78c242029b3cd1be50ac8a3c2dacbd6705866913369df15fc4570243c47ff"
+hash = "2d3d29ecc8c17268194ceb9addff20511bb9d10562edd6f1d585574b49a83cb6"
 
 [[files]]
 file = "config/paxi/datapacks/amplified-nether-height.pw.toml"
@@ -748,14 +748,6 @@ hash = "1585644e815286c168d8c5c2889aa06ab9cac2471ba10834cd1f2b4673d46916"
 [[files]]
 file = "config/paxi/datapacks/season2_plants/pack.mcmeta"
 hash = "d8c66b943abb90dc70d148ac860e5b5b40167f9619867c800324a6f4e73c9c4c"
-
-[[files]]
-file = "config/paxi/datapacks/season2_probe/data/season2/recipe/pebble_sticks.json"
-hash = "f3ec7419458e9f22cee392bb491ef1350c518728f95dc5bba77c04a2d0028a13"
-
-[[files]]
-file = "config/paxi/datapacks/season2_probe/pack.mcmeta"
-hash = "f417003cfff162ec0eaa3615feb0e425d0f0a3f27784006df2e26914d6ed6130"
 
 [[files]]
 file = "config/reterraforged/presets/Create Friends 1024.json"
@@ -6360,3 +6352,536 @@ hash = "1d463a64486057bb9702d56fa96460b19a52a166baa4811fabe2f66beea7c82c"
 [[files]]
 file = "config/paxi/datapacks/friends_startup_fixes/data/simplymore/recipe/matterbane_clean.json"
 hash = "7f4c5b39fc3ff59a04e483c1615530442c167100da1e00e18b46a2c8ce2d07a5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/animalhusbandry/recipe/fried_egg.json.patch"
+hash = "737dae122a681c3afa819ec3b88a06790feeb9e8fb5e3174b63ff5031bcc2eaa"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/aquaculture/recipe/diamond_fillet_knife.json.patch"
+hash = "da661ecf4403c049dfa285748883f9747edfbeda003b60b52da1c10887be5e11"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/aquaculture/recipe/gold_fillet_knife.json.patch"
+hash = "da661ecf4403c049dfa285748883f9747edfbeda003b60b52da1c10887be5e11"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/aquaculture/recipe/iron_fillet_knife.json.patch"
+hash = "da661ecf4403c049dfa285748883f9747edfbeda003b60b52da1c10887be5e11"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/bellsandwhistles/recipe/metro/metro_window.json.patch"
+hash = "045e6425574cb92dfe197494dbbe41ccbebd05e17432f124eca78fecf1b37365"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/botanic_magic/recipe/mortar_and_pestle_recipe.json"
+hash = "3e05c85146fbd2f8c552a690050b3c356bb82537843cedf84391b5313eb310e2"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/c/tags/item/cooked_eggs.json"
+hash = "b7ab1aacd8697c18c150947a73265ebf74148c887286eac07cb47655c5230e3e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/c/tags/item/foods/cooked_egg.json"
+hash = "b7ab1aacd8697c18c150947a73265ebf74148c887286eac07cb47655c5230e3e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/c/tags/item/foods/milk.json"
+hash = "7d973f5f5b94f15d9adea16f7bf7da71fd70434c35416959980fe9f7a48faa05"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/c/tags/item/fried_egg.json"
+hash = "b7ab1aacd8697c18c150947a73265ebf74148c887286eac07cb47655c5230e3e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/cameramonitoring/recipe/module_housing.json"
+hash = "1ffb43ca60675ca4e5aeaa743fbf8f449ad335ecd0a2c950b0ad4149e18c15a5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/cold_sweat/recipe/boiler.json"
+hash = "7141fb3b7a5260e1e2039586bd1f0fd28488917d8b551fd3e1b0a6c503ef9ae5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/create/recipe/crushing/compat/galosphere/allurite.json.patch"
+hash = "69c836be5d411d87a2482465082406c04ce9187018d3b2c9fdc16e74fd971590"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/create/recipe/crushing/compat/galosphere/amethyst.json.patch"
+hash = "5ca8e6bce4b16d201a915bfc0b9177977cbaedb179bd395874c381c674044b19"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/create/recipe/crushing/compat/galosphere/lumiere.json.patch"
+hash = "054e7d31c1e35d6ca634d32b61e0f4a7092f33e2e1431957d27ff64a1b96ff16"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/create/recipe/filling/builders_tea.json.patch"
+hash = "33a881a9489c80dbb79d69cb3a1fcd69b700694f58e6047689f213ca1fe8bb99"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/create/recipe/splashing/crushed_raw_tungsten.json.patch"
+hash = "23e0f678790126351eef9a71d0695fb44c8046e55ed84010a6d6296605dd696f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/create/recipe/splashing/stained_glass.json.patch"
+hash = "3b51e513c75b3caa81b125d812de694a45b085d0dd2b4fcc20bc7e03e66d6a4a"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/create/recipe/splashing/stained_glass_pane.json.patch"
+hash = "51d9f18bfc7a601154d62a4319ceb45b255d6655e8d62a36eb433f933584eca8"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/create_blaze_burner_fuels/recipe/blazing_rocks_crushing.json"
+hash = "6fdb8d29a978aec7b537a03cef11342794c08edd192e681d24e2faa1406f4afb"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/create_connected/recipe/crafting/kinetics/crank_wheel.json"
+hash = "90408d26dad83588fa58e3e5357df4dc380986974d949f024966d07c10f43b36"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/create_connected/recipe/crafting/kinetics/fluid_tank_from_conversion.json.patch"
+hash = "316f45f2baab2ca7ec358020f6de5e9b3bc3c1e6df2a4934a681601efa6958f6"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/create_connected/recipe/crafting/kinetics/fluid_vessel_from_conversion.json"
+hash = "1fc7a955f027d5499538930588d0ca47f52eb258e8eab61cc7ef6fe0b112a5bb"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/create_connected/recipe/crafting/kinetics/item_silo.json.patch"
+hash = "46a1c8a139822a0c0569037ef8ccd95fb9e333fd649d8294a92b7ba048608770"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/create_connected/recipe/crafting/kinetics/item_silo_from_conversion.json"
+hash = "35c9ca42f85a20fbd4048bebe9da798b36a2b7fa819b44e5351e2997e09f6750"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/create_connected/recipe/crafting/kinetics/item_vault_from_conversion.json.patch"
+hash = "af172991cc0653bffa80ee84fdbf8648b2969a355d07284404200d0a34a8c7f4"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/create_connected/recipe/crafting/kinetics/large_crank_wheel.json"
+hash = "ab4971a0d68fa9830d7800c6056cda98d580b797128501183b9caa81c052a7c3"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/create_engines/recipe/compacting/plant_oil.json.patch"
+hash = "526c1c8b11f1696b6fb9956b485fd7fc4a4f81738ec1f90229d9e8298c960a68"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/create_engines/recipe/rain_cap.json"
+hash = "ba69d6d62c2885d8466b8fdcddcbdf7e13d3ea3945676908fa0f91b4351c741b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/create_sa/recipe/small_filling_tank_recipe.json.patch"
+hash = "80fe9d82d24b09c07be20230c8e9797574de389afb090eb0c4917bcd5643ade9"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/create_sa/recipe/vault_component_recipe.json.patch"
+hash = "8092b3be24499753f660aac0873f492cc3933a789036a81d9cdd4facacc48f86"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/create_thaumaturgy/recipe/decor/void_door.json.patch"
+hash = "2f5102c4b7396825394d601839a5fa2f02d9422da11cb749a60d2e154d98fd7e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/create_things_and_misc/recipe/netheriteportablewithlecraft.json.patch"
+hash = "de00d52089ca3396c581cf01cb4ad0ac9fd84e20be21352e1e22a4a3cc471650"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/create_vibrant_vaults/recipe/crafting/item_vault_from_vertical_item_vault.json.patch"
+hash = "e575975136e76dd22b1d3633f299f53919f196fa2697e594d7e1c2a8ee8e8bae"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/create_vibrant_vaults/recipe/crafting/vertical_item_vault_from_rotating.json"
+hash = "db08e834a0c9ad5ae820a276e93163c66ef992c7468f531fef9230705bc122cf"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/create_wrapped/recipe/gingerbread_create.json.patch"
+hash = "9c7f34c74d95d4a88e83ef9e6001779409be5b330ff22db3e7f57f816cf933b8"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createaddition/recipe/compacting/seed_oil.json.patch"
+hash = "5ba17568b0d1843cf4aa0fb55f038ede34bbf12c3eded953a65a45e3187012c0"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createdeco/recipe/brass_sheet_metal.json"
+hash = "0a2a1ffca1959858d919b0ae0519116b10a01c275627cfededca3342fc28fbb1"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createdeco/recipe/copper_sheet_metal.json"
+hash = "936b2b8740cb570611095f2cc23719ac6f3fa6040b08f751f94f3ac74b005067"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createdeco/recipe/pressing/coins/brass_coin.json"
+hash = "b5d9ac18af4a491d8607c74546b3e2079fcff86d0cff3e1cbf50d151e22b4b69"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createdieselgenerators/recipe/compacting/plant_oil.json.patch"
+hash = "26022b9b1cb088506988b488be812c8300a1a76dc292b550f95969f574556469"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createdieselgenerators/recipe/compression_molding/stick.json.patch"
+hash = "17961924f1966081ceaf4de994738a26f5eb19f1dfb74ba4f8dbade0fc77fd5b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createdieselgenerators/recipe/crafting/chip_wood_block.json.patch"
+hash = "e5c1d3eed64c15c67241762fad9d59100abf89f068dd0aaf24e14d964d23633b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createdieselgenerators/recipe/crushing/wood_chip_boats.json.patch"
+hash = "0081ac372186596d5f043fd589ebc39b30b1f704653ff219eb8bf1d5b9d7c7c7"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createdieselgenerators/recipe/crushing/wood_chip_ladders.json.patch"
+hash = "d2a68308589fc7dbd6a4785f3970d592dea64bfd4fc66bdf08b4a8a3b21ef7e5"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createdieselgenerators/recipe/crushing/wood_chip_logs.json.patch"
+hash = "b252faba35118c064563d7fc0aa7758e3b4c27cff312856fc4b402ef5c5a8f35"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/create/compacting/bar_of_dark_chocolate_from_compacting_dark_chocolate.json.patch"
+hash = "be2d32b7c0d24dc92f37b71df91092cab40abe765cdcb98de8bdbe87666c837d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/create/compacting/bar_of_white_chocolate_from_compacting_white_chocolate.json.patch"
+hash = "70203fec11a91c6062329a96a543e8328ec39221a548b29ea75aa97f9b45a2a3"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/create/compacting/caramel_from_compacting_caramel.json.patch"
+hash = "298851c0b44ac857f6dbdd9d4a0879dc42c4973c2f4e9f3e18c198df7ea36175"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/create/emptying/apple_jam_fluid_from_emptying_bottle.json.patch"
+hash = "233bfcba93b0939869316d512792656dd16e5c88ff3de3421e4929f4406b492c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/create/emptying/berry_jam_fluid_from_emptying_bottle.json.patch"
+hash = "8b82ab39dcf49e70335d42ec3df3a2307002a85afb751aedd97868f2db543230"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/create/emptying/chorus_fruit_jam_fluid_from_emptying_bottle.json.patch"
+hash = "c70fd89a7245bc128f6b12cc7c0e6ad53ab55d126d2e9576ab62f748124ca2e9"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/create/emptying/egg_fluid_from_emptying.json.patch"
+hash = "214896795fa2b96961f58d3ea441fdd7647af59fcbc98e300f02cb63d133a587"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/create/emptying/glow_berry_jam_fluid_from_emptying_bottle.json.patch"
+hash = "04eb881e3ea05d61ad60db82141b12d2fa861364e3cf3d611e37731ebf77bba4"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/create/emptying/melon_jam_fluid_from_emptying_bottle.json.patch"
+hash = "9c27fa85ff4fd7ecc7324c084ab5702b61de60916bbf15e6937dad3ad7a2818f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/create/filling/caramel_apple_from_filling_caramel.json.patch"
+hash = "2095478ef2d4cd16652244fe552ce63f66be59be52bd3680ef9f9ee9888ac208"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/create/filling/caramel_berries_from_filling_caramel.json.patch"
+hash = "2095478ef2d4cd16652244fe552ce63f66be59be52bd3680ef9f9ee9888ac208"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/create/filling/chocolate_apple_from_filling_chocolate.json.patch"
+hash = "23e0f678790126351eef9a71d0695fb44c8046e55ed84010a6d6296605dd696f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/create/filling/dark_chocolate_apple_from_filling_dark_chocolate.json.patch"
+hash = "3d4e1d0328cdfcf0367c245f360804d400e952d53b6604e23c1d7e3dd797f631"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/create/filling/dark_chocolate_berries_from_filling_dark_chocolate.json.patch"
+hash = "3d4e1d0328cdfcf0367c245f360804d400e952d53b6604e23c1d7e3dd797f631"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/create/filling/honeyed_berries_from_filling_honey.json.patch"
+hash = "23e0f678790126351eef9a71d0695fb44c8046e55ed84010a6d6296605dd696f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/create/filling/hot_chocolate_bottle_from_filling_hot_chocolate.json.patch"
+hash = "dc7d90af0c1aa4c36f00f13830532c80dd262e62412bf078e1ea537680c26a86"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/create/filling/white_chocolate_apple_from_filling_white_chocolate.json.patch"
+hash = "dcb44ae7937a4b816a3594df148e83f96ce857250572e05cc665917e64bf564f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/create/filling/white_chocolate_berries_from_filling_white_chocolate.json.patch"
+hash = "dcb44ae7937a4b816a3594df148e83f96ce857250572e05cc665917e64bf564f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/create/milling/paprika_from_milling.json.patch"
+hash = "cc074dd24fcd61e0dd389cbadc5f8ef62a6dd08add358e1aba8e7067bb025f2c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/create/mixing/caramel_fluid_from_mixing_heated_alt.json.patch"
+hash = "1cb8f8236c76274aaa07d583c0c952b05f5e91da53f11531a2dca527c7b428c9"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/create/mixing/compat/farmersdelight/wheat_dough_from_mixing_water_farmersdelight.json.patch"
+hash = "6f1de193668b9bcf9d3954cc264c14c085d0e9db0e109d85a48b586767465d49"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/create/mixing/dark_chocolate_fluid_from_mixing_melting.json.patch"
+hash = "2eda63bc0f95487a0601f8d3582a9c3d2baf92d28e58f487ed774ccd1c675f68"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/create/mixing/white_chocolate_fluid_from_mixing_melting.json.patch"
+hash = "d86270917714a7a9c30287d03f8a181826f4e3b53cbabb20ebbfab93871d16f2"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/minecraft/campfire_cooking/cacao_nibs_from_campfire_cooking.json.patch"
+hash = "23e0f678790126351eef9a71d0695fb44c8046e55ed84010a6d6296605dd696f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/minecraft/campfire_cooking/sausages_from_campfire_cooking.json.patch"
+hash = "51bc1621e1698ade087ead1cbfb6c2f293f69d11d952f1b65a0e19bd127f36cf"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/minecraft/crafting/compat/culturaldelights/corn_dough_from_egg_crafting.json.patch"
+hash = "0c898540730686384cdd6c5ce3d9c22a3ca2c6ccd608b779c7667ea9af270622"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/minecraft/crafting/compat/culturaldelights/corn_dough_from_water_crafting.json.patch"
+hash = "23e0f678790126351eef9a71d0695fb44c8046e55ed84010a6d6296605dd696f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/minecraft/crafting/shaped/kelp_roll_brown_mushroom_from_shaped.json.patch"
+hash = "a0869cbf0aa46545e852432793eda64c161cf9e8095bb869f1953aca2319db6c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/minecraft/crafting/shredded_beetroot_from_crafting.json.patch"
+hash = "f8cfd2d99a1921e0b0df11b5e416997954e2a95101daaf717d0d4836f5578715"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/minecraft/smelting/sausages_from_smelting.json.patch"
+hash = "51bc1621e1698ade087ead1cbfb6c2f293f69d11d952f1b65a0e19bd127f36cf"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/minecraft/smoking/cacao_nibs_from_smoking.json.patch"
+hash = "23e0f678790126351eef9a71d0695fb44c8046e55ed84010a6d6296605dd696f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/createfood/recipe/minecraft/smoking/sausages_from_smoking.json.patch"
+hash = "51bc1621e1698ade087ead1cbfb6c2f293f69d11d952f1b65a0e19bd127f36cf"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/creategarnished/recipe/filling/caramelised_apple.json.patch"
+hash = "7ffaa8f27a42fcd805a3637c1f261f9d2684d73ae89a040ae68eb3de3c8c0d4a"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/culturaldelights/recipe/corn_dough.json"
+hash = "0fc7139b93cb07121eb17184c550d43dbb12c11ec05b0cef4734055d253998ba"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/culturaldelights/recipe/smelting/smoked_eggplant.json.patch"
+hash = "f93971194e9bf0bdbe6d102eb922db6bdc05ea2357be8f7d8661d0812618cfa2"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/culturaldelights/tags/item/cooked_chickens.json"
+hash = "27215c05c5c14c24065d4b056d07b614cc39d47b8f584da16f4b817941173210"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/culturaldelights/tags/item/cooked_muttons.json"
+hash = "e5277721f5fc601480650734bb1f30e26b661c9aacd48bb55f6db31b521095f3"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/culturaldelights/tags/item/raw_salmons.json"
+hash = "39be61edba4fecf3b4653ab81bea6403851b806647916c3a35c11db0749205c7"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/dndecor/recipe/crafting/belt_connector.json"
+hash = "4dbdb17159c2d73570a2951de9d37941b432e54641733bbfbdf6a2d8cf0f8850"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/dndesires/recipe/crafting/cog_crank.json"
+hash = "564e29625112d3cf5afa14f79deebb1ed40978f0b73689aef4e7d7b22caeb94b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/dndesires/recipe/crafting/large_cog_crank.json"
+hash = "954bc5f56604ff185a716342a86c9e50fad3de5c5cafbe923ff62ada6168b3d3"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/farmersdelight/advancement/recipes/food/fried_egg_from_campfire_cooking.json.patch"
+hash = "886a36b6e6b38fbd4a87fda2cc10734ac389b39f3dd6646ba83a0f5231f4f7ad"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/farmersdelight/advancement/recipes/food/fried_egg_from_smoking.json.patch"
+hash = "886a36b6e6b38fbd4a87fda2cc10734ac389b39f3dd6646ba83a0f5231f4f7ad"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/farmersdelight/recipe/fried_egg_from_campfire_cooking.json.patch"
+hash = "886a36b6e6b38fbd4a87fda2cc10734ac389b39f3dd6646ba83a0f5231f4f7ad"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/farmersdelight/recipe/fried_egg_from_smoking.json.patch"
+hash = "886a36b6e6b38fbd4a87fda2cc10734ac389b39f3dd6646ba83a0f5231f4f7ad"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/friends/recipe/crushing/allurite_slabs.json"
+hash = "d46a009a03fa1670f19babac146153efec373ab5780f7d76537ef3d345788440"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/friends/recipe/crushing/amethyst_slabs.json"
+hash = "6606c250231736c03491272388d79962086a6b5836a1cecf53b5659fdb426ced"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/friends/recipe/crushing/lumiere_slabs.json"
+hash = "4afde4b310e73dca27066c85f18c29d8640e5f919d1a3ed9be8eb542241500ab"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/friends/tags/fluid/food_caramel.json"
+hash = "6f02d5656b03bf8ec397b9bab4ff36000e861839a6c5e2b7afdbb1f5d7a4dd07"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/gnkinetics/recipe/crafting/cog_crank.json"
+hash = "473de0c5c38d7e5091112287dd7cc6c84ff441715b23781702a4d7c01bcc96aa"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/gnkinetics/recipe/crafting/industrial_gear.json"
+hash = "5d9a562cc833ba514eadfcbd805c27e038ed835cfdf31584b3bb6a174d44406d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/gnkinetics/recipe/crafting/large_cog_crank.json"
+hash = "4af15c2ebccbc90636d7f148c6657c174927fae0c982d651753e34cd58c8807a"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/gnkinetics/recipe/crafting/large_industrial_gear.json"
+hash = "2e8de3fd9ea9cfc696146595a398c97f4cd0982136e8f13152d4d4badb73d76f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/gnkinetics/recipe/crafting/tiny_cogwheel.json"
+hash = "4ebb49d6492b469c62c498b0b95d607de960beb6c6c5a31868e34ea2f84d5321"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/hybrid_aquatic/recipe/diving_boots.json"
+hash = "3a561eef88f7ca9688bbb0765ca3bbe7e1fbeeeddeb877d6bc0b4a6d0f36812f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/hybrid_aquatic/recipe/prismarine_rod.json.patch"
+hash = "283f43acc0d80a7109e6f45dfe0a7acc1a5a0d092cb1839eeb47a921e5516e20"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/justenoughbreeding/recipe/breeding/alexsmobs/rattlesnake.json.patch"
+hash = "e7698fceb70d2067ce044fe33edaf83ef607cfe8fda9b968268b464063a90fba"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/justenoughbreeding/recipe/breeding/alexsmobs/tasmanian_devil.json.patch"
+hash = "aa0d3df067a00332ca54dc02759810310c55c9a4f33574c08edf282e9819f179"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/justenoughbreeding/recipe/breeding/alexsmobs/triops.json.patch"
+hash = "cd5e790258c240a244bed1e503c7eb3d4c2def148ae9f21f38c384d4846a9dfb"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/justenoughbreeding/recipe/taming/alexsmobs/warped_toad.json.patch"
+hash = "18e40a284297826db61280722daaae500e0da5e6189029218c88d57d79b27e8f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/justenoughbreeding/recipe/transformation/alexsmobs/straddler.json.patch"
+hash = "0b620961e1206cbe730111f2d313a18b12a9dd344b4d4e6f8a3a21fba9abb7c0"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/justenoughbreeding/recipe/transformation/alexsmobs/warped_mosco.json.patch"
+hash = "0b620961e1206cbe730111f2d313a18b12a9dd344b4d4e6f8a3a21fba9abb7c0"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/luminous_nether/recipe/candle_stand_recipe.json.patch"
+hash = "1e43cbe8fd416b91b203a0636a13c2305159c21b1450393956b7448274b1201f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/luminous_nether/recipe/ghost_lantern_recipe.json.patch"
+hash = "071ad27294e8ef81447ecd77814d58243ba142c99dc850ea6e056867fbc4a54d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/luminous_nether/recipe/ghost_lantern_recipe_2.json.patch"
+hash = "071ad27294e8ef81447ecd77814d58243ba142c99dc850ea6e056867fbc4a54d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/luminous_nether/recipe/nether_candle_stand_recipe.json.patch"
+hash = "1e43cbe8fd416b91b203a0636a13c2305159c21b1450393956b7448274b1201f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/luminous_nether/recipe/nether_wall_candle_recipe.json.patch"
+hash = "071ad27294e8ef81447ecd77814d58243ba142c99dc850ea6e056867fbc4a54d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/luminous_nether/recipe/skullcandlerecipe.json.patch"
+hash = "071ad27294e8ef81447ecd77814d58243ba142c99dc850ea6e056867fbc4a54d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/luminous_nether/recipe/soulcauldron_3.json.patch"
+hash = "3d47949f9548db1ec6ab42bbb297845578dbe304c371e7c0f21e3dc940d5f059"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/luminous_nether/recipe/soulcauldronrec_2.json.patch"
+hash = "3d47949f9548db1ec6ab42bbb297845578dbe304c371e7c0f21e3dc940d5f059"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/luminous_nether/recipe/soulcauldronrecipe_1.json.patch"
+hash = "3d47949f9548db1ec6ab42bbb297845578dbe304c371e7c0f21e3dc940d5f059"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/luminous_nether/recipe/wallcandlerecipe.json.patch"
+hash = "071ad27294e8ef81447ecd77814d58243ba142c99dc850ea6e056867fbc4a54d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/luminous_nether/recipe/witherskullcandlerecipe.json.patch"
+hash = "071ad27294e8ef81447ecd77814d58243ba142c99dc850ea6e056867fbc4a54d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/mca/recipe/family_tree.json.patch"
+hash = "5600add9a2e68214389e2e47018967e35a90d39273bafcd46d16c5ccb5cffb29"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/naturalist/recipe/cooked_egg.json.patch"
+hash = "00b0a557ed4413e55aff5311054230c062421b6dad0aa5e3673aeabb5f5094cf"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/naturalist/recipe/cooked_egg_from_campfire_cooking.json.patch"
+hash = "a2e51aa6ce62b600b70ca0c351e523cbf7a3eea38fed3d242fc895d535bdd820"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/naturalist/recipe/cooked_egg_from_smoking.json.patch"
+hash = "00b0a557ed4413e55aff5311054230c062421b6dad0aa5e3673aeabb5f5094cf"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/northstar/recipe/crafting/iron_cogwheel.json"
+hash = "9a702616db0660b82fe46167a91d327d0028cbfea64d315f68fe6e06449bfe2d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/northstar/recipe/crafting/iron_large_cogwheel.json"
+hash = "b63e6854ff425e5193732fc7f821c24339efd148491cddf2bada17ada95edfdf"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/quark/recipe/building/crafting/iron_plate.json"
+hash = "9251675a8994adb788b60484c8e011c87b763f21739320ed7dedd4734ef50a18"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/quark/recipe/tweaks/crafting/utility/misc/easy_sticks.json.patch"
+hash = "219960e7588ccc7a93f668a0a55dbdccdf35b65b29aa2e7ae7956d1f9306f046"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/ratatouille/advancement/recipes/misc/smelting/dried_cocoa_beans.json.patch"
+hash = "886a36b6e6b38fbd4a87fda2cc10734ac389b39f3dd6646ba83a0f5231f4f7ad"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/ratatouille/recipe/smelting/dried_cocoa_beans.json.patch"
+hash = "886a36b6e6b38fbd4a87fda2cc10734ac389b39f3dd6646ba83a0f5231f4f7ad"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/sliceanddice/recipe/filling/hot_cocoa_from_fluid.json.patch"
+hash = "23e0f678790126351eef9a71d0695fb44c8046e55ed84010a6d6296605dd696f"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/someassemblyrequired/recipe/cutting/farmersdelight/beetroot.json"
+hash = "d4d70ad9ec1889ca752afe50d2ae0244892a337b4245d30bb7f4ad43fff55573"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/pack.mcmeta"
+hash = "66beea318e68898166321af009c5da7e9b0eb5e9e47766c15c31114926a8ec6f"
+
+[[files]]
+file = "mods/polymorph.pw.toml"
+hash = "e42439df0fc928e8c7a0eb59afc2ea683964bb10ea38d9cc88eafcfc916f0263"
+metafile = true

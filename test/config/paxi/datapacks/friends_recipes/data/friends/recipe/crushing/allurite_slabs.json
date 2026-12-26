@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "galosphere"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "type": "neoforge:intersection",
+      "children": [
+        {
+          "tag": "create:stone_types/galosphere/allurite"
+        },
+        {
+          "tag": "minecraft:slabs"
+        }
+      ]
+    }
+  ],
+  "processing_time": 150,
+  "results": [
+    {
+      "chance": 0.8,
+      "count": 2,
+      "id": "galosphere:allurite_shard"
+    }
+  ]
+}

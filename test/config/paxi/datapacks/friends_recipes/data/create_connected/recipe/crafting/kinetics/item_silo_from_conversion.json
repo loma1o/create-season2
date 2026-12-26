@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "type": "neoforge:components",
+    "items": [
+      "create:item_vault"
+    ],
+    "components": {},
+    "strict": true
+  },
+  "result": {
+    "count": 1,
+    "id": "create_connected:item_silo"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "create_connected:feature_enabled",
+      "tag": "create:item_vault"
+    },
+    {
+      "type": "create_connected:feature_enabled",
+      "tag": "create_connected:item_silo"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "op": "replace",
+    "path": "/ingredients/0/subtracted",
+    "value": [
+      {
+        "item": "createdieselgenerators:chip_wood_beam"
+      },
+      {
+        "item": "minecraft:spruce_log"
+      }
+    ]
+  }
+]

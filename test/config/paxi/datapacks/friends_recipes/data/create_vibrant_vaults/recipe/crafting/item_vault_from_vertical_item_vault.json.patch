@@ -1,0 +1,14 @@
+[
+  {
+    "op": "replace",
+    "path": "/ingredients/0",
+    "value": {
+      "type": "neoforge:components",
+      "items": [
+        "create_vibrant_vaults:vertical_item_vault"
+      ],
+      "components": {},
+      "strict": true
+    }
+  }
+]

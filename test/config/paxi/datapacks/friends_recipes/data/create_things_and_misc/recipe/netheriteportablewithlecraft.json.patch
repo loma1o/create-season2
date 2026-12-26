@@ -1,0 +1,9 @@
+[
+  {
+    "op": "replace",
+    "path": "/template",
+    "value": {
+      "item": "minecraft:netherite_upgrade_smithing_template"
+    }
+  }
+]

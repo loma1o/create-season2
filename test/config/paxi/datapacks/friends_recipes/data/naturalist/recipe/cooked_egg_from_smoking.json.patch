@@ -1,0 +1,23 @@
+[
+  {
+    "op": "replace",
+    "path": "/ingredient",
+    "value": {
+      "type": "neoforge:difference",
+      "base": {
+        "tag": "c:eggs"
+      },
+      "subtracted": [
+        {
+          "item": "alexsmobs:emu_egg"
+        },
+        {
+          "item": "createfood:egg_powder"
+        },
+        {
+          "item": "minecraft:egg"
+        }
+      ]
+    }
+  }
+]

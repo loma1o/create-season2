@@ -1,0 +1,14 @@
+[
+  {
+    "op": "replace",
+    "path": "/ingredients/0",
+    "value": {
+      "type": "neoforge:components",
+      "items": [
+        "create_connected:item_silo"
+      ],
+      "components": {},
+      "strict": true
+    }
+  }
+]
