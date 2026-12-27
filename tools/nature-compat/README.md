@@ -1,8 +1,8 @@
 # Nature compatibility
 
-## Inventory and land in Test 0.7.17
+## Inventory and land in Test 0.7.18
 
-On the player inventory only, collect native buttons after Architectury and AppleSeed have added theirs. Identify the recipe toggle by its sprite set. FTB still supplies visibility, Shift actions, icons and badge renderers. Update its JEI exclusion when the book moves. Preserve the native inventory boundary for drag release over the panel. Keep other container screens unchanged.
+On the player inventory only, collect native buttons after Architectury and AppleSeed have added theirs. Leave the vanilla recipe toggle beside the crafting grid. FTB still supplies visibility, Shift actions, icons and badge renderers. Use scaled GUI coordinates, keep the text at native size and scale each icon together with its badges. Reflow before rendering to clear invisible controls and the JEI exclusion even when the recipe book skips the inventory widget pass. Preserve the native inventory boundary for drag release over the panel. Keep other container screens unchanged.
 
 The shared `LandAccess.PAUSED` switch gates both the Xaero map option and the Open Parties and Claims listener. Rebuild and ship both sides together to change it. Normal new player claims are paused. Server land, existing ownership, unclaiming, protection, parties and vehicle controls are separate. Avoid resetting quotas or modifying player data.
 
@@ -12,7 +12,7 @@ Run `tests/InventoryLayoutTest.java` with `src/friends/nature/InventoryLayout.ja
 
 Independent MIT compatibility mod for the exact official pins in `locked.json`. Original third-party JARs remain unchanged.
 
-`build.py WORK CLASSPATH_FILE` compiles with JDK21 and produces a deterministic `artifacts/friends-nature-compat-1.7.8.jar`. Use the pinned NeoForge/Minecraft libraries and the Test mod classpath, including FTB Library, AppleSeed, Open Parties and Claims and Xaero’s World Map. No game is launched.
+`build.py WORK CLASSPATH_FILE` compiles with JDK21 and produces a deterministic `artifacts/friends-nature-compat-1.7.9.jar`. Use the pinned NeoForge/Minecraft libraries and the Test mod classpath, including FTB Library, AppleSeed, Open Parties and Claims and Xaero’s World Map. No game is launched.
 
 Eight mixins keep HA biome generation off, preserve RR special catches during native fish replacement, add 51 record categories through the existing true-rod-catch hook, preserve old display selection indices, limit Botania stack multipliers, debit protected enchantments at application and filter renewable Loonium rewards. See `NATURE-060-RU.md` for exact behavior and remaining game checks.
 

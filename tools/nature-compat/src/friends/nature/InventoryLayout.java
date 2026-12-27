@@ -1,8 +1,9 @@
 package friends.nature;
 
-/** All coordinates are in scaled GUI pixels. Keep the left accessory tab and JEI's bottom bar clear. */
-record InventoryLayout(Box frame, int commands, int columns, int step, boolean bookOnly) {
-    static final int MARGIN = 6, PAD = 4, GAP = 4;
+/** Work in scaled GUI pixels. Keep the accessory tab and JEI's bottom bar clear. */
+record InventoryLayout(Box frame, int commands, int columns, int step) {
+    private static final int MARGIN = 5, PAD = 2, GAP = 3;
+    private static final int ICON_CELL = 16, LABEL_WIDTH = 88;
 
     record Box(int x, int y, int w, int h) {
         boolean contains(double mx, double my) {
@@ -10,47 +11,45 @@ record InventoryLayout(Box frame, int commands, int columns, int step, boolean b
         }
     }
 
-    static InventoryLayout fit(int screenWidth, int screenHeight, int inventoryLeft, int inventoryTop,
+    static InventoryLayout fit(int screenWidth, int screenHeight, int inventoryLeft,
                                boolean book, int commands, int entries) {
-        // RecipeBookComponent places its leftmost tab 30 px beyond the 147 px page.
-        // On narrow screens vanilla draws the book instead of the entire inventory.
+        // RecipeBookComponent puts its tabs another 30 px to the left of the page.
+        // Leave the native recipe toggle and the accessory tab entirely to the inventory.
         int edge = book ? (screenWidth - 147) / 2 - 86 - 30 - 4 : inventoryLeft - 24;
         int space = edge - MARGIN;
-        if (space < 28) {
-            return new InventoryLayout(new Box(inventoryLeft + 104, inventoryTop + 61, 20, 18),
-                    0, 0, 18, true);
+        if (space < PAD * 2 + ICON_CELL || commands + entries == 0) {
+            return new InventoryLayout(new Box(0, 0, 0, 0), 0, 1, ICON_CELL);
         }
-        int columns = space >= 94 ? 0 : space >= 52 ? 2 : 1;
-        int width = columns == 0 ? Math.min(space, 118) : PAD * 2 + columns * 22 - 2;
-        int commandRows = rows(commands, columns == 0 ? Math.max(1, commands) : columns);
-        int lines = commandRows + rows(entries, Math.max(columns, 1));
-        int fixed = PAD * 2 + (commands > 0 ? GAP : 0);
-        int step = Math.clamp((screenHeight - MARGIN - 26 - fixed) / Math.max(1, lines), 18, 22);
-        return new InventoryLayout(new Box(MARGIN, MARGIN, width, fixed + lines * step - 1),
-                commands, columns, step, false);
+        boolean compact = screenWidth < 480 || screenHeight < 300;
+        int columns = space >= LABEL_WIDTH ? 0 : Math.min(2, (space - PAD * 2) / ICON_CELL);
+        int width = columns == 0 ? Math.min(space, compact ? LABEL_WIDTH : 92) : PAD * 2 + columns * ICON_CELL;
+        int lines = rows(commands, columns == 0 ? Math.max(1, commands) : columns)
+                + rows(entries, Math.max(columns, 1));
+        int fixed = PAD * 2 + (commands > 0 && entries > 0 ? GAP : 0);
+        int step = Math.clamp((screenHeight - MARGIN - 26 - fixed) / lines, 15, compact ? 15 : 16);
+        return new InventoryLayout(new Box(MARGIN, MARGIN, width, fixed + lines * step), commands, columns, step);
     }
 
     private static int rows(int count, int columns) {
         return (count + columns - 1) / columns;
     }
 
-    boolean labels() { return !bookOnly && columns == 0; }
+    boolean hidden() { return frame.w == 0; }
+    boolean labels() { return columns == 0; }
 
     int separatorY() {
-        return frame.y + PAD + rows(commands, labels() ? Math.max(commands, 1) : columns) * step + 1;
+        return frame.y + PAD + rows(commands, labels() ? Math.max(commands, 1) : columns) * step + GAP / 2;
     }
 
     Box cell(int index) {
-        if (bookOnly) return frame;
         boolean top = index < commands;
         int count = labels() ? (top ? commands : 1) : columns;
         int slot = top ? index : index - commands;
-        int y = top || commands == 0 ? frame.y + PAD : separatorY() + GAP - 1;
+        int y = top || commands == 0 ? frame.y + PAD : separatorY() + GAP - GAP / 2;
         int col = slot % count;
         int inside = frame.w - PAD * 2;
         int x0 = col * inside / count;
         int x1 = (col + 1) * inside / count;
-        return new Box(frame.x + PAD + x0, y + slot / count * step,
-                x1 - x0 - (col + 1 == count ? 0 : 1), step - 1);
+        return new Box(frame.x + PAD + x0, y + slot / count * step, x1 - x0, step);
     }
 }

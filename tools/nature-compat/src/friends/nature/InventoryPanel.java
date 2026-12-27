@@ -3,7 +3,6 @@ package friends.nature;
 import dev.ftb.mods.ftblibrary.sidebar.SidebarButtonManager;
 import dev.ftb.mods.ftblibrary.sidebar.SidebarGroupGuiButton;
 import dev.ftb.mods.ftblibrary.sidebar.SidebarGuiButton;
-import friends.nature.mixin.RecipeSprites;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -11,14 +10,12 @@ import net.appleseed.appleseed.client.screen.InventoryScreenButton;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractButton;
-import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
-import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -44,13 +41,10 @@ public final class InventoryPanel implements Renderable, GuiEventListener {
     public static void attach(ScreenEvent.Init.Post event) {
         if (!(event.getScreen() instanceof InventoryScreen inv) || Minecraft.getInstance().screen != inv) return;
         InventoryPanel panel = new InventoryPanel(inv);
-        ImageButton recipes = null;
         InventoryScreenButton diet = null;
         SidebarGroupGuiButton group = null;
         for (var widget : event.getListenersList()) {
             if (widget instanceof InventoryPanel) return;
-            if (widget instanceof ImageButton button && button instanceof RecipeSprites access
-                    && access.friends$recipeSprites() == RecipeBookComponent.RECIPE_BUTTON_SPRITES) recipes = button;
             if (widget instanceof InventoryScreenButton button) diet = button;
             if (widget instanceof SidebarGroupGuiButton button) group = button;
         }
@@ -67,10 +61,6 @@ public final class InventoryPanel implements Renderable, GuiEventListener {
         if (diet != null) {
             panel.add("diet", 40, new ItemStack(Items.COOKED_CHICKEN), diet::onPress);
             event.removeListener(diet);
-        }
-        if (recipes != null) {
-            panel.add("recipes", 50, new ItemStack(Items.KNOWLEDGE_BOOK), recipes::onPress);
-            event.removeListener(recipes);
         }
         panel.cells.sort(Comparator.comparingInt(c -> c.rank));
         panel.arrange();
@@ -126,10 +116,10 @@ public final class InventoryPanel implements Renderable, GuiEventListener {
         if (!changed) return;
         lastBook = book;
         lastLeft = left;
-        layout = InventoryLayout.fit(screen.width, screen.height, left, screen.getGuiTop(), book, commands, entries);
+        layout = InventoryLayout.fit(screen.width, screen.height, left, book, commands, entries);
         int index = 0;
         for (Cell c : cells) {
-            c.visible = c.available && (!layout.bookOnly() || c.recipes());
+            c.visible = c.available && !layout.hidden();
             if (!c.visible) continue;
             var box = layout.cell(index++);
             c.setRectangle(box.w(), box.h(), box.x(), box.y());
@@ -141,11 +131,26 @@ public final class InventoryPanel implements Renderable, GuiEventListener {
         SidebarGroupGuiButton.lastDrawnArea = new Rect2i(b.x(), b.y(), b.w(), b.h());
     }
 
-    public static boolean contains(InventoryScreen inv, double x, double y) {
+    private static InventoryPanel find(InventoryScreen inv) {
         for (var widget : inv.children()) {
-            if (widget instanceof InventoryPanel p) return p.layout.frame().contains(x, y);
+            if (widget instanceof InventoryPanel p) return p;
         }
-        return false;
+        return null;
+    }
+
+    // On narrow screens the open recipe book skips the inventory's widget pass entirely.
+    // Reflow beforehand so invisible buttons and the JEI exclusion disappear together.
+    @SubscribeEvent
+    public static void beforeRender(ScreenEvent.Render.Pre event) {
+        if (event.getScreen() instanceof InventoryScreen inv) {
+            InventoryPanel p = find(inv);
+            if (p != null) p.arrange();
+        }
+    }
+
+    public static boolean contains(InventoryScreen inv, double x, double y) {
+        InventoryPanel p = find(inv);
+        return p != null && p.layout.frame().contains(x, y);
     }
 
     @Override public boolean mouseClicked(double x, double y, int button) {
@@ -159,19 +164,13 @@ public final class InventoryPanel implements Renderable, GuiEventListener {
     @Override public void setFocused(boolean value) {}
 
     @Override public void render(GuiGraphics g, int mx, int my, float tick) {
-        arrange();
+        if (layout.hidden()) return;
         var box = layout.frame();
         int x = box.x(), y = box.y(), right = x + box.w(), bottom = y + box.h();
-        if (layout.bookOnly()) return;
-        g.fill(x + 2, y + 3, right + 2, bottom + 2, 0x6605070a);
-        g.fill(x, y + 2, right, bottom - 2, 0xff081318);
-        g.fill(x + 2, y, right - 2, bottom, 0xff081318);
-        g.fill(x + 1, y + 1, right - 1, bottom - 1, 0xff4c686b);
-        g.fill(x + 2, y + 2, right - 2, bottom - 2, 0xff10212a);
-        if (layout.commands() > 0) {
+        g.fill(x, y, right, bottom, 0xc4122028);
+        if (layout.commands() > 0 && layout.separatorY() < bottom - 2) {
             int line = layout.separatorY();
-            g.fill(x + 5, line, right - 5, line + 1, 0xff866842);
-            g.fill((x + right) / 2 - 2, line, (x + right) / 2 + 2, line + 1, 0xffe6bc74);
+            g.fill(x + 3, line, right - 3, line + 1, 0x665f999c);
         }
     }
 
@@ -194,7 +193,6 @@ public final class InventoryPanel implements Renderable, GuiEventListener {
         }
 
         boolean command() { return rank < 10; }
-        boolean recipes() { return key.equals("recipes"); }
         boolean allowed() {
             return source == null || source.isEnabled() && source.getSidebarButton().canSee();
         }
@@ -202,7 +200,7 @@ public final class InventoryPanel implements Renderable, GuiEventListener {
         Tooltip tooltip() {
             if (!label) return Tooltip.create(getMessage());
             return switch (key) {
-                case "fishing", "diet", "recipes", "settings" -> Tooltip.create(Component.translatable("friends.menu." + key + ".hint"));
+                case "fishing", "diet", "settings" -> Tooltip.create(Component.translatable("friends.menu." + key + ".hint"));
                 default -> null;
             };
         }
@@ -210,7 +208,6 @@ public final class InventoryPanel implements Renderable, GuiEventListener {
         @Override public void onPress() {
             if (!visible || !allowed() || !screen.getMenu().getCarried().isEmpty()) return;
             action.run();
-            if (recipes()) arrange();
         }
 
         @Override protected void updateWidgetNarration(NarrationElementOutput output) {
@@ -222,45 +219,33 @@ public final class InventoryPanel implements Renderable, GuiEventListener {
             var font = minecraft.font;
             int x = getX(), y = getY(), w = getWidth(), h = getHeight();
             boolean hot = isHovered() || isFocused() && minecraft.getLastInputType().isKeyboard();
-            boolean activeBook = recipes() && lastBook;
             int accent = command() ? 0xffffce77 : 0xff8fe8d2;
-            int bg = command() ? 0xff29343a : key.equals("settings") ? 0xff172d36 : 0xff203b45;
-            g.fill(x, y, x + w, y + h, hot ? (command() ? 0xff5d4c37 : 0xff32615f) : activeBook ? 0xff27504f : bg);
-            g.fill(x, y, x + w, y + 1, hot ? accent : 0x1bffffff);
-            if (hot || activeBook) g.fill(x, y + 1, x + 2, y + h, accent);
-            boolean tight = w < 94;
-            int ix = label ? x + (tight ? 2 : 4) : x + (w - 16) / 2, iy = y + (h - 16) / 2;
-            if (source == null) g.renderItem(icon, ix, iy);
+            if (hot) {
+                g.fill(x, y, x + w, y + h, command() ? 0xb55d4c37 : 0xb532615f);
+                g.fill(x, y, x + 1, y + h, accent);
+            }
+            int ix = label ? x + 2 : x + (w - 12) / 2, iy = y + (h - 12) / 2;
+            // Keep FTB's badges in the same 16 px coordinate system as their icon.
+            g.pose().pushPose();
+            g.pose().translate(ix, iy, 0);
+            g.pose().scale(0.75f, 0.75f, 1f);
+            if (source == null) g.renderItem(icon, 0, 0);
             else {
                 var button = source.getSidebarButton();
-                g.pose().pushPose();
-                button.getData().icon().draw(g, ix, iy, 16, 16);
-                g.pose().translate(ix, iy, 0);
+                button.getData().icon().draw(g, 0, 0, 16, 16);
                 for (var overlay : button.getExtraRenderers()) overlay.render(g, font, 16);
-                g.pose().popPose();
-                if (isHovered() && (Screen.hasShiftDown() || key.equals("quests") || key.equals("team")))
-                    screen.setTooltipForNextRenderPass(button.getTooltip(Screen.hasShiftDown()).stream()
-                            .map(Component::getVisualOrderText).toList());
             }
+            g.pose().popPose();
+            if (source != null && isHovered() && (Screen.hasShiftDown() || key.equals("quests") || key.equals("team")))
+                screen.setTooltipForNextRenderPass(source.getSidebarButton().getTooltip(Screen.hasShiftDown()).stream()
+                        .map(Component::getVisualOrderText).toList());
             if (!label) return;
-            int color = hot || activeBook ? accent : key.equals("settings") ? 0xffb3c9ce : 0xfff0f3e7;
-            int inset = tight ? 20 : 23;
-            int textWidth = w - inset - (tight ? 2 : 4);
+            int color = hot ? accent : key.equals("settings") ? 0xffb3c9ce : 0xfff0f3e7;
+            int inset = 17, textWidth = w - inset - 2;
             int textY = y + (h - font.lineHeight) / 2 + 1;
-            int measured = font.width(getMessage());
-            boolean arrow = measured + 8 < textWidth;
-            if (measured <= textWidth) g.drawString(font, getMessage(), x + inset, textY, color, false);
+            if (font.width(getMessage()) <= textWidth) g.drawString(font, getMessage(), x + inset, textY, color, false);
             else g.drawString(font, font.substrByWidth(getMessage(), textWidth - font.width("…")).getString() + "…",
                     x + inset, textY, color, false);
-            if (arrow) {
-                int a = x + w - 7, b = y + h / 2;
-                int tint = hot || activeBook ? accent : 0xff719698;
-                int direction = activeBook ? -1 : 1;
-                for (int p = -2; p <= 2; p++) {
-                    int ax = a + (1 - Math.abs(p)) * direction;
-                    g.fill(ax, b + p, ax + 1, b + p + 1, tint);
-                }
-            }
         }
     }
 }

@@ -121,7 +121,6 @@
     "defaultRequire": 1
   },
   "client": [
-    "RecipeSprites",
     "InventorySlotBoundary",
     "MapClaimOption",
     "DietInfoMixin",
