@@ -17,7 +17,10 @@ import java.util.Set;
 public final class ControlProfile {
     public static final String NONE = "key.keyboard.unknown";
 
-    public record Rule(String group, String scope, String id, String original, String target) {}
+    public enum Installation { NEW, V1, V2 }
+    public record Rule(String group, String scope, String id, String original, String target, String previous) {
+        boolean revised() { return !previous.equals(target); }
+    }
     public record Binding(String id, String builtin, String current, boolean saved) {}
     public record Decision(Map<String, String> defaults, Map<String, String> changes,
                            List<String> blocked, List<String> unexpected) {}
@@ -40,19 +43,20 @@ public final class ControlProfile {
         InputStream resource = ControlProfile.class.getResourceAsStream("profile.tsv");
         if (resource == null) throw new IOException("Missing profile.tsv");
         Map<String, Rule> rules = new LinkedHashMap<>();
-        Map<String, String> world = new HashMap<>();
+        Map<String, String> unique = new HashMap<>();
         try (var reader = new BufferedReader(new InputStreamReader(resource, StandardCharsets.UTF_8))) {
             for (String line; (line = reader.readLine()) != null;) {
                 if (line.isBlank() || line.startsWith("#")) continue;
                 String[] columns = line.split("\t", -1);
-                if (columns.length != 5) throw new IOException("Invalid control row " + line);
-                var rule = new Rule(columns[0], columns[1], columns[2], expand(columns[3]), expand(columns[4]));
-                if (!Set.of("world", "screen", "context").contains(rule.scope())
+                if (columns.length != 5 && columns.length != 6) throw new IOException("Invalid control row " + line);
+                var rule = new Rule(columns[0], columns[1], columns[2], expand(columns[3]),
+                        expand(columns[4]), expand(columns[columns.length - 1]));
+                if (!Set.of("world", "pilot", "screen", "context").contains(rule.scope())
                         || rules.putIfAbsent(rule.id(), rule) != null) {
                     throw new IOException("Invalid or duplicate action " + rule.id());
                 }
-                if (rule.scope().equals("world") && !NONE.equals(rule.target())) {
-                    String previous = world.putIfAbsent(rule.target(), rule.id());
+                if ((rule.scope().equals("world") || rule.scope().equals("pilot")) && !NONE.equals(rule.target())) {
+                    String previous = unique.putIfAbsent(rule.scope() + "/" + rule.target(), rule.id());
                     if (previous != null) throw new IOException("Duplicate shortcut " + previous + " / " + rule.id());
                 }
             }
@@ -70,7 +74,7 @@ public final class ControlProfile {
         return suffix < 0 ? key : key.substring(0, suffix);
     }
 
-    public Decision decide(List<Binding> bindings, boolean migrated) {
+    public Decision decide(List<Binding> bindings, Installation installation) {
         Map<String, String> defaults = new LinkedHashMap<>();
         Map<String, String> changes = new LinkedHashMap<>();
         List<String> blocked = new ArrayList<>();
@@ -93,7 +97,13 @@ public final class ControlProfile {
             } else if (r != null) {
                 unexpected.add(b.id());
             }
-            boolean personal = !known || (migrated && b.saved()) || !b.current().equals(r.original());
+            // Only a binding still at its exact old pack default may move on upgrade.
+            // Returning to a mod's upstream default by hand counts as a personal choice.
+            boolean personal = !known || switch (b.saved() ? installation : Installation.NEW) {
+                case NEW -> !b.current().equals(r.original());
+                case V1 -> !r.revised() || !b.current().equals(r.previous());
+                case V2 -> true;
+            };
             if (personal) {
                 preserved.add(b.id());
                 // A user who already chose the new key keeps it, including its paired Alt action.
@@ -106,10 +116,12 @@ public final class ControlProfile {
             if (preserved.contains(b.id())) continue;
             Rule r = rules.get(b.id());
             String next = r.target();
-            // Do not disable basic movement, GUI controls or shared modifiers.
+            // A physical key may be polled even if its NeoForge shortcut has a modifier.
             if (!NONE.equals(next) && occupied.contains(base(next))
-                    && !r.group().equals("Vanilla") && r.scope().equals("world")) {
+                    && !r.group().equals("Vanilla") && (r.scope().equals("world") || r.revised())) {
                 blocked.add(b.id());
+                // Keep a working v1 shortcut when someone already uses the new key.
+                if (installation == Installation.V1 && b.saved()) continue;
                 next = NONE;
             }
             if (!next.equals(b.current())) changes.put(b.id(), next);

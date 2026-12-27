@@ -1,4 +1,4 @@
-# group	scope	action	upstream	Test
+# group	scope	action	upstream	Test	[previous Test default if changed]
 ## Keys use Minecraft names without the key.keyboard. prefix. A dash means unbound.
 Create	context	create.keyinfo.alt_modifier	left.alt	left.alt
 Create	context	create.keyinfo.ctrl_modifier	left.control	left.control
@@ -12,11 +12,11 @@ Create	world	create.keyinfo.toolmenu	left.alt	backslash
 Create	world	create_mobile_packages.keyinfo.open_player_networks_screen	h	f6:CONTROL
 Create	world	create_mobile_packages.keyinfo.open_portable_stock_ticker	g	f7:CONTROL
 Create	world	create_radar.key.binocular.use	v	page.down
-Create	world	createcasing.keyinfo.material_selector	left.alt	keypad.7:ALT
+Create	world	createcasing.keyinfo.material_selector	left.alt	semicolon:CONTROL	keypad.7:ALT
 Create	world	dndesires.keyinfo.drill_active	left.alt	period:ALT
 Create	world	dndesires.keyinfo.saw_active	left.alt	comma:ALT
 Create	world	key.createbigcannons.pitch_mode	c	page.up
-Create	world	key.createrailwaysnavigator.route_overlay_options	r	-
+Create	world	key.createrailwaysnavigator.route_overlay_options	r	r:CONTROL	-
 Dragon	context	key.bookofdragons.dragon_sprint	left.control	left.control
 Dragon	context	key.bookofdragons.free_camera	mouse.right	mouse.right
 Dragon	context	key.bookofdragons.primary_ability	mouse.left	mouse.left
@@ -28,12 +28,12 @@ Dragon	world	key.bookofdragons.target_lock	z	z
 Equipment	context	key.arphex.space_press	space	space
 Equipment	context	key.climbable_ropes.lock_rope_camera	left.alt	left.alt
 Equipment	context	key.hypertube.tube_escape	left.shift	left.shift
-Equipment	world	key.aerocouriers.open_board	j	-
+Equipment	world	key.aerocouriers.open_board	j	m:CONTROL	-
 Equipment	world	key.arphex.power_bind	c	c:ALT
-Equipment	world	key.cataclysm.ability	v	keypad.add:ALT
-Equipment	world	key.cataclysm.boots_ability	v	keypad.2:ALT
-Equipment	world	key.cataclysm.chestplate_ability	y	keypad.1:ALT
-Equipment	world	key.cataclysm.helmet_ability	c	keypad.0:ALT
+Equipment	world	key.cataclysm.ability	v	4:ALT	keypad.add:ALT
+Equipment	world	key.cataclysm.boots_ability	v	3:ALT	keypad.2:ALT
+Equipment	world	key.cataclysm.chestplate_ability	y	2:ALT	keypad.1:ALT
+Equipment	world	key.cataclysm.helmet_ability	c	1:ALT	keypad.0:ALT
 Equipment	world	key.createsprings.activate_punchcard	tab	9:ALT
 Equipment	world	key.createsprings.pse_boost	x	6:ALT
 Equipment	world	key.createsprings.pse_dash	g	7:ALT
@@ -49,7 +49,7 @@ Everyday	world	key.advancedweather.history	f8	-
 Everyday	world	key.advancedweather.transitions	f9	-
 Everyday	world	key.appleseed.diet	b	f7
 Everyday	world	key.backpacked.open_backpack	b	b:ALT
-Everyday	world	key.backpacked.open_management	v	keypad.9:ALT
+Everyday	world	key.backpacked.open_management	v	p:CONTROL	keypad.9:ALT
 Everyday	world	key.corpse.death_history	u	end:ALT
 Everyday	world	key.curios.open.desc	g	f6
 Everyday	world	key.explosionoverhaul.accept_scan	1	-
@@ -82,8 +82,8 @@ Everyday	world	quark.keybind.change_hotbar	z	-
 Everyday	world	quark.keybind.lock_rotation	k	-
 Everyday	world	quark.keybind.variant_selector	r	-
 Everyday	world	supplementaries.keybind.quiver	v	-
-Inventory	screen	key.ftbfiltersystem.get_or_filter_hotbar	keypad.add	keypad.add
-Inventory	screen	key.ftbfiltersystem.get_or_filter_inv	keypad.add:SHIFT	keypad.add:SHIFT
+Inventory	screen	key.ftbfiltersystem.get_or_filter_hotbar	keypad.add	equal:CONTROL	keypad.add
+Inventory	screen	key.ftbfiltersystem.get_or_filter_inv	keypad.add:SHIFT	minus:CONTROL	keypad.add:SHIFT
 Inventory	screen	key.jei.bookmark	a	a
 Inventory	screen	key.jei.cheatItemStack	mouse.left:SHIFT	mouse.left:SHIFT
 Inventory	screen	key.jei.cheatItemStack2	mouse.middle	mouse.middle
@@ -120,9 +120,9 @@ Inventory	screen	key.sophisticatedcore.transfer_to_inventory	right.bracket	right
 Inventory	screen	key.sophisticatedcore.transfer_to_storage	left.bracket	left.bracket
 Inventory	screen	quark.keybind.back	mouse.4	mouse.4
 Jade	context	key.jade.show_details	left.shift	left.shift
-Jade	world	key.jade.config	keypad.0	keypad.0
-Jade	world	key.jade.show_overlay	keypad.1	keypad.1
-Jade	world	key.jade.toggle_liquid	keypad.2	keypad.2
+Jade	world	key.jade.config	keypad.0	j:CONTROL	keypad.0
+Jade	world	key.jade.show_overlay	keypad.1	o:CONTROL	keypad.1
+Jade	world	key.jade.toggle_liquid	keypad.2	l:CONTROL	keypad.2
 Magic	context	key.irons_spellbooks.spell_bar_modifier	left.alt	left.alt
 Magic	screen	key.ars_nouveau.open_documentation	left.control	left.control
 Magic	screen	key.botania_corporea_request	c	c
@@ -148,7 +148,7 @@ Magic	world	key.thaumaturge.toggle_hover	h	k:ALT
 Map	screen	gui.xaero_open_settings	right.bracket	-
 Map	screen	gui.xaero_quick_confirm	right.shift	right.shift
 Map	world	gui.xaero_enlarge_map	z	j
-Map	world	gui.xaero_instant_waypoint	keypad.add	keypad.add
+Map	world	gui.xaero_instant_waypoint	keypad.add	n:CONTROL	keypad.add
 Map	world	gui.xaero_minimap_settings	y	m:ALT
 Map	world	gui.xaero_new_waypoint	b	n
 Map	world	gui.xaero_open_map	m	m
@@ -224,27 +224,27 @@ Tools	world	key.cameramonitoring.toggle_overlay	f1	f10:CONTROL
 Tools	world	key.cbbees.drone_view	v	p:ALT
 Tools	world	key.cbbees.mirror_preview	period	period
 Tools	world	key.cbbees.open_schematic_browser	b	x:ALT
-Tools	world	key.cbbees.program_action	p	keypad.enter
+Tools	world	key.cbbees.program_action	p	enter	keypad.enter
 Tools	world	key.cbbees.redo	y	right:ALT
 Tools	world	key.cbbees.rotate_preview	comma	comma
 Tools	world	key.cbbees.start_action	r	delete
 Tools	world	key.cbbees.stop_action	backspace	backspace
 Tools	world	key.cbbees.undo	z	left:ALT
-Tools	world	key.create_aeronautics_toolgun.open_menu	tab	keypad.multiply
-Tools	world	key.create_aeronautics_toolgun.rotate_magnetic_object	tab	keypad.subtract
-Tools	world	key.createthrusters.diagnostic_tablet.cycle_mode	left.alt	-
-Tools	world	key.createthrusters.entity_launcher.cycle_power_mode	v	-
+Tools	world	key.create_aeronautics_toolgun.open_menu	tab	slash:CONTROL	keypad.multiply
+Tools	world	key.create_aeronautics_toolgun.rotate_magnetic_object	tab	comma:CONTROL	keypad.subtract
+Tools	world	key.createthrusters.diagnostic_tablet.cycle_mode	left.alt	t:ALT	-
+Tools	world	key.createthrusters.entity_launcher.cycle_power_mode	v	f:ALT	-
 Tools	world	key.createthrusters.entity_launcher.detach	r	right.control
-Tools	world	key.createthrusters.gravitational_attunement.configure	grave.accent	-
-Tools	world	key.createthrusters.physics_goggles.diagram_interactive_mode	j	keypad.6:ALT
-Tools	world	key.createthrusters.physics_goggles.edit_overlays_mode	k	keypad.8:ALT
-Tools	world	key.createthrusters.physics_goggles.toggle_diagram	h	keypad.5:ALT
-Tools	world	key.createthrusters.physics_goggles.toggle_force_gizmo	g	keypad.4:ALT
+Tools	world	key.createthrusters.gravitational_attunement.configure	grave.accent	slash:ALT	-
+Tools	world	key.createthrusters.physics_goggles.diagram_interactive_mode	j	7:CONTROL	keypad.6:ALT
+Tools	world	key.createthrusters.physics_goggles.edit_overlays_mode	k	8:CONTROL	keypad.8:ALT
+Tools	world	key.createthrusters.physics_goggles.toggle_diagram	h	6:CONTROL	keypad.5:ALT
+Tools	world	key.createthrusters.physics_goggles.toggle_force_gizmo	g	5:CONTROL	keypad.4:ALT
 Tools	world	key.createthrusters.physics_staff.rotate	tab	right.alt
-Tools	world	key.dashpanels.hold_move_camera	r	keypad.decimal
-Tools	world	key.dashpanels.hold_to_open_wiki	v	-
+Tools	world	key.dashpanels.hold_move_camera	r	right.shift	keypad.decimal
+Tools	screen	key.dashpanels.hold_to_open_wiki	v	v	-
 Tools	world	key.pipeorgans.midi_config	semicolon	semicolon
-Tools	world	simulated.keyinfo.rotate_mode	tab	keypad.divide
+Tools	world	simulated.keyinfo.rotate_mode	tab	period:CONTROL	keypad.divide
 Vanilla	world	key.advancements	l	l
 Vanilla	world	key.attack	mouse.left	mouse.left
 Vanilla	world	key.back	s	s
@@ -290,14 +290,14 @@ Vehicle	context	key.let_it_walk.lean	left.alt	left.alt
 Vehicle	world	create_tweaked_controllers.keybind.controller_exit	tab	end
 Vehicle	world	create_tweaked_controllers.keybind.mouse_reset	r	insert
 Vehicle	world	key.aeronautics_curios_compat.remote_use	y	f12
-Vehicle	world	key.create_kart.toggle_overlay	h	-
+Vehicle	world	key.create_kart.toggle_overlay	h	k:CONTROL	-
 Vehicle	world	key.create_sa.decrease_reach	down	down
 Vehicle	world	key.create_sa.increase_reach	up	up
 Vehicle	world	key.create_tilting_control.joystick_control	tab	0
-Vehicle	world	key.let_it_walk.crab	v	keypad.5
-Vehicle	world	key.let_it_walk.dash	f	keypad.9
-Vehicle	world	key.let_it_walk.flight	g	keypad.8
-Vehicle	world	key.let_it_walk.grab	r	keypad.6
-Vehicle	world	key.let_it_walk.lean_mode	tab	keypad.3
-Vehicle	world	key.let_it_walk.lower	z	keypad.4
-Vehicle	world	key.let_it_walk.raise	x	keypad.7
+Vehicle	pilot	key.let_it_walk.crab	v	v	keypad.5
+Vehicle	pilot	key.let_it_walk.dash	f	f	keypad.9
+Vehicle	pilot	key.let_it_walk.flight	g	g	keypad.8
+Vehicle	pilot	key.let_it_walk.grab	r	r	keypad.6
+Vehicle	pilot	key.let_it_walk.lean_mode	tab	tab	keypad.3
+Vehicle	pilot	key.let_it_walk.lower	z	z	keypad.4
+Vehicle	pilot	key.let_it_walk.raise	x	x	keypad.7

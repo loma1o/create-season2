@@ -40,19 +40,20 @@ public final class ClientControls {
             var profile = ControlProfile.load();
             var files = new ControlFiles(options);
             var prior = files.savedKeys(profile.rules().keySet());
-            boolean migrated = files.migrated();
+            var installation = files.installation();
             var original = new ArrayList<ControlProfile.Binding>();
             for (KeyMapping k : keys) {
                 String id = k.getName();
                 original.add(new ControlProfile.Binding(id, text(k.getDefaultKey(), k.getDefaultKeyModifier()),
                         current(k), prior.containsKey(id)));
             }
-            var plan = profile.decide(original, migrated);
+            var plan = profile.decide(original, installation);
             var codes = new HashMap<String, Shortcut>();
             // Resolve every key before mutating anything. A typo cannot half-apply a layout.
             for (String code : plan.defaults().values()) codes.computeIfAbsent(code, Shortcut::parse);
             for (String code : plan.changes().values()) codes.computeIfAbsent(code, Shortcut::parse);
-            if (!migrated) files.backup(prior, plan.changes().keySet());
+            boolean confirmed = installation == ControlProfile.Installation.V2;
+            if (!confirmed) files.backup(prior, plan.changes().keySet());
             for (KeyMapping k : keys) {
                 String id = k.getName();
                 Shortcut reset = codes.get(plan.defaults().get(id));
@@ -65,16 +66,17 @@ public final class ClientControls {
                 Shortcut active = codes.get(plan.changes().get(id));
                 if (active != null) k.setKeyModifierAndCode(active.modifier(), active.key());
             }
+            DrivingKeys.install(profile, keys, plan.defaults().keySet());
             if (!plan.changes().isEmpty()) KeyMapping.resetMapping();
             LOG.log(System.Logger.Level.INFO, "Test controls: {0} registered, {1} reviewed, {2} updated",
                     keys.length, plan.defaults().size(), plan.changes().size());
             if (!plan.blocked().isEmpty()) {
-                LOG.log(System.Logger.Level.INFO, "Left unassigned to keep personal bindings: " + plan.blocked());
+                LOG.log(System.Logger.Level.INFO, "Skipped occupied shortcuts to keep personal bindings: " + plan.blocked());
             }
             if (!plan.unexpected().isEmpty()) {
                 LOG.log(System.Logger.Level.WARNING, "Kept unexpected native controls: " + plan.unexpected());
             }
-            return migrated || plan.defaults().isEmpty() ? null : new Pending(files, plan.defaults().keySet());
+            return confirmed || plan.defaults().isEmpty() ? null : new Pending(files, plan.defaults().keySet());
         } catch (IOException | RuntimeException error) {
             LOG.log(System.Logger.Level.WARNING, "Could not apply the Test keyboard profile", error);
             return null;

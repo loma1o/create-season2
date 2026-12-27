@@ -16,11 +16,13 @@ record ControlFiles(Path options, Path folder) {
     }
 
     private Path marker() {
-        return folder.resolve("controls-v1.applied");
+        return folder.resolve("controls-v2.applied");
     }
 
-    boolean migrated() {
-        return Files.isRegularFile(marker());
+    ControlProfile.Installation installation() {
+        if (Files.isRegularFile(marker())) return ControlProfile.Installation.V2;
+        if (Files.isRegularFile(folder.resolve("controls-v1.applied"))) return ControlProfile.Installation.V1;
+        return ControlProfile.Installation.NEW;
     }
 
     Map<String, String> savedKeys(Set<String> ids) throws IOException {
@@ -46,7 +48,7 @@ record ControlFiles(Path options, Path folder) {
         if (lines.isEmpty()) return;
         Files.createDirectories(folder);
         try {
-            Files.write(folder.resolve("controls-v1.before.txt"), lines, StandardOpenOption.CREATE_NEW);
+            Files.write(folder.resolve("controls-v2.before.txt"), lines, StandardOpenOption.CREATE_NEW);
         } catch (FileAlreadyExistsException ignored) {
             // Keep the first snapshot if the game exited before saving options.
         }

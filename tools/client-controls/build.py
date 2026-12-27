@@ -31,8 +31,11 @@ with tempfile.TemporaryDirectory() as temp:
         for root in (classes, resources):
             for path in sorted(root.rglob("*")):
                 if path.is_file():
+                    data = path.read_bytes()
+                    if root == resources and path.suffix in {".tsv", ".toml", ".json"}:
+                        data = data.replace(b"\r\n", b"\n")
                     archive.writestr(zipfile.ZipInfo(path.relative_to(root).as_posix()),
-                                     path.read_bytes(), zipfile.ZIP_DEFLATED)
+                                     data, zipfile.ZIP_DEFLATED)
     test_classes = directory / "tests"
     subprocess.run(["javac", "--release", "21", "-encoding", "UTF-8", "-proc:none",
                     "-cp", str(artifact), "-d", str(test_classes), str(source / "tests/ProfileTest.java")],

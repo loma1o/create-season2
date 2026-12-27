@@ -1,8 +1,8 @@
 name = "Create Friends Controls"
-filename = "friends-controls-1.0.1.jar"
+filename = "friends-controls-1.1.0.jar"
 side = "client"
 
 [download]
-url = "https://loma1o.github.io/create-season2/artifacts/friends-controls-1.0.1.jar"
+url = "https://loma1o.github.io/create-season2/artifacts/friends-controls-1.1.0.jar"
 hash-format = "sha256"
-hash = "6a23bf0f78b59870491459cc2629f3b55d30726960b5d869b0adf12ed672e062"
+hash = "32b16fbb0def4944f1fe6d96eb0e43d7872f3bd97f3161b8ed38397ca309cfc9"
