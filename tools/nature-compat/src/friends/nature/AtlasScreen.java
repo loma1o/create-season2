@@ -7,37 +7,15 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.CustomModelData;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 public final class AtlasScreen extends Screen {
-    @EventBusSubscriber(value=Dist.CLIENT,modid="friends_nature_compat")
-    public static final class Entry {
-        @SubscribeEvent public static void add(ScreenEvent.Init.Post event) {
-            if(!(event.getScreen() instanceof InventoryScreen inv))return;
-            var button=new Button(inv.getGuiLeft()+149,inv.getGuiTop()+5,20,18,Component.empty(),
-                    b->Minecraft.getInstance().setScreen(new AtlasScreen(inv)),supplier->Component.literal("Рыболовный атлас")) {
-                final ItemStack icon=new ItemStack(Items.TROPICAL_FISH);
-                @Override public void renderWidget(GuiGraphics g,int mx,int my,float dt) {
-                    setPosition(inv.getGuiLeft()+149,inv.getGuiTop()+5);
-                    super.renderWidget(g,mx,my,dt);
-                    g.renderItem(icon,getX()+2,getY()+1);
-                }
-            };
-            button.setTooltip(Tooltip.create(Component.literal("Рыболовный атлас и рекорды")));
-            event.addListener(button);
-        }
-    }
     private static final int INK=0xff0a1c28,PANEL=0xff112f3b,SEA=0xff297070,
         MINT=0xff85ead3,GOLD=0xffffcf76,WHITE=0xfff1f8ed,MUTED=0xffa4c4ca;
     private static final int PAGE=20;
@@ -54,7 +32,7 @@ public final class AtlasScreen extends Screen {
     private int anglers,species;
     private final Set<String> caught=new HashSet<>();
     private static final String[] METRICS={"Уловы","Масса","Виды","Рекорды","Трофей","Средний вес"};
-    private AtlasScreen(Screen parent) {
+    AtlasScreen(Screen parent) {
         super(Component.literal("Рыболовный атлас"));
         this.parent=parent;
         for(var f:Atlas.ALL) {

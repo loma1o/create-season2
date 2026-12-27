@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="MIT"
 [[mods]]
 modId="friends_nature_compat"
-version="1.7.7"
+version="1.7.8"
 displayName="Create Friends Nature Compatibility"
 [[mixins]]
 config="friends_nature.mixins.json"
@@ -94,4 +94,18 @@ modId="relaxed_aoc"
 type="required"
 versionRange="[1.0.0]"
 ordering="AFTER"
+side="BOTH"
+
+[[dependencies.friends_nature_compat]]
+modId="ftblibrary"
+type="required"
+versionRange="[2101.1.40,2102)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.friends_nature_compat]]
+modId="openpartiesandclaims"
+type="required"
+versionRange="[0.34.1,0.35)"
+ordering="NONE"
 side="BOTH"
