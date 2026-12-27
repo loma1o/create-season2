@@ -9,8 +9,14 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 final class PreferencesScreen extends Screen {
  private static final String MOTION="touchnmotion.enabled";
+ private final Screen parent;
  private Button filter,cards,motion,wind;
- PreferencesScreen(){super(Component.literal("Личные настройки"));}
+ PreferencesScreen(){this(null);}
+ PreferencesScreen(Screen parent){
+  super(Component.literal("Личные настройки"));
+  this.parent=parent;
+ }
+ @Override public void onClose(){minecraft.setScreen(parent);}
  private static Component option(String title,boolean on){
   return Component.literal(title+"   "+(on?"§aВкл":"§7Выкл"));
  }

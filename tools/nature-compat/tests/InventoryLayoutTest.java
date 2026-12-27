@@ -20,8 +20,8 @@ public final class InventoryLayoutTest {
                             }
                             assert !open || w >= 437;
                             assert f.w() <= 92;
-                            if (!open && w == 853 && h == 472 && rows == 5 && (ops == 0 || ops == 4)) {
-                                assert f.w() == 92 && f.h() == (ops == 0 ? 84 : 103);
+                            if (!open && w == 853 && h == 472 && (rows == 5 || rows == 6) && (ops == 0 || ops == 4)) {
+                                assert f.w() == 92 && f.h() == 4 + rows * 16 + (ops == 0 ? 0 : 19);
                             }
                             assert !f.contains(left + 104, h / 2 - 22);
                             assert f.x() >= 0 && f.y() >= 0 && f.y() + f.h() <= h - 24;

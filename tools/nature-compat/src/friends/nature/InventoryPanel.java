@@ -62,6 +62,8 @@ public final class InventoryPanel implements Renderable, GuiEventListener {
             panel.add("diet", 40, new ItemStack(Items.COOKED_CHICKEN), diet::onPress);
             event.removeListener(diet);
         }
+        panel.add("preferences", 50, new ItemStack(Items.COMPARATOR),
+                () -> Minecraft.getInstance().setScreen(new PreferencesScreen(inv)));
         panel.cells.sort(Comparator.comparingInt(c -> c.rank));
         panel.arrange();
         event.addListener(panel);
@@ -180,6 +182,7 @@ public final class InventoryPanel implements Renderable, GuiEventListener {
         final ItemStack icon;
         final Runnable action;
         final SidebarGuiButton source;
+        final Component shortcut;
         boolean available, label;
 
         Cell(String key, int rank, ItemStack icon, Runnable action, SidebarGuiButton source) {
@@ -190,6 +193,7 @@ public final class InventoryPanel implements Renderable, GuiEventListener {
             this.icon = icon;
             this.action = action;
             this.source = source;
+            this.shortcut = key.equals("preferences") ? CaveClient.preferencesShortcut() : null;
         }
 
         boolean command() { return rank < 10; }
@@ -198,6 +202,11 @@ public final class InventoryPanel implements Renderable, GuiEventListener {
         }
 
         Tooltip tooltip() {
+            if (key.equals("preferences")) {
+                var name = Component.translatable("key.friends_nature.spiders");
+                if (shortcut != null) name.append(" (").append(shortcut).append(")");
+                return Tooltip.create(name);
+            }
             if (!label) return Tooltip.create(getMessage());
             return switch (key) {
                 case "fishing", "diet", "settings" -> Tooltip.create(Component.translatable("friends.menu." + key + ".hint"));
@@ -243,9 +252,16 @@ public final class InventoryPanel implements Renderable, GuiEventListener {
             int color = hot ? accent : key.equals("settings") ? 0xffb3c9ce : 0xfff0f3e7;
             int inset = 17, textWidth = w - inset - 2;
             int textY = y + (h - font.lineHeight) / 2 + 1;
-            if (font.width(getMessage()) <= textWidth) g.drawString(font, getMessage(), x + inset, textY, color, false);
+            int labelWidth = font.width(getMessage());
+            if (labelWidth <= textWidth) g.drawString(font, getMessage(), x + inset, textY, color, false);
             else g.drawString(font, font.substrByWidth(getMessage(), textWidth - font.width("…")).getString() + "…",
                     x + inset, textY, color, false);
+            // A long remapped key stays in the tooltip without widening the menu.
+            if (shortcut != null) {
+                int keyWidth = font.width(shortcut);
+                if (labelWidth + 3 + keyWidth <= textWidth)
+                    g.drawString(font, shortcut, x + w - keyWidth - 2, textY, hot ? accent : 0xff9cb9bf, false);
+            }
         }
     }
 }

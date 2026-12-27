@@ -30,6 +30,7 @@ public final class CaveClient {
     public static boolean hide=Files.exists(FILTER),packs=false;
     public static EntityRenderer<net.minecraft.world.entity.Mob> substitute;
     @SubscribeEvent public static void keys(RegisterKeyMappingsEvent event){event.register(KEY);}
+    static Component preferencesShortcut(){return KEY.isUnbound()?null:KEY.getTranslatedKeyMessage();}
     @SubscribeEvent public static void tick(ClientTickEvent.Post event){
         var client=Minecraft.getInstance();
         if(client.player==null || client.screen!=null)return;
