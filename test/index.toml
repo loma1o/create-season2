@@ -6842,6 +6842,10 @@ file = "config/paxi/datapacks/friends_recipes/data/mca/advancement/recipes/misc/
 hash = "ebeb3e73107cf6dbc3390fda4bfa7c2254745d62f7d28121178a4601bb95920e"
 
 [[files]]
+file = "config/paxi/datapacks/friends_recipes/data/mca/advancement/root.json.patch"
+hash = "5db70a6b20dae3270a316ee940afab692d4d122b859d1f25d4294c8588a4e8bf"
+
+[[files]]
 file = "config/paxi/datapacks/friends_recipes/data/mca/recipe/family_tree.json.patch"
 hash = "5600add9a2e68214389e2e47018967e35a90d39273bafcd46d16c5ccb5cffb29"
 
@@ -7092,5 +7096,5 @@ hash = "d6a6fd8ec2062d4836545e718d6cc5a2ca357ca3affb036338f427c7766a4cee"
 
 [[files]]
 file = "mods/friends-field-guide.pw.toml"
-hash = "bb889e278be0801b10e52bd8a24e9c07c661cd8ffbc7ec3b511e3fa2788f75a3"
+hash = "acb4ec8cc5be2695d29db5ce9a272b1ea616e620dd540e35aab67204c21ec5ce"
 metafile = true

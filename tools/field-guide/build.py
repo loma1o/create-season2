@@ -23,7 +23,9 @@ def resources():
     for f in sources.rglob('*'):
         if f.is_file():
             assert f.suffix in ('.png','.json','.toml'), f
-            files[f.relative_to(sources).as_posix()] = f.read_bytes()
+            # Keep the published digest stable across LF and CRLF checkouts.
+            raw = f.read_bytes()
+            files[f.relative_to(sources).as_posix()] = raw if f.suffix == '.png' else raw.replace(b'\r\n', b'\n')
     assert len({k.split(':')[0] for k in stacks}) > 30
     assert len([c for c in categories.values() if 'parent' not in c])==12
     assert len([k for k in entries if k.startswith('fish/')])==126
@@ -34,6 +36,7 @@ def resources():
         if path.endswith('.json'):
             obj = json.loads(b)
             if '/entries/' in path:
+                assert obj['read_by_default'] is False, path
                 assert len(obj['pages'])%2==0, path
                 for page in obj['pages']:
                     if 'drawing' in page:

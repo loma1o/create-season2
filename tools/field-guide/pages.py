@@ -77,7 +77,7 @@ def entry(code, title, icon, parent=None, order=None):
         raise ValueError(code)
     current = dict(name=title, category=ns+category, icon=stack(icon),
                    sortnum=order if order is not None else int(code.split('/')[-1]),
-                   read_by_default=True, pages=[])
+                   read_by_default=False, pages=[])
     entries[code] = current
 
 
