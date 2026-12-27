@@ -1,8 +1,8 @@
 name = "Create Friends Field Guide"
-filename = "friends-field-guide-1.0.1.jar"
+filename = "friends-field-guide-1.0.2.jar"
 side = "both"
 
 [download]
-url = "https://loma1o.github.io/create-season2/artifacts/friends-field-guide-1.0.1.jar"
+url = "https://loma1o.github.io/create-season2/artifacts/friends-field-guide-1.0.2.jar"
 hash-format = "sha256"
-hash = "698c92ec7233b4a5813dc773c103c519c6e83cf4cde590091c3fdeb1a96cc290"
+hash = "aa0433d7fb6332d40267fa10db98aea31a8a0670637ade6369301c612e19b9da"

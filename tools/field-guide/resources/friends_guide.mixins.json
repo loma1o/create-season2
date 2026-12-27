@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "friends.guide.client.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["GuideItemClick"],
+  "client": ["GuideItemClick", "GuideCategoryAccess"],
   "injectors": { "defaultRequire": 1 }
 }
