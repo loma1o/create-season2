@@ -1,12 +1,12 @@
 name = "Reliable Recipes"
-filename = "reliable_recipes-3.9.0-1.21.1-neoforge.jar"
+filename = "reliable_recipes-3.9.1-1.21.1-neoforge.jar"
 side = "both"
 
 [download]
-url = "https://www.curseforge.com/api/v1/mods/1414959/files/9567036/download"
+url = "https://mediafilez.forgecdn.net/files/10171/166/reliable_recipes-3.9.1-1.21.1-neoforge.jar"
 hash-format = "sha256"
-hash = "cc017ef052289a5b477c4f758728f325b4f1c3ffa70f968982e49fbce6415692"
+hash = "90341db2cab4afeb1c0fa23830628f039bc529e1dff263eb8aec3401a1bf2064"
 
 [update.curseforge]
 project-id = 1414959
-file-id = 9567036
+file-id = 10171166

@@ -76,7 +76,7 @@ entries['META-INF/neoforge.mods.toml'] = (here / 'neoforge.mods.toml').read_byte
 entries['META-INF/coremods.json'] = b'{"friends_elixirum":"META-INF/friends-elixirum.js"}\n'
 entries['META-INF/friends-elixirum.js'] = script.encode()
 entries['LICENSE'] = (here / 'LICENSE').read_bytes()
-artifact = repo / 'artifacts/friends-adventure-compat-0.1.0.jar'
+artifact = repo / 'artifacts/friends-adventure-compat-0.1.1.jar'
 with zipfile.ZipFile(artifact, 'w', compression=zipfile.ZIP_DEFLATED) as z:
     for name in sorted(entries):
         info=zipfile.ZipInfo(name,(2020,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;z.writestr(info,entries[name])

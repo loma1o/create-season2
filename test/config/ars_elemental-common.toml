@@ -1,0 +1,4 @@
+[Misc]
+# Preserve rare magical groves without forcing lightning during clear weather.
+extra_biomes = 1
+always_thunder = false

@@ -1,0 +1,13 @@
+[
+  {
+    "op": "replace",
+    "path": "/pools/0/entries/0/functions/0/materials",
+    "value": {
+      "irons_jewelry:metal": "irons_jewelry:gold",
+      "irons_jewelry:gem": [
+        "irons_jewelry:ruby",
+        "irons_jewelry:diamond"
+      ]
+    }
+  }
+]

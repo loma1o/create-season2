@@ -3,7 +3,7 @@ import org.apache.maven.artifact.versioning.*;
 public class MatrixCheck {
  public static void main(String[] args)throws Exception {
   var field=FMLLoader.class.getDeclaredField("versionInfo");field.setAccessible(true);
-  field.set(null,new VersionInfo("21.1.256","4.0.45","1.21.1","20240808.144430"));
+  field.set(null,new VersionInfo("21.1.268","4.0.45","1.21.1","20240808.144430"));
   var declared=VersionRange.createFromVersionSpec("[1.21,1.21.1)");
   if(declared.containsVersion(new DefaultArtifactVersion("1.21.1")))throw new AssertionError("Expected ordinary Maven rejection");
   if(!VersionSupportMatrix.testVersionSupportMatrix(declared,"minecraft","mod",(id,range)->range.containsVersion(new DefaultArtifactVersion("1.21.1"))))throw new AssertionError("Expected native 1.21 fallback");

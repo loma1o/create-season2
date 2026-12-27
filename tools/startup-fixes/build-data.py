@@ -36,7 +36,11 @@ def build(fixture):
                 for block in ('copycat_step', 'copycat_catwalk'):
                     name = f'data/copycats/physics_block_properties/{block}.json'
                     raw[name] = json.loads(jar.read(name))
-    assert wanted <= raw.keys(), wanted - raw.keys()
+    # The original failure inventory also contains development serializers
+    # removed upstream. Never introduce an orphan patch for a removed recipe.
+    retired = {n for n in wanted - raw.keys() if n.startswith('data/gearbox/recipe/')
+               and Path(n).stem in {'test', 'test2', 'test01', 'test_assembly', 'obsidian'}}
+    assert wanted - retired <= raw.keys(), wanted - raw.keys() - retired
     report = {'repaired_recipes': [], 'conditional_recipes': [], 'unimplemented_test_recipes': [],
               'conditional_loot_tables': [], 'other_repairs': [], 'runtime_verified': False}
 
@@ -82,6 +86,8 @@ def build(fixture):
     for rid, message in errors['recipes'].items():
         ns, key = rid.split(':')
         path = f'data/{ns}/recipe/{key}.json'
+        if path in retired:
+            continue
         value = copy.deepcopy(raw[path])
         missing = re.findall(r'Unknown registry key in ResourceKey\[minecraft:root / minecraft:item\]: ([\w:./-]+)', message)
         if ns == 'gearbox':
@@ -90,6 +96,9 @@ def build(fixture):
             value['neoforge:conditions'] = [{'type': 'neoforge:false'}]
             report['unimplemented_test_recipes'].append(rid)
         elif rid == 'createdeco:placard':
+            if value['ingredients'][1] == {'item': 'minecraft:white_dye'}:
+                continue
+            assert value['ingredients'][1] == {'id': 'minecraft:white_dye'}
             value['ingredients'][1] = {'item': 'minecraft:white_dye'}
             report['repaired_recipes'].append(rid)
         elif ns == 'createsprings':
@@ -155,7 +164,11 @@ def build(fixture):
         report['other_repairs'].append(path)
     path = 'data/blueprint/data_maps/dimension/modded_biome_slice_sizes.json'
     value = copy.deepcopy(raw[path])
-    assert value['values'] == {'modid:example': 8}
+    # Blueprint also ships the example with a test-mod condition. A blanket
+    # replacement remains safe only while there are no real dimensions here.
+    assert value['values'] in ({'modid:example': 8}, {'modid:example': {
+        'neoforge:conditions': [{'type': 'neoforge:mod_loaded', 'modid': 'blueprint_test'}],
+        'neoforge:value': 8}})
     value['values'] = {}
     value['replace'] = True
     write(path, value)

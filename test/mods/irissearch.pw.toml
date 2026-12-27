@@ -1,12 +1,12 @@
 name = "Iris & Oculus Search"
-filename = "IrisSearch-1.8.4-neoforge.jar"
+filename = "IrisSearch-1.9.0-neoforge.jar"
 side = "client"
 
 [download]
-url = "https://cdn.modrinth.com/data/bkAgg84v/versions/CSSRafns/IrisSearch-1.8.4-neoforge.jar"
-hash-format = "sha1"
-hash = "9db118b12f4bf1a20221d054b8ed57bd1603993b"
+url = "https://cdn.modrinth.com/data/bkAgg84v/versions/uYPbTQFS/IrisSearch-1.9.0-neoforge.jar"
+hash-format = "sha256"
+hash = "e21423db0df0019fc0512964aacce903591f6b556d2a9fc3a5ddf1e325bd4477"
 
 [update.modrinth]
 mod-id = "bkAgg84v"
-version = "CSSRafns"
+version = "uYPbTQFS"

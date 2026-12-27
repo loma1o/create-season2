@@ -162,5 +162,7 @@
   "mca.config.unreadable.message": "Используются временные значения по умолчанию. Починка config/mca.json и перезапуск Minecraft.",
   "mca.config.unreadable.title": "MCA не смог прочитать mca.json",
   "server.procreationInventoryFull": "%1$s нуждается в свободной ячейке инвентаря для получения младенца.",
-  "server.proposalNoLongerValid": "Это предложение больше недействительно, так как один из вас уже женат."
+  "server.proposalNoLongerValid": "Это предложение больше недействительно, так как один из вас уже женат.",
+  "trait.glowing_eyes": "Светящиеся глаза",
+  "traitDescription.glowing_eyes": "Радужка этих глаз светится даже в темноте."
 }

@@ -207,6 +207,12 @@ try {
             }
             Push-Location $runtime
             try {
+                # Same idempotent, pinned repairs as Docker, only after the EULA
+                # and update guards and only in this kit's runtime directory.
+                $repair = Join-Path $runtime 'config/friends/server-startup-fixes.jar'
+                if (-not (Test-Path -LiteralPath $repair -PathType Leaf)) { throw 'Server repair package is missing. Run UPDATE.cmd.' }
+                & $script:java '--add-exports' 'java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED' -jar $repair $runtime
+                if ($LASTEXITCODE -ne 0) { throw 'Startup repair refused the installed files. See the messages above.' }
                 Write-Host 'Starting Minecraft. Stop cleanly with the console command: stop'
                 & $script:java '@user_jvm_args.txt' ('@libraries/net/neoforged/neoforge/' + $manifest.neoforge + '/win_args.txt') nogui
                 if ($LASTEXITCODE -ne 0) { throw "Server exited with code $LASTEXITCODE. See runtime/logs and crash-reports." }

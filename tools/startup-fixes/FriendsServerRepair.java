@@ -160,12 +160,7 @@ public final class FriendsServerRepair {
                     replace(entries, target, resource("replacement/" + i + "/" + n));
                 }
                 String mode = plan.getProperty(prefix + "mode", "");
-                if (mode.equals("book")) {
-                    String from = "data/betterend/patchouli_books/guidebook/";
-                    String to = "assets/betterend/patchouli_books/guidebook/";
-                    for (String key : new ArrayList<>(entries.keySet()))
-                        if (key.startsWith(from) && !key.equals(from + "book.json")) entries.putIfAbsent(to + key.substring(from.length()), entries.get(key));
-                } else if (mode.equals("bclib")) {
+                if (mode.equals("bclib")) {
                     entries.put(BCLIB, guardNewWorld(entries.get(BCLIB)));
                 } else if (mode.equals("cloud")) {
                     String key = "cloudworks/recipe_parser/templates/";

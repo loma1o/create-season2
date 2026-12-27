@@ -1,0 +1,7 @@
+[
+  {
+    "op": "add",
+    "path": "/parts/1/bonuses/0/qualityMultiplier",
+    "value": 0.8
+  }
+]

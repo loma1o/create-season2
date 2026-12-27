@@ -1,0 +1,12 @@
+[
+  {
+    "op": "replace",
+    "path": "/bonusParameters/irons_jewelry:attribute/amount",
+    "value": 0.065
+  },
+  {
+    "op": "replace",
+    "path": "/bonusParameters/irons_jewelry:attribute/operation",
+    "value": "add_multiplied_base"
+  }
+]

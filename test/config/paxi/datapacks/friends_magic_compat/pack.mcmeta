@@ -2,5 +2,8 @@
   "pack": {
     "pack_format": 48,
     "description": "Create Friends: magic integration and progression"
+  },
+  "patched": {
+    "format_version": 1
   }
 }

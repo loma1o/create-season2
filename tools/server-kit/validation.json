@@ -1,39 +1,59 @@
 {
-  "date": "2026-12-11",
-  "baselinePack": "Test 0.4.0",
+  "date": "2026-12-27",
+  "baselinePack": "Test 0.8.0",
   "staticJarInventory": {
-    "includedServerOrBoth": 328,
-    "excludedClient": 42,
+    "includedServerOrBoth": 407,
+    "excludedClient": 49,
     "missingPinnedJarHashes": 0,
     "missingRequiredDependencyIds": 0,
     "nestedJarsInspected": true,
-    "versionRangesResolved": false
+    "versionRangesResolved": true,
+    "rangeCheck": "Separate Maven range check of declared dependencies for server/client"
   },
   "nativePresetExport": {
     "embeddedPresetEqualsCurrentSource": true,
     "seaLevel": 144,
     "minY": -256,
     "height": 1280,
-    "nativePaxiOrderingInspected": "5.1.3 explicitly ordered seasonal packs reinserted above unlisted base"
+    "nativePaxiOrderingInspected": "5.1.3 explicitly ordered seasonal packs reinserted above unlisted base",
+    "pinnedReTerraForged": "0.0.45",
+    "integratedServerVerified": true
   },
   "wrapperGuards": {
-    "passedAssertions": 29,
+    "passedAssertions": 30,
     "networkAndUpdater": "mocked",
     "realJavaVersionCheck": true,
-    "productionEntrypointNegativeChecks": ["unaccepted EULA", "interrupted update including Offline", "held kit lock", "preset hash mismatch"]
+    "productionEntrypointNegativeChecks": [
+      "unaccepted EULA",
+      "interrupted update including Offline",
+      "held kit lock",
+      "preset hash mismatch"
+    ]
   },
   "realPackwizInstaller": {
     "version": "0.5.14",
     "revisions": 2,
-    "network": "temporary loopback HTTP fixture only",
+    "network": "Loopback HTTP, pinned archives verified before URL substitution and again after install",
     "changingManifestQueryAccepted": true,
     "serverAndBothInstalled": true,
     "clientExcluded": true,
     "obsoleteManagedJarsRemoved": true,
-    "rawConfigUpdated": true
+    "rawConfigUpdated": true,
+    "fullManifests": [
+      "Test 0.7.20",
+      "Test 0.8.0"
+    ],
+    "serverFilesVerified": 1635,
+    "clientFilesVerified": 1688,
+    "obsoleteServerFilesRemoved": 100,
+    "obsoleteClientFilesRemoved": 117,
+    "unmanagedMarkerPreserved": true
   },
-  "fullNeoForgeInstallExecuted": false,
-  "minecraftOrDedicatedServerStarted": false,
-  "entrypointMixinAndGameplayAcceptance": "pending separately authorized first dedicated startup",
-  "performanceMeasured": false
+  "fullNeoForgeInstallExecuted": true,
+  "entrypointMixinAndGameplayAcceptance": "Full-set client class probe passed before resource reload. World entries with isolated integration, terrain, shore and magic profiles. Full client and dedicated multiplayer acceptance pending.",
+  "performanceMeasured": false,
+  "serverDiscovery": "21.1.268, 407 mods, 9 pre-launch repairs. Process reached the EULA check, exit code 0. EULA left false.",
+  "dedicatedWorldStarted": false,
+  "clientClassLinkProbe": true,
+  "fullClientWorldEntered": false
 }

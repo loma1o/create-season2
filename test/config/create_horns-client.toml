@@ -1,0 +1,9 @@
+[sound]
+masterVolume = 0.9
+gainHardCap = 0.76
+maxInstances = 12
+
+[effects]
+cameraShake = false
+cameraShakeIntensity = 0.0
+particleDensity = 0.8

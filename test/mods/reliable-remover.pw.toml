@@ -1,12 +1,12 @@
 name = "Reliable Remover"
-filename = "reliable_remover-3.9.4+1.21.1-neoforge.jar"
+filename = "reliable_remover-3.10.1+1.21.1-neoforge.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/pLxsKvNt/versions/s6VYI2JD/reliable_remover-3.9.4%2B1.21.1-neoforge.jar"
-hash-format = "sha1"
-hash = "d2e47532666a0fc983e9d527ede9e79d8dd3e40b"
+url = "https://cdn.modrinth.com/data/pLxsKvNt/versions/yZjD469w/reliable_remover-3.10.1%2B1.21.1-neoforge.jar"
+hash-format = "sha256"
+hash = "4045cdc3a6631acbf653ade229664e73f28bc1ebbe84b02db565108f7e37896a"
 
 [update.modrinth]
 mod-id = "pLxsKvNt"
-version = "s6VYI2JD"
+version = "yZjD469w"

@@ -47,5 +47,6 @@
   "liberanimalium.injury.secondary_ability": "специальное движение",
   "liberanimalium.not_drawn": "%s не может быть выведено: %s",
   "liberanimalium.pack.genetics_core": "Генетическое ядро: %s",
-  "liberanimalium.taming.estranged": "%s не хочет иметь ничего общего со мной."
+  "liberanimalium.taming.estranged": "%s не хочет иметь ничего общего со мной.",
+  "liberanimalium.values_differ": "Настройки существ на сервере отличаются от твоих (%s). Сверь набор модов с сервером."
 }

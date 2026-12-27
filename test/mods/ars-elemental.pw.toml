@@ -1,0 +1,12 @@
+name = "Ars Elemental"
+filename = "ars_elemental-1.21.1-0.7.12.4.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/10384/458/ars_elemental-1.21.1-0.7.12.4.jar"
+hash-format = "sha256"
+hash = "558f02908198666a19b5d9e026e53804a111fb9ed8066c4af04cb10826fc349a"
+
+[update.curseforge]
+project-id = 561470
+file-id = 10384458

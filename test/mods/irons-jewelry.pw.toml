@@ -1,0 +1,12 @@
+name = "Iron's Gems 'n Jewelry"
+filename = "irons_jewelry-1.21.1-2.0.3.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/cTagjDuu/versions/ZN1FeTfp/irons_jewelry-1.21.1-2.0.3.jar"
+hash-format = "sha256"
+hash = "7e8995384ebd33f54d8f8cdb0bb3078c650f283b2d5a5fee25242af9dcdc7736"
+
+[update.modrinth]
+mod-id = "cTagjDuu"
+version = "ZN1FeTfp"

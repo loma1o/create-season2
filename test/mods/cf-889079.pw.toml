@@ -1,12 +1,12 @@
-name = "forgified-fabric-api-0.116.15+2.3.5+1.21.1"
-filename = "forgified-fabric-api-0.116.15+2.3.5+1.21.1.jar"
+name = "Forgified Fabric API"
+filename = "forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar"
 side = "both"
 
 [download]
-url = "https://www.curseforge.com/api/v1/mods/889079/files/8726480/download"
+url = "https://mediafilez.forgecdn.net/files/9195/559/forgified-fabric-api-0.116.15%2B2.3.6%2B1.21.1.jar"
 hash-format = "sha256"
-hash = "56cb524bcbb2430113f586d4d58ba79bfd66f73684c019aacb528690c3d8d07d"
+hash = "8504d7ceedb7b537ab4b028c17a673e6d428298cc7fc6c330ba843b128361a8c"
 
 [update.curseforge]
 project-id = 889079
-file-id = 8726480
+file-id = 9195559

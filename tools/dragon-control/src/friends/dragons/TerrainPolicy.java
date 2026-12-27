@@ -1,7 +1,9 @@
 package friends.dragons;
 
 import net.magister.liberanimalium.attack.entity.AttackProjectileEntity;
-import net.magister.liberanimalium.chassis.FaunaBase;
+import net.magister.liberanimalium.chassis.FaunaCreature;
+import net.magister.liberanimalium.core.FaunaBody;
+import net.minecraft.world.entity.player.Player;
 import net.magister.liberanimalium.config.WorldRules;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
@@ -17,8 +19,11 @@ public final class TerrainPolicy {
     }
 
     public static boolean steered(Entity source) {
-        // Native steeredByRider checks the controlling passenger is the owner.
-        return source instanceof FaunaBase dragon && dragon.steeredByRider();
+        // FAUNA 1.4 separates steering from ownership. A tame passenger or a
+        // wild dragon's autonomous attack must never authorize terrain damage.
+        return source instanceof FaunaCreature dragon
+                && dragon.getControllingPassenger() instanceof Player rider
+                && dragon.isOwnedBy(rider) && FaunaBody.steered(dragon);
     }
 
     public static void record(CompoundTag data, boolean playerAction) {

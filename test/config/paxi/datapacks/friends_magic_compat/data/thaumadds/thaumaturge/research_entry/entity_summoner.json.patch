@@ -1,0 +1,11 @@
+[
+  {
+    "op": "replace",
+    "path": "/parents",
+    "value": [
+      "thaumadds:mithrillium",
+      "thaumadds:totems@2",
+      "thaumadds:essentia_combiner"
+    ]
+  }
+]

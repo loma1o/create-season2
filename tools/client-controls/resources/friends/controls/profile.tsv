@@ -6,9 +6,12 @@ Create	context	create.keyinfo.shift_modifier	left.shift	left.shift
 Create	context	create_radar.key.binocular.fire	mouse.left	mouse.left
 Create	context	key.createbigcannons.fire_controlled_cannon	mouse.left	mouse.left
 Create	context	keyinfo.copycats.fill_copycat	left.alt	left.alt
+Create	context	railways.keyinfo.bogey_menu	left.alt	left.alt
+Create	context	railways.keyinfo.cycle_menu	left.alt	left.alt
 Create	screen	key.ponder.ponder	w	w
 Create	world	create.keyinfo.toolbelt	left.alt	grave.accent
 Create	world	create.keyinfo.toolmenu	left.alt	backslash
+Create	world	key.create_horns.vehicle_horn	h	u:CONTROL
 Create	world	create_mobile_packages.keyinfo.open_player_networks_screen	h	f6:CONTROL
 Create	world	create_mobile_packages.keyinfo.open_portable_stock_ticker	g	f7:CONTROL
 Create	world	create_radar.key.binocular.use	v	page.down
@@ -125,6 +128,7 @@ Jade	world	key.jade.show_overlay	keypad.1	o:CONTROL	keypad.1
 Jade	world	key.jade.toggle_liquid	keypad.2	l:CONTROL	keypad.2
 Magic	context	key.irons_spellbooks.spell_bar_modifier	left.alt	left.alt
 Magic	screen	key.ars_nouveau.open_documentation	left.control	left.control
+Magic	world	key.ars_elemental.open_pouch	j	i:CONTROL
 Magic	screen	key.botania_corporea_request	c	c
 Magic	screen	key.create_thaumaturgy.aura_view_hovered	left.alt	left.alt
 Magic	world	key.ars_nouveau.head_curio_hotkey	g	home

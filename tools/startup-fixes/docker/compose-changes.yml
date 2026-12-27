@@ -1,6 +1,9 @@
 # MERGE these entries into the EXISTING Minecraft service, not a new service.
 # Preserve its original /data volume, ports, whitelist, EULA and other settings.
 environment:
+  TYPE: "NEOFORGE"
+  VERSION: "1.21.1"
+  NEOFORGE_VERSION: "21.1.268"
   SERVER_RUNNER: "/bin/sh /data/config/friends/server-runner.sh"
 
 # Optional native7 build: merge into that same service after placing the two

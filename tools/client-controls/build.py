@@ -1,4 +1,4 @@
-"""JDK 21. Supply a UTF-8 file with the mapped NeoForge 21.1.256 compile classpath."""
+"""JDK 21. Supply a UTF-8 file with the mapped NeoForge 21.1.268 compile classpath."""
 import hashlib
 import os
 from pathlib import Path

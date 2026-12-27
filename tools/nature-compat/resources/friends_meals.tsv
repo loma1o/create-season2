@@ -58,6 +58,7 @@ aquaculturedelight:small_turtle_meat	8	single	1
 aquaculturedelight:tuna_spaghetti	13	meal	1	aquaculture:tuna	farmersdelight:raw_pasta	farmersdelight:tomato_sauce	minecraft:brown_mushroom
 aquaculturedelight:turtle_meat_dish	12	meal	1	aquaculturedelight:cooked_small_turtle_meat	aquaculturedelight:cooked_small_turtle_meat	farmersdelight:cabbage	farmersdelight:pumpkin_slice	minecraft:carrot
 aquaculturedelight:unusual_fish_soup	13	meal	1	aquaculture:piranha	farmersdelight:pumpkin_slice	farmersdelight:rice
+ars_elemental:flashpine_pod	2	single	1
 ars_nouveau:bastion_pod	2	single	1
 ars_nouveau:bombegranate_pod	2	single	1
 ars_nouveau:frostaya_pod	2	single	1
@@ -65,7 +66,71 @@ ars_nouveau:mendosteen_pod	2	single	1
 ars_nouveau:source_berry_pie	26	meal	1	ars_nouveau:sourceberry_bush	ars_nouveau:sourceberry_bush	ars_nouveau:sourceberry_bush	minecraft:egg	minecraft:sugar
 ars_nouveau:source_berry_roll	3	meal	1	ars_nouveau:sourceberry_bush	minecraft:wheat	minecraft:wheat	minecraft:wheat
 ars_nouveau:sourceberry_bush	2	single	1
+arsdelight:activated_bastion_jam	18	meal	1	ars_nouveau:bastion_pod	ars_nouveau:bastion_pod	minecraft:sugar
+arsdelight:activated_mendosteen_jam	18	meal	1	ars_nouveau:mendosteen_pod	ars_nouveau:mendosteen_pod	minecraft:sugar
+arsdelight:arch_sauce	18	meal	1	ars_nouveau:sourceberry_bush	arsdelight:activated_bastion_jam	arsdelight:activated_mendosteen_jam	arsdelight:neutralized_bombegrante_jam	arsdelight:neutralized_frostaya_jam
+arsdelight:arch_soup	4	single	1
+arsdelight:bastion_hornbeer	2	sip	1	ars_nouveau:bastion_pod	ars_nouveau:bastion_pod	ars_nouveau:sourceberry_bush
+arsdelight:bastion_jelly	18	meal	1	ars_nouveau:bastion_pod	ars_nouveau:bastion_pod	ars_nouveau:sourceberry_bush	minecraft:sugar
+arsdelight:bastion_pie	27	meal	1	ars_nouveau:bastion_pod	ars_nouveau:sourceberry_bush	ars_nouveau:sourceberry_bush	arsdelight:activated_bastion_jam	farmersdelight:pie_crust	minecraft:sugar	minecraft:sugar	minecraft:wheat	minecraft:wheat
+arsdelight:bastion_pie_slice	27	snack	4	arsdelight:bastion_pie
+arsdelight:bastion_pork	30	meal	1	ars_nouveau:bastion_pod	arsdelight:activated_bastion_jam	arsdelight:wilden_sauce	farmersdelight:tomato	minecraft:porkchop
+arsdelight:bastion_tea	2	sip	1	ars_nouveau:bastion_pod	ars_nouveau:bastion_pod	ars_nouveau:sourceberry_bush
+arsdelight:bombegrante_hornbeer	2	sip	1	ars_nouveau:bombegranate_pod	ars_nouveau:bombegranate_pod	ars_nouveau:sourceberry_bush
+arsdelight:bombegrante_jelly	18	meal	1	ars_nouveau:bombegranate_pod	ars_nouveau:bombegranate_pod	ars_nouveau:sourceberry_bush	minecraft:sugar
+arsdelight:bombegrante_pie	27	meal	1	ars_nouveau:bombegranate_pod	ars_nouveau:sourceberry_bush	ars_nouveau:sourceberry_bush	arsdelight:neutralized_bombegrante_jam	farmersdelight:pie_crust	minecraft:sugar	minecraft:sugar	minecraft:wheat	minecraft:wheat
+arsdelight:bombegrante_pie_slice	27	snack	4	arsdelight:bombegrante_pie
+arsdelight:bombegrante_steak	30	meal	1	ars_nouveau:bombegranate_pod	arsdelight:neutralized_bombegrante_jam	arsdelight:wilden_sauce	minecraft:beef	minecraft:potato
+arsdelight:bombegrante_tea	2	sip	1	ars_nouveau:bombegranate_pod	ars_nouveau:bombegranate_pod	ars_nouveau:sourceberry_bush
+arsdelight:bowl_of_honey_glazed_chimera	27	meal	4	ars_nouveau:sourceberry_bush	arsdelight:arch_sauce	arsdelight:chimera_meat	farmersdelight:rice	minecraft:glow_berries	minecraft:honey_bottle
+arsdelight:bowl_of_wilden_salad	30	meal	4	ars_nouveau:sourceberry_bush	ars_nouveau:sourceberry_bush	arsdelight:arch_sauce	arsdelight:grilled_wilden_meat	farmersdelight:cabbage	farmersdelight:cabbage
+arsdelight:chimera_meat	8	single	1
+arsdelight:chimera_meat_slice	8	single	3	arsdelight:chimera_meat
+arsdelight:chimera_skewer	12	snack	8	arsdelight:chimera_meat	farmersdelight:cabbage
+arsdelight:flashpine_hornbeer	2	sip	1	ars_elemental:flashpine_pod	ars_elemental:flashpine_pod	ars_nouveau:sourceberry_bush
+arsdelight:flashpine_jelly	18	meal	1	ars_elemental:flashpine_pod	ars_elemental:flashpine_pod	ars_nouveau:sourceberry_bush	minecraft:sugar
+arsdelight:flashpine_pie	27	meal	1	ars_elemental:flashpine_pod	ars_nouveau:sourceberry_bush	ars_nouveau:sourceberry_bush	arsdelight:neutralized_flashpine_jam	farmersdelight:pie_crust	minecraft:sugar	minecraft:sugar	minecraft:wheat	minecraft:wheat
+arsdelight:flashpine_pie_slice	27	snack	4	arsdelight:flashpine_pie
+arsdelight:flashpine_tea	2	sip	1	ars_elemental:flashpine_pod	ars_elemental:flashpine_pod	ars_nouveau:sourceberry_bush
+arsdelight:frostaya_hornbeer	2	sip	1	ars_nouveau:frostaya_pod	ars_nouveau:frostaya_pod	ars_nouveau:sourceberry_bush
+arsdelight:frostaya_jelly	18	meal	1	ars_nouveau:frostaya_pod	ars_nouveau:frostaya_pod	ars_nouveau:sourceberry_bush	minecraft:sugar
+arsdelight:frostaya_mutton	30	meal	1	ars_nouveau:frostaya_pod	arsdelight:neutralized_frostaya_jam	arsdelight:wilden_sauce	farmersdelight:onion	minecraft:mutton
+arsdelight:frostaya_pie	27	meal	1	ars_nouveau:frostaya_pod	ars_nouveau:sourceberry_bush	ars_nouveau:sourceberry_bush	arsdelight:neutralized_frostaya_jam	farmersdelight:pie_crust	minecraft:sugar	minecraft:sugar	minecraft:wheat	minecraft:wheat
+arsdelight:frostaya_pie_slice	27	snack	4	arsdelight:frostaya_pie
+arsdelight:frostaya_tea	2	sip	1	ars_nouveau:frostaya_pod	ars_nouveau:frostaya_pod	ars_nouveau:sourceberry_bush
+arsdelight:grilled_chimera_meat	8	single	1	arsdelight:chimera_meat
+arsdelight:grilled_chimera_meat_slice	8	single	1	arsdelight:chimera_meat_slice
+arsdelight:grilled_chimera_skewer	12	meal	1	arsdelight:chimera_skewer
+arsdelight:grilled_wilden_meat	8	single	1	arsdelight:wilden_meat
+arsdelight:grilled_wilden_meat_slice	8	single	1	arsdelight:wilden_meat_slice
+arsdelight:grilled_wilden_skewer	12	meal	1	arsdelight:wilden_skewer
+arsdelight:honey_glazed_chimera	27	meal	1	ars_nouveau:sourceberry_bush	arsdelight:arch_sauce	arsdelight:chimera_meat	farmersdelight:rice	minecraft:glow_berries	minecraft:honey_bottle
+arsdelight:horn_roll	30	meal	4	ars_nouveau:sourceberry_bush	ars_nouveau:sourceberry_bush	arsdelight:arch_sauce	arsdelight:grilled_wilden_meat	farmersdelight:cabbage	farmersdelight:cabbage
+arsdelight:mendosteen_chicken	30	meal	1	ars_nouveau:mendosteen_pod	arsdelight:activated_mendosteen_jam	arsdelight:wilden_sauce	farmersdelight:cabbage	minecraft:chicken
+arsdelight:mendosteen_hornbeer	2	sip	1	ars_nouveau:mendosteen_pod	ars_nouveau:mendosteen_pod	ars_nouveau:sourceberry_bush
+arsdelight:mendosteen_jelly	18	meal	1	ars_nouveau:mendosteen_pod	ars_nouveau:mendosteen_pod	ars_nouveau:sourceberry_bush	minecraft:sugar
+arsdelight:mendosteen_pie	27	meal	1	ars_nouveau:mendosteen_pod	ars_nouveau:sourceberry_bush	ars_nouveau:sourceberry_bush	arsdelight:activated_mendosteen_jam	farmersdelight:pie_crust	minecraft:sugar	minecraft:sugar	minecraft:wheat	minecraft:wheat
+arsdelight:mendosteen_pie_slice	27	snack	4	arsdelight:mendosteen_pie
+arsdelight:mendosteen_tea	2	sip	1	ars_nouveau:mendosteen_pod	ars_nouveau:mendosteen_pod	ars_nouveau:sourceberry_bush
+arsdelight:neutralized_bombegrante_jam	18	meal	1	ars_nouveau:bombegranate_pod	ars_nouveau:bombegranate_pod	minecraft:sugar
+arsdelight:neutralized_flashpine_jam	18	meal	1	ars_elemental:flashpine_pod	ars_elemental:flashpine_pod	minecraft:sugar
+arsdelight:neutralized_frostaya_jam	18	meal	1	ars_nouveau:frostaya_pod	ars_nouveau:frostaya_pod	minecraft:sugar
+arsdelight:source_berry_cookie	3	snack	8	ars_nouveau:sourceberry_bush	minecraft:wheat	minecraft:wheat
+arsdelight:source_berry_cupcake	27	meal	2	ars_nouveau:sourceberry_bush	arsdelight:arch_sauce	minecraft:egg	minecraft:milk_bucket	minecraft:wheat
+arsdelight:source_berry_hornbeer	2	sip	1	ars_nouveau:sourceberry_bush	ars_nouveau:sourceberry_bush	ars_nouveau:sourceberry_bush
+arsdelight:source_berry_jam	18	meal	1	ars_nouveau:sourceberry_bush	ars_nouveau:sourceberry_bush	ars_nouveau:sourceberry_bush	minecraft:sugar
+arsdelight:source_berry_jelly	18	meal	1	arsdelight:source_berry_jam	arsdelight:source_berry_jam	arsdelight:source_berry_jam
+arsdelight:source_berry_pie_slice	26	snack	4	ars_nouveau:source_berry_pie
+arsdelight:source_berry_tea	2	sip	1	ars_nouveau:sourceberry_bush	ars_nouveau:sourceberry_bush	ars_nouveau:sourceberry_bush
+arsdelight:unstable_cocktail	18	sip	1	ars_nouveau:bombegranate_pod	ars_nouveau:bombegranate_pod	minecraft:sugar
+arsdelight:wilden_meat	8	single	1
+arsdelight:wilden_meat_slice	8	single	3	arsdelight:wilden_meat
+arsdelight:wilden_salad	30	meal	1	ars_nouveau:sourceberry_bush	ars_nouveau:sourceberry_bush	arsdelight:arch_sauce	arsdelight:grilled_wilden_meat	farmersdelight:cabbage	farmersdelight:cabbage
+arsdelight:wilden_sauce	8	single	1
+arsdelight:wilden_skewer	12	snack	8	arsdelight:wilden_meat	farmersdelight:cabbage
+arsdelight:wilden_stew	12	meal	1	arsdelight:wilden_meat	farmersdelight:cabbage	farmersdelight:onion	farmersdelight:tomato
 atmospheric:aloe_leaves	4	single	1
+atmospheric:blood_orange	2	single	1
 atmospheric:currant	2	single	1
 atmospheric:dragon_fruit	2	single	1
 atmospheric:golden_dragon_fruit	2	single	1
@@ -80,6 +145,8 @@ autumnity:pumpkin_bread	1	single	1
 autumnity:turkey	8	single	1
 autumnity:turkey_egg	8	single	1
 autumnity:turkey_piece	8	single	1
+bookofdragons:eel	8	single	1
+bookofdragons:eel_cooked	8	single	1
 botania:black_mushroom	4	single	1
 botania:blue_mushroom	4	single	1
 botania:brown_mushroom	4	single	1
@@ -203,6 +270,7 @@ createfood:apple_jam_bucket	18	meal	1	minecraft:apple	minecraft:apple	minecraft:
 createfood:apple_jam_chocolate_donut	27	meal	1	createfood:chocolate_donut_base	fruitsdelight:apple_jam
 createfood:apple_jam_donut	27	meal	1	createfood:donut_base	fruitsdelight:apple_jam
 createfood:apple_jam_sandwich	19	meal	1	createfood:bread_slice	createfood:bread_slice_apple_jam
+createfood:apple_jam_tart	27	meal	2	createfood:tart_shell	createfood:tart_shell	fruitsdelight:apple_jam
 createfood:apple_pie_filling_bucket	26	meal	1	createfood:brown_sugar	createfood:butter	minecraft:apple	minecraft:apple	minecraft:apple	minecraft:sugar
 createfood:apple_popsicle	2	single	1	minecraft:apple
 createfood:apple_slice	2	single	2	minecraft:apple
@@ -213,6 +281,7 @@ createfood:bacon_pizza	13	meal	1	createfood:raw_bacon_pizza
 createfood:bacon_pizza_slice	13	snack	4	createfood:bacon_pizza
 createfood:bacon_sandwich	9	meal	1	createfood:bread_slice	createfood:bread_slice_bacon
 createfood:bacon_sandwich_lettuce	13	meal	1	createfood:bread_slice	createfood:bread_slice_bacon_lettuce
+createfood:bagasse	16	single	1	minecraft:sugar_cane
 createfood:baked_potato_butter	12	meal	1	createfood:butter	minecraft:baked_potato
 createfood:baked_potato_butter_bacon	12	meal	1	createfood:baked_potato_butter	minecraft:cooked_porkchop
 createfood:baked_potato_butter_cheese	12	meal	1	createfood:baked_potato_butter	createfood:cheese_slice
@@ -223,6 +292,8 @@ createfood:baked_potato_butter_sausage	12	meal	1	createfood:baked_potato_butter	
 createfood:baked_potato_butter_sour_cream	12	meal	1	createfood:baked_potato_butter	createfood:sour_cream_bottle
 createfood:bar_of_dark_chocolate	16	single	1	minecraft:sugar
 createfood:bar_of_white_chocolate	24	meal	1	createfood:milk_powder	minecraft:sugar
+createfood:batter_bowl	9	snack	4	createfood:batter_bucket
+createfood:batter_bucket	9	meal	1	create:wheat_flour	createfood:skim_milk_bucket	minecraft:egg
 createfood:beef_bun	9	meal	1	createfood:bun	minecraft:cooked_beef
 createfood:beef_bun_bacon	9	meal	1	createfood:beef_bun	minecraft:cooked_porkchop
 createfood:beef_bun_bacon_lettuce	13	meal	1	createfood:beef_bun_bacon	farmersdelight:cabbage_leaf
@@ -312,6 +383,7 @@ createfood:berry_jam_bucket	18	meal	1	minecraft:sugar	minecraft:sugar	minecraft:
 createfood:berry_jam_chocolate_donut	27	meal	1	createfood:berry_jam_bottle	createfood:chocolate_donut_base
 createfood:berry_jam_donut	27	meal	1	createfood:berry_jam_bottle	createfood:donut_base
 createfood:berry_jam_sandwich	19	meal	1	createfood:bread_slice	createfood:bread_slice_berry_jam
+createfood:berry_jam_tart	27	meal	2	createfood:berry_jam_bottle	createfood:tart_shell	createfood:tart_shell
 createfood:berry_muffin	27	snack	4	createfood:muffin_batter_bucket	minecraft:sweet_berries
 createfood:berry_pie	27	meal	1	createfood:raw_berry_pie
 createfood:berry_pie_filling_bucket	26	meal	1	createfood:butter	minecraft:sugar	minecraft:sugar	minecraft:sweet_berries	minecraft:sweet_berries	minecraft:sweet_berries
@@ -323,6 +395,8 @@ createfood:biscuit	9	meal	1	createfood:butter_dough
 createfood:boiled_egg	8	single	1	minecraft:egg
 createfood:boiled_egg_peeled	8	single	1	createfood:boiled_egg
 createfood:boiled_egg_peeled_salt	8	single	1	createfood:boiled_egg_peeled
+createfood:bran_flakes	17	meal	2	createfood:wheat_bran	createfood:wheat_bran	minecraft:sugar
+createfood:bran_flakes_bowl_milk	25	sip	1	createfood:bran_flakes	farmersdelight:milk_bottle
 createfood:bread_carrot	5	meal	1	minecraft:bread	minecraft:carrot
 createfood:bread_crumbs	1	single	2	createfood:bread_slice
 createfood:bread_fried_egg	9	meal	1	farmersdelight:fried_egg	minecraft:bread
@@ -364,6 +438,8 @@ createfood:butterscotch_apple	18	meal	1	createfood:butterscotch	minecraft:apple
 createfood:butterscotch_apple_slice	18	meal	1	createfood:apple_slice	createfood:butterscotch
 createfood:butterscotch_berries	18	meal	1	createfood:butterscotch	minecraft:sweet_berries
 createfood:butterscotch_bucket	16	meal	1	createfood:brown_sugar	createfood:brown_sugar	createfood:brown_sugar	createfood:brown_sugar
+createfood:butterscotch_chip_cannoli	25	meal	1	createfood:butterscotch_chips	createfood:cannoli
+createfood:butterscotch_chip_chocolate_cannoli	25	meal	1	createfood:butterscotch_chips	createfood:chocolate_cannoli
 createfood:butterscotch_chip_chocolate_cookie	25	meal	1	createfood:raw_butterscotch_chip_chocolate_cookie
 createfood:butterscotch_chip_chocolate_milkshake_bottle	16	sip	1	createfood:butterscotch_chips
 createfood:butterscotch_chip_cookie	25	meal	1	createfood:raw_butterscotch_chip_cookie
@@ -388,11 +464,15 @@ createfood:butterscotch_white_chocolate	24	meal	1	createfood:butterscotch	create
 createfood:cake_base	25	meal	1	createfood:cake_batter_bucket
 createfood:cake_batter_bucket	25	meal	1	create:wheat_flour	createfood:butter	createfood:skim_milk_bucket	minecraft:egg	minecraft:sugar
 createfood:cane_syrup_bottle	16	single	2	createfood:sugar_cane_juice_bucket
+createfood:cannoli	25	meal	1	createfood:cannoli_shell	createfood:ricotta
+createfood:cannoli_shell	25	meal	1	createfood:sugar_dough_small	createfood:tallow
 createfood:caramel	16	meal	1	minecraft:sugar	minecraft:sugar
 createfood:caramel_apple	18	meal	1	createfood:caramel	minecraft:apple
 createfood:caramel_apple_slice	18	meal	1	createfood:apple_slice	createfood:caramel
 createfood:caramel_berries	18	meal	1	createfood:caramel	minecraft:sweet_berries
 createfood:caramel_bucket	16	meal	1	minecraft:sugar	minecraft:sugar	minecraft:sugar	minecraft:sugar
+createfood:caramel_chip_cannoli	25	meal	1	createfood:cannoli	createfood:caramel_chips
+createfood:caramel_chip_chocolate_cannoli	25	meal	1	createfood:caramel_chips	createfood:chocolate_cannoli
 createfood:caramel_chip_chocolate_cookie	25	meal	1	createfood:raw_caramel_chip_chocolate_cookie
 createfood:caramel_chip_chocolate_milkshake_bottle	16	sip	1	createfood:caramel_chips
 createfood:caramel_chip_cookie	25	meal	1	createfood:raw_caramel_chip_cookie
@@ -491,6 +571,10 @@ createfood:chocolate_apple_slice	26	meal	1	createfood:apple_slice	createfood:cho
 createfood:chocolate_bottle	24	meal	1	create:bar_of_chocolate
 createfood:chocolate_cake_base	25	meal	1	createfood:chocolate_cake_batter_bucket
 createfood:chocolate_cake_batter_bucket	25	meal	1	create:wheat_flour	createfood:butter	createfood:skim_milk_bucket	minecraft:egg	minecraft:sugar
+createfood:chocolate_cannoli	25	meal	1	createfood:chocolate_cannoli_shell	createfood:ricotta
+createfood:chocolate_cannoli_shell	25	meal	1	createfood:chocolate_sugar_dough_small	createfood:tallow
+createfood:chocolate_chip_cannoli	25	meal	1	createfood:cannoli	createfood:chocolate_chips
+createfood:chocolate_chip_chocolate_cannoli	25	meal	1	createfood:chocolate_cannoli	createfood:chocolate_chips
 createfood:chocolate_chip_chocolate_cookie	25	meal	1	createfood:raw_chocolate_chip_chocolate_cookie
 createfood:chocolate_chip_chocolate_milkshake_bottle	24	sip	1	createfood:chocolate_chips
 createfood:chocolate_chip_ice_cream_cone	25	meal	1	createfood:chocolate_chips	createfood:ice_cream_cone
@@ -605,6 +689,7 @@ createfood:chorus_fruit_jam_bucket	18	meal	1	minecraft:chorus_fruit	minecraft:ch
 createfood:chorus_fruit_jam_chocolate_donut	27	meal	1	createfood:chocolate_donut_base	fruitsdelight:chorus_jam
 createfood:chorus_fruit_jam_donut	27	meal	1	createfood:donut_base	fruitsdelight:chorus_jam
 createfood:chorus_fruit_jam_sandwich	19	meal	1	createfood:bread_slice	createfood:bread_slice_chorus_fruit_jam
+createfood:chorus_fruit_jam_tart	27	meal	2	createfood:tart_shell	createfood:tart_shell	fruitsdelight:chorus_jam
 createfood:chorus_fruit_muffin	27	snack	4	createfood:muffin_batter_bucket	minecraft:chorus_fruit
 createfood:chorus_fruit_pie	27	meal	1	createfood:raw_chorus_fruit_pie
 createfood:chorus_fruit_pie_filling_bucket	26	meal	1	createfood:butter	minecraft:chorus_fruit	minecraft:chorus_fruit	minecraft:chorus_fruit	minecraft:sugar	minecraft:sugar
@@ -679,6 +764,8 @@ createfood:dark_chocolate_apple_slice	18	meal	1	createfood:apple_slice	createfoo
 createfood:dark_chocolate_berries	18	meal	1	createfood:bar_of_dark_chocolate	minecraft:sweet_berries
 createfood:dark_chocolate_bottle	16	single	1	createfood:bar_of_dark_chocolate
 createfood:dark_chocolate_bucket	16	meal	1	createfood:dark_chocolate_bottle	createfood:dark_chocolate_bottle	createfood:dark_chocolate_bottle	createfood:dark_chocolate_bottle
+createfood:dark_chocolate_chip_cannoli	25	meal	1	createfood:cannoli	createfood:dark_chocolate_chips
+createfood:dark_chocolate_chip_chocolate_cannoli	25	meal	1	createfood:chocolate_cannoli	createfood:dark_chocolate_chips
 createfood:dark_chocolate_chip_chocolate_cookie	25	meal	1	createfood:raw_dark_chocolate_chip_chocolate_cookie
 createfood:dark_chocolate_chip_chocolate_milkshake_bottle	16	sip	1	createfood:dark_chocolate_chips
 createfood:dark_chocolate_chip_cookie	25	meal	1	createfood:raw_dark_chocolate_chip_cookie
@@ -786,6 +873,8 @@ createfood:french_toast_slice_sugar	25	meal	1	createfood:french_toast_slice	crea
 createfood:fried_egg_hash_browns_sandwich	13	meal	1	createfood:bread_fried_egg	createfood:hash_browns
 createfood:fried_egg_plate	8	single	1	farmersdelight:fried_egg
 createfood:fried_pita_bread	9	meal	1	createfood:pita_bread	createfood:tallow
+createfood:fruit_leather	18	meal	2	createfood:fruit_pomace	createfood:fruit_pomace	minecraft:sugar
+createfood:fruit_pomace	2	single	1	minecraft:apple
 createfood:glow_berry_cheesecake	27	meal	1	createfood:raw_glow_berry_cheesecake
 createfood:glow_berry_cheesecake_slice	27	snack	4	createfood:glow_berry_cheesecake
 createfood:glow_berry_cookie	27	meal	1	createfood:raw_glow_berry_cookie
@@ -822,6 +911,7 @@ createfood:glow_berry_jam_bucket	18	meal	1	minecraft:glow_berries	minecraft:glow
 createfood:glow_berry_jam_chocolate_donut	27	meal	1	createfood:chocolate_donut_base	fruitsdelight:glowberry_jam
 createfood:glow_berry_jam_donut	27	meal	1	createfood:donut_base	fruitsdelight:glowberry_jam
 createfood:glow_berry_jam_sandwich	19	meal	1	createfood:bread_slice	createfood:bread_slice_glow_berry_jam
+createfood:glow_berry_jam_tart	27	meal	2	createfood:tart_shell	createfood:tart_shell	fruitsdelight:glowberry_jam
 createfood:glow_berry_muffin	27	snack	4	createfood:muffin_batter_bucket	minecraft:glow_berries
 createfood:glow_berry_pie	27	meal	1	createfood:raw_glow_berry_pie
 createfood:glow_berry_pie_filling_bucket	26	meal	1	createfood:butter	minecraft:glow_berries	minecraft:glow_berries	minecraft:glow_berries	minecraft:sugar	minecraft:sugar
@@ -891,6 +981,14 @@ createfood:hot_chocolate_bottle	24	meal	1	createfood:chocolate_bottle
 createfood:hot_chocolate_bucket	24	meal	1	createfood:hot_chocolate_bottle	createfood:hot_chocolate_bottle	createfood:hot_chocolate_bottle	createfood:hot_chocolate_bottle
 createfood:hot_dark_chocolate_bottle	16	single	1	createfood:dark_chocolate_bottle
 createfood:hot_dark_chocolate_bucket	16	meal	1	createfood:hot_dark_chocolate_bottle	createfood:hot_dark_chocolate_bottle	createfood:hot_dark_chocolate_bottle	createfood:hot_dark_chocolate_bottle
+createfood:hot_dog	9	meal	3	createfood:bun	createfood:bun	createfood:bun	createfood:sausages
+createfood:hot_dog_bacon	9	meal	1	createfood:hot_dog	minecraft:cooked_porkchop
+createfood:hot_dog_cheese	9	meal	1	createfood:cheese_slice	createfood:hot_dog
+createfood:hot_dog_cheese_bacon	9	meal	1	createfood:hot_dog_cheese	minecraft:cooked_porkchop
+createfood:hot_dog_cheese_onion	13	meal	1	createfood:hot_dog_cheese	farmersdelight:onion
+createfood:hot_dog_cheese_onion_bacon	13	meal	1	createfood:hot_dog_cheese_onion	minecraft:cooked_porkchop
+createfood:hot_dog_onion	13	meal	1	createfood:hot_dog	farmersdelight:onion
+createfood:hot_dog_onion_bacon	13	meal	1	createfood:hot_dog_onion	minecraft:cooked_porkchop
 createfood:hot_white_chocolate_bottle	24	meal	1	createfood:white_chocolate_bottle
 createfood:hot_white_chocolate_bucket	24	meal	1	createfood:hot_white_chocolate_bottle	createfood:hot_white_chocolate_bottle	createfood:hot_white_chocolate_bottle	createfood:hot_white_chocolate_bottle
 createfood:ice_cream_cone	25	meal	1	createfood:waffle_cone
@@ -993,6 +1091,7 @@ createfood:melon_jam_bucket	18	meal	1	minecraft:melon	minecraft:melon	minecraft:
 createfood:melon_jam_chocolate_donut	27	meal	1	createfood:chocolate_donut_base	fruitsdelight:melon_jam
 createfood:melon_jam_donut	27	meal	1	createfood:donut_base	fruitsdelight:melon_jam
 createfood:melon_jam_sandwich	19	meal	1	createfood:bread_slice	createfood:bread_slice_melon_jam
+createfood:melon_jam_tart	27	meal	2	createfood:tart_shell	createfood:tart_shell	fruitsdelight:melon_jam
 createfood:melon_trifle_bottle	26	meal	1	createfood:custard_bottle	createfood:heavy_cream_bottle	fruitsdelight:melon_jam	minecraft:melon
 createfood:meringue_bowl	24	meal	1	createfood:egg_whites_bottle	minecraft:sugar
 createfood:meringue_cookie	24	snack	3	createfood:meringue_bowl
@@ -1332,6 +1431,7 @@ createfood:rice_plate_mushroom	5	meal	1	createfood:rice_plate	minecraft:red_mush
 createfood:rice_pudding_bowl	25	meal	1	createfood:condensed_milk_bottle	farmersdelight:rice	minecraft:sugar
 createfood:rice_pudding_bowl_honey	25	meal	1	createfood:condensed_milk_bottle	farmersdelight:rice	minecraft:honey_bottle	minecraft:sugar
 createfood:rice_pudding_bucket	25	meal	1	createfood:rice_pudding_bowl	createfood:rice_pudding_bowl	createfood:rice_pudding_bowl	createfood:rice_pudding_bowl
+createfood:ricotta	8	meal	2	createfood:whey_bottle	createfood:whey_bottle	createfood:whey_bottle	createfood:whey_bottle
 createfood:salt_dough	9	snack	6	minecraft:egg	minecraft:wheat	minecraft:wheat	minecraft:wheat
 createfood:salt_dough_small	9	snack	2	createfood:salt_dough
 createfood:sausage_bacon_pizza	13	meal	1	createfood:raw_sausage_bacon_pizza
@@ -1444,6 +1544,8 @@ createfood:toffee_apple	26	meal	1	createfood:toffee	minecraft:apple
 createfood:toffee_apple_slice	26	meal	1	createfood:apple_slice	createfood:toffee
 createfood:toffee_berries	26	meal	1	createfood:toffee	minecraft:sweet_berries
 createfood:toffee_bucket	24	meal	1	createfood:butter	createfood:butter	minecraft:sugar	minecraft:sugar
+createfood:toffee_chip_cannoli	25	meal	1	createfood:cannoli	createfood:toffee_chips
+createfood:toffee_chip_chocolate_cannoli	25	meal	1	createfood:chocolate_cannoli	createfood:toffee_chips
 createfood:toffee_chip_chocolate_cookie	25	meal	1	createfood:raw_toffee_chip_chocolate_cookie
 createfood:toffee_chip_chocolate_milkshake_bottle	24	sip	1	createfood:toffee_chips
 createfood:toffee_chip_cookie	25	meal	1	createfood:raw_toffee_chip_cookie
@@ -1471,6 +1573,7 @@ createfood:tomato_cream_soup_bowl_croutons	13	meal	1	createfood:croutons	createf
 createfood:tomato_cream_soup_bowl_sour_cream	12	meal	1	createfood:heavy_cream_bottle	createfood:sour_cream_bottle	farmersdelight:tomato	farmersdelight:tomato	farmersdelight:tomato
 createfood:tomato_cream_soup_bucket	12	meal	1	createfood:tomato_cream_soup_bowl	createfood:tomato_cream_soup_bowl	createfood:tomato_cream_soup_bowl	createfood:tomato_cream_soup_bowl
 createfood:tortilla_chip_bowl	1	meal	1	culturaldelights:tortilla_chips	culturaldelights:tortilla_chips
+createfood:trail_mix	27	meal	1	createfood:cookie_crumbs	createfood:toffee_chips	minecraft:glow_berries
 createfood:tropical_fish_slice	8	single	2	minecraft:tropical_fish
 createfood:ube_cake_base	25	meal	1	createfood:ube_cake_batter_bucket
 createfood:ube_cake_batter_bucket	25	meal	1	create:wheat_flour	createfood:butter	createfood:skim_milk_bucket	minecraft:egg	minecraft:sugar
@@ -1510,12 +1613,20 @@ createfood:vegetable_wrap_onion_lettuce_tomato	13	meal	1	createfood:pita_bread	f
 createfood:waffle	25	snack	2	createfood:waffle_batter_bucket
 createfood:waffle_batter_bucket	25	meal	1	create:wheat_flour	createfood:butter	createfood:egg_whites_bottle	createfood:skim_milk_bucket	minecraft:sugar
 createfood:waffle_cone	25	meal	1	createfood:mini_waffle
+createfood:wheat_bran	1	single	1	minecraft:wheat
 createfood:wheat_dough_small	9	snack	2	farmersdelight:wheat_dough
+createfood:whey_bottle	8	snack	4	farmersdelight:milk_bottle	farmersdelight:milk_bottle	farmersdelight:milk_bottle	farmersdelight:milk_bottle
+createfood:whey_bucket	8	meal	1	createfood:whey_bottle	createfood:whey_bottle	createfood:whey_bottle	createfood:whey_bottle
+createfood:whey_cheese_block	8	meal	1	createfood:heavy_cream_bottle	createfood:whey_bottle	createfood:whey_bottle	createfood:whey_bottle	createfood:whey_bottle
+createfood:whey_cheese_slice	8	single	7	createfood:whey_cheese_block
+createfood:whey_powder	8	single	2	createfood:whey_bottle
 createfood:white_chocolate_apple	26	meal	1	createfood:bar_of_white_chocolate	minecraft:apple
 createfood:white_chocolate_apple_slice	26	meal	1	createfood:apple_slice	createfood:white_chocolate_bottle
 createfood:white_chocolate_berries	26	meal	1	createfood:bar_of_white_chocolate	minecraft:sweet_berries
 createfood:white_chocolate_bottle	24	meal	1	createfood:bar_of_white_chocolate
 createfood:white_chocolate_bucket	24	meal	1	createfood:white_chocolate_bottle	createfood:white_chocolate_bottle	createfood:white_chocolate_bottle	createfood:white_chocolate_bottle
+createfood:white_chocolate_chip_cannoli	25	meal	1	createfood:cannoli	createfood:white_chocolate_chips
+createfood:white_chocolate_chip_chocolate_cannoli	25	meal	1	createfood:chocolate_cannoli	createfood:white_chocolate_chips
 createfood:white_chocolate_chip_chocolate_cookie	25	meal	1	createfood:raw_white_chocolate_chip_chocolate_cookie
 createfood:white_chocolate_chip_chocolate_milkshake_bottle	24	sip	1	createfood:white_chocolate_chips
 createfood:white_chocolate_chip_cookie	25	meal	1	createfood:raw_white_chocolate_chip_cookie
@@ -1543,6 +1654,10 @@ createfood:yogurt_bowl_chorus_fruit	10	meal	1	createfood:yogurt_bowl	minecraft:c
 createfood:yogurt_bowl_glow_berry	10	meal	1	createfood:yogurt_bowl	minecraft:glow_berries
 createfood:yogurt_bowl_honey	24	meal	1	createfood:yogurt_bowl	minecraft:honey_bottle
 createfood:yogurt_bucket	8	single	1	createfood:skim_milk_bucket
+createfood:yorkshire_pudding	9	meal	1	createfood:batter_bowl	createfood:tallow
+createfood:yorkshire_pudding_gravy	9	meal	1	createfood:batter_bowl	createfood:gravy_bottle	createfood:tallow
+createfood:yorkshire_pudding_sausage	9	meal	1	createfood:batter_bowl	createfood:sausages	createfood:tallow
+createfood:yorkshire_pudding_sausage_gravy	9	meal	1	createfood:batter_bowl	createfood:gravy_bottle	createfood:sausages	createfood:tallow
 creategarnished:elven_sweet_berries	2	single	1
 culturaldelights:avocado	4	single	1
 culturaldelights:avocado_pit	4	single	1	culturaldelights:avocado
@@ -1572,7 +1687,7 @@ culturaldelights:cut_pickle	4	single	2	culturaldelights:pickle
 culturaldelights:egg_roll	13	meal	4	farmersdelight:cooked_rice	farmersdelight:fried_egg	farmersdelight:fried_egg	farmersdelight:fried_egg	minecraft:dried_kelp
 culturaldelights:eggplant	4	single	1
 culturaldelights:eggplant_burger	5	meal	1	culturaldelights:smoked_eggplant	farmersdelight:cabbage_leaf	farmersdelight:tomato	minecraft:bread
-culturaldelights:eggplant_parmesan_block	13	meal	1	culturaldelights:eggplant	farmersdelight:raw_pasta	farmersdelight:tomato_sauce	minecraft:bread	minecraft:egg
+culturaldelights:eggplant_parmesan_block	13	meal	1	culturaldelights:eggplant	farmersdelight:milk_bottle	farmersdelight:raw_pasta	farmersdelight:tomato_sauce	minecraft:bread	minecraft:egg
 culturaldelights:elote	12	meal	1	culturaldelights:corn_cob	minecraft:milk_bucket
 culturaldelights:empanada	12	meal	3	culturaldelights:corn_dough	culturaldelights:corn_dough	farmersdelight:onion	farmersdelight:tomato	minecraft:beef
 culturaldelights:exotic_roll_medley	13	meal	1	culturaldelights:chicken_roll_slice	culturaldelights:chicken_roll_slice	culturaldelights:chicken_roll_slice	culturaldelights:pufferfish_roll	culturaldelights:pufferfish_roll	culturaldelights:tropical_roll	culturaldelights:tropical_roll	culturaldelights:tropical_roll
@@ -1671,6 +1786,7 @@ farmersdelight:ham	8	single	1
 farmersdelight:hamburger	13	meal	1	farmersdelight:beef_patty	farmersdelight:cabbage_leaf	farmersdelight:onion	farmersdelight:tomato	minecraft:bread
 farmersdelight:honey_cookie	17	snack	8	minecraft:honey_bottle	minecraft:wheat	minecraft:wheat
 farmersdelight:honey_glazed_ham_block	27	meal	1	farmersdelight:cooked_rice	farmersdelight:cooked_rice	farmersdelight:smoked_ham	minecraft:honey_bottle	minecraft:sweet_berries	minecraft:sweet_berries	minecraft:sweet_berries	minecraft:sweet_berries
+farmersdelight:horse_feed	7	meal	1	createfood:wheat_bran	createfood:wheat_bran	minecraft:apple	minecraft:apple	minecraft:golden_carrot
 farmersdelight:hot_cocoa	24	sip	1	minecraft:milk_bucket	minecraft:sugar
 farmersdelight:kelp_roll	5	meal	1	farmersdelight:cooked_rice	farmersdelight:cooked_rice	minecraft:carrot	minecraft:dried_kelp	minecraft:dried_kelp	minecraft:dried_kelp
 farmersdelight:kelp_roll_slice	5	snack	3	farmersdelight:kelp_roll

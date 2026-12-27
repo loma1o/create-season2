@@ -70,6 +70,7 @@
   "block.culturaldelights.wild_eggplants": "Дикие баклажаны",
   "container.culturaldelights.oven.heated": "Нагретый",
   "container.culturaldelights.oven.not_heated": "Нужен нагрев снизу",
+  "container.culturaldelights.oven.not_lit": "Зажечь огнивом",
   "container.culturaldelights.vat.cold": "Холодная температура для охлаждения",
   "container.culturaldelights.vat.hot": "Горячая температура для дистилляции",
   "container.culturaldelights.vat.normal": "Нормальная температура для брожения",

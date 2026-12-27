@@ -1,12 +1,12 @@
-name = "Sound Physics Remastered"
-filename = "sound-physics-remastered-neoforge-1.21.1-1.5.5.jar"
-side = "client"
+name = "Sound Physics: Aeronautics"
+filename = "sound-physics-aeronautics-2.0.2.jar"
+side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/qyVF9oeo/versions/FzWntP3D/sound-physics-remastered-neoforge-1.21.1-1.5.5.jar"
-hash-format = "sha1"
-hash = "e6e44dad18ace04a0fe7579a54af65a983a9b7bb"
+url = "https://cdn.modrinth.com/data/JHKPj7kB/versions/ElWHHGb6/sound-physics-aeronautics-2.0.2.jar"
+hash-format = "sha256"
+hash = "a147c3349bdcf50d78c553d8548eb619ca20aac371e2b999f0d629529bc8029d"
 
 [update.modrinth]
-mod-id = "qyVF9oeo"
-version = "FzWntP3D"
+mod-id = "JHKPj7kB"
+version = "ElWHHGb6"

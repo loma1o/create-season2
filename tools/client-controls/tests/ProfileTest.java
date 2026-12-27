@@ -45,7 +45,11 @@ public final class ProfileTest {
             }
             if (!r.target().equals(r.original())) desired.put(r.id(), r.target());
         }
-        assert rules.size() == 301;
+        assert rules.size() == 305;
+        assert rules.get("key.create_horns.vehicle_horn").target().equals(key("u:CONTROL"));
+        assert rules.get("key.ars_elemental.open_pouch").target().equals(key("i:CONTROL"));
+        assert rules.get("railways.keyinfo.bogey_menu").scope().equals("context");
+        assert rules.get("railways.keyinfo.cycle_menu").scope().equals("context");
         assert duplicates(old) == 52 && duplicates(world) == 23;
         assert duplicates(future) == 0;
         // Shift is an alias on a landed dragon only, never a global second binding.
@@ -53,8 +57,8 @@ public final class ProfileTest {
         assert rules.get("key.bookofdragons.dismount").target().equals(key("g:ALT"));
         assert future.get(key("left.shift")) == 1;
         assert rules.get("key.bookofdragons.open_inventory").target().equals(key("g"));
-        assert future.size() == 135 && duplicates(next) == 51;
-        assert desired.size() == 120 && desired.values().stream().filter(NONE::equals).count() == 33;
+        assert future.size() == 137 && duplicates(next) == 51;
+        assert desired.size() == 122 && desired.values().stream().filter(NONE::equals).count() == 33;
         for (String id : List.of("0", "insert", "enter", "delete", "backspace", "tab")) {
             // These have physical keyboard polling in a cockpit, controller or area planner.
             assert future.keySet().stream().noneMatch(k -> k.startsWith(key(id) + ":"));

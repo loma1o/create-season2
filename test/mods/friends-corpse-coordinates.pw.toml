@@ -1,0 +1,8 @@
+name = "Friends' Corpse - Sable Coordinates"
+filename = "friends-corpse-coordinates-1.0.1.jar"
+side = "both"
+
+[download]
+url = "https://loma1o.github.io/create-season2/artifacts/friends-corpse-coordinates-1.0.1.jar"
+hash-format = "sha256"
+hash = "84bedc2da9653814ab70bf163be4c9a6b3ee333ce422138c4f208d81333e2cd9"

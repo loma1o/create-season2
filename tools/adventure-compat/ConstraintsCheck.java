@@ -7,7 +7,7 @@ import org.apache.maven.artifact.versioning.*;
 public final class ConstraintsCheck {
  public static void main(String[] args)throws Exception {
   var f=FMLLoader.class.getDeclaredField("versionInfo");f.setAccessible(true);
-  f.set(null,new VersionInfo("21.1.256","4.0.45","1.21.1","20240808.144430"));
+  f.set(null,new VersionInfo("21.1.268","4.0.45","1.21.1","20240808.144430"));
   var root=JsonParser.parseString(Files.readString(Path.of(args[0]))).getAsJsonObject();
   var mods=root.getAsJsonObject("mods");int checks=0;
   for(var element:root.getAsJsonArray("dependencies")) {

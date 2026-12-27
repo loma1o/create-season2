@@ -3,6 +3,16 @@ package friends.maritime;
 import net.antopfr.advancedweather.weather.WeatherTypes;
 
 public final class WeatherSwell {
+    /** Same three periods and phases as Sable Waves 3. Only aligned positive
+     *  groups build a pronounced crest. Depth zero recovers the original sea. */
+    public static double group(double seconds, double depth) {
+        double packet = 0.45 * Math.sin(seconds * 0.1337)
+                      + 0.33 * Math.sin(seconds * 0.0757 + 1.7)
+                      + 0.22 * Math.sin(seconds * 0.048 + 4.1);
+        double crest = Math.max(0.0, packet);
+        return 1.0 + Math.clamp(depth, 0.0, 1.0) * (0.72 * crest * crest - 0.16);
+    }
+
     public static double ratio(WeatherTypes weather) {
         return switch (weather) {
             case SUNNY, DENSE_FOG -> 0.06;

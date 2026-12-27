@@ -1,8 +1,18 @@
 {
+  "block.petrochem.alkylate": "Алкилат",
   "block.petrochem.basin_shroud": "Кожух чаши",
   "block.petrochem.basin_shroud.tooltip": "Чаша-покрывало",
+  "block.petrochem.basin_shroud.tooltip.behaviour1": "Герметизирует чашу вместе с установленным над ней механизмом и позволяет работать с газами без потерь",
   "block.petrochem.basin_shroud.tooltip.condition1": "При размещении между чашей и её блоком управления",
   "block.petrochem.basin_shroud.tooltip.summary": "Запечатывает чашу и её блок управления для безпотерьного газодобытия",
+  "block.petrochem.steam_output": "Выход пара",
+  "block.petrochem.steam_output.tooltip": "ВЫХОД ПАРА",
+  "block.petrochem.steam_output.tooltip.behaviour1": "Подаёт пар в трубы и расходует мощность одного двигателя",
+  "block.petrochem.steam_output.tooltip.condition1": "На работающем котле",
+  "fluid.petrochem.alkylate": "Мазут",
+  "item.petrochem.alkylate_bucket": "Ведро алкилата",
+  "item.petrochem.carbon_dust": "Угольная пыль",
+  "petrochem.gui.steam_output.output": "Скорость подачи",
   "petrochem.hint.basin_unsealed": "Кажется, газ утекает из чаши",
   "petrochem.hint.basin_unsealed.title": "Чаша протекает",
   "petrochem.ponder.pumpjack.text_10": "Теперь продукты добычи можно откачать из скважины по трубе."

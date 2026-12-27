@@ -1,12 +1,12 @@
 name = "Critters and Companions"
-filename = "crittersandcompanions-neoforge-1.21.1-2.7.0.jar"
+filename = "crittersandcompanions-neoforge-1.21.1-2.7.1.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/Yd4wb5wZ/versions/aeDUpTJS/crittersandcompanions-neoforge-1.21.1-2.7.0.jar"
-hash-format = "sha1"
-hash = "957286bd79fd0b735c2e9619a249dde77292ca06"
+url = "https://cdn.modrinth.com/data/Yd4wb5wZ/versions/zEJAY7PW/crittersandcompanions-neoforge-1.21.1-2.7.1.jar"
+hash-format = "sha256"
+hash = "e24c902f193de0cbc5b4f6c34e96dec7a980843c624bf089547a8114339398ab"
 
 [update.modrinth]
 mod-id = "Yd4wb5wZ"
-version = "aeDUpTJS"
+version = "zEJAY7PW"

@@ -1,0 +1,8 @@
+name = "Create Friends 1024"
+filename = "Create-Friends-1024.zip"
+side = "server"
+
+[download]
+url = "https://loma1o.github.io/create-season2/artifacts/Create-Friends-1024-0fec0ff189ea.zip"
+hash-format = "sha256"
+hash = "0fec0ff189ea000adb9af8bcab2d3ed789af839a337c646eea06cd030a30c6ba"

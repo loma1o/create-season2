@@ -1,12 +1,12 @@
 name = "Create: Deepfried"
-filename = "create_deepfried-forge-1.21.1-0.1.3C.jar"
+filename = "create_deepfried+1.21.1-0.1.4.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/76TqKW7O/versions/DZHpQMfB/create_deepfried-forge-1.21.1-0.1.3C.jar"
-hash-format = "sha1"
-hash = "641e980cff2b7ca4b65c8ce98e41d25413650bd6"
+url = "https://cdn.modrinth.com/data/76TqKW7O/versions/7hnhHENi/create_deepfried%2B1.21.1-0.1.4.jar"
+hash-format = "sha256"
+hash = "58e0d5c468f690b8fe689c3f7211cb142a8918c5e3c790fe85299eed05f9b5c3"
 
 [update.modrinth]
 mod-id = "76TqKW7O"
-version = "DZHpQMfB"
+version = "7hnhHENi"

@@ -1,12 +1,12 @@
 name = "WunderLib: New Dawn"
-filename = "wunderlib-21.0.11.jar"
+filename = "wunderlib-21.0.12.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/HZmhgdJk/versions/OMcJPqz0/wunderlib-21.0.11.jar"
-hash-format = "sha1"
-hash = "58a8354e9ecb70a04b51f080ce3c2864a1cf3700"
+url = "https://cdn.modrinth.com/data/HZmhgdJk/versions/irPnAejT/wunderlib-21.0.12.jar"
+hash-format = "sha256"
+hash = "7a096a1a3f863ed84068b29ca3ab3f547de590d13840251804cb29e7f334058d"
 
 [update.modrinth]
 mod-id = "HZmhgdJk"
-version = "OMcJPqz0"
+version = "irPnAejT"

@@ -1,0 +1,18 @@
+{
+  "ars_sable.command.miniature.entry": "%s, автор %s. Блоков %s, размер %sx%sx%s, измерение %s",
+  "ars_sable.command.miniature.give": "Уменьшенная конструкция %s выдана игроку %s",
+  "ars_sable.command.miniature.list": "Сохранённые конструкции (%s)",
+  "ars_sable.command.miniature.none": "Уменьшенных конструкций пока нет.",
+  "ars_sable.command.miniature.not_found": "Конструкция с таким идентификатором не найдена.",
+  "ars_sable.command.miniature.unknown_owner": "Неизвестно",
+  "ars_sable.glyph_desc.glyph_miniaturize": "Превращает выбранную конструкцию в предмет. Его можно поставить в мире и вернуть конструкции исходный размер.",
+  "ars_sable.glyph_desc.glyph_sublevel": "Переносит действие глифов с отдельного блока или существа на всю физическую конструкцию. Так притяжением или отталкиванием можно сдвинуть целый корабль.",
+  "ars_sable.glyph_name.glyph_miniaturize": "Уменьшение",
+  "ars_sable.glyph_name.glyph_sublevel": "Выбрать конструкцию целиком",
+  "ars_sable.miniature_sublevel.blocks": "Блоков %s",
+  "ars_sable.miniature_sublevel.size": "Размер %sx%sx%s",
+  "ars_sable.miniaturize.failed": "Не удалось разместить конструкцию.",
+  "ars_sable.miniaturize.missing": "Этой конструкции больше нет.",
+  "ars_sable.miniaturize.no_space": "Для размещения не хватает места.",
+  "item.ars_sable.miniature_sublevel": "Уменьшенная конструкция"
+}

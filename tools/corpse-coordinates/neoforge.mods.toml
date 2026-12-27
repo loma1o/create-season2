@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="friends_corpse_coordinates"
+version="1.0.1"
+displayName="Friends' Corpse — Sable Coordinates"
+authors="Friends' modpack maintainers"
+description='''Keeps Corpse death height in the player's coordinate frame when riding a Sable sublevel vehicle. No inventory copies or recovery behavior.'''
+[[mixins]]
+config="friends_corpse_coordinates.mixins.json"
+[[dependencies.friends_corpse_coordinates]]
+modId="corpse"
+type="required"
+versionRange="[1.21.1-1.1.22]"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.friends_corpse_coordinates]]
+modId="sable"
+type="required"
+versionRange="[2.0.7]"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.friends_corpse_coordinates]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"

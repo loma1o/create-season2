@@ -41,22 +41,14 @@
       ]
     },
     {
-      "file": "BetterEnd-21.0.40.jar",
-      "sha256": "eac11ac3da2a0ada321e12d72329aef6d69c4d8305820fbe131842ef09f669f8",
-      "mode": "book",
-      "replacementEntries": [
-        "data/betterend/patchouli_books/guidebook/book.json"
-      ]
-    },
-    {
       "file": "CloudWorksAPI-1.0.4-1.21.1.jar",
       "sha256": "71f232e0fec4f682b73bbc47c9a0565d6b7115f0ee5d6210c4518ce86da9477b",
       "mode": "cloud",
       "replacementEntries": []
     },
     {
-      "file": "bclib-21.0.31.jar",
-      "sha256": "1314f4ac0be4e3419c04882509477695b2808f2e192a42d3cb0c1e24865d3de3",
+      "file": "bclib-21.0.35.jar",
+      "sha256": "66142b7e33949e777b1f3ab31576bbcb9207f1d1c32f340e92681872f49ea25d",
       "mode": "bclib",
       "replacementEntries": []
     },
@@ -77,6 +69,6 @@
       ]
     }
   ],
-  "sha256": "07c19f422820c951be076cfaeed78fe24483c6a92e92daa7917517db9d871c75",
+  "sha256": "cea03d0c1343f6bb932345707c30daffdb876200ed86eb37664344a6ed6fb1bd",
   "minecraftStarted": false
 }

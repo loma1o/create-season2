@@ -1,12 +1,12 @@
 name = "[EMF] Entity Model Features"
-filename = "entity_model_features-3.3.15-1.21-neoforge.jar"
+filename = "entity_model_features-3.3.17-1.21-neoforge.jar"
 side = "client"
 
 [download]
-url = "https://cdn.modrinth.com/data/4I1XuqiY/versions/x3RJQhU6/entity_model_features-3.3.15-1.21-neoforge.jar"
-hash-format = "sha1"
-hash = "dc47ec09964e971e1125a2d2d3d47df7d800cb8a"
+url = "https://cdn.modrinth.com/data/4I1XuqiY/versions/u8G9bycc/entity_model_features-3.3.17-1.21-neoforge.jar"
+hash-format = "sha256"
+hash = "98575172d7344b88f7937e9fe7b7ab7e3d407af60b5a5e48b7c60ef0836f2f9a"
 
 [update.modrinth]
 mod-id = "4I1XuqiY"
-version = "x3RJQhU6"
+version = "u8G9bycc"

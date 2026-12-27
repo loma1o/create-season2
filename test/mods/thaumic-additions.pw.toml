@@ -1,0 +1,12 @@
+name = "Thaumic Additions"
+filename = "ThaumicAdditions-1.21.1-21.1.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/Fi4BbtaL/versions/ezQaqpue/ThaumicAdditions-1.21.1-21.1.1.jar"
+hash-format = "sha256"
+hash = "122cce385b4c1606664a40d47db3265396f91d9944a9f89ca8c651ebc6cdff88"
+
+[update.modrinth]
+mod-id = "Fi4BbtaL"
+version = "ezQaqpue"

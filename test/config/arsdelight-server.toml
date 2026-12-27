@@ -1,0 +1,7 @@
+# Wilden I, II and III scale linearly. A meal can still support a full fight.
+maxShieldingAbsorption = 4.0
+wildenSpellDamageBonus = 0.06
+wildenMaxManaBonus = 0.10
+wildenManaRegenBonus = 0.10
+drygmyFarmingToolPlainCopy = false
+drygmyFarmingDamageTool = 2

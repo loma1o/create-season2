@@ -1,0 +1,11 @@
+[
+  {
+    "op": "test",
+    "path": "/animations/adjust_size/bones/master/scale/vector",
+    "value": ["aoe", "aoe + pierce - 1", "aoe"]
+  },
+  {
+    "op": "remove",
+    "path": "/animations/adjust_size"
+  }
+]

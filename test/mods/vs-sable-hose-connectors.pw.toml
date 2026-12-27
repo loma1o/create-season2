@@ -1,12 +1,12 @@
 name = "VS / Sable Hose Connectors"
-filename = "VS-Sable-HoseConnectors-0.2.2-1.21.1.jar"
+filename = "VS-Sable-HoseConnectors-0.2.3-1.21.1.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/YaZEkFmd/versions/2UHpqeLs/VS-Sable-HoseConnectors-0.2.2-1.21.1.jar"
-hash-format = "sha1"
-hash = "c7bcae645d9c505b2bb68c97648008c65cd69621"
+url = "https://cdn.modrinth.com/data/YaZEkFmd/versions/uVHnUc6g/VS-Sable-HoseConnectors-0.2.3-1.21.1.jar"
+hash-format = "sha256"
+hash = "bacc15e244417413b54153efbf27c8b68037df7d92318574dc083c73287384bc"
 
 [update.modrinth]
 mod-id = "YaZEkFmd"
-version = "2UHpqeLs"
+version = "uVHnUc6g"

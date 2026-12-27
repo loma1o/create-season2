@@ -14,7 +14,7 @@ public class WaveBatchCheck {
         final ByteBuffer output=ByteBuffer.allocate(4096*24);
         int calls;
         Sink(ByteBufferBuilder backing,VertexFormat f){super(backing,VertexFormat.Mode.QUADS,f);}
-        public void push(MemoryStack stack,long address,int count,VertexFormat f){
+        public void sodium$push(MemoryStack stack,long address,int count,VertexFormat f){
             output.put(MemoryUtil.memByteBuffer(address,count*f.getVertexSize()));
             calls++;
         }

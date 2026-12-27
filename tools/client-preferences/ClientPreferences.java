@@ -42,6 +42,7 @@ public final class ClientPreferences extends BuiltInLanguageLoader {
             migrate(game, "coldsweat/client.toml", "coldsweat-water-particles", ClientPreferences::disableWaterParticles);
             migrate(game, "coldsweat/client.toml", "coldsweat-heat-sway", ClientPreferences::disableHeatSway);
             migrate(game, "coldsweat/client.toml", "coldsweat-heat-visuals", ClientPreferences::restoreHeatVisuals);
+            migrate(game, "DistantHorizons.toml", "dh-3.5-schema", ClientPreferences::upgradeDhSchema);
             migrate(game, "DistantHorizons.toml", "dh-chat-warnings", ClientPreferences::distantHorizons);
             migrate(game, "DistantHorizons.toml", "dh-single-cloud-layer",
                     text -> disableTomlSetting(text, "client.advanced.graphics.genericRendering.enableMultiLayerClouds"));
@@ -238,6 +239,19 @@ public final class ClientPreferences extends BuiltInLanguageLoader {
         if (config.contains(key) && mode.intValue() == screenEffect) return text;
         config.set(key, screenEffect);
         return new TomlWriter().writeToString(config);
+    }
+
+    // DH 3.5 adds five optional settings but discards a 3.3.3 config wholesale.
+    // The pinned pair retains every v5 path and type. Change just the root
+    // marker, leaving render distance, server ID and manual tweaks untouched.
+    static String upgradeDhSchema(String text) {
+        var old = new TomlParser().parse(text);
+        if (!(old.get("_version") instanceof Number v) || v.intValue() != 5) return text;
+        Matcher header = Pattern.compile("(?m)^\\h*_version\\h*=\\h*5(?=\\h*(?:#.*)?$)").matcher(text);
+        if (!header.find()) return text;
+        String out = text.substring(0, header.end() - 1) + '6' + text.substring(header.end());
+        var check = new TomlParser().parse(out);
+        return Integer.valueOf(6).equals(check.get("_version")) ? out : text;
     }
 
     private static String distantHorizons(String text) {

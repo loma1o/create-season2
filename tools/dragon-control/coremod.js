@@ -7,7 +7,7 @@ function initializeCoreMod() {
     var projectile='net/magister/liberanimalium/attack/entity/AttackProjectileEntity';
     var ownerConstructor='(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/resources/ResourceLocation;FI)V';
     var impact='(L'+projectile+';Lnet/minecraft/world/phys/HitResult;Lnet/magister/liberanimalium/attack/data/ImpactConfig;)Z';
-    var ability='(Lnet/magister/liberanimalium/chassis/FaunaBase;)V';
+    var ability='(Lnet/minecraft/world/entity/LivingEntity;)V';
     function transform(c) {
         var name=String(c.name),hits=0;
         for(var i=0;i<c.methods.size();i++) {

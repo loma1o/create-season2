@@ -1,5 +1,6 @@
 {
   "contraptionlights.configuration.animatedLightColors": "Циклическое изменение цветов",
+  "contraptionlights.configuration.colorBlockLight": "Цветное освещение блоков",
   "contraptionlights.configuration.colorIntensity": "Интенсивность цвета",
   "contraptionlights.configuration.coloredLight": "Цветное освещение",
   "contraptionlights.configuration.colorfulCandles": "Цветные свечи",

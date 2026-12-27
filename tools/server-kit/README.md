@@ -1,6 +1,6 @@
 # Server starter maintenance
 
-Windows starter for the same public Test pack, pinned to Minecraft 1.21.1 / NeoForge 21.1.256 / Java 21. This does not start or install Minecraft when built. `template/README-RU.txt` is the operator guide.
+Windows starter for the same public Test pack, pinned to Minecraft 1.21.1 / NeoForge 21.1.268 / Java 21. This does not start or install Minecraft when built. `template/README-RU.txt` is the operator guide.
 
 - `audit.py --cache <jar-cache> [--cache <another>] --output tools/server-kit/server-audit.json`: verify included JAR hashes and declared required server/both dependency IDs, recursively including nested JARs. This does not resolve version constraints or validate runtime dist-cleaning/mixins.
 - `build.py`: verify embedded native-export preset against the current Test JSON; regenerate pinned metadata, CMD wrappers and root `Create-Friends-S2-Test-Server.zip`. No Java/network/game execution. Commit the regenerated files with the ZIP.
@@ -10,6 +10,6 @@ Windows starter for the same public Test pack, pinned to Minecraft 1.21.1 / NeoF
 
 The operator's full `runtime` is backed up into a sibling `backups` folder before any mutating update. Failure/interruption leaves an application transaction sentinel which prevents Start, including Offline. Do not delete it to claim success. Recovery is a successful verified update or a complete operator-controlled restoration. Settings, worlds, network configuration and Java are not silently replaced by the starter. No scheduled restart, live update or remote-control agent is installed.
 
-The base native ReTerraForged export is deliberately unlisted in Paxi's explicit `datapack_load_order.json`. Native Paxi 5.1.3 repositions the explicitly ordered seasonal packs above it. Do not put the base export after seasonal ore/dimension overrides. No Test manifest/index/JAR changes are required to publish this starter. The inventory is a baseline snapshot; future Test releases still require ordinary compatibility checks.
+The base native ReTerraForged export is deliberately unlisted in Paxi's explicit `datapack_load_order.json`. Native Paxi 5.1.3 repositions the explicitly ordered seasonal packs above it. Do not put the base export after seasonal ore/dimension overrides. The same ZIP is delivered through the server-only packwiz metafile in test/config/paxi/datapacks. Publish the pinned artifact and refresh the Test index and its manifest hash whenever the native preset changes. The inventory is a baseline snapshot; future Test releases still require ordinary compatibility checks.
 
 Minecraft/NeoForge and preset-source changes block updates and need a matching new kit. Mod/config updates with the same pins use the existing Test URL. Keep the packwiz installer pinned with `--bootstrap-no-update`, as in the client starter, to avoid the already observed GitHub API 403 failure. This does not disable content updates.

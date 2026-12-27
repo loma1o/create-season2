@@ -1,12 +1,12 @@
 name = "Create: Thaumaturgy"
-filename = "create_thaumaturgy-1.21.1-0.19.0.jar"
+filename = "create_thaumaturgy-1.21.1-1.0.0.jar"
 side = "both"
 
 [download]
-url = "https://mediafilez.forgecdn.net/files/10119/748/create_thaumaturgy-1.21.1-0.19.0.jar"
+url = "https://mediafilez.forgecdn.net/files/10464/646/create_thaumaturgy-1.21.1-1.0.0.jar"
 hash-format = "sha256"
-hash = "9fd474518954336518129185c7a85d1699b739c2bac8d439f85adc7d9e1ab151"
+hash = "f6e0481260e83897b716513104c89b03c7d4ea9fd90710fb6417057d59a23176"
 
 [update.curseforge]
 project-id = 1741015
-file-id = 10119748
+file-id = 10464646

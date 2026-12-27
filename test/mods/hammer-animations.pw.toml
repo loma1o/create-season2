@@ -1,0 +1,12 @@
+name = "HammerAnimations"
+filename = "HammerAnimations-1.21.1-21.1.60.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/C7cTlgwS/versions/osKSjzbY/HammerAnimations-1.21.1-21.1.60.jar"
+hash-format = "sha256"
+hash = "c05e3396b4b3f009e3536e220775b5c068f0722296b5406491c1c0a141d95cff"
+
+[update.modrinth]
+mod-id = "C7cTlgwS"
+version = "osKSjzbY"

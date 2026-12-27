@@ -1,6 +1,7 @@
 package friends.controls.mixin;
 
-import net.magister.liberanimalium.chassis.FaunaBase;
+import net.magister.liberanimalium.chassis.FaunaCreature;
+import net.magister.liberanimalium.body.locomotion.Motor;
 import net.magister.liberanimalium.ride.client.RideKeys;
 import net.minecraft.client.Minecraft;
 import net.neoforged.neoforge.client.settings.KeyModifier;
@@ -21,8 +22,8 @@ abstract class DragonLandingMixin {
                 || (mods & (GLFW.GLFW_MOD_CONTROL | GLFW.GLFW_MOD_ALT | GLFW.GLFW_MOD_SUPER)) != 0) return;
         var client = Minecraft.getInstance();
         if (client.screen != null || client.getOverlay() != null || client.player == null
-                || !(client.player.getVehicle() instanceof FaunaBase animal)
-                || animal.isFlying() || !animal.onGround() || animal.isInWaterOrBubble() || animal.isInLava()) return;
+                || !(client.player.getVehicle() instanceof FaunaCreature animal)
+                || Motor.of(animal).flying() || !animal.onGround() || animal.isInWaterOrBubble() || animal.isInLava()) return;
 
         var sneak = client.options.keyShift;
         var exit = RideKeys.of(animal).dismount();

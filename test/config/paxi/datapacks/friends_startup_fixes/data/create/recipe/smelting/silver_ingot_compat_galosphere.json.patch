@@ -1,7 +1,0 @@
-[
-  {
-    "op": "replace",
-    "path": "/result/id",
-    "value": "occultism:silver_ingot"
-  }
-]

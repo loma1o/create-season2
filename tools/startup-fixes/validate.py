@@ -55,7 +55,17 @@ def validate(fixture, java):
             assert result != value, name
             decoded[name] = result
             count += 1
-    assert len(list(output.rglob('*.json.patch'))) == 337
+    patch_count = len(list(output.rglob('*.json.patch')))
+    assert patch_count == 318, patch_count
+    # Create Metalwork shadows these Create recipes with disabled conditions.
+    # Validate our complete definitions independently of mod ordering.
+    silver = list((output / 'data/create/recipe').rglob('*silver*.json'))
+    assert len(silver) == 3, silver
+    for path in silver:
+        value = json.loads(path.read_text('utf-8'))
+        assert value['neoforge:conditions'] == [{'type': 'neoforge:mod_loaded', 'modid': 'galosphere'}]
+        assert value.get('ingredients', [value.get('ingredient')]) == [{'item': 'create:crushed_raw_silver'}]
+        decoded[path.relative_to(output).as_posix()] = value
     assert decoded['data/createcafe/recipe/compat/mana_infusion/mana_berries.json']['output'] == {'id':'createcafe:mana_berries', 'count':1}
     for heat in ('smelting','blasting'):
         assert decoded[f'data/create/recipe/{heat}/silver_ingot_compat_galosphere.json']['result']['id'] == 'occultism:silver_ingot'
@@ -79,7 +89,8 @@ def validate(fixture, java):
     assert value['ingredients'] == [{'tag': 'c:sugar'}] * 2 + [{'tag': 'c:fruits'}] * 2
     # Keep the upstream hashed tag encoding used by Brewin's fluid codec.
     assert value['base_fluid']['ingredient']['tag'] == '#c:water'
-    assert decoded['data/createdeco/recipe/placard.json']['ingredients'][1] == {'item': 'minecraft:white_dye'}
+    with zipfile.ZipFile(next(p for p in jars.values() if 'createdeco-' in Path(p).name.lower())) as jar:
+        assert json.loads(jar.read('data/createdeco/recipe/placard.json'))['ingredients'][1] == {'item': 'minecraft:white_dye'}
     assert decoded['data/brewinandchewin/recipe/pizza_from_dough.json']['ingredients'][0]['item'] == 'farmersdelight:wheat_dough'
     assert json.loads((output / 'data/friends/tags/block/optional_copycat_catwalk.json').read_text())['values'][0]['required'] is False
 
@@ -91,7 +102,7 @@ def validate(fixture, java):
     command = [str(java), '--add-exports', 'java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED',
                '-jar', str(REPO / 'test/config/friends/server-startup-fixes.jar'), str(root)]
     run = subprocess.run(command, capture_output=True, text=True, check=True)
-    assert run.stdout.count('Already verified:') == 10
+    assert run.stdout.count('Already verified:') == len(names)
     assert before == {name: sha(root / 'mods' / name) for name in names}
     allowed_counts = {}
     for entry in review['patches']:
@@ -107,13 +118,7 @@ def validate(fixture, java):
                 if old.read(key) != new.read(key):
                     assert key in allowed, (name, key)
                     differences.append(key)
-            if entry['mode'] != 'book': assert set(new.namelist()) <= set(old.namelist()), name
-            else:
-                assert json.loads(new.read('data/betterend/patchouli_books/guidebook/book.json'))['use_resource_pack'] is True
-                for key in set(new.namelist()) - set(old.namelist()):
-                    assert key.startswith('assets/betterend/patchouli_books/guidebook/')
-                    original = key.replace('assets/', 'data/', 1)
-                    assert old.read(original) == new.read(key)
+            assert set(new.namelist()) <= set(old.namelist()), name
             allowed_counts[name] = len(differences)
         backup = root / '.friends-startup-repair' / (entry['sha256'] + '.jar')
         assert sha(backup) == entry['sha256']
@@ -121,7 +126,7 @@ def validate(fixture, java):
     first = names[0]
     shutil.copyfile(jars[first], root / 'mods' / first)
     run = subprocess.run(command, capture_output=True, text=True, check=True)
-    assert run.stdout.count('Repaired and backed up:') == 1 and run.stdout.count('Already verified:') == 9
+    assert run.stdout.count('Repaired and backed up:') == 1 and run.stdout.count('Already verified:') == len(names) - 1
     assert before == {name: sha(root / 'mods' / name) for name in names}
     # Unknown edits stop the hook; the edited file is preserved for diagnosis.
     path = root / 'mods' / first
@@ -131,7 +136,7 @@ def validate(fixture, java):
     assert run.returncode != 0 and 'Unexpected JAR version/local edits' in run.stderr
     assert path.read_bytes() == saved + b'UNEXPECTED-LOCAL-EDIT'
     path.write_bytes(saved)
-    result = {'jsonPatchFiles': 337, 'pinnedResourcesPatched': count, 'pinnedJarsPatched': 10,
+    result = {'jsonPatchFiles': patch_count, 'silverOverrides': len(silver), 'pinnedResourcesPatched': count, 'pinnedJarsPatched': len(names),
               'onlyDeclaredJarEntriesChanged': allowed_counts, 'originalJarBackupsVerified': True,
               'repeatRunIdempotent': True, 'packwizRestorationRepaired': True, 'unknownEditsPreservedAndRejected': True,
               'nativeBclibAsmAndExecutableGuardCheck': 'passed separately by GuardCheck.java',

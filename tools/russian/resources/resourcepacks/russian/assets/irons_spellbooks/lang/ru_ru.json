@@ -10,6 +10,7 @@
   "commands.irons_spellbooks.config_load_errors": "[Iron's Spells 'n Spellbooks]: В конфигурации заклинаний мира обнаружены ошибки! Подробнее в логе сервера.",
   "commands.irons_spellbooks.generic.create_file": "Файл %s успешно создан",
   "commands.irons_spellbooks.generic.unknown_spell": "Неизвестный идентификатор заклинания: %s",
+  "death.attack.blood_magic.else": "%1$s пал жертвой магии крови",
   "death.attack.eldritch_magic": "%1$s был искажён элдрической магией %2$s",
   "death.attack.ender_magic": "%1$s был повержен эндерной магией %2$s",
   "death.attack.evocation_magic": "%1$s был повержен магией эвокации %2$s",

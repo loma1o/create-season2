@@ -1,2 +1,3 @@
-# Network tracking only. Keep the physics solver and occupied vessels unchanged.
-sub_level_tracking_range = 288.0
+# SPRA can only mix propellers on a tracked vessel. Leave 32 blocks for a
+# stern-mounted emitter beyond its 512-block fade. No solver or chunk changes.
+sub_level_tracking_range = 544.0

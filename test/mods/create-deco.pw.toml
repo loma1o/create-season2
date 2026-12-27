@@ -1,12 +1,12 @@
 name = "Create Deco"
-filename = "createdeco-2.1.3.jar"
+filename = "createdeco-2.2.0.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/sMvUb4Rb/versions/qrcMVoBD/createdeco-2.1.3.jar"
-hash-format = "sha1"
-hash = "93d9eff58b46c6953e907d071e6be4e3ce07be38"
+url = "https://cdn.modrinth.com/data/sMvUb4Rb/versions/gpYsjYWc/createdeco-2.2.0.jar"
+hash-format = "sha256"
+hash = "7d9f14fda2bd13d26f0c05a50edf0f4d4596f00a2b7222700723838fdafda9f1"
 
 [update.modrinth]
 mod-id = "sMvUb4Rb"
-version = "qrcMVoBD"
+version = "gpYsjYWc"

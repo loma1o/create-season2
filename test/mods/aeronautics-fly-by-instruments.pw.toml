@@ -1,12 +1,12 @@
 name = "Aeronautics: Fly by Instruments"
-filename = "aeronautics_fly_by_instruments-0.4.3.jar"
+filename = "aeronautics_fly_by_instruments-0.5.0.jar"
 side = "both"
 
 [download]
-url = "https://mediafilez.forgecdn.net/files/9641/868/aeronautics_fly_by_instruments-0.4.3.jar"
+url = "https://mediafilez.forgecdn.net/files/10182/971/aeronautics_fly_by_instruments-0.5.0.jar"
 hash-format = "sha256"
-hash = "87831ead14f3b1f02bfe893061054ed288e44fae8f93cd72bfa3625298695b54"
+hash = "911a959034219446c6dbf4c7f885bb625dba3eeacd038aa39400803b530dd986"
 
 [update.curseforge]
 project-id = 1766429
-file-id = 9641868
+file-id = 10182971

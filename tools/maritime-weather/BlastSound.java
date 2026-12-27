@@ -1,5 +1,6 @@
 package friends.maritime;
 
+import com.sonicether.soundphysics.EfxResourceManager;
 import java.util.concurrent.ConcurrentHashMap;
 import org.lwjgl.openal.AL10;
 import org.lwjgl.openal.EXTEfx;
@@ -14,6 +15,7 @@ public final class BlastSound {
     private boolean positional;
     private float baseVolume = 1, applied;
     private int filter;
+    private EfxResourceManager manager;
     private float cutoff, directGain;
 
     public void relative(int id, boolean relative) {
@@ -31,6 +33,7 @@ public final class BlastSound {
         if (positional) WORLD.remove(id, this);
         positional = false;
         filter = 0;
+        manager = null;
         applied = 0;
     }
 
@@ -57,9 +60,10 @@ public final class BlastSound {
 
     // Called after Sound Physics binds its filter. Store the unmodified parameters,
     // including the obstruction of this source. Never feed an attenuated value back.
-    public static void environment(int id, int filterId, float hf, float gain) {
+    public static void environment(int id, EfxResourceManager manager, int filterId, float hf, float gain) {
         BlastSound sound = WORLD.get(id);
         if (sound == null || filterId <= 0) return;
+        sound.manager = manager;
         sound.filter = filterId;
         sound.cutoff = hf;
         sound.directGain = gain;
@@ -67,8 +71,13 @@ public final class BlastSound {
     }
 
     private void setCutoff(int id) {
-        // EFX copies parameters when a filter is bound. SPR reuses one direct filter
-        // for many sources, so both gains must be supplied on every bind.
+        // A device change or quality transition may have released the filter
+        // while the same Minecraft channel is still alive.
+        if (manager == null || manager.directFilterFor(id) != filter) {
+            filter = 0;
+            manager = null;
+            return;
+        }
         EXTEfx.alFilterf(filter, EXTEfx.AL_LOWPASS_GAIN, directGain);
         EXTEfx.alFilterf(filter, EXTEfx.AL_LOWPASS_GAINHF, cutoff * (1 - 0.90f * applied));
         AL10.alSourcei(id, EXTEfx.AL_DIRECT_FILTER, filter);

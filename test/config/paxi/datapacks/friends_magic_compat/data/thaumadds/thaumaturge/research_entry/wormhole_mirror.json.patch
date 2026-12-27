@@ -1,0 +1,11 @@
+[
+  {
+    "op": "replace",
+    "path": "/parents",
+    "value": [
+      "thaumadds:void_thaumometer",
+      "thaumaturge:mirror_hand",
+      "thaumadds:mithrillium"
+    ]
+  }
+]

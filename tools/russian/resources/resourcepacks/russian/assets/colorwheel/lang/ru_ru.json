@@ -6,6 +6,7 @@
   "colorwheel.alert.incompatible_pack.ask_fallback_mode": "Вы можете запросить поддержку набора Colorwheel у разработчика. Вы также можете включить %1$s для полностью автоматической поддержки. Будут графические проблемы и не будет предоставлено обширной поддержки.",
   "colorwheel.alert.incompatible_pack.disable": "Отключить предупреждение о несовместимом наборе шейдеров",
   "colorwheel.alert.incompatible_pack.patch_available": "Вместо этого выберите %1$s в меню наборов шейдеров",
+  "colorwheel.alert.incompatible_pack.warning": "У шейдера нет поддержки этого мода. Возможны ошибки отрисовки.\nЕсли заметишь их, можно сообщить разработчику шейдера.",
   "colorwheel.click_here": "нажмите здесь",
   "colorwheel.fallback_mode": "режим резервного копирования",
   "colorwheel.fallback_mode.enable": "Включить режим резервного копирования",

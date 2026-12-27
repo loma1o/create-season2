@@ -1,12 +1,12 @@
 name = "Atmospheric"
-filename = "atmospheric-1.21.1-7.0.1.jar"
+filename = "atmospheric-1.21.1-7.1.1.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/U9sJOFmJ/versions/XIvPRE4O/atmospheric-1.21.1-7.0.1.jar"
-hash-format = "sha1"
-hash = "522bbf4f8e0dcb1754c464e66ab301d8235ea315"
+url = "https://cdn.modrinth.com/data/U9sJOFmJ/versions/H4Dq95z7/atmospheric-1.21.1-7.1.1.jar"
+hash-format = "sha256"
+hash = "a7ea789c9dbdb4ce90dab04c4934c8d134fe4ae94c32dea9d86c2a1017325393"
 
 [update.modrinth]
 mod-id = "U9sJOFmJ"
-version = "XIvPRE4O"
+version = "H4Dq95z7"

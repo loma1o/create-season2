@@ -66,7 +66,9 @@ New-Case 'update'
 Update-Pack
 Expect ($updates -eq 1) 'updater invoked once'
 Expect (-not (Test-Path -LiteralPath $blockedFile)) 'successful transaction unblocked'
-Expect ((Get-Content -LiteralPath $stateFile -Raw | ConvertFrom-Json).version -eq '0.4.0') 'applied version recorded'
+$fixtureVersion = [regex]::Match((Get-Content -LiteralPath $fixturePack -Raw), '(?m)^version\s*=\s*"([^"]+)"').Groups[1].Value
+Expect ($fixtureVersion.Length -gt 0) 'baseline version present'
+Expect ((Get-Content -LiteralPath $stateFile -Raw | ConvertFrom-Json).version -eq $fixtureVersion) 'applied version recorded'
 Expect ((Get-Content -LiteralPath (Join-Path $runtime 'world/level.dat') -Raw) -eq 'FAKE WORLD - NO MINECRAFT') 'world preserved'
 $archives = @(Get-ChildItem -LiteralPath (Join-Path $root 'backups') -Filter '*.zip')
 Expect ($archives.Count -eq 1) 'full snapshot exists'
@@ -82,7 +84,8 @@ Write-Utf8 (Join-Path $runtime 'server.properties') "level-name=world`nview-dist
 Ensure-Defaults
 Expect ((Get-Content -LiteralPath (Join-Path $runtime 'server.properties') -Raw) -match 'view-distance=8') 'operator settings preserved'
 $oldState = Get-Content -LiteralPath $stateFile -Raw
-Write-Utf8 $fixturePack ((Get-Content -LiteralPath $fixturePack -Raw).Replace('version = "0.4.0"', 'version = "0.4.1"'))
+$nextVersion = $fixtureVersion + '-fixture'
+Write-Utf8 $fixturePack ((Get-Content -LiteralPath $fixturePack -Raw).Replace(('version = "' + $fixtureVersion + '"'), ('version = "' + $nextVersion + '"')))
 $script:updateFails = $true
 Expect-Failure { Update-Pack } 'nonzero updater fails'
 Expect (Test-Path -LiteralPath $blockedFile) 'failed update blocks later startup'
@@ -90,10 +93,10 @@ Expect ((Get-Content -LiteralPath $stateFile -Raw) -eq $oldState) 'failed update
 $script:updateFails = $false
 Update-Pack
 Expect (-not (Test-Path -LiteralPath $blockedFile)) 'successful retry clears transaction marker'
-Expect ((Get-Content -LiteralPath $stateFile -Raw | ConvertFrom-Json).version -eq '0.4.1') 'retry records correct revision'
+Expect ((Get-Content -LiteralPath $stateFile -Raw | ConvertFrom-Json).version -eq $nextVersion) 'retry records correct revision'
 
 New-Case 'loader-change'
-Write-Utf8 $fixturePack ((Get-Content -LiteralPath $fixturePack -Raw).Replace('21.1.256', '21.1.257'))
+Write-Utf8 $fixturePack ((Get-Content -LiteralPath $fixturePack -Raw).Replace($manifest.neoforge, '21.1.9999'))
 Expect-Failure { Update-Pack } 'loader changes need new kit'
 Expect ($updates -eq 0) 'loader gate precedes updater'
 

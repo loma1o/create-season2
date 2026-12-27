@@ -1,0 +1,11 @@
+[
+  {
+    "op": "replace",
+    "path": "/parents",
+    "value": [
+      "thaumadds:mithrillium",
+      "thaumadds:disenchant_fabric",
+      "thaumadds:adaminite"
+    ]
+  }
+]

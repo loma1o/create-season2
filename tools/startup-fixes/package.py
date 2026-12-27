@@ -45,12 +45,11 @@ index_path.write_text('\n'.join(lines), encoding='utf-8', newline='\n')
 index_hash = hashlib.sha256(index_path.read_bytes()).hexdigest()
 pack_path = test / 'pack.toml'
 pack = pack_path.read_text('utf-8')
-pack, count = re.subn(r'(?m)^version = "[^"]+"$', 'version = "0.4.1"', pack)
-assert count == 1
+version = tomllib.loads(pack)['version']
 pack, count = re.subn(r'(?m)^hash = "[a-f0-9]+"$', 'hash = "' + index_hash + '"', pack)
 assert count == 1
 pack_path.write_text(pack, encoding='utf-8', newline='\n')
-report = {'packVersion': '0.4.1', 'indexedFiles': len(entries), 'indexSha256': index_hash,
+report = {'packVersion': version, 'indexedFiles': len(entries), 'indexSha256': index_hash,
           'dockerZip': archive.name, 'dockerZipBytes': archive.stat().st_size,
           'dockerZipSha256': hashlib.sha256(archive.read_bytes()).hexdigest(),
           'minecraftOrDockerStarted': False}

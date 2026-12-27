@@ -1,8 +1,8 @@
 name = "Create Friends Chunky Startup"
-filename = "friends-chunky-startup-1.0.0.jar"
+filename = "friends-chunky-startup-1.0.1.jar"
 side = "client"
 
 [download]
-url = "https://loma1o.github.io/create-season2/artifacts/friends-chunky-startup-1.0.0.jar"
+url = "https://loma1o.github.io/create-season2/artifacts/friends-chunky-startup-1.0.1.jar"
 hash-format = "sha256"
-hash = "5e3d44a5640e805b614846ad76004d577c35285a34a375be02976cf44fe94e51"
+hash = "86d2cd21eed87f67926efd0733e601f515764d1c0217bd81464abd35f92f238c"

@@ -13,7 +13,7 @@ DEST = ROOT/'tools/nature-compat/resources/friends_meals.tsv'
 FOOD = set('''farmersdelight createfood culturaldelights brewinandchewin fruitsdelight
     aquaculturedelight create_winery ratatouille minecraft aquaculture create
     someassemblyrequired create_confectionery chefsdelight delightfulcreators
-    farmersrespite hybrid_aquatic alexsmobs friendsandfoes ars_nouveau
+    farmersrespite hybrid_aquatic alexsmobs friendsandfoes ars_nouveau arsdelight
     mynethersdelight crabbersdelight supplementaries createaddition
     collectorsreap caverns_and_chasms environmental upgrade_aquatic quark
     neapolitan berry_good easymagic nethersdelight'''.split())
@@ -130,6 +130,16 @@ def parse(recipe):
 
 def catalogue():
     base={}
+    # Ars Delight registers its meat as raw_chimera/raw_wilden_meat. Some
+    # dependents provide their own Diet tags instead of the c:foods families.
+    for name in ('wilden_meat', 'chimera_meat'):
+        for prefix in ('', 'grilled_'):
+            for suffix in ('', '_slice'):
+                food = 'arsdelight:' + prefix + name + suffix
+                if food in models:base[food]=8
+    for food,mask in {'arsdelight:wilden_sauce':8, 'arsdelight:arch_soup':4,
+                      'ars_elemental:flashpine_pod':2}.items():
+        if food in models:base[food]=mask
     for x in models:
         ns,name=x.split(':')
         if ns in FOOD:
@@ -140,6 +150,10 @@ def catalogue():
             for x in families(key) & models:base.setdefault(x,bit)
     forms={}
     for path,recipe in sorted(recipes.items()):
+        # Optional Fruits of Archwood recipes ship with their models even
+        # when neither the pods nor the finished items are registered.
+        if path.startswith('data/arsdelight/') and 'archwood_good:dawnberry_pod' not in models:
+            if any(c.get('modid')=='archwood_good' for c in recipe.get('neoforge:conditions',[])):continue
         parsed=parse(recipe)
         if not parsed:continue
         output,count,inputs=parsed
@@ -153,6 +167,11 @@ def catalogue():
         if len(inputs)>1 and len(set(inputs))==1 and inputs[0].endswith(('_slice','_wedge','_slices')):continue
         rank=(path.split('/')[1]!=output.split(':')[0], TYPE_ORDER.index(recipe['type']),path)
         if output not in forms or rank<forms[output][0]:forms[output]=(rank,count,inputs)
+    # Farmer's Delight feasts dispense four portions from the placed block.
+    for dish,portion in [('wilden_salad','bowl_of_wilden_salad'),('wilden_salad','horn_roll'),
+                         ('honey_glazed_chimera','bowl_of_honey_glazed_chimera')]:
+        if 'arsdelight:'+portion in models:
+            forms['arsdelight:'+portion]=(None,4,forms['arsdelight:'+dish][2])
     # Placed cakes are seven helpings. A slice and an actual bite use the same profile.
     forms['minecraft:cake']=(None,7,['minecraft:wheat']*3+['minecraft:sugar']*2+['minecraft:egg']+['minecraft:milk_bucket']*3)
     for food in ('farmersdelight:cake_slice','createfood:cake_slice'):
@@ -171,7 +190,9 @@ def catalogue():
         name=food.split(':')[1]
         drink=bool(re.search('(?:^|_)(?:juice|soda|tea|wine|liqueur|cocktail|cider|coffee|punch|smoothie|mead|beer|ale|milkshake|milk|lemonade|drink|nectar|cocoa|latte)(?:_|$)',name))
         kind='sip' if drink else 'slice' if name in ('cake','cake_slice') else 'meal' if len(parts)>=2 or mask.bit_count()>1 else 'single'
+        if food.startswith('arsdelight:') and name.endswith('_hornbeer'):kind='sip'
         if name in ('cookie','pumpkin_pie_slice') or (kind=='meal' and count>=2 and len(parts)<=count):kind='snack'
+        if food in ('arsdelight:horn_roll','arsdelight:bowl_of_wilden_salad','arsdelight:bowl_of_honey_glazed_chimera'):kind='meal'
         if kind!='sip' and mask.bit_count()==1 and (name in BASIC[mask].split() or re.fullmatch('(?:raw|cooked|smoked|baked|fried|roasted)_[a-z]+',name)):kind='single'
         rows.append((food,mask,kind,count,*parts))
     return rows
@@ -193,9 +214,15 @@ if __name__=='__main__':
     by_id={x[0]:x[1] for x in rows}
     for key,mask in [('minecraft:cake',25),('farmersdelight:hamburger',13),('farmersdelight:mixed_salad',4),
                      ('createfood:cheeseburger',9),('farmersdelight:apple_cider',18),('farmersdelight:hot_cocoa',24),
-                     ('createfood:apple_cream_mini_waffle',27),('minecraft:cooked_beef',8)]:
+                     ('createfood:apple_cream_mini_waffle',27),('minecraft:cooked_beef',8),
+                     ('arsdelight:wilden_stew',12),('arsdelight:grilled_chimera_skewer',12),
+                     ('arsdelight:bowl_of_honey_glazed_chimera',27),('arsdelight:horn_roll',30)]:
         assert by_id[key]==mask,(key,by_id[key],mask)
     assert 'minecraft:red_wool' not in by_id
+    for key,mask,kind,count,*_ in rows:
+        if key.startswith('arsdelight:') and key.endswith('_hornbeer'):assert kind=='sip'
+        if key in ('arsdelight:horn_roll','arsdelight:bowl_of_wilden_salad','arsdelight:bowl_of_honey_glazed_chimera'):
+            assert kind=='meal' and count==4 and mask&8
     text=''.join('\t'.join(map(str,row))+'\n' for row in rows)
     print(len(rows),collections.Counter(x[2] for x in rows))
     if '--check' in sys.argv:assert DEST.read_text('utf8')==text

@@ -1,12 +1,12 @@
-name = "corpse-neoforge-1.21.1-1.1.13"
-filename = "corpse-neoforge-1.21.1-1.1.13.jar"
+name = "Corpse"
+filename = "corpse-neoforge-1.21.1-1.1.22.jar"
 side = "both"
 
 [download]
-url = "https://www.curseforge.com/api/v1/mods/316582/files/7018307/download"
+url = "https://mediafilez.forgecdn.net/files/9289/316/corpse-neoforge-1.21.1-1.1.22.jar"
 hash-format = "sha256"
-hash = "f61e750eb2cb49867483d34d6630e02597a52e41680fc38d1c65ece4ef36fd2b"
+hash = "3733d86452b9ac572e924c2946e15e6b7052cc8fc990911f1c79b36ac3651b9f"
 
 [update.curseforge]
 project-id = 316582
-file-id = 7018307
+file-id = 9289316

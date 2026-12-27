@@ -126,7 +126,8 @@ final class ShoreMap {
     }
 
     static boolean hardEdge(net.minecraft.world.level.block.state.BlockState state) {
-        return state.blocksMotion() && !state.is(BlockTags.SAND) && !state.is(Blocks.GRAVEL);
+        return (state.blocksMotion() && !state.is(BlockTags.SAND) && !state.is(Blocks.GRAVEL))
+                || state.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED);
     }
 
     private void scan(LevelChunk chunk, int sea, boolean oceansOnly, NativeImage image) {
@@ -139,11 +140,12 @@ final class ShoreMap {
                 var above=chunk.getBlockState(p.set(x,sea,z));
                 int slot=(z&127)*SIZE+(x&127);
                 ice[slot]=surface.is(BlockTags.ICE) || above.is(BlockTags.ICE);
-                obstacles[slot]=hardEdge(surface) || hardEdge(above);
+                obstacles[slot]=hardEdge(surface) || hardEdge(above)
+                        || hardEdge(chunk.getBlockState(p.set(x,sea+1,z)));
                 int color = 0;
                 if (top >= sea - 1 && top <= sea + 1) {
                     var block = chunk.getBlockState(p.set(x, top, z));
-                    if (top == sea - 1 && block.getFluidState().isSource() && SeaTags.isSeaWater(block.getFluidState())) {
+                    if (top == sea - 1 && !obstacles[slot] && block.getFluidState().isSource() && SeaTags.isSeaWater(block.getFluidState())) {
                         color = 0xff0000ff;
                     } else if (block.is(BlockTags.SAND) || block.is(Blocks.GRAVEL)) {
                         color = 0xff00ff00;

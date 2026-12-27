@@ -16,7 +16,9 @@ import org.joml.Vector4f;
 
 public final class ShaderSea {
     private static final ShoreMap shore = new ShoreMap();
-    private static final Vector4f[] waves = new Vector4f[4];
+    // All eight gravity waves. SW3's four additional capillaries are below
+    // the resolution of the block mesh at our shipped overlay detail.
+    private static final Vector4f[] waves = new Vector4f[8];
     private static final Vector4f frame = new Vector4f();
     private static final Vector4f pattern = new Vector4f();
     private static final Vector4f region = new Vector4f();

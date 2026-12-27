@@ -31,12 +31,6 @@ def build(fixture, javac):
                     value['mixins'].remove(mixin)
                     value.setdefault('client', []).append(mixin)
                 operations.append((config, (json.dumps(value, indent=2) + '\n').encode()))
-            if mode == 'book':
-                key = 'data/betterend/patchouli_books/guidebook/book.json'
-                value = json.loads(jar.read(key))
-                assert not value.get('use_resource_pack', False)
-                value['use_resource_pack'] = True
-                operations.append((key, (json.dumps(value, indent=2) + '\n').encode()))
             if mode == 'wdutils':
                 outer = 'META-INF/jarjar/fancytabsections-6.0-NEOFORGE-1.21.1.jar'
                 inner = 'META-INF/jarjar/wdUtils-1.2-NEOFORGE-1.21.1.jar'
@@ -66,7 +60,6 @@ def build(fixture, javac):
     add('createornithopterglider-', 'createornithopterglider.mixins.json', ['LocalPlayerMixin'])
     add('struts-', 'struts.mixins.json', ['StrutRenderSystemAccessor'])
     add('create-stuff-additions', 'mixins.create_sa.json', ['AbstractClientPlayerMixin'])
-    add('BetterEnd-', mode='book')
     add('CloudWorksAPI-', mode='cloud')
     add('bclib-', mode='bclib')
     add('dashpanels-', mode='wdutils')

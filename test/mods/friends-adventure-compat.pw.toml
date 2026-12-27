@@ -1,8 +1,8 @@
 name = "Create Friends Adventure Compatibility"
-filename = "friends-adventure-compat-0.1.0.jar"
+filename = "friends-adventure-compat-0.1.1.jar"
 side = "both"
 
 [download]
-url = "https://loma1o.github.io/create-season2/artifacts/friends-adventure-compat-0.1.0.jar"
+url = "https://loma1o.github.io/create-season2/artifacts/friends-adventure-compat-0.1.1.jar"
 hash-format = "sha256"
-hash = "e24ac19f8ba5257d4dd32225b911f8e176a0dfdb255ac4e140e168fe5603a905"
+hash = "45b3ceb8ed83f790cb3ef0846ead4b8ae25c054fd128717f516b064c7f70329c"

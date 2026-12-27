@@ -1,0 +1,11 @@
+[overrides]
+horns = ["ship_foghorn maxDistance=512", "airship_tyfon maxDistance=512", "submarine_klaxon maxDistance=384"]
+
+[effects]
+wakePlayers = false
+retriggerTicks = 100
+
+[antispam]
+clickCooldownTicks = 6
+tier4MaxConcurrent = 4
+tier4Radius = 128

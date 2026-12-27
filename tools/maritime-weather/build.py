@@ -10,7 +10,7 @@ from snow_atlas import snow_atlas
 
 src = Path(__file__).resolve().parent
 repo = src.parents[1]
-jar = repo / "artifacts/friends-maritime-weather-1.2.4.jar"
+jar = repo / "artifacts/friends-maritime-weather-1.3.0.jar"
 classpath = Path(sys.argv[1]).read_text().strip().replace("\\", "/")
 if len(sys.argv) > 2:
     classpath += ";" + ";".join(Path(jar_path).resolve().as_posix() for jar_path in sys.argv[2:])
@@ -32,6 +32,8 @@ with tempfile.TemporaryDirectory() as temp:
     subprocess.run(["javac", "@" + str(flags)], check=True)
     entries = {p.relative_to(classes).as_posix(): p.read_bytes() for p in classes.rglob("*.class")}
     entries["META-INF/neoforge.mods.toml"] = (src / "neoforge.mods.toml").read_bytes()
+    entries["META-INF/coremods.json"] = b'{"friends_sable_steps":"META-INF/friends-sable-steps.js"}\n'
+    entries["META-INF/friends-sable-steps.js"] = (src / "collision-compat.js").read_bytes()
     mixins = "friends_maritime_weather.mixins.json"
     entries[mixins] = (src / mixins).read_bytes()
     entries['assets/carwinch/models/block/coupling.json'] = (src / 'coupling-model.json').read_bytes()
@@ -42,7 +44,7 @@ with tempfile.TemporaryDirectory() as temp:
     entries["assets/advancedweather/sounds.json"] = (src / "wind-sounds.json").read_bytes()
     entries["assets/advancedweather/pinwheel/shaders/program/blizzard_overlay.fsh"] = (src / "blizzard_overlay.fsh").read_bytes()
     # Keep both Veil injections in sync with the pinned Advanced Weather resources.
-    weather = next(Path(p) for p in classpath.split(";") if Path(p).name == "advancedweather-0.1.4.jar")
+    weather = next(Path(p) for p in classpath.split(";") if Path(p).name == "advancedweather-0.1.5.jar")
     with zipfile.ZipFile(weather) as upstream:
         entries["licenses/advancedweather.txt"] = upstream.read("LICENSE.txt")
         for renderer in ("sodium", "vanilla"):

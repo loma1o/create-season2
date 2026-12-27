@@ -1,12 +1,12 @@
 name = "Create: Lightworks"
-filename = "createlightworks-neoforge-1.21.1-1.2.0.jar"
+filename = "createlightworks-neoforge-1.21.1-1.3.0.jar"
 side = "both"
 
 [download]
-url = "https://mediafilez.forgecdn.net/files/10034/628/createlightworks-neoforge-1.21.1-1.2.0.jar"
+url = "https://mediafilez.forgecdn.net/files/10255/271/createlightworks-neoforge-1.21.1-1.3.0.jar"
 hash-format = "sha256"
-hash = "7bbf79a61fc6559abd93d72816963889f3e78a8add4497d88b38353b45a69f5c"
+hash = "fa2c15420c82a3119712bc5175e884ba6bfb2f9f610aace1e2f790cf690425c1"
 
 [update.curseforge]
 project-id = 1785136
-file-id = 10034628
+file-id = 10255271

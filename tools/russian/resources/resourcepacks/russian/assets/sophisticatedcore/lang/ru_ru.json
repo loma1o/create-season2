@@ -21,6 +21,8 @@
   "item.sophisticatedcore.storage.tooltip.linked_storage_group": "Группа связанного хранилища: %s",
   "sophisticatedcore.configuration.client": "Клиент",
   "sophisticatedcore.configuration.common": "Общие",
+  "sophisticatedcore.configuration.disabledItems": "Отключённые предметы мода",
+  "sophisticatedcore.configuration.disabledItems.tooltip": "Предметы с указанными идентификаторами исчезнут из рецептов и вкладок творческого режима. Остальные останутся доступны.\nПример — sophisticatedbackpacks:smelting_upgrade",
   "sophisticatedcore.configuration.enabledItems": "Включены предметы модов",
   "sophisticatedcore.configuration.enabledItems.tooltip": "Заполнено всеми поддерживаемыми предметами. Измените |true на |false для отключения одного.\nФормат: item_id|true_or_false\nПример: sophisticatedbackpacks:smelting_upgrade|true",
   "sophisticatedcore.configuration.mouseTweaksScrollEnabled": "Управление свитком в Mouse Tweaks",

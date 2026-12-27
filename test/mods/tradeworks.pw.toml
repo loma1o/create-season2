@@ -1,12 +1,12 @@
 name = "Create: Tradeworks"
-filename = "tradeworks-1.0.7.jar"
+filename = "tradeworks-1.0.8.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/gnOpd0sq/versions/zdkVXpwz/tradeworks-1.0.7.jar"
-hash-format = "sha1"
-hash = "d04d0d7dfac9a28593f2644c469ce608c4415f77"
+url = "https://cdn.modrinth.com/data/gnOpd0sq/versions/wfvWwBks/tradeworks-1.0.8.jar"
+hash-format = "sha256"
+hash = "08750814246af89675082f031771706cf3961cb5bd58b96268330b6ae54c4ae3"
 
 [update.modrinth]
 mod-id = "gnOpd0sq"
-version = "zdkVXpwz"
+version = "wfvWwBks"

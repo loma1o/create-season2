@@ -9,7 +9,7 @@ import org.lwjgl.system.MemoryUtil;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 
-/** Sable Waves 2.31 draws position, optional UV, then RGBA for each quad corner. */
+/** Sable Waves 3.0 draws position, optional UV, then RGBA for each quad corner. */
 public final class WaveBatch implements VertexConsumer {
     private static final int CAPACITY=1024;
     private final ByteBuffer bytes=ByteBuffer.allocateDirect(CAPACITY*24).order(ByteOrder.nativeOrder());
@@ -96,7 +96,7 @@ public final class WaveBatch implements VertexConsumer {
         if(bytes.position()!=count*format.getVertexSize())throw new IllegalStateException("Unexpected Sable wave vertex layout");
         bytes.flip();
         try(MemoryStack stack=MemoryStack.stackPush()) {
-            writer.push(stack,MemoryUtil.memAddress(bytes),count,format);
+            writer.sodium$push(stack,MemoryUtil.memAddress(bytes),count,format);
         }
         bytes.clear();
         count=0;

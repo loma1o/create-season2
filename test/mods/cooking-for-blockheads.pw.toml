@@ -1,12 +1,12 @@
 name = "Cooking for Blockheads"
-filename = "cookingforblockheads-neoforge-1.21.1-21.1.25.jar"
+filename = "cookingforblockheads-neoforge-1.21.1-21.1.26.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/vJnhuDde/versions/ZjiYlt4A/cookingforblockheads-neoforge-1.21.1-21.1.25.jar"
-hash-format = "sha1"
-hash = "aa09d3801fa6534a07ae1572fece23ca7f5ff852"
+url = "https://cdn.modrinth.com/data/vJnhuDde/versions/kwme0Brg/cookingforblockheads-neoforge-1.21.1-21.1.26.jar"
+hash-format = "sha256"
+hash = "f2be023cfc4e05d743047789a2c865a55c4b0651f01537babf0f4fb279936064"
 
 [update.modrinth]
 mod-id = "vJnhuDde"
-version = "ZjiYlt4A"
+version = "kwme0Brg"

@@ -84,6 +84,30 @@ p('Манёвр',
 p('Гироскоп',
   '[aeroworks:gyroscope|Гироскоп] служит подшипником для винта из отдельных лопастей. При наклоне корпуса он старается удержать ось винта вертикально.\n\n[>05.5|Как увидеть силы]')
 
+entry('05.7', 'Железная дорога', 'railways:conductor_whistle')
+p('Поезд по вызову',
+  'Если нажать [railways:conductor_whistle|свистком] на проводника в поезде, а затем на [create:track_station|станцию] или путь, он прервёт рейс и поведёт поезд к месту вызова.')
+p('Стрелки и сигналы',
+  '[railways:track_switch_brass|Латунная стрелка] переводит путь на развилке. [railways:semaphore|Семафор] помогает издалека понять, свободен ли участок за [create:track_signal|светофором].')
+p('Контактная сеть',
+  '[create_train_parts:catenary_generator|Генератор] питает сеть от 16 об/мин. [create_train_parts:power_cable|Силовой кабель] соединяет его с [create_train_parts:modern_catenary_connector|опорой]. Между опорами натягивается [create_train_parts:catenary_wire|контактный провод].\n\nЭнергию FE можно подавать прямо на опору.')
+p('Электропоезд',
+  '[create_train_parts:modern_pantograph|Пантограф] на крыше достаёт до провода примерно в двух блоках над ним. На участках без напряжения электропоезд питается от [create_train_parts:train_accumulator|аккумулятора], который заряжается под проводом.')
+p('Грузовой вагон',
+  '[sophisticatedstorage:barrel|Бочки] и [sophisticatedstorage:chest|сундуки] Sophisticated Storage работают и на подвижных сборках Create. Удобно разложить груз по отсекам и проверить содержимое прямо в вагоне.')
+p('Гудки',
+  'В транспорте зажми Ctrl + U для гудка. Дальность зависит от модели. [create_horns:bike_bell|Звонок] слышно вблизи, а [create_horns:ship_foghorn|туманный горн] и [create_horns:airship_tyfon|тифон] различимы на расстоянии до 512 блоков.')
+
+entry('05.8', 'Бортовые приборы', 'aeronautics_fly_by_instruments:gauge_module')
+p('Запас топлива',
+  '[aeronautics_fly_by_instruments:system_probe|Системный датчик] на стенке бака измеряет запас топлива. Через [aeronautics_fly_by_instruments:avionics_wire|провод] он передаёт показания на [aeronautics_fly_by_instruments:modular_table_base|модульный стол] со [aeronautics_fly_by_instruments:gauge_module|стрелочным индикатором].\n\nДатчики с одинаковым именем показывают общий запас.')
+p('Сигнал в кабине',
+  'По умолчанию при 20% топлива [aeronautics_fly_by_instruments:lamp_module|лампа] загорается янтарным, а при 5% красным. Пороги меняются в настройках датчика. [aeronautics_fly_by_instruments:avionics_computer|Бортовой компьютер] принимает отдельные предупреждения для каждого имени.')
+p('На табло Create',
+  '[create:display_link|Передатчик данных] выводит показания приборов на [create:display_board|табло]. Например, [aeronautics_fly_by_instruments:radar_altimeter|радиовысотомер] передаёт высоту над землёй, а [aeronautics_fly_by_instruments:terrain_scanner|сканер] показывает расстояние до препятствия.')
+p('Карбюратор',
+  'В Create: Engine Engineer [create_engines:carburetor|карбюратор] готовит смесь сразу для всех цилиндров одного впуска. Форсунки на таком впуске не нужны. Упрощение обходится в дополнительные 15% топлива по сравнению со сбалансированной смесью.')
+
 chapter('06', 'Геология', 'caverns_and_chasms:depth_gauge',
         'У каждой руды своя глубина залегания. Глубиномер поможет выбрать, где копать вручную, а разведка жил подскажет, где поставить буровую для автоматической добычи.')
 

@@ -1,0 +1,17 @@
+[
+  {
+    "op": "replace",
+    "path": "/parts/1/bonuses/0/qualityMultiplier",
+    "value": 0.3
+  },
+  {
+    "op": "replace",
+    "path": "/parts/2/bonuses/0/qualityMultiplier",
+    "value": 0.3
+  },
+  {
+    "op": "replace",
+    "path": "/parts/3/bonuses/0/qualityMultiplier",
+    "value": 0.3
+  }
+]

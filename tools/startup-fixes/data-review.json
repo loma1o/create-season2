@@ -1,7 +1,6 @@
 {
   "repaired_recipes": [
     "brewinandchewin:pizza_from_dough",
-    "createdeco:placard",
     "createsprings:sequenced_assembly/pse",
     "createsprings:sequenced_assembly/punchcard",
     "createcafe:mixing/blood_tea_mixing",
@@ -33,24 +32,7 @@
     "createcafe:compat/altar/blood_orange",
     "cataclysm_spellbooks:the_ordeal_upgrade"
   ],
-  "unimplemented_test_recipes": [
-    "gearbox:sequenced_assembly/test_assembly",
-    "gearbox:centrifuging/test",
-    "gearbox:reacting/test",
-    "gearbox:sapping/test",
-    "gearbox:transmuting/test01",
-    "gearbox:centrifuging/test2",
-    "gearbox:mechanizing/test",
-    "gearbox:pumpjack/test",
-    "gearbox:irradiating/test01",
-    "gearbox:compressing/obsidian",
-    "gearbox:electrolyzing/test",
-    "gearbox:pyroprocessing/test",
-    "gearbox:compressing/test",
-    "gearbox:distilling/test",
-    "gearbox:laser_drilling/test",
-    "gearbox:compressing/test2"
-  ],
+  "unimplemented_test_recipes": [],
   "conditional_loot_tables": [
     "dndecor:blocks/slate_dark_metal_plating",
     "dndecor:blocks/tan_dark_metal_plating",

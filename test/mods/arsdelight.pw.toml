@@ -1,0 +1,12 @@
+name = "Ars Nouveau's Flavors & Delight"
+filename = "arsdelight-2.2.6.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/BwbT0OZE/versions/zKGhGTen/arsdelight-2.2.6.jar"
+hash-format = "sha256"
+hash = "41808df255eceaa3e6cb7ba1074c9f1eaf7e9ad23b21e1562a3402d336f2c33f"
+
+[update.modrinth]
+mod-id = "BwbT0OZE"
+version = "zKGhGTen"

@@ -1,0 +1,10 @@
+[
+  {
+    "op": "replace",
+    "path": "/parents",
+    "value": [
+      "thaumadds:base_thaumadds",
+      "thaumaturge:arcane_bore"
+    ]
+  }
+]

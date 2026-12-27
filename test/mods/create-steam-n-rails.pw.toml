@@ -1,0 +1,12 @@
+name = "Create: Steam 'n' Rails"
+filename = "Steam_Rails-1.8.2+neoforge-mc1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/ZzjhlDgM/versions/l00Hjetd/Steam_Rails-1.8.2%2Bneoforge-mc1.21.1.jar"
+hash-format = "sha256"
+hash = "35aa19305ded43a6bf1d7271f3a99670043fa7cba5d3d5c9e5b54a7c07c44906"
+
+[update.modrinth]
+mod-id = "ZzjhlDgM"
+version = "l00Hjetd"

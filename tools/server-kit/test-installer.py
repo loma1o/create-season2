@@ -59,7 +59,7 @@ def exercise(java, bootstrap, installer, work):
         (source / 'index.toml').write_bytes(index.encode('utf-8'))
         pack = (f'name = "Server side installation fixture"\nauthor = "Create Friends"\nversion = "{revision}"\n'
                 'pack-format = "packwiz:1.1.0"\n[index]\nfile = "index.toml"\nhash-format = "sha256"\n'
-                f'hash = "{sha(index.encode())}"\n[versions]\nminecraft = "1.21.1"\nneoforge = "21.1.256"\n')
+                f'hash = "{sha(index.encode())}"\n[versions]\nminecraft = "1.21.1"\nneoforge = "21.1.268"\n')
         (source / 'pack.toml').write_bytes(pack.encode('utf-8'))
 
     try:

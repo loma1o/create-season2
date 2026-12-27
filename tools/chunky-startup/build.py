@@ -1,4 +1,4 @@
-"""Build with JDK 21: python build.py <NeoForge compile classpath file> <DH 3.3.3 jar>."""
+"""Build with JDK 21: python build.py <NeoForge compile classpath file> <DH 3.5.0 jar>."""
 import hashlib
 import os
 from pathlib import Path
@@ -11,7 +11,7 @@ import zipfile
 source = Path(__file__).resolve().parent
 repo = source.parents[1]
 classpath = Path(sys.argv[1]).read_text().strip() + os.pathsep + sys.argv[2]
-filename = "friends-chunky-startup-1.0.0.jar"
+filename = "friends-chunky-startup-1.0.1.jar"
 artifact = repo / "artifacts" / filename
 with tempfile.TemporaryDirectory() as output:
     subprocess.run(["javac", "--release", "21", "-proc:none", "-cp", classpath,

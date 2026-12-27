@@ -1,12 +1,12 @@
 name = "Not Enough Animations"
-filename = "notenoughanimations-neoforge-1.12.7-mc1.21.1.jar"
+filename = "notenoughanimations-neoforge-1.12.8-mc1.21.1.jar"
 side = "client"
 
 [download]
-url = "https://cdn.modrinth.com/data/MPCX6s5C/versions/f9RkhlA0/notenoughanimations-neoforge-1.12.7-mc1.21.1.jar"
-hash-format = "sha1"
-hash = "137a878ed276a3dfab2715df1864d14f60bd3237"
+url = "https://cdn.modrinth.com/data/MPCX6s5C/versions/wu7rqD9A/notenoughanimations-neoforge-1.12.8-mc1.21.1.jar"
+hash-format = "sha256"
+hash = "6fc7541451bb539d89eccc0cc33422182ab7955863af743230744293be73b738"
 
 [update.modrinth]
 mod-id = "MPCX6s5C"
-version = "f9RkhlA0"
+version = "wu7rqD9A"
