@@ -21,6 +21,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import net.minecraft.client.multiplayer.ClientLevel;
 import dev.ashok.sablewaves.client.WaveOverlayRenderer;
+import dev.ashok.sablewaves.WavesConfig;
 import dev.ashok.sablewaves.ocean.OceanConditions;
 import friends.maritime.ShaderSea;
 import net.neoforged.fml.ModList;
@@ -90,6 +91,41 @@ abstract class SeaOverlayMixin {
     @Unique private final WaveColumns friends$window = new WaveColumns();
     @Unique private final WaterView friends$view = new WaterView();
     @Unique private boolean friends$hidden;
+    @Unique private boolean friends$reuse;
+    @Shadow private int patchX;
+    @Shadow private static long columnTtl(int x, int z) { throw new AssertionError(); }
+    @Shadow private void patchAt(ClientLevel level, int x, int z, int y, long tick, WavesConfig config) { throw new AssertionError(); }
+    @Shadow private int patchColour(int a, int b, int fallback) { throw new AssertionError(); }
+    @Shadow private double patchCorner(int a, int b, int type, double fallback) { throw new AssertionError(); }
+
+    // These are wet cells in render() only. Beach swash uses a different set of
+    // ground heights and must always run its own neighbourhood calculation.
+    @Redirect(method="render",require=1,allow=1,at=@At(value="INVOKE",
+        target="Ldev/ashok/sablewaves/client/WaveOverlayRenderer;patchAt(Lnet/minecraft/client/multiplayer/ClientLevel;IIIJLdev/ashok/sablewaves/WavesConfig;)V"))
+    private void friends$neighbours(WaveOverlayRenderer self, ClientLevel level, int x, int z, int y, long tick, WavesConfig config) {
+        friends$reuse = friends$window.reuse(x,z,tick);
+        // A single visible cell can be the last and first across frames.
+        // The native one-entry cache keys only on x/z and ignores refreshes.
+        patchX = Integer.MIN_VALUE;
+        if (!friends$reuse) {
+            patchAt(level,x,z,y,tick,config);
+            friends$window.capture(x,z,tick);
+        }
+    }
+
+    @Redirect(method="render",require=4,allow=4,at=@At(value="INVOKE",
+        target="Ldev/ashok/sablewaves/client/WaveOverlayRenderer;patchColour(III)I"))
+    private int friends$colour(WaveOverlayRenderer self,int a,int b,int center) {
+        return friends$reuse ? friends$window.colour(a,b)
+                : friends$window.saveColour(a,b,patchColour(a,b,center));
+    }
+
+    @Redirect(method="render",require=8,allow=8,at=@At(value="INVOKE",
+        target="Ldev/ashok/sablewaves/client/WaveOverlayRenderer;patchCorner(IIID)D"))
+    private double friends$depthOrShore(WaveOverlayRenderer self,int a,int b,int type,double center) {
+        return friends$reuse ? friends$window.corner(a,b,type)
+                : friends$window.saveCorner(a,b,type,patchCorner(a,b,type,center));
+    }
 
     @Redirect(method = {"columnSurface", "borrowNeighbor"}, require = 2, allow = 2,
         at = @At(value = "INVOKE", target = "Ldev/ashok/sablewaves/util/LongMap;get(J)Ljava/lang/Object;"))
@@ -99,8 +135,10 @@ abstract class SeaOverlayMixin {
 
     @Redirect(method = "columnSurface", require = 1, allow = 1,
         at = @At(value = "INVOKE", target = "Ldev/ashok/sablewaves/util/LongMap;put(JLjava/lang/Object;)V"))
-    private void friends$columnWrite(LongMap<Object> source, long key, Object value) {
-        friends$window.write(source, key, value);
+    private void friends$columnWrite(LongMap<Object> source, long key, Object value,
+            @Local(argsOnly=true) long tick) {
+        long expiry = tick + columnTtl((int)(key >>> 32), (int)key);
+        friends$window.write(source, key, value, expiry);
     }
 
     @Redirect(method = {"render", "columnSurface"}, require = 2, allow = 2,
@@ -110,12 +148,24 @@ abstract class SeaOverlayMixin {
         friends$window.clear();
     }
 
-    @ModifyExpressionValue(method = "render", at = @At(value = "FIELD",
-        target = "Ldev/ashok/sablewaves/WavesConfig;waveOverlayCullBehind:Z"))
-    private boolean friends$cullBehind(boolean enabled, @Local(argsOnly = true) RenderLevelStageEvent event) {
+    @Shadow private double frameAmp;
+
+    // Ocean time and wind have already advanced. Skip only the drawing work,
+    // before acquiring a sprite, filling the height grid or opening a buffer.
+    @Inject(method="render",at=@At(value="INVOKE",
+        target="Ldev/ashok/sablewaves/client/WaveOverlayRenderer;acquireSprite()Z"),cancellable=true,require=1,allow=1)
+    private void friends$waterView(RenderLevelStageEvent event, WavesConfig display, WavesConfig ocean, CallbackInfo ci) {
         friends$view.begin(com.mojang.blaze3d.systems.RenderSystem.getProjectionMatrix(),
                 com.mojang.blaze3d.systems.RenderSystem.getModelViewMatrix(),
                 event.getPoseStack().last().pose(), event.getCamera().getPosition().y);
+        ClientLevel level=net.minecraft.client.Minecraft.getInstance().level;
+        if (level != null && friends$view.belowView(level.getSeaLevel(),level.getMinBuildHeight(),display.waveOverlayRange,frameAmp)
+                && (!display.wakesEnabled || dev.ashok.sablewaves.net.WakeStore.sources().isEmpty())) ci.cancel();
+    }
+
+    @ModifyExpressionValue(method = "render", at = @At(value = "FIELD",
+        target = "Ldev/ashok/sablewaves/WavesConfig;waveOverlayCullBehind:Z"))
+    private boolean friends$cullBehind(boolean enabled, @Local(argsOnly = true) RenderLevelStageEvent event) {
         return WaveColumns.cullBehind(enabled, event.getCamera().getXRot());
     }
 

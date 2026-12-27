@@ -14,6 +14,7 @@ public final class ReelHud {
  static final int[] colors={0xffeeeeee,0xff67e2c6,0xffffca65,0xffc7a6ff};
  @SubscribeEvent public static void tests(RegisterClientCommandsEvent e){ReelTrialCommands.register(e);}
  @SubscribeEvent public static void leave(ClientPlayerNetworkEvent.LoggingOut e){
+  fish=null;input=null;arm=0;block=false;awaitResult=0;
   ReelTrialCommands.preview=null;
   ReelTrialCommands.lastCatch=ReelTrialCommands.previous=null;
  }
@@ -36,7 +37,8 @@ public final class ReelHud {
  }
  static int run,best,total,season,id,arm,old,awaitResult;
  static Tension fish;
- static boolean last,block;
+ static boolean block;
+ static ReelInput input;
  public static int tint(){return colors[Tension.skin(total)];}
  static void move(int action){PacketDistributor.sendToServer(new Reel.Move(id,action));}
  static void receive(Reel.View v){
@@ -46,7 +48,7 @@ public final class ReelHud {
   if(v.kind()==-2){season=v.id();run=v.a();best=v.b();total=v.c();return;}
   if(v.kind()==-1){
    if(id!=v.id())return;
-   fish=null;
+   fish=null;input=null;
    if(mc.player!=null&&v.a()>0)mc.player.displayClientMessage(Component.literal((v.a()==2?"§6Идеально!  Серия "+(old+1):"§bХорошо!")+"  §a+"+v.b()+" опыта"+(v.c()==1?"  §eНаживка сохранена":"")),true);
    else if(mc.player!=null&&old>0)mc.player.displayClientMessage(Component.literal("Серия прервана · "+old),true);
    return;
@@ -55,7 +57,8 @@ public final class ReelHud {
   ReelTrialCommands.lastCatch=new ReelTrial(v.kind(),v.a(),v.c());
   fish=null;id=v.id();old=v.b();run=0;
 
-  arm=0;awaitResult=0;fish=new Tension(v.kind(),v.a(),v.c());last=mc.options.keyUse.isDown();block=last;move(last?1:0);
+  arm=0;awaitResult=0;fish=new Tension(v.kind(),v.a(),v.c());block=mc.options.keyUse.isDown();
+  input=new ReelInput(fish);
  }
  @SubscribeEvent public static void use(InputEvent.InteractionKeyMappingTriggered e){
   var mc=Minecraft.getInstance();
@@ -65,22 +68,23 @@ public final class ReelHud {
  }
  @SubscribeEvent public static void tick(ClientTickEvent.Post e){
   var mc=Minecraft.getInstance();
-  if(mc.player==null||!mc.player.isAlive()){fish=null;ReelTrialCommands.preview=null;arm=0;block=false;return;}
+  if(mc.player==null||!mc.player.isAlive()){fish=null;input=null;ReelTrialCommands.preview=null;arm=0;block=false;return;}
+  if(mc.isPaused())return;
   boolean down=mc.options.keyUse.isDown();
   if(!down){arm=0;block=false;}else if(arm>0)arm--;
   if(fish==null){ReelTrialCommands.tick(down);return;}
   if(mc.screen!=null||!mc.isWindowActive())down=false;
-  if(last!=down){last=down;move(down?1:0);}
-  if(fish.age<fish.length)fish.step(down);
+  int packet=input.step(fish,down);
+  if(packet!=0)move(packet);
   if(fish.age>=fish.length){
    block=down;
-   if(++awaitResult>100)fish=null;
+   if(++awaitResult>ReelInput.GRACE){fish=null;input=null;}
   }
  }
  @SubscribeEvent public static void draw(RenderGuiEvent.Post event){
   var f=fish==null?ReelTrialCommands.preview:fish;var mc=Minecraft.getInstance();
   if(f==null||mc.options.hideGui||mc.screen!=null)return;
-  var g=event.getGuiGraphics();int x=g.guiWidth()/2,y=g.guiHeight()/2+17;
+  var g=event.getGuiGraphics();int x=g.guiWidth()/2,y=ReelInput.panelY(g.guiHeight(),Math.max(mc.gui.leftHeight,mc.gui.rightHeight));
   g.fill(x-89,y-2,x+89,y+39,0xde0b202b);
   border(g,x-90,y-3,180,43);
   if(fish==null)g.drawCenteredString(mc.font,"ТЕСТ",x,y-13,0xff67e2c6);

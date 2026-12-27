@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "createframed" }
+  ],
+  "type": "create:splashing",
+  "ingredients": [
+    { "tag": "createframed:horizontal_stained_framed_glass_panes" }
+  ],
+  "results": [
+    { "id": "create:horizontal_framed_glass_pane" }
+  ]
+}

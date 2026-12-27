@@ -66,7 +66,7 @@ var ids=new HashSet<String>();
    var idle=new friends.nature.Tension(kind,seed,rank);
    while(line.age<line.length){
     check(line.center()-line.radius>0&&line.center()+line.radius<100,"zone on bar");
-    line.step(line.pos<line.center());idle.step(true);
+    line.step((line.pos<line.center())!=line.inverted());idle.step(true);
    }
    check(friends.nature.Tension.grade(line.good,line.length)==2,"enchanted perfect");
    check(friends.nature.Tension.grade(idle.good,idle.length)==0,"holding alone must not win");
@@ -155,7 +155,7 @@ var old=ledger.save(new CompoundTag(),null);
    var f=new friends.nature.Tension(kind,seed);
    var still=new friends.nature.Tension(kind,seed);
    while(f.age<f.length){
-    f.step(f.pos<f.center());still.step(true);
+    f.step((f.pos<f.center())!=f.inverted());still.step(true);
     check(f.center()>=13&&f.center()<=87&&f.pos>=0&&f.pos<=100,"reel bounds");
    }
    check(friends.nature.Tension.grade(f.good,f.length)==2,"reachable perfect "+kind+" "+seed);

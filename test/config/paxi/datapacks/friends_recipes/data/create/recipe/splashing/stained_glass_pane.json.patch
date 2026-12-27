@@ -2,27 +2,35 @@
   {
     "op": "replace",
     "path": "/ingredients/0",
-    "value": {
-      "type": "neoforge:difference",
-      "base": {
-        "type": "neoforge:intersection",
-        "children": [
+    "value": [
+      {
+        "type": "neoforge:difference",
+        "base": {
+          "type": "neoforge:intersection",
+          "children": [
+            {
+              "tag": "c:glass_panes"
+            },
+            {
+              "tag": "c:dyed"
+            }
+          ]
+        },
+        "subtracted": [
           {
-            "tag": "c:glass_panes"
+            "tag": "createframed:stained_framed_glass_panes"
           },
           {
-            "tag": "c:dyed"
+            "tag": "createframed:horizontal_stained_framed_glass_panes"
+          },
+          {
+            "tag": "createframed:vertical_stained_framed_glass_panes"
+          },
+          {
+            "tag": "createframed:stained_tiled_glass_panes"
           }
         ]
-      },
-      "subtracted": [
-        {
-          "tag": "createframed:stained_framed_glass_panes"
-        },
-        {
-          "tag": "createframed:stained_tiled_glass_panes"
-        }
-      ]
-    }
+      }
+    ]
   }
 ]

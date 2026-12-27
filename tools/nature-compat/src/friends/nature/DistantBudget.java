@@ -19,6 +19,13 @@ public final class DistantBudget {
     private static final HorizonPolicy policy=new HorizonPolicy();
     private static boolean disabled;
 
+    public static float vanillaFadeClip(float clip){
+        var overdraw=Config.Client.Advanced.Graphics.Culling.overdrawPrevention;
+        if(!OWNER.equals(overdraw.getApiUser()) || overdraw.getTrueValue()>=0f
+                || Config.Client.Advanced.Debugging.lodOnlyMode.get())return clip;
+        return HorizonPolicy.fadeClip(clip,Minecraft.getInstance().options.getEffectiveRenderDistance());
+    }
+
     static double limit(){return throttled ? .72 : 0;}
     static int workers(){return applied;}
     private static int applied;

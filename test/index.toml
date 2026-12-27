@@ -1975,7 +1975,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-maritime-weather.pw.toml"
-hash = "8e755b27811f4764b71f17f3f75a050fba633c29e99c2e0801996e172a68d921"
+hash = "64f3793985c10137e1cb2727cb568b65d3285bb614269a7082acbc0c655fd259"
 metafile = true
 
 [[files]]
@@ -4840,7 +4840,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "9ea762149ada7e9d010543399a7e9c5de756aae521d0be18757a83fee3f90f51"
+hash = "61a7338030b00490d7cff3397264a0de38b0b90e41dc03854e2f2637d290f421"
 metafile = true
 
 [[files]]
@@ -6403,15 +6403,15 @@ hash = "7141fb3b7a5260e1e2039586bd1f0fd28488917d8b551fd3e1b0a6c503ef9ae5"
 
 [[files]]
 file = "config/paxi/datapacks/friends_recipes/data/create/recipe/crushing/compat/galosphere/allurite.json.patch"
-hash = "69c836be5d411d87a2482465082406c04ce9187018d3b2c9fdc16e74fd971590"
+hash = "d8e90297c24faeac9c7341a43658f48e8df8669d6f264869469ac79b9064c749"
 
 [[files]]
 file = "config/paxi/datapacks/friends_recipes/data/create/recipe/crushing/compat/galosphere/amethyst.json.patch"
-hash = "5ca8e6bce4b16d201a915bfc0b9177977cbaedb179bd395874c381c674044b19"
+hash = "3a9ec6dabfe9055fa488f393dfdafc9f8a10d8ac60ebbd72ba075ecb42dc0c57"
 
 [[files]]
 file = "config/paxi/datapacks/friends_recipes/data/create/recipe/crushing/compat/galosphere/lumiere.json.patch"
-hash = "054e7d31c1e35d6ca634d32b61e0f4a7092f33e2e1431957d27ff64a1b96ff16"
+hash = "a62f4743c071d54f0de5342bda8d9162a529c9f4ff7a2fdfcb0eb67d0da88825"
 
 [[files]]
 file = "config/paxi/datapacks/friends_recipes/data/create/recipe/filling/builders_tea.json.patch"
@@ -6423,11 +6423,11 @@ hash = "23e0f678790126351eef9a71d0695fb44c8046e55ed84010a6d6296605dd696f"
 
 [[files]]
 file = "config/paxi/datapacks/friends_recipes/data/create/recipe/splashing/stained_glass.json.patch"
-hash = "3b51e513c75b3caa81b125d812de694a45b085d0dd2b4fcc20bc7e03e66d6a4a"
+hash = "e711da17098d21c54723a75add186fe90b9a7ac7c93b886e365c8d627a274ae8"
 
 [[files]]
 file = "config/paxi/datapacks/friends_recipes/data/create/recipe/splashing/stained_glass_pane.json.patch"
-hash = "51d9f18bfc7a601154d62a4319ceb45b255d6655e8d62a36eb433f933584eca8"
+hash = "89e3022a342cadb8fc821f32e99eeaf4e1e57080645820a2834eac58a62d9d2a"
 
 [[files]]
 file = "config/paxi/datapacks/friends_recipes/data/create_blaze_burner_fuels/recipe/blazing_rocks_crushing.json"
@@ -6527,7 +6527,7 @@ hash = "e5c1d3eed64c15c67241762fad9d59100abf89f068dd0aaf24e14d964d23633b"
 
 [[files]]
 file = "config/paxi/datapacks/friends_recipes/data/createdieselgenerators/recipe/crushing/wood_chip_boats.json.patch"
-hash = "0081ac372186596d5f043fd589ebc39b30b1f704653ff219eb8bf1d5b9d7c7c7"
+hash = "64e97f6ac2795632e6c0f2785f411c7aa8b1ad5e346d1b7b437c68158b20054b"
 
 [[files]]
 file = "config/paxi/datapacks/friends_recipes/data/createdieselgenerators/recipe/crushing/wood_chip_ladders.json.patch"
@@ -6719,15 +6719,23 @@ hash = "886a36b6e6b38fbd4a87fda2cc10734ac389b39f3dd6646ba83a0f5231f4f7ad"
 
 [[files]]
 file = "config/paxi/datapacks/friends_recipes/data/friends/recipe/crushing/allurite_slabs.json"
-hash = "d46a009a03fa1670f19babac146153efec373ab5780f7d76537ef3d345788440"
+hash = "63c8aa691a5c626b26322b7899f922624d396d56c4d239e3185d55d8cc085747"
 
 [[files]]
 file = "config/paxi/datapacks/friends_recipes/data/friends/recipe/crushing/amethyst_slabs.json"
-hash = "6606c250231736c03491272388d79962086a6b5836a1cecf53b5659fdb426ced"
+hash = "f3ab57ee0898fc3224f2a63b89812c43b1416a954ab18def2c0253886fdc223a"
 
 [[files]]
 file = "config/paxi/datapacks/friends_recipes/data/friends/recipe/crushing/lumiere_slabs.json"
-hash = "4afde4b310e73dca27066c85f18c29d8640e5f919d1a3ed9be8eb542241500ab"
+hash = "2b5a156111953e52880d3cb574bbba8cb3e0c4f19f46207961ce9f30241a9cd0"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/friends/recipe/splashing/horizontal_framed_glass_pane.json"
+hash = "02c8992782f0f35122eb9f651bac9df91d41fcaa12eef26c612c76fb57dc7d3b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/friends/recipe/splashing/vertical_framed_glass_pane.json"
+hash = "94062b49932210b3482b4fd9a69d56cf86c5d2823c57b9328c6fd9831e4bc71f"
 
 [[files]]
 file = "config/paxi/datapacks/friends_recipes/data/friends/tags/fluid/food_caramel.json"
@@ -6828,6 +6836,10 @@ hash = "071ad27294e8ef81447ecd77814d58243ba142c99dc850ea6e056867fbc4a54d"
 [[files]]
 file = "config/paxi/datapacks/friends_recipes/data/luminous_nether/recipe/witherskullcandlerecipe.json.patch"
 hash = "071ad27294e8ef81447ecd77814d58243ba142c99dc850ea6e056867fbc4a54d"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/mca/advancement/recipes/misc/rose_gold_ingot_smelting.json.patch"
+hash = "ebeb3e73107cf6dbc3390fda4bfa7c2254745d62f7d28121178a4601bb95920e"
 
 [[files]]
 file = "config/paxi/datapacks/friends_recipes/data/mca/recipe/family_tree.json.patch"

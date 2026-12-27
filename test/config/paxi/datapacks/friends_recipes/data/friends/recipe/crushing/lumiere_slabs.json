@@ -7,17 +7,19 @@
   ],
   "type": "create:crushing",
   "ingredients": [
-    {
-      "type": "neoforge:intersection",
-      "children": [
-        {
-          "tag": "create:stone_types/galosphere/lumiere"
-        },
-        {
-          "tag": "minecraft:slabs"
-        }
-      ]
-    }
+    [
+      {
+        "type": "neoforge:intersection",
+        "children": [
+          {
+            "tag": "create:stone_types/galosphere/lumiere"
+          },
+          {
+            "tag": "minecraft:slabs"
+          }
+        ]
+      }
+    ]
   ],
   "processing_time": 150,
   "results": [

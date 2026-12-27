@@ -1,0 +1,18 @@
+[
+  {
+    "op": "replace",
+    "path": "/criteria/has_the_recipe",
+    "value": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mca:rose_gold_dust"
+            ]
+          }
+        ]
+      }
+    }
+  }
+]

@@ -53,6 +53,41 @@ abstract class LoadedWind {
     }
 }
 
+// The Overworld uses LocalSea. Other dimensions still call the native probe,
+// sometimes before a player has even arrived. Unknown columns end this ray
+// just like the edge of water. Do not start a generation task to inspect them.
+@Mixin(targets="dev.ashok.sablewaves.ocean.FetchSampler",remap=false)
+abstract class LoadedFetch {
+    @Redirect(method="sample",require=1,allow=1,at=@At(value="INVOKE",
+        target="Lnet/minecraft/world/level/Level;getFluidState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState;"))
+    private static FluidState friends$loadedFluid(Level level,BlockPos pos){
+        if(!(level instanceof ServerLevel server))return level.getFluidState(pos);
+        LevelChunk chunk=server.getChunkSource().getChunkNow(pos.getX()>>4,pos.getZ()>>4);
+        return chunk==null ? Fluids.EMPTY.defaultFluidState() : chunk.getFluidState(pos);
+    }
+}
+
+// hasChunk can be true while FULL is still a future. Keep the mod's own
+// cache, tags, range and retry path, but only scan immediately readable data.
+@org.spongepowered.asm.mixin.Pseudo
+@Mixin(targets="com.otectus.arsnspells.events.RegenSynergyHandler",remap=false)
+abstract class LoadedSourceJars {
+    @Redirect(method="areScanChunksLoaded",require=1,allow=1,at=@At(value="INVOKE",
+        target="Lnet/minecraft/world/level/Level;hasChunk(II)Z"))
+    private static boolean friends$ready(Level level,int x,int z){
+        return level instanceof ServerLevel server
+            ? server.getChunkSource().getChunkNow(x,z)!=null : level.hasChunk(x,z);
+    }
+
+    @Redirect(method="scanForSourceJar",require=1,allow=1,at=@At(value="INVOKE",
+        target="Lnet/minecraft/world/level/Level;getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;"))
+    private static BlockState friends$sourceJarState(Level level,BlockPos pos){
+        if(!(level instanceof ServerLevel server))return level.getBlockState(pos);
+        LevelChunk chunk=server.getChunkSource().getChunkNow(pos.getX()>>4,pos.getZ()>>4);
+        return chunk==null ? Blocks.AIR.defaultBlockState() : chunk.getBlockState(pos);
+    }
+}
+
 @Mixin(targets="dev.lopyluna.gnkinetics.register.GearsRotationPropagation",remap=false)
 abstract class LoadedGears {
     @Redirect(method={"addPropagationLocations","removePropagationLocations"},at=@At(value="INVOKE",target="Lnet/minecraft/world/level/Level;getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;"),require=3)

@@ -26,7 +26,7 @@ public final class NatureCompat {
     private void register(RegisterPayloadHandlersEvent event) {
         var registrar=event.registrar("12");
         MealLedger.register(registrar);
-        Reel.register(registrar);
+        Reel.register(registrar.versioned("13"));
         registrar.playToServer(Request.ID,StreamCodec.composite(ByteBufCodecs.VAR_INT,Request::period,Request::new),(packet,ctx)->{
             if(!(ctx.player() instanceof ServerPlayer player))return;
             int tick=player.tickCount;

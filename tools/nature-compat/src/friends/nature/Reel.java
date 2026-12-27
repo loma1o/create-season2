@@ -42,11 +42,8 @@ public final class Reel {
     return;
    }
    var r=pending.get(p.getUUID());
-   if(r==null||r.id!=m.id||r.fish==null||!r.sent||!p.isAlive())return;
-
-   if(m.action!=0&&m.action!=1)return;
-
-   r.active=true;r.hold=m.action==1;
+   if(r==null||r.player!=p||r.id!=m.id||r.fish==null||!r.sent||!p.isAlive())return;
+   r.input.accept(r.fish,m.action);
   });
  }
  static final Map<UUID,Round> pending=new HashMap<>();
@@ -55,8 +52,9 @@ public final class Reel {
  static final class Round {
   final int id=++sequence;
   final ServerPlayer player;
-  int xp,age,wait,old,season;
-  boolean active,hold,sent;
+  int xp,age,elapsed,old,season;
+  boolean sent;
+  ReelInput input;
   ItemStack bait=ItemStack.EMPTY;
   Tension fish;
   int bonus;
@@ -113,6 +111,7 @@ public final class Reel {
   var d=season(p,number);r.old=d.getInt("run");d.putInt("run",0);
   int kind=Math.max(0,Temperaments.profile(species));
   r.fish=new Tension(kind,p.getRandom().nextInt(),r.bonus);
+  r.input=new ReelInput(r.fish);
  }
  static void send(ServerPlayer p,View v){PacketDistributor.sendToPlayer(p,v);}
  public static boolean noPacks(Object player){
@@ -137,10 +136,8 @@ public final class Reel {
   if(r.fish==null){if(++r.age>40)pending.remove(p.getUUID());return;}
   var f=r.fish;
   if(!r.sent){r.sent=true;send(p,new View(r.id,f.kind,f.seed,r.old,r.bonus));return;}
-  if(!r.active && ++r.wait<=35)return;
-  r.active=true;
-  f.step(r.hold);
-  if(f.age>=f.length)finish(p,r,Tension.grade(f.good,f.length));
+  int grade=r.input.grade(f,++r.elapsed);
+  if(grade>=0)finish(p,r,grade);
  }
  static void finish(ServerPlayer p,Round r,int grade){
   if(!pending.remove(p.getUUID(),r))return;

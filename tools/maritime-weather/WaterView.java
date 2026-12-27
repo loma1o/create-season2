@@ -28,4 +28,13 @@ public final class WaterView {
         float height=(float)(4.0+2.0*Math.abs(amplitude));
         return !planes.testAab(px-1.5f,py-2,pz-1.5f,px+1.5f,py+height,pz+1.5f);
     }
+
+    /** The native column probe starts at min(cameraY, sea + 16) + 8. Keep
+     * generous margins for foam, current streaks and wave crests. */
+    public boolean belowView(int sea, int bottom, double range, double amplitude) {
+        if (!valid || eye < sea + 64 || !Double.isFinite(range) || !Double.isFinite(amplitude)) return false;
+        float radius = (float)Math.max(56, range) + 16;
+        float high = (float)(sea + 40 + 2 * Math.abs(amplitude) - eye);
+        return high < 0 && !planes.testAab(-radius, (float)(bottom - 16 - eye), -radius, radius, high, radius);
+    }
 }
