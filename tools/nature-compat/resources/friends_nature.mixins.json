@@ -45,6 +45,7 @@
     "CaveRadiusMixin",
     "SpiderPursuitMixin",
     "BoatTabMixin",
+    "ChestVehicleMixin",
     "HabitatMixin",
     "StackMixin",
     "EnchanterMixin",

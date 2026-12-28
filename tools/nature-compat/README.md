@@ -6,7 +6,11 @@ Mimicry 1.0.0 asks for both heightmaps while searching for the pair of structure
 
 To compare placement, start one fresh creative world with `-Dfriends.nativeKeepHeights=true` and another without it. Use the same seed, pack, weather and view distance. On seed `-6744942534026538779`, load the starting area around X -7428, Z 3928 before flying east. Compare the structure starts and piece bounds of both Wayside Forge and Sunken Keep in chunk (-438, 242). A previously generated route measures loading from disk.
 
-For Boatload, verify both JEI registration and crafting with vanilla and Nether woods. A missing chest-boat supplier does not invalidate the furnace boat. When testing Steam ’n’ Rails, reload resources while a world is open and verify the five phantom rail sprites refer to the current block atlas.
+For Boatload, verify each JEI chest ingredient against the active crafting manager. The two disabled azalea variants from Quark and Caverns & Chasms have no ordinary chest recipe. Ecologics azalea uses the regular chest. Keep Quark's shaped iron minecart recipe. A missing chest-boat supplier does not invalidate the furnace boat.
+
+For the special Ender Chest recipe, test both slot orders and a diagonal layout. An oak boat, a Nether boat, a bamboo raft and a minecart should retain the chest. Dirt, two Ender Chests and the unsupported archwood boat must give no result. Boatload's generic type lookup falls back to oak, so it cannot validate an ingredient on its own.
+
+When testing Steam ’n’ Rails, reload resources while a world is open and verify the five phantom rail sprites refer to the current block atlas.
 
 ## Inventory and land in Test 0.7.19
 
