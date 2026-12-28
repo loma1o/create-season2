@@ -12,7 +12,7 @@ import jdk.internal.org.objectweb.asm.*;
  * Does not start Minecraft, edit worlds, fetch files, or redistribute mod JARs.
  */
 public final class FriendsServerRepair {
-    private static final String VERSION = "1.0.0";
+    private static final String VERSION = "1.1.0";
     private static final String BCLIB = "org/betterx/bclib/api/v2/datafixer/DataFixerAPI.class";
     private static final String FIX_DESC = "(Ljava/io/File;Ljava/lang/String;ZLjava/util/function/Consumer;Lnet/minecraft/world/level/storage/LevelStorageSource$LevelStorageAccess;)Z";
 
@@ -24,6 +24,36 @@ public final class FriendsServerRepair {
     }
     private static String sha(byte[] bytes) throws Exception {
         return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
+    }
+    private record Replacement(String target, byte[] bytes) {}
+    private record Patch(String sourceHash, String mode, List<Replacement> replacements, String fingerprint) {}
+
+    // Keep the identity independent of other JARs and of this entry's position.
+    // Bump the relevant mode revision when changing a code-only transformation.
+    private static Patch readPatch(Properties plan, int index) throws Exception {
+        String prefix = "patch." + index + ".";
+        String sourceHash = plan.getProperty(prefix + "sha256");
+        String mode = plan.getProperty(prefix + "mode", "");
+        List<Replacement> replacements = new ArrayList<>();
+        ByteArrayOutputStream identity = new ByteArrayOutputStream();
+        try (DataOutputStream out = new DataOutputStream(identity)) {
+            out.writeUTF(sourceHash);
+            out.writeUTF(mode);
+            out.writeInt(switch (mode) { case "bclib", "cloud" -> 1; default -> 0; });
+            int count = Integer.parseInt(plan.getProperty(prefix + "count", "0"));
+            for (int n = 0; n < count; n++) {
+                String target = plan.getProperty(prefix + "replace." + n);
+                byte[] bytes = resource("replacement/" + index + "/" + n);
+                replacements.add(new Replacement(target, bytes));
+                out.writeUTF(target);
+                out.writeUTF(sha(bytes));
+            }
+        }
+        return new Patch(sourceHash, mode, replacements, sha(identity.toByteArray()));
+    }
+
+    private static IOException unexpectedJar(String name) {
+        return new IOException("Unexpected JAR version/local edits; not modified: " + name);
     }
     private static Map<String, byte[]> unzip(byte[] bytes) throws IOException {
         Map<String, byte[]> entries = new TreeMap<>();
@@ -131,7 +161,6 @@ public final class FriendsServerRepair {
             if (lock == null) throw new IOException("Another repair is active");
             checkWorldStopped(data);
             byte[] rawPlan = resource("plan.properties");
-            String planHash = sha(rawPlan);
             Properties plan = new Properties();
             plan.load(new ByteArrayInputStream(rawPlan));
             Properties state = new Properties();
@@ -144,22 +173,31 @@ public final class FriendsServerRepair {
                 if (!Path.of(name).getFileName().toString().equals(name)) throw new IOException("Invalid JAR basename");
                 Path path = mods.resolve(name);
                 if (!Files.exists(path)) { System.out.println("[Friends repair] Not installed, skipped: " + name); continue; }
-                byte[] original = Files.readAllBytes(path);
-                String originalHash = sha(original);
-                if (originalHash.equals(state.getProperty(name + ".patched")) && planHash.equals(state.getProperty(name + ".plan"))) {
+                Patch patch = readPatch(plan, i);
+                byte[] installed = Files.readAllBytes(path);
+                String installedHash = sha(installed);
+                String previousPlan = state.getProperty(name + ".plan");
+                boolean recorded = previousPlan != null && installedHash.equals(state.getProperty(name + ".patched"));
+                if (recorded && patch.fingerprint().equals(previousPlan)) {
                     System.out.println("[Friends repair] Already verified: " + name);
                     continue;
                 }
-                if (!originalHash.equals(plan.getProperty(prefix + "sha256"))) throw new IOException("Unexpected JAR version/local edits; not modified: " + name);
+                // Older releases stored a single plan hash for every mod. Rebuild
+                // from the pinned original, never by patching a patched file.
+                Path backup = repair.resolve(patch.sourceHash() + ".jar");
+                boolean pristine = installedHash.equals(patch.sourceHash());
+                byte[] original = installed;
+                if (!pristine) {
+                    if (!Files.isRegularFile(backup, LinkOption.NOFOLLOW_LINKS)) throw unexpectedJar(name);
+                    original = Files.readAllBytes(backup);
+                    if (!sha(original).equals(patch.sourceHash())) throw new IOException("Backup hash mismatch: " + name);
+                }
                 Map<String, byte[]> entries = unzip(original);
                 if (entries.keySet().stream().anyMatch(k -> k.startsWith("META-INF/") && k.matches(".*\\.(SF|RSA|DSA)")))
                     throw new IOException("Signed JAR needs separate review: " + name);
-                int replacements = Integer.parseInt(plan.getProperty(prefix + "count", "0"));
-                for (int n = 0; n < replacements; n++) {
-                    String target = plan.getProperty(prefix + "replace." + n);
-                    replace(entries, target, resource("replacement/" + i + "/" + n));
-                }
-                String mode = plan.getProperty(prefix + "mode", "");
+                for (Replacement replacement : patch.replacements())
+                    replace(entries, replacement.target(), replacement.bytes());
+                String mode = patch.mode();
                 if (mode.equals("bclib")) {
                     entries.put(BCLIB, guardNewWorld(entries.get(BCLIB)));
                 } else if (mode.equals("cloud")) {
@@ -169,16 +207,26 @@ public final class FriendsServerRepair {
                     entries.put(key + "avaritia_no_consume_catalyst_shaped.rpml", template.replace("minecraft:crafting_shaped", "avaritia:no_consume_catalyst_shaped").getBytes(StandardCharsets.UTF_8));
                 }
                 byte[] changed = zip(entries);
-                Path backup = repair.resolve(originalHash + ".jar");
-                if (!Files.exists(backup)) atomicWrite(backup, original);
-                if (!sha(Files.readAllBytes(backup)).equals(originalHash)) throw new IOException("Backup hash mismatch");
-                atomicWrite(path, changed);
-                state.setProperty(name + ".patched", sha(changed));
-                state.setProperty(name + ".plan", planHash);
+                String changedHash = sha(changed);
+                boolean sameOutput = installedHash.equals(changedHash);
+                // An interrupted state write is recoverable only when the file
+                // exactly matches the result rebuilt from the verified backup.
+                if (!pristine && !recorded && !sameOutput) throw unexpectedJar(name);
+                if (pristine) {
+                    if (!Files.exists(backup)) atomicWrite(backup, original);
+                    if (!Files.isRegularFile(backup, LinkOption.NOFOLLOW_LINKS) ||
+                            !sha(Files.readAllBytes(backup)).equals(patch.sourceHash()))
+                        throw new IOException("Backup hash mismatch: " + name);
+                }
+                if (!sameOutput) atomicWrite(path, changed);
+                state.setProperty(name + ".patched", changedHash);
+                state.setProperty(name + ".plan", patch.fingerprint());
                 ByteArrayOutputStream stateBytes = new ByteArrayOutputStream();
                 state.store(stateBytes, "Friends server repair " + VERSION + "; original JAR backups are SHA256 named");
                 atomicWrite(statePath, stateBytes.toByteArray());
-                System.out.println("[Friends repair] Repaired and backed up: " + name);
+                String action = pristine ? "Repaired and backed up: " :
+                        sameOutput ? "Revalidated existing repair: " : "Updated from verified backup: ";
+                System.out.println("[Friends repair] " + action + name);
             }
             System.out.println("[Friends repair] Completed; Minecraft has NOT been started by this tool.");
         }

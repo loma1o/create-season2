@@ -5,8 +5,10 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
+import tempfile
 import zipfile
 
 REPO = Path(__file__).resolve().parents[2]
@@ -14,6 +16,68 @@ REPO = Path(__file__).resolve().parents[2]
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def check_repair_upgrade(command, root, patches):
+    """Replay the old shared-plan state and a later one-mod recipe change."""
+    first, second = patches[:2]
+    with tempfile.TemporaryDirectory(dir=root.parent) as temp:
+        here = Path(temp)
+        mods = here / 'mods'
+        repair = here / '.friends-startup-repair'
+        mods.mkdir()
+        repair.mkdir()
+        for item in (first, second):
+            shutil.copyfile(root / 'mods' / item['file'], mods / item['file'])
+            backup = item['sha256'] + '.jar'
+            shutil.copyfile(root / repair.name / backup, repair / backup)
+        state = repair / 'applied.properties'
+        saved = (root / repair.name / state.name).read_bytes()
+        legacy = re.sub(rb'\.plan=[0-9a-f]{64}', b'.plan=' + b'0' * 64, saved)
+        assert saved != legacy
+        state.write_bytes(legacy)
+        path = mods / first['file']
+        original = path.read_bytes()
+        backup = repair / (first['sha256'] + '.jar')
+        source = backup.read_bytes()
+
+        def run(jar=command[-2], error=None):
+            result = subprocess.run([*command[:-2], str(jar), str(here)], capture_output=True, text=True)
+            if error is None:
+                assert result.returncode == 0, result.stderr
+            else:
+                assert result.returncode != 0 and error in result.stderr, result.stderr
+            return result.stdout
+
+        # A previous plan never authorizes overwriting unknown local files.
+        path.write_bytes(original + b'LOCAL-EDIT')
+        run(error='Unexpected JAR version/local edits')
+        assert path.read_bytes() == original + b'LOCAL-EDIT' and state.read_bytes() == legacy
+        path.write_bytes(original)
+        backup.write_bytes(source + b'CORRUPT')
+        run(error='Backup hash mismatch')
+        assert path.read_bytes() == original and state.read_bytes() == legacy
+        backup.write_bytes(source)
+        assert run().count('Revalidated existing repair:') == 2
+        assert path.read_bytes() == original and run().count('Already verified:') == 2
+
+        # A payload-only change must invalidate just its own patch, even
+        # when the filenames and plan.properties are identical.
+        updated = here / 'next.jar'
+        with zipfile.ZipFile(command[-2]) as old, zipfile.ZipFile(updated, 'w') as new:
+            for name in old.namelist():
+                extra = b'\n' if name == 'replacement/0/0' else b''
+                new.writestr(name, old.read(name) + extra)
+        log = run(updated)
+        assert 'Updated from verified backup: ' + first['file'] in log
+        assert 'Already verified: ' + second['file'] in log
+        assert path.read_bytes() != original and backup.read_bytes() == source
+        assert run().count('Updated from verified backup:') == 1
+        assert path.read_bytes() == original
+        # Interruption between replacing a JAR and persisting its state.
+        state.unlink()
+        assert run().count('Revalidated existing repair:') == 2
+        assert path.read_bytes() == original and run().count('Already verified:') == 2
 
 
 def apply(value, operations):
@@ -136,9 +200,12 @@ def validate(fixture, java):
     assert run.returncode != 0 and 'Unexpected JAR version/local edits' in run.stderr
     assert path.read_bytes() == saved + b'UNEXPECTED-LOCAL-EDIT'
     path.write_bytes(saved)
+    check_repair_upgrade(command, root, review['patches'])
     result = {'jsonPatchFiles': patch_count, 'silverOverrides': len(silver), 'pinnedResourcesPatched': count, 'pinnedJarsPatched': len(names),
               'onlyDeclaredJarEntriesChanged': allowed_counts, 'originalJarBackupsVerified': True,
               'repeatRunIdempotent': True, 'packwizRestorationRepaired': True, 'unknownEditsPreservedAndRejected': True,
+              'legacyRepairStateMigrated': True, 'payloadChangeIsolated': True, 'damagedBackupRejected': True,
+              'interruptedStateWriteRecovered': True,
               'nativeBclibAsmAndExecutableGuardCheck': 'passed separately by GuardCheck.java',
               'nativeCloudworksParserCheck': 'passed separately by ParserCheck.java',
               'minecraftStarted': False, 'dockerBuildOrServerAcceptance': 'not performed'}
