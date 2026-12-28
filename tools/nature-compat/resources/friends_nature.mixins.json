@@ -31,6 +31,7 @@
     "GhastGoalsAccess", "DeeperHat", "WhaleWater", "LoadedCrests", "LoadedWind", "LoadedGears", "LoadedFlightTarget", "TemplateImport",
     "LoadedFetch", "LoadedSourceJars",
     "CloudIndexMixin",
+    "HammerRecipeShapeMixin",
     "MawMixin",
     "BroodMixin",
     "FlowerAnimalMixin",

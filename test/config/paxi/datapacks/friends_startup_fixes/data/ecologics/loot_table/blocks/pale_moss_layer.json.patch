@@ -1,0 +1,24 @@
+[
+  {
+    "op": "replace",
+    "path": "/neoforge:conditions",
+    "value": [
+      {
+        "type": "neoforge:mod_loaded",
+        "modid": "farmersdelight"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "ecologics:pale_moss_layer"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "minecraft:pale_moss_block"
+      },
+      {
+        "type": "neoforge:item_exists",
+        "item": "minecraft:pale_moss_carpet"
+      }
+    ]
+  }
+]

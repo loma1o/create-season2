@@ -1,0 +1,12 @@
+[
+  {
+    "op": "test",
+    "path": "/61/source_item",
+    "value": "create_cheese:grana_panado"
+  },
+  {
+    "op": "replace",
+    "path": "/61/source_item",
+    "value": "create_cheese:grana_padano"
+  }
+]

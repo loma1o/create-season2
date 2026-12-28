@@ -312,9 +312,15 @@
     "dndecor:blocks/maroon_velvet_block",
     "dndecor:blocks/navy_cogwheel",
     "dndecor:blocks/verdant_small_deepslate_tiles",
-    "dndecor:blocks/solid_mint_container"
+    "dndecor:blocks/solid_mint_container",
+    "ecologics:blocks/pale_moss_layer",
+    "caverns_and_chasms:blocks/resin_brick"
   ],
   "other_repairs": [
+    "data/relaxed_aoc/diet/foods/ingredients.json",
+    "data/thaumaturge/data_maps/block/smelter_stats.json",
+    "data/neoforge/data_maps/block/oxidizables.json",
+    "data/neoforge/data_maps/block/waxables.json",
     "data/minecraft/advancement/wander_add_map.json",
     "data/minecraft/advancement/give_quest_trader_trade.json",
     "data/blueprint/data_maps/dimension/modded_biome_slice_sizes.json",

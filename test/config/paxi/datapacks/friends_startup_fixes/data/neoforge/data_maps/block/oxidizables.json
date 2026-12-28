@@ -1,0 +1,13 @@
+{
+  "values": {
+    "amendments:caverns_and_chasms/wall_copper_lantern": {
+      "next_oxidation_stage": "amendments:caverns_and_chasms/wall_exposed_copper_lantern"
+    },
+    "amendments:caverns_and_chasms/wall_exposed_copper_lantern": {
+      "next_oxidation_stage": "amendments:caverns_and_chasms/wall_weathered_copper_lantern"
+    },
+    "amendments:caverns_and_chasms/wall_weathered_copper_lantern": {
+      "next_oxidation_stage": "amendments:caverns_and_chasms/wall_oxidized_copper_lantern"
+    }
+  }
+}

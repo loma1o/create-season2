@@ -17,6 +17,14 @@
         "path": "^data_maps/dimension/modded_biome_slice_sizes\\.json$"
       },
       {
+        "namespace": "^thaumadds$",
+        "path": "^data_maps/block/smelter_stats\\.json$"
+      },
+      {
+        "namespace": "^amendments$",
+        "path": "^data_maps/block/(?:oxidizables|waxables)\\.json$"
+      },
+      {
         "namespace": "^arsdelight$",
         "path": "^recipe/cooking/(?:(?:dawnberry|lightchee)_(?:hornbeer|jelly|tea)|neutralized_(?:dawnberry|lightchee)_jam|skittle_stew)\\.json$"
       }

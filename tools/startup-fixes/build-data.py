@@ -30,6 +30,19 @@ def build(fixture):
               for kind_id in values}
     extras = {'data/minecraft/advancement/wander_add_map.json', 'data/minecraft/advancement/give_quest_trader_trade.json',
               'data/blueprint/data_maps/dimension/modded_biome_slice_sizes.json'}
+    # These tables ship even on 1.21.1 without Vanilla Backport. Keep the
+    # complete upstream drops if the corresponding items ever become available.
+    winter_tables = {
+        'ecologics:blocks/pale_moss_layer': ('ecologics:pale_moss_layer', 'minecraft:pale_moss_block',
+                                             'minecraft:pale_moss_carpet'),
+        'caverns_and_chasms:blocks/resin_brick': ('minecraft:resin_brick',),
+    }
+    for rid in winter_tables:
+        ns, key = rid.split(':')
+        extras.add(f'data/{ns}/loot_table/{key}.json')
+    smelters = 'data/thaumadds/data_maps/block/smelter_stats.json'
+    extras.add(smelters)
+    lanterns = {}
     for metafile in (REPO / 'test/mods').glob('*.toml'):
         meta = tomllib.loads(metafile.read_text('utf-8'))
         path = Path(jars[meta['filename']])
@@ -52,6 +65,10 @@ def build(fixture):
                 for block in ('copycat_step', 'copycat_catwalk'):
                     name = f'data/copycats/physics_block_properties/{block}.json'
                     raw[name] = json.loads(jar.read(name))
+            if path.name.startswith('caverns_and_chasms-'):
+                for kind in ('oxidizables', 'waxables'):
+                    name = f'data/neoforge/data_maps/block/{kind}.json'
+                    lanterns[kind] = json.loads(jar.read(name))['values']
     # The original failure inventory also contains development serializers
     # removed upstream. Never introduce an orphan patch for a removed recipe.
     retired = {n for n in wanted - raw.keys() if n.startswith('data/gearbox/recipe/')
@@ -161,15 +178,56 @@ def build(fixture):
             value['output'] = {'id': 'createcafe:mana_berries', 'count': 1}
         write(path, value)
 
-    for rid, message in errors['loot_tables'].items():
+    for rid, message in (errors['loot_tables'] | dict.fromkeys(winter_tables, '')).items():
         ns, key = rid.split(':')
         path = f'data/{ns}/loot_table/{key}.json'
         value = copy.deepcopy(raw[path])
-        missing = re.findall(r'Unknown registry key in ResourceKey\[minecraft:root / minecraft:item\]: ([\w:./-]+)', message)
+        if rid in winter_tables:
+            missing = winter_tables[rid]
+            assert all(f'"{item}"' in json.dumps(value['pools']) for item in missing), rid
+        else:
+            missing = re.findall(r'Unknown registry key in ResourceKey\[minecraft:root / minecraft:item\]: ([\w:./-]+)', message)
         assert missing, rid
         condition(value, missing)
         write(path, value)
         report['conditional_loot_tables'].append(rid)
+
+    # This compatibility JAR is a direct packwiz file, not a .pw.toml.
+    # Guard the array position at load time too, so another pack's reordered
+    # food list can never turn an unrelated ingredient into cheese.
+    food_path = 'data/relaxed_aoc/diet/foods/ingredients.json'
+    with zipfile.ZipFile(REPO / 'test/mods/relaxed-aeronautics-compat-1.0.0.jar') as jar:
+        foods = json.loads(jar.read(food_path))
+    wrong, right = 'create_cheese:grana_panado', 'create_cheese:grana_padano'
+    index, = [i for i, food in enumerate(foods) if food['source_item'] == wrong]
+    assert all(food['source_item'] != right for food in foods)
+    field = f'/{index}/source_item'
+    write(food_path + '.patch', [{'op': 'test', 'path': field, 'value': wrong},
+                                 {'op': 'replace', 'path': field, 'value': right}])
+    report['other_repairs'].append(food_path)
+
+    # Data map IDs belong to the registry owner. Only contribute additional
+    # values; the loader merges these resources with the lower-priority maps.
+    assert set(raw[smelters]) == {'values'}
+    assert set(raw[smelters]['values']) == {
+        f'thaumadds:{metal}_smelter' for metal in ('mithrillium', 'adaminite', 'mithminite')}
+    target = smelters.replace('data/thaumadds/', 'data/thaumaturge/')
+    write(target, raw[smelters])
+    report['other_repairs'].append(target)
+
+    # Amendments 2.3.7 publishes these dynamic pairs under its own namespace.
+    # Use the registered wall variants of the pack's Caverns & Chasms lanterns.
+    def wall(block):
+        assert block.startswith('caverns_and_chasms:') and block.endswith('copper_lantern')
+        return 'amendments:caverns_and_chasms/wall_' + block.split(':')[1]
+
+    for kind, field, count in (('oxidizables', 'next_oxidation_stage', 3), ('waxables', 'waxed', 4)):
+        values = {wall(block): {field: wall(data[field])}
+                  for block, data in lanterns[kind].items() if block.endswith('copper_lantern')}
+        assert len(values) == count
+        target = f'data/neoforge/data_maps/block/{kind}.json'
+        write(target, {'values': values})
+        report['other_repairs'].append(target)
 
     for key in ('wander_add_map', 'give_quest_trader_trade'):
         path = f'data/minecraft/advancement/{key}.json'
@@ -208,6 +266,8 @@ def build(fixture):
                          'filter': {'block': [
                              {'namespace': '^idas$', 'path': '^integrated_structure_spawners/dread_citadel\\.json$'},
                              {'namespace': '^blueprint$', 'path': '^data_maps/dimension/modded_biome_slice_sizes\\.json$'},
+                             {'namespace': '^thaumadds$', 'path': '^data_maps/block/smelter_stats\\.json$'},
+                             {'namespace': '^amendments$', 'path': '^data_maps/block/(?:oxidizables|waxables)\\.json$'},
                              {'namespace': '^arsdelight$', 'path': cooking_filter}]}})
     (Path(__file__).parent / 'data-review.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8', newline='\n')
     print(json.dumps({key: len(value) for key, value in report.items() if isinstance(value, list)}))

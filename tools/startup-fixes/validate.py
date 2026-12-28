@@ -88,7 +88,10 @@ def apply(value, operations):
         for key in parts[:-1]:
             target = target[int(key)] if isinstance(target, list) else target[key]
         key = int(parts[-1]) if isinstance(target, list) else parts[-1]
-        if operation['op'] == 'remove':
+        if operation['op'] == 'test':
+            if target[key] != operation['value']:
+                return value
+        elif operation['op'] == 'remove':
             del target[key]
         elif operation['op'] in ('add', 'replace'):
             if operation['op'] == 'replace':
@@ -120,7 +123,52 @@ def validate(fixture, java):
             decoded[name] = result
             count += 1
     patch_count = len(list(output.rglob('*.json.patch')))
-    assert patch_count == 318, patch_count
+    assert patch_count == 321, patch_count
+    for name, items in {
+        'data/ecologics/loot_table/blocks/pale_moss_layer.json': [
+            'ecologics:pale_moss_layer', 'minecraft:pale_moss_block', 'minecraft:pale_moss_carpet'],
+        'data/caverns_and_chasms/loot_table/blocks/resin_brick.json': ['minecraft:resin_brick'],
+    }.items():
+        upstream, = inputs[name]
+        expected = copy.deepcopy(upstream)
+        expected.setdefault('neoforge:conditions', []).extend(
+            {'type': 'neoforge:item_exists', 'item': item} for item in items)
+        assert decoded[name] == expected, name
+    food = 'data/relaxed_aoc/diet/foods/ingredients.json'
+    original, = inputs[food]
+    expected = copy.deepcopy(original)
+    index, = [i for i, row in enumerate(original) if row['source_item'] == 'create_cheese:grana_panado']
+    with zipfile.ZipFile(next(p for p in jars.values() if Path(p).name.startswith('create_cheese_factory-'))) as jar:
+        cheese = json.loads(jar.read('data/create_cheese/recipe/grana_padano_recipe.json'))['output']['id']
+    assert cheese == 'create_cheese:grana_padano'
+    expected[index]['source_item'] = cheese
+    assert decoded[food] == expected and sum(x['source_item'] == cheese for x in expected) == 1
+    reordered = list(reversed(original))
+    assert apply(reordered, json.loads((output / (food + '.patch')).read_text('utf-8'))) == reordered
+    def data_map(owner, kind):
+        path = output / f'data/{owner}/data_maps/block/{kind}.json'
+        data = json.loads(path.read_text('utf-8'))
+        assert set(data) == {'values'}, path
+        return data['values']
+
+    smelters = data_map('thaumaturge', 'smelter_stats')
+    with zipfile.ZipFile(next(p for p in jars.values() if Path(p).name.startswith('ThaumicAdditions-'))) as jar:
+        assert smelters == json.loads(jar.read('data/thaumadds/data_maps/block/smelter_stats.json'))['values']
+    assert {k: v['smelt_interval'] for k, v in smelters.items()} == {
+        'thaumadds:mithrillium_smelter': 20, 'thaumadds:adaminite_smelter': 10, 'thaumadds:mithminite_smelter': 5}
+    wall = 'amendments:caverns_and_chasms/wall_'
+    lanterns = [wall + stage + 'copper_lantern' for stage in ('', 'exposed_', 'weathered_', 'oxidized_')]
+    assert data_map('neoforge', 'oxidizables') == {
+        a: {'next_oxidation_stage': b} for a, b in zip(lanterns, lanterns[1:])}
+    assert data_map('neoforge', 'waxables') == {
+        key: {'waxed': key.replace(wall, wall + 'waxed_')} for key in lanterns}
+    filters = json.loads((output / 'pack.mcmeta').read_text('utf-8'))['filter']['block']
+    for source, target, kind in [('thaumadds', 'thaumaturge', 'smelter_stats'),
+                                 ('amendments', 'neoforge', 'oxidizables'), ('amendments', 'neoforge', 'waxables')]:
+        for owner in (source, target):
+            filtered = any(re.fullmatch(row['namespace'], owner) and
+                           re.fullmatch(row['path'], f'data_maps/block/{kind}.json') for row in filters)
+            assert filtered == (owner == source)
     # Create Metalwork shadows these Create recipes with disabled conditions.
     # Validate our complete definitions independently of mod ordering.
     silver = list((output / 'data/create/recipe').rglob('*silver*.json'))

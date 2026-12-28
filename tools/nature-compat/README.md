@@ -1,5 +1,11 @@
 # Nature compatibility
 
+## Test 0.8.6
+
+HammerLib 21.1.45 discards the source pattern in `RecipeShape.build`. Preserve the dictionary and rows for the shaped recipe codec while leaving the grid, output and item replacers alone. On a HammerLib upgrade, check the single `Optional.empty()` call in that method and remove the mixin if the upstream builder already retains its data.
+
+Check CloudWorks after a reload for the wrench, six HammerLib gears and eight Thaumic Additions recipes. Compare a 1×2 torch recipe, a 3×1 plate recipe and a 3×3 gear with empty corners. Each must still craft in the same slots and serialize without `Cannot encode unpacked recipe`. The overall Thaumaturge fingerprint warning also includes unrelated recipe types.
+
 ## Test 0.8.1
 
 Mimicry 1.0.0 asks for both heightmaps while searching for the pair of structures. KeepHeights shares a native column traversal and bounds its thread-local cache to one candidate chunk and generator. Only the exact Create Friends 1024 noise profile can skip the empty upper part of the column. Run `python tests/check_keep_router.py <client-mods-directory>` here when updating ReTerraForged or Terralith. If the signature changes, keep the full-height fallback until the density bound has been checked against the new router.
