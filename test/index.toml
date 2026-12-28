@@ -1971,7 +1971,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-maritime-weather.pw.toml"
-hash = "806318944a8501e279a618f85e3d90c2cd833dd79413f5b2621db50029bb4c14"
+hash = "8716c631874e44d177f2b50f712720dbffdcfb5a68494df8fb93c524fde77487"
 metafile = true
 
 [[files]]
@@ -1986,7 +1986,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-russian.pw.toml"
-hash = "df43bd554892c8d6d4fbcb5b023e07ecd8a7049552b3b4d3deae046ee122a430"
+hash = "faab8c035ff2ca2254de6c7e1f9d94c9657ddd578a15a5dc9611a9288cec07e6"
 metafile = true
 
 [[files]]
@@ -4768,7 +4768,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "6ba610798600dbed8c0e92c30c4e82c884ecf27bc6d141e7e20f6b96fba1c18b"
+hash = "47785ac5984a8be7d863e45eee80a8ae28db785b7a88249c662368ddb94fb0ef"
 metafile = true
 
 [[files]]
@@ -7008,7 +7008,7 @@ hash = "d6a6fd8ec2062d4836545e718d6cc5a2ca357ca3affb036338f427c7766a4cee"
 
 [[files]]
 file = "mods/friends-field-guide.pw.toml"
-hash = "f970cf25f617232daa623ad69d9df7239f9a33183089449703e4e6d8fb168512"
+hash = "dd1e032a802d45f9850b747457f9c1ff4598593e250399aadebb2e0d851b3ea0"
 metafile = true
 
 [[files]]
@@ -7274,7 +7274,7 @@ hash = "986cfdc00d213a8afd57cc44a840584ae50336cbcd34cecb1cf7c56396e6ea49"
 
 [[files]]
 file = "config/aeronauticsdiscovery-common.toml"
-hash = "37def84196da94f93a20a76f71b1bf6cb6a3137e8297096cc645a3e3360a3e0c"
+hash = "2120f51a39e44433687a1a6cb26f60b22b004cd7854bb6129b1e05d4197f1a1a"
 
 [[files]]
 file = "config/paxi/datapacks/friends_airways/data/aeronauticsdiscovery/flyover_events/airplane.json"

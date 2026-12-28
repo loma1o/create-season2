@@ -33,5 +33,8 @@
   "filled_map.friends.nova_structures.creeping_crypt": "Карта заросшего склепа",
   "filled_map.friends.nova_structures.conduit_ruin": "Карта руин морского источника",
   "filled_map.friends.nova_structures.illager_manor": "Карта усадьбы разбойников",
-  "filled_map.friends.nova_structures.shrine_tower": "Карта башни-святилища"
+  "filled_map.friends.nova_structures.shrine_tower": "Карта башни-святилища",
+  "friends.occult.tag_any": "Любой блок из %s",
+  "filled_map.friends.minecraft.jungle_pyramid": "Карта храма в джунглях",
+  "filled_map.friends.minecraft.trial_chambers": "Карта камер испытаний"
 }

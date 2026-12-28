@@ -20,5 +20,6 @@
   "friends.depth.redstone_ore": "Redstone",
   "friends.depth.diamond_ore": "Diamond",
   "friends.depth.mithril_ore": "Mithril",
-  "friends.depth.platinum_ore": "Platinum"
+  "friends.depth.platinum_ore": "Platinum",
+  "friends.occult.tag_any": "Any %s"
 }

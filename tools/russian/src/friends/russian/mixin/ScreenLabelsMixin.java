@@ -134,6 +134,8 @@ import org.spongepowered.asm.mixin.injection.At;
         "io.github.bonsaistudi0s.crittersandcompanions.common.config.CACCommonConfig$GrapplingHookConfig",
         "io.github.bonsaistudi0s.crittersandcompanions.common.config.CACCommonConfig$NecklaceConfig",
         "io.github.bonsaistudi0s.crittersandcompanions.common.config.CACCommonConfig$SpawningConfig",
+        "io.github.irishgreencitrus.occultengineering.content.block.pentacle_altar.PentacleAltarScreen",
+        "io.github.irishgreencitrus.occultengineering.content.item.MechanicalGuideItem",
         "me.shedaniel.clothconfig2.gui.entries.DropdownBoxEntry$DefaultSelectionTopCellElement",
         "mezz.jei.gui.recipes.RecipesGui",
         "moth.boxxed.panels.content.paintbrush.PaintWheelScreen",

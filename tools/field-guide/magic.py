@@ -49,7 +49,7 @@ p('Алмазы из камня',
 
 entry('07.4', 'Occultism', 'occultism:dictionary_of_spirits')
 p('Работа для духов',
-  'Духи могут дробить руду, переносить добычу и обслуживать общее хранилище с доступом на расстоянии.\n\nКто откликнется на призыв, зависит от рисунка пентакля и подношений.')
+  'Духи могут дробить руду, переносить добычу и обслуживать общее хранилище с доступом на расстоянии.\n\nКто откликнется на призыв, зависит от рисунка пентакля и подношений.\n\n[>07.7|Автоматизация с Create]')
 p('Ритуалы',
   '[occultism:dictionary_of_spirits|Словарь духов] показывает подношения и проекцию пентакля.\n\nВ [ars_nouveau:enchanting_apparatus|чарующем аппарате] из [ars_nouveau:source_gem|камня истока], трёх эссенций и 500 единиц истока получается [occultism:spirit_attuned_gem|камень духов] для ритуалов.')
 
@@ -68,3 +68,13 @@ p('Ночная торговля',
   'За [create_thaumaturgy:pech_trading_depot|прилавком] нужно [create:red_seat|сиденье]. Ночью печ заметит ценность на подносе за 8 блоков. Приручённый печ обменивает по предмету раз в 30 секунд, если забирать плату. Дикий может просто присвоить товар.')
 p('Новые исследования',
   'Thaumic Additions расширяет [thaumaturge:thaumonomicon|Таумономикон]. Например, исследование [thaumadds:essentia_combiner|смешивателя эссенции] открывает путь к [thaumadds:entity_summoner|призывателю существ], а изучение мифриллия понадобится для [thaumadds:wormhole_mirror|зеркала червоточины].')
+
+entry('07.7', 'Духи и Create', 'occultengineering:encyclopedia_of_souls')
+p('Магия на фабрике',
+  '[occultengineering:mechanical_chamber|Механическая камера] позволяет автоматизировать ритуалы [>07.4|Occultism].\n\n[occultengineering:encyclopedia_of_souls|Энциклопедия душ] показывает, как подать подношения [create:mechanical_arm|механической рукой].')
+p('Связывание',
+  'При нагреве [create:mechanical_mixer|смешиватель] превращает [occultism:datura|плод демонического сна] и 100 mB воды в 100 mB [occultengineering:spirit_solution_bucket|духовного раствора].\n\n[create:spout|Дозатор] тратит по 25 mB на [occultism:book_of_binding_foliot|книгу связывания]. Одной порции хватает на четыре книги.')
+p('Выход пыли',
+  '[occultengineering:mechanical_pulverizer|Измельчитель] даёт **2** порции пыли из куска [raw_iron|необработанного железа].\n\nС улучшением [occultengineering:mechanical_upgrade_djinni|джинна] или [occultengineering:mechanical_upgrade_afrit|ифрита] выйдет **3** порции, а с [occultengineering:mechanical_upgrade_marid|маридом] уже **4**. При 64 об/мин ифрит вдвое быстрее джинна.')
+p('Флогипорт',
+  '[occultengineering:phlogiport|Флогипорт] доставляет посылки в радиусе **128 блоков** в том же измерении. Чанк приёмника должен быть загружен.\n\nЕсли адреса совпадают, получатель выбирается наугад.', anchor='parcel')
