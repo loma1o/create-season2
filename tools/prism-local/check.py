@@ -35,6 +35,14 @@ def exercise(bundle, prism, work):
         for name in base.namelist():
             data = z.read(name)
             if name == 'instance.cfg':
+                lines = data.splitlines()
+                commands = [line for line in lines if line.startswith(b'PreLaunchCommand=')]
+                check(commands == [b'PreLaunchCommand="$INST_JAVA" -jar packwiz-installer-bootstrap.jar '
+                                    b'--bootstrap-no-update https://loma1o.github.io/create-season2/test/pack.toml'],
+                      'Expected graphical packwiz with pinned installer and Test feed')
+                check({b'OverrideCommands=true', b'OverrideConsole=true', b'ShowConsole=false',
+                       b'ShowConsoleOnError=true', b'LogPrePostOutput=true'}.issubset(lines),
+                      'Expected Prism startup log to be hidden unless an error occurs')
                 data = data.replace(PROFILE_SUFFIX, b'')
             check(data == base.read(name), name)
         meta = json.loads(z.read(PROFILE))
