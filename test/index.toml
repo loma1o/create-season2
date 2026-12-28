@@ -1961,7 +1961,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-controls.pw.toml"
-hash = "2b501889ee29a870cd5bd9aa564cd16f40d94b62cbbe924f9d1619572677e48b"
+hash = "bcf7dfaf82ad4949db18f624cff4abff33810b8dc6ea369ae2108b37b7bf7af5"
 metafile = true
 
 [[files]]
