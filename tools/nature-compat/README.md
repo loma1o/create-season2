@@ -1,5 +1,13 @@
 # Nature compatibility
 
+## Test 0.8.1
+
+Mimicry 1.0.0 asks for both heightmaps while searching for the pair of structures. KeepHeights shares a native column traversal and bounds its thread-local cache to one candidate chunk and generator. Only the exact Create Friends 1024 noise profile can skip the empty upper part of the column. Run `python tests/check_keep_router.py <client-mods-directory>` here when updating ReTerraForged or Terralith. If the signature changes, keep the full-height fallback until the density bound has been checked against the new router.
+
+To compare placement, start one fresh creative world with `-Dfriends.nativeKeepHeights=true` and another without it. Use the same seed, pack, weather and view distance. On seed `-6744942534026538779`, load the starting area around X -7428, Z 3928 before flying east. Compare the structure starts and piece bounds of both Wayside Forge and Sunken Keep in chunk (-438, 242). A previously generated route measures loading from disk.
+
+For Boatload, verify both JEI registration and crafting with vanilla and Nether woods. A missing chest-boat supplier does not invalidate the furnace boat. When testing Steam ’n’ Rails, reload resources while a world is open and verify the five phantom rail sprites refer to the current block atlas.
+
 ## Inventory and land in Test 0.7.19
 
 On the player inventory only, collect native buttons after Architectury and AppleSeed have added theirs. Leave the vanilla recipe toggle beside the crafting grid. FTB still supplies visibility, Shift actions, icons and badge renderers. Use scaled GUI coordinates, keep the text at native size and scale each icon together with its badges. Reflow before rendering to clear invisible controls and the JEI exclusion even when the recipe book skips the inventory widget pass. Preserve the native inventory boundary for drag release over the panel. Keep other container screens unchanged.

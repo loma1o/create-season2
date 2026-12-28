@@ -13,12 +13,12 @@
   },
   "climate": {
     "biomeEdgeShape": {
+      "type": "SIMPLEX",
       "gain": 0.5,
       "lacunarity": 2.65,
       "octaves": 2,
       "scale": 24,
-      "strength": 14,
-      "type": "SIMPLEX"
+      "strength": 14
     },
     "biomeShape": {
       "biomeSize": 320,

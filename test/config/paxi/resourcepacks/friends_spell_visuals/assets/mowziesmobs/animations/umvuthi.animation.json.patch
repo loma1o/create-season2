@@ -1,0 +1,10 @@
+[
+  {"op": "test", "path": "/animations/supernova/bones/leftRing/rotation/0.625/vector/1", "value": "NaN-(math.sin(query.anim_time * 2800) * 3)"},
+  {"op": "replace", "path": "/animations/supernova/bones/leftRing/rotation/0.625/vector/1", "value": "0-(math.sin(query.anim_time * 2800) * 3)"},
+  {"op": "test", "path": "/animations/supernova/bones/leftRing/rotation/1.4583/vector/1", "value": "NaN-(math.sin(query.anim_time * 2800) * 3)"},
+  {"op": "replace", "path": "/animations/supernova/bones/leftRing/rotation/1.4583/vector/1", "value": "0-(math.sin(query.anim_time * 2800) * 3)"},
+  {"op": "test", "path": "/animations/supernova/bones/rightRing/rotation/0.625/vector/1", "value": "-(NaN-(math.sin(query.anim_time * 2800) * 3))"},
+  {"op": "replace", "path": "/animations/supernova/bones/rightRing/rotation/0.625/vector/1", "value": "-(0-(math.sin(query.anim_time * 2800) * 3))"},
+  {"op": "test", "path": "/animations/supernova/bones/rightRing/rotation/1.4583/vector/1", "value": "-(NaN-(math.sin(query.anim_time * 2800) * 3))"},
+  {"op": "replace", "path": "/animations/supernova/bones/rightRing/rotation/1.4583/vector/1", "value": "-(0-(math.sin(query.anim_time * 2800) * 3))"}
+]

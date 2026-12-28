@@ -18,6 +18,13 @@ def build(fixture):
     jars = json.loads((fixture / 'jars.json').read_text('utf-8'))
     errors = json.loads((fixture / 'errors.json').read_text('utf-8'))
     raw = {}
+    # Delightful Creators reads the raw Farmers Delight resources before
+    # NeoForge evaluates mod_loaded. Only the absent Archwood integration
+    # may be hidden. A new jar or any other condition deserves a new audit.
+    optional_cooking = set()
+    cooking_filter = (r'^recipe/cooking/(?:(?:dawnberry|lightchee)_(?:hornbeer|jelly|tea)|'
+                      r'neutralized_(?:dawnberry|lightchee)_jam|skittle_stew)\.json$')
+    assert not any('archwood_good' in name.lower() or 'archwood-good' in name.lower() for name in jars)
     wanted = {f'data/{kind_id.split(":")[0]}/{kind}/{kind_id.split(":")[1]}.json'
               for kind, values in [('recipe', errors['recipes']), ('loot_table', errors['loot_tables'])]
               for kind_id in values}
@@ -32,6 +39,15 @@ def build(fixture):
             for name in set(jar.namelist()) & (wanted | extras):
                 value = json.loads(jar.read(name).decode('utf-8-sig'))
                 raw[name] = value
+            if path.name.startswith('arsdelight-'):
+                for name in jar.namelist():
+                    if not name.startswith('data/arsdelight/recipe/cooking/') or not name.endswith('.json'):
+                        continue
+                    conditions = json.loads(jar.read(name)).get('neoforge:conditions')
+                    needs_archwood = conditions == [{'type': 'neoforge:mod_loaded', 'modid': 'archwood_good'}]
+                    assert bool(re.fullmatch(cooking_filter, name.removeprefix('data/arsdelight/'))) == needs_archwood, name
+                    if needs_archwood:
+                        optional_cooking.add(name)
             if path.name.startswith('aerocopycats-'):
                 for block in ('copycat_step', 'copycat_catwalk'):
                     name = f'data/copycats/physics_block_properties/{block}.json'
@@ -185,11 +201,14 @@ def build(fixture):
     # spawner listener does not implement NeoForge conditions, so filter that
     # exact unused integration resource instead of inventing replacement mobs.
     assert not any('iceandfire' in name.lower() for name in jars)
+    assert len(optional_cooking) == 9
+    report['absent_archwood_recipes'] = sorted(optional_cooking)
     write('pack.mcmeta', {'pack': {'pack_format': 48, 'description': 'Create Friends: pinned startup data repairs'},
                          'patched': {'format_version': 1},
                          'filter': {'block': [
                              {'namespace': '^idas$', 'path': '^integrated_structure_spawners/dread_citadel\\.json$'},
-                             {'namespace': '^blueprint$', 'path': '^data_maps/dimension/modded_biome_slice_sizes\\.json$'}]}})
+                             {'namespace': '^blueprint$', 'path': '^data_maps/dimension/modded_biome_slice_sizes\\.json$'},
+                             {'namespace': '^arsdelight$', 'path': cooking_filter}]}})
     (Path(__file__).parent / 'data-review.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8', newline='\n')
     print(json.dumps({key: len(value) for key, value in report.items() if isinstance(value, list)}))
 

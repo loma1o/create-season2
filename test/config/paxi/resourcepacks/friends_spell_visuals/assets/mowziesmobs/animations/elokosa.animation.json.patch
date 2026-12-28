@@ -1,0 +1,8 @@
+[
+  {"op": "test", "path": "/animations/attack_single/bones/tuft1/rotation/0.6/vector/0", "value": "27.5+Math.cos((query.anim_time - 0.5) * 180) * -4 -NaN"},
+  {"op": "replace", "path": "/animations/attack_single/bones/tuft1/rotation/0.6/vector/0", "value": "27.5+Math.cos((query.anim_time - 0.5) * 180) * -4 -0"},
+  {"op": "test", "path": "/animations/attack_single/bones/tuft2/rotation/0.6/vector/0", "value": "40+Math.cos((query.anim_time - 0.75) * 180) * -4 -NaN"},
+  {"op": "replace", "path": "/animations/attack_single/bones/tuft2/rotation/0.6/vector/0", "value": "40+Math.cos((query.anim_time - 0.75) * 180) * -4 -0"},
+  {"op": "test", "path": "/animations/attack_single/bones/tuft3/rotation/0.6/vector/0", "value": "20+Math.cos((query.anim_time - 1) * 180) * -4 -NaN"},
+  {"op": "replace", "path": "/animations/attack_single/bones/tuft3/rotation/0.6/vector/0", "value": "20+Math.cos((query.anim_time - 1) * 180) * -4 -0"}
+]

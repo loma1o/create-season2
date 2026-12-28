@@ -1,0 +1,6 @@
+[
+  {"op": "test", "path": "/animations/attack/bones/right_arm/rotation/0.8333/vector/0", "value": "-"},
+  {"op": "replace", "path": "/animations/attack/bones/right_arm/rotation/0.8333/vector/0", "value": -81},
+  {"op": "test", "path": "/animations/attack/bones/left_arm/rotation/0.8333/vector/0", "value": "-"},
+  {"op": "replace", "path": "/animations/attack/bones/left_arm/rotation/0.8333/vector/0", "value": -85}
+]

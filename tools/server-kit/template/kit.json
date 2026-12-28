@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "kitVersion": "1.2.0",
-  "baselinePackVersion": "0.8.0",
+  "kitVersion": "1.2.1",
+  "baselinePackVersion": "0.8.1",
   "minecraft": "1.21.1",
   "neoforge": "21.1.268",
   "packUrl": "https://loma1o.github.io/create-season2/test/pack.toml",
@@ -11,7 +11,7 @@
   "packwizSha256": "c9f646908d340d84773948a9a7d98bc1dae250d35e1016dc6e2b8459760b5598",
   "neoforgeUrl": "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.268/neoforge-21.1.268-installer.jar",
   "neoforgeSha256": "6e9da1f350ab34b303ebdec2d446389bd176632d84b61f7ba52eb5a80086c8ff",
-  "worldPresetSha256": "0fec0ff189ea000adb9af8bcab2d3ed789af839a337c646eea06cd030a30c6ba",
-  "presetSourceSha256": "8707ada95d95d18432eb7c041e8a088641dee1b24cc1e4ac4a8c2dacf121dfab",
+  "worldPresetSha256": "15f5b0b8d831f1e663cf09e82920fe319f343179d7f88f210a6bae5ecd05023f",
+  "presetSourceSha256": "30e189fc688fddd409c39ae284ac1f1d89ca24fd202ad74842b82a61bfd4bb69",
   "dedicatedRuntimeTested": false
 }

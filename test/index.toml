@@ -751,7 +751,7 @@ hash = "d8c66b943abb90dc70d148ac860e5b5b40167f9619867c800324a6f4e73c9c4c"
 
 [[files]]
 file = "config/reterraforged/presets/Create Friends 1024.json"
-hash = "8707ada95d95d18432eb7c041e8a088641dee1b24cc1e4ac4a8c2dacf121dfab"
+hash = "30e189fc688fddd409c39ae284ac1f1d89ca24fd202ad74842b82a61bfd4bb69"
 
 [[files]]
 file = "config/sablewaves-maelstroms.properties"
@@ -1971,7 +1971,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-maritime-weather.pw.toml"
-hash = "86c3a5feb5497f965a4e8329ca0126d7671d9567a579bf7ba6d25d2cff0e2f33"
+hash = "a2aea3ae4ce1ff0ac7083279d343a4eb509d940b4aa529100e9e1385cf06b523"
 metafile = true
 
 [[files]]
@@ -1986,7 +1986,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-russian.pw.toml"
-hash = "8f426764b7436387fb1c8688faca1a683f7b60801a4e84163477a861ce45dda8"
+hash = "6b8d70511e062aacff3a62d4c3ff2e136364324d7374e59084be1de798d1e622"
 metafile = true
 
 [[files]]
@@ -4053,7 +4053,7 @@ hash = "af496603ccb4abdc485fce410edebc8a89dfb5774d6a60b9b81154558e99aa79"
 
 [[files]]
 file = "config/paxi/datapacks/friends_startup_fixes/pack.mcmeta"
-hash = "e04e9ce76506d88d86a073b11976375aa9344454339d49baa871efea1cb2fdd0"
+hash = "4dff08a9158a1c851c32d7b181557e6a1eced3485b81d1236ada43cdf2d6072c"
 
 [[files]]
 file = "config/immersive_armors.json"
@@ -4768,7 +4768,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "776bc5f6cee080355b93d27f23d4839395b703ed2e33c2937818ac2eb58606a1"
+hash = "1aa9865400e68d16aab625c959cc9e98f72dc77cf38d69c3550eeca33d7a4ef3"
 metafile = true
 
 [[files]]
@@ -7025,7 +7025,7 @@ hash = "1147ee598eb35ec5df379da7683f59421ad71418e8520b897cc219b705e59351"
 
 [[files]]
 file = "config/paxi/datapacks/create-friends-1024.pw.toml"
-hash = "3f7dab85f6e1411f6965eeb6915eefe2a05b8b6519c88b65bc8b0201dd471775"
+hash = "91589f61c360f4bc57d6bdee511a2f0456718b1ef918a255fe1aa0175169aab7"
 metafile = true
 
 [[files]]
@@ -7158,7 +7158,7 @@ hash = "52895a52db78ddac7aa4205d7480eab50607d4afc737812daf1255d419bf27f2"
 
 [[files]]
 file = "config/paxi/resourcepacks/friends_spell_visuals/pack.mcmeta"
-hash = "d554d135b9c173214134491befbd6a4c44d0a9c744792c34a4575ff38705461d"
+hash = "a5b0a3afabe948a01deac4e7c88133aa96113c58de8619e8c4b409f7455b6f77"
 
 [[files]]
 file = "config/sound_physics_aeronautics/soundphysics.properties"
@@ -7227,3 +7227,47 @@ metafile = true
 file = "mods/thaumic-additions.pw.toml"
 hash = "a0e9a026cdc2d9154afe3598dcd90d025aa4b901c43d556255dab11add9a6778"
 metafile = true
+
+[[files]]
+file = "config/paxi/resourcepacks/friends_spell_visuals/assets/born_in_chaos_v1/animations/babyskeleton.animation.json.patch"
+hash = "fc97a8fee9b032c74d96668f37f080a16ac954171f3082800ca21d4e5c48b438"
+
+[[files]]
+file = "config/paxi/resourcepacks/friends_spell_visuals/assets/born_in_chaos_v1/animations/babyskeletondeamon.animation.json.patch"
+hash = "fc97a8fee9b032c74d96668f37f080a16ac954171f3082800ca21d4e5c48b438"
+
+[[files]]
+file = "config/paxi/resourcepacks/friends_spell_visuals/assets/born_in_chaos_v1/animations/boneimp.animation.json.patch"
+hash = "fc97a8fee9b032c74d96668f37f080a16ac954171f3082800ca21d4e5c48b438"
+
+[[files]]
+file = "config/paxi/resourcepacks/friends_spell_visuals/assets/born_in_chaos_v1/animations/scarletpersecutor.animation.json.patch"
+hash = "bea23f189ccf1eeb762ba2880718ee885e4c6aa25a5b2f71db39cafada4cd1a0"
+
+[[files]]
+file = "config/paxi/resourcepacks/friends_spell_visuals/assets/botania/patchouli_books/lexicon/en_us/entries/generating_flowers/asgardandelion.json.patch"
+hash = "52dddc0f0c2ad49f56007b0b1ca6671d6bba69cbf270783e9181c5574e2d8cf8"
+
+[[files]]
+file = "config/paxi/resourcepacks/friends_spell_visuals/assets/botania/patchouli_books/lexicon/en_us/entries/modules/asgard_module.json.patch"
+hash = "52dddc0f0c2ad49f56007b0b1ca6671d6bba69cbf270783e9181c5574e2d8cf8"
+
+[[files]]
+file = "config/paxi/resourcepacks/friends_spell_visuals/assets/crittersandcompanions/animations/entity/baby_snail.animation.json.patch"
+hash = "ce30c36c74278e7e8e961b064b4adfd2fbf113d152d546ccc291eb02b56ece52"
+
+[[files]]
+file = "config/paxi/resourcepacks/friends_spell_visuals/assets/hexcasting/patchouli_books/thehexbook/en_us/entries/patterns/great_spells/zeniths.json.patch"
+hash = "42be83dac7ca93736cba5c3274961e3a364b8328480d0651773adbbc7ad00ca2"
+
+[[files]]
+file = "config/paxi/resourcepacks/friends_spell_visuals/assets/hexcasting/patchouli_books/thehexbook/en_us/entries/patterns/spells/nadirs.json.patch"
+hash = "66257163dc39c8ffab85fd6ffbf73f581e3f343321100ea70fcbaa052d271985"
+
+[[files]]
+file = "config/paxi/resourcepacks/friends_spell_visuals/assets/mowziesmobs/animations/elokosa.animation.json.patch"
+hash = "3f9cf7e31d8de7e32266d84c1ef1b20222b8d2b1c6f8a8ed74321174bedcecba"
+
+[[files]]
+file = "config/paxi/resourcepacks/friends_spell_visuals/assets/mowziesmobs/animations/umvuthi.animation.json.patch"
+hash = "986cfdc00d213a8afd57cc44a840584ae50336cbcd34cecb1cf7c56396e6ea49"

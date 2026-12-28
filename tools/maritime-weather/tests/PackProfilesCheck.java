@@ -97,7 +97,7 @@ public final class PackProfilesCheck {
             }
             for(String option:List.of("T_VIBRANCE 1.20,T_SATURATION 1.15,TM_CONTRAST 1.10,TM_EXPOSURE 1.05",
                     "COLOR_SCHEME 6,AOSTEPS 3,REFLECTION_SLIDER 1,BLOOM_SAMPLES 2.0,CLOUD_VOL_STYLE 1",
-                    "GRADE_CONTRAST   1.08,GRADE_TEAL_SAT_BOOST 0.30,GRADE_ORANGE_SAT_BOOST 0.20,RAIN_OPACITY 0.43,CLOUDS_CUMULUS_DENSITY 1.15",
+                    "GRADE_CONTRAST   1.08,GRADE_TEAL_SAT_BOOST 0.30,GRADE_ORANGE_SAT_BOOST 0.20,RAIN_OPACITY 0.43,CLOUDS_CUMULUS_DENSITY 1.15,CLOUDS_CUMULUS_ALTITUDE 1200.0,CLOUDS_SCALE 3.0",
                     "NORMAL_STRENGTH 6.0,NORMAL_THRESHOLD 0.10,FLOODFILL_BRIGHTNESS 1.25,FLOODFILL_RADIUS 1.3,BLOOM_STRENGTH_OVERWORLD 0.75").get(i).split(","))
                 if(!defaults.contains("#define "+option+" "))throw new AssertionError(file+" "+option);
             String source=new String(zip.getInputStream(zip.getEntry("shaders/shaders.properties")).readAllBytes(),StandardCharsets.ISO_8859_1);

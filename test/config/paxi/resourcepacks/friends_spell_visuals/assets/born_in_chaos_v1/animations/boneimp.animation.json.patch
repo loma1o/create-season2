@@ -1,0 +1,4 @@
+[
+  {"op": "test", "path": "/animations/idle/bones/tail/rotation/4.0/vector/1", "value": "-"},
+  {"op": "replace", "path": "/animations/idle/bones/tail/rotation/4.0/vector/1", "value": 0}
+]

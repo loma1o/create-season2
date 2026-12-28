@@ -1,0 +1,4 @@
+[
+  {"op": "test", "path": "/icon", "value": "botania:asgardandelion"},
+  {"op": "replace", "path": "/icon", "value": "botania:textures/block/asgardandelion.png"}
+]

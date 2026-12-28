@@ -15,6 +15,10 @@
       {
         "namespace": "^blueprint$",
         "path": "^data_maps/dimension/modded_biome_slice_sizes\\.json$"
+      },
+      {
+        "namespace": "^arsdelight$",
+        "path": "^recipe/cooking/(?:(?:dawnberry|lightchee)_(?:hornbeer|jelly|tea)|neutralized_(?:dawnberry|lightchee)_jam|skittle_stew)\\.json$"
       }
     ]
   }

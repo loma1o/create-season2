@@ -43,6 +43,8 @@ function New-Case([string]$Name) {
     $script:fixturePack = Join-Path $root 'fixture-pack.toml'
     Copy-Item -LiteralPath (Join-Path $repo 'test/pack.toml') -Destination $fixturePack
     $script:fixturePreset = Join-Path $root 'fixture-preset.json'
+    $script:fixturePin = Join-Path $root 'fixture-pin.toml'
+    Copy-Item -LiteralPath (Join-Path $repo 'test/config/paxi/datapacks/create-friends-1024.pw.toml') -Destination $fixturePin
     Copy-Item -LiteralPath (Join-Path $repo 'test/config/reterraforged/presets/Create Friends 1024.json') -Destination $fixturePreset
     Write-Utf8 (Join-Path $runtime 'world/level.dat') 'FAKE WORLD - NO MINECRAFT'
     $script:updates = 0
@@ -51,6 +53,7 @@ function Invoke-WebRequest {
     param([switch]$UseBasicParsing, [string]$Uri, [string]$OutFile)
     if ($Uri -like '*pack.toml*') { Copy-Item -LiteralPath $fixturePack -Destination $OutFile -Force }
     elseif ($Uri -like '*Create%20Friends%201024.json*') { Copy-Item -LiteralPath $fixturePreset -Destination $OutFile -Force }
+    elseif ($Uri -like '*create-friends-1024.pw.toml*') { Copy-Item -LiteralPath $fixturePin -Destination $OutFile -Force }
     else { throw "Unexpected network operation blocked by test: $Uri" }
 }
 function Fake-Java {
@@ -104,6 +107,12 @@ New-Case 'preset-change'
 Write-Utf8 $fixturePreset '{}'
 Expect-Failure { Update-Pack } 'preset source changes need new kit'
 Expect ($updates -eq 0) 'preset gate precedes updater'
+
+New-Case 'preset-surface-change'
+Write-Utf8 $fixturePin ('hash = "' + ('0' * 64) + '"')
+Expect-Failure { Update-Pack } 'archive changed with identical preset source'
+Expect ($updates -eq 0) 'archive gate precedes installer'
+Expect (-not (Test-Path -LiteralPath $blockedFile)) 'archive gate does not strand a previously installed pack'
 
 New-Case 'locked-world'
 $session = Join-Path $runtime 'world/session.lock'

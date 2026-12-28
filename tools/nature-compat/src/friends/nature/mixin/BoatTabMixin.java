@@ -15,11 +15,6 @@ abstract class BoatTabMixin {
         target="Lcom/teamabnormals/boatload/core/api/BoatloadBoatType;values()Lcom/google/common/collect/ImmutableList;",
         ordinal=0), require=1, allow=1)
     private static ImmutableList<BoatloadBoatType> friends$chestVariants(ImmutableList<BoatloadBoatType> types) {
-        var visible = ImmutableList.<BoatloadBoatType>builder();
-        for (var type : types) {
-            var chest = type.chestBoat();
-            if (chest != null && chest.get() != null) visible.add(type);
-        }
-        return visible.build();
+        return friends.nature.ChestBoats.available(types, false);
     }
 }

@@ -321,5 +321,16 @@
     "data/copycats/physics_block_properties/copycat_step.json",
     "data/copycats/physics_block_properties/copycat_catwalk.json"
   ],
-  "runtime_verified": false
+  "runtime_verified": false,
+  "absent_archwood_recipes": [
+    "data/arsdelight/recipe/cooking/dawnberry_hornbeer.json",
+    "data/arsdelight/recipe/cooking/dawnberry_jelly.json",
+    "data/arsdelight/recipe/cooking/dawnberry_tea.json",
+    "data/arsdelight/recipe/cooking/lightchee_hornbeer.json",
+    "data/arsdelight/recipe/cooking/lightchee_jelly.json",
+    "data/arsdelight/recipe/cooking/lightchee_tea.json",
+    "data/arsdelight/recipe/cooking/neutralized_dawnberry_jam.json",
+    "data/arsdelight/recipe/cooking/neutralized_lightchee_jam.json",
+    "data/arsdelight/recipe/cooking/skittle_stew.json"
+  ]
 }

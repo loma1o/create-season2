@@ -350,8 +350,10 @@ public final class ShaderVariants {
                     .replace("max0(far - DH_OVERDRAW_DISTANCE - DH_OVERDRAW_FADE_LENGTH)",
                              "max0(friendsEnd - max(1.0, DH_OVERDRAW_FADE_LENGTH))")
                     .replace("max0(far - DH_OVERDRAW_DISTANCE)", "friendsEnd");
-                case "settings.glsl" -> source.replace("#define CLOUDS_CUMULUS_ALTITUDE 1200.0 // [400.0 ",
-                    "#define CLOUDS_CUMULUS_ALTITUDE 448.0 // [400.0 448.0 ")
+                case "settings.glsl" -> source
+                    // Photon multiplies world-space height by this scale. Keep
+                    // the native 1200 m layer clear of our raised Y=144 sea.
+                    .replace("#define CLOUDS_SCALE 10.0 // [1.0 ", "#define CLOUDS_SCALE 3.0 // [1.0 ")
                     .replace("#define BLOCKY_CLOUDS_ALTITUDE 192.0 // [64.0 ",
                         "#define BLOCKY_CLOUDS_ALTITUDE 448.0 // [448.0 64.0 ")
                     .replace("#define GRADE_CONTRAST   1.00 ", "#define GRADE_CONTRAST   1.08 ")

@@ -133,6 +133,16 @@ function Update-Pack([switch]$VerifyFiles) {
     $presetCheck = Join-Path $root 'preset-source.download'
     Invoke-WebRequest -UseBasicParsing -Uri ($presetUrl + $cacheBust) -OutFile $presetCheck
     Assert-Hash $presetCheck $manifest.presetSourceSha256
+    # Identical generator settings can export different biome rules depending
+    # on the loaded mods. Verify the actual server archive before updating.
+    $pinUrl = $manifest.packUrl.Substring(0, $manifest.packUrl.LastIndexOf('/') + 1) + 'config/paxi/datapacks/create-friends-1024.pw.toml'
+    $pinFile = Join-Path $root 'preset-pin.download.toml'
+    Invoke-WebRequest -UseBasicParsing -Uri ($pinUrl + $cacheBust) -OutFile $pinFile
+    $pin = [IO.File]::ReadAllText($pinFile)
+    $hashes = [regex]::Matches($pin, '(?m)^hash\s*=\s*"([0-9a-f]{64})"\s*$')
+    if ($hashes.Count -ne 1 -or $hashes[0].Groups[1].Value -ne $manifest.worldPresetSha256) {
+        throw 'World generation archive changed. Download the matching server kit before updating.'
+    }
     $old = $null
     if (Test-Path -LiteralPath $stateFile) { $old = Get-Content -LiteralPath $stateFile -Raw | ConvertFrom-Json }
     $changed = $null -eq $old -or $old.packHash -ne $packHash

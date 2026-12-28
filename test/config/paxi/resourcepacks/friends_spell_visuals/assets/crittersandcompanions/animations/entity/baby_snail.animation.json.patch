@@ -1,0 +1,14 @@
+[
+  {"op": "test", "path": "/animations/sit/bones/body_2/rotation/vector", "value": ["easeInOutSine", "easeInOutSine", "easeInOutSine"]},
+  {"op": "replace", "path": "/animations/sit/bones/body_2/rotation/vector", "value": [7.5, 0, 0]},
+  {"op": "test", "path": "/animations/sit/bones/body_2/position/vector", "value": ["easeInOutSine", "easeInOutSine", "easeInOutSine"]},
+  {"op": "replace", "path": "/animations/sit/bones/body_2/position/vector", "value": [0, -0.6, -0.6]},
+  {"op": "test", "path": "/animations/sit/bones/left_eye/rotation/vector", "value": ["easeInOutSine", "easeInOutSine", "easeInOutSine"]},
+  {"op": "replace", "path": "/animations/sit/bones/left_eye/rotation/vector", "value": [70, 0, 0]},
+  {"op": "test", "path": "/animations/sit/bones/right_eye/rotation/vector", "value": ["easeInOutSine", "easeInOutSine", "easeInOutSine"]},
+  {"op": "replace", "path": "/animations/sit/bones/right_eye/rotation/vector", "value": [70, 0, 0]},
+  {"op": "test", "path": "/animations/sit/bones/body/position/vector", "value": ["easeInOutSine", "easeInOutSine", "easeInOutSine"]},
+  {"op": "replace", "path": "/animations/sit/bones/body/position/vector", "value": [0, 0, 0]},
+  {"op": "test", "path": "/animations/sit/bones/body/scale/vector", "value": ["easeInOutSine", "easeInOutSine", "easeInOutSine"]},
+  {"op": "replace", "path": "/animations/sit/bones/body/scale/vector", "value": [0, 0, 0]}
+]

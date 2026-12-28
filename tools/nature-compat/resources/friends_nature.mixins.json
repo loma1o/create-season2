@@ -21,6 +21,10 @@
     "DietCurveMixin",
     "AviationUseMixin",
     "CraterLookupMixin",
+    "KeepColumnAccess",
+    "KeepDensity",
+    "KeepSkyMixin",
+    "KeepHeightsMixin",
     "DirectBlockRead", "DirectItemRead",
     "VillagerSearchMixin",
     "FaunaGroups", "GentleForage", "GentlePollination", "QuietPotoo",
@@ -121,6 +125,9 @@
     "defaultRequire": 1
   },
   "client": [
+    "PhantomSpriteMixin",
+    "BoatJeiTypesMixin",
+    "BoatJeiRecipesMixin",
     "InventorySlotBoundary",
     "MapClaimOption",
     "DietInfoMixin",

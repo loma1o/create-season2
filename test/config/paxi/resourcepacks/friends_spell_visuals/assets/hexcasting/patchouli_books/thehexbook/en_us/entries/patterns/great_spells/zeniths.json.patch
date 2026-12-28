@@ -1,0 +1,4 @@
+[
+  {"op": "test", "path": "/icon", "value": "minecraft:potion{Potion:'minecraft:regeneration'}"},
+  {"op": "replace", "path": "/icon", "value": "minecraft:potion[minecraft:potion_contents={potion:\"minecraft:regeneration\"}]"}
+]

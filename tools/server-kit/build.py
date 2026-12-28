@@ -34,8 +34,7 @@ def build(export=None, rtf=None):
     if export:
         with zipfile.ZipFile(export) as jar:
             entries = {name: jar.read(name) for name in jar.namelist() if not name.endswith('/')}
-        zip_bytes(entries, preset_zip)
-    with zipfile.ZipFile(preset_zip) as jar:
+    with zipfile.ZipFile(export or preset_zip) as jar:
         exported = json.loads(jar.read('data/reterraforged/reterraforged/worldgen/preset/preset.json'))
         if exported != json.loads(source.read_text('utf-8')):
             raise ValueError('Native exported preset differs from the current pack. Re-export it; do not silently reuse the default.')
@@ -51,8 +50,18 @@ def build(export=None, rtf=None):
                 if config[field] != exported['surface']['erosion'][source_field]:
                     raise ValueError(f'Preset mismatch in {feature}.{field}')
         noise = json.loads(jar.read('data/minecraft/worldgen/noise_settings/overworld.json'))
+        # A minimal RTF-only export has the same preset JSON but silently
+        # drops the modded surface rules (e.g. White Mesa becomes grass).
+        surface = json.dumps(noise['surface_rule'])
+        if '"terralith:white_mesa"' not in surface or '"terralith:warped_mesa"' not in surface:
+            raise ValueError('Export Create Friends 1024 with Terralith present in the full client.')
         dimension = json.loads(jar.read('data/minecraft/dimension_type/overworld.json'))
         assert noise['sea_level'] == 144 and dimension['min_y'] == -256 and dimension['height'] == 1280
+    if export:
+        # Validate before replacing the known-good archive. Keep the UI file
+        # identical to the native export, including its byte-level fingerprint.
+        source.write_bytes(entries['data/reterraforged/reterraforged/worldgen/preset/preset.json'])
+        zip_bytes(entries, preset_zip)
     if rtf:
         with zipfile.ZipFile(rtf) as jar:
             for name in ('LICENSE_reterraforged', 'licenses/reterraforged/COPYING', 'licenses/reterraforged/LICENSE-MIT'):
@@ -61,7 +70,7 @@ def build(export=None, rtf=None):
                 path.write_bytes(jar.read(name).replace(b'\r\n', b'\n').rstrip(b'\n') + b'\n')
     pack = tomllib.loads((REPO / 'test/pack.toml').read_text('utf-8'))
     manifest = {
-        'schema': 1, 'kitVersion': '1.2.0', 'baselinePackVersion': pack['version'],
+        'schema': 1, 'kitVersion': '1.2.1', 'baselinePackVersion': pack['version'],
         'minecraft': pack['versions']['minecraft'], 'neoforge': pack['versions']['neoforge'],
         'packUrl': 'https://loma1o.github.io/create-season2/test/pack.toml',
         'bootstrapUrl': 'https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/packwiz-installer-bootstrap.jar',
