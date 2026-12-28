@@ -2,18 +2,25 @@ package friends.prism;
 
 import io.github.zekerzhayard.forgewrapper.installer.detector.IFileDetector;
 import java.io.*;
+import java.net.URI;
 import java.net.URISyntaxException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.security.*;
 import java.util.HashMap;
 import java.util.HexFormat;
+import javax.net.ssl.HttpsURLConnection;
 
 /** Prism's local files are flat. Give only this instance a Maven layout for NeoForge. */
 public final class FriendsLibraries implements IFileDetector {
     private static final String VERSION = "21.1.268";
     private static final String MC = "1.21.1";
     private static final String INSTALLER = "neoforge-" + VERSION + "-installer.jar";
+    private static final String FORM_RELEASE = "1.21.1-20240808.144430";
+    private static final String FORM_FILE = "neoform-" + FORM_RELEASE + ".zip";
+    private static final int FORM_SIZE = 1_683_830;
+    private static final URI FORM_URL = URI.create("https://maven.neoforged.net/releases/net/neoforged/neoform/"
+            + FORM_RELEASE + "/" + FORM_FILE);
     private final Path local;
     private final Path minecraft;
 
@@ -48,6 +55,40 @@ public final class FriendsLibraries implements IFileDetector {
         }
     }
 
+    private static boolean verified(Path file, String hash) throws IOException {
+        return Files.isRegularFile(file, LinkOption.NOFOLLOW_LINKS) && sha256(file).equals(hash);
+    }
+
+    // On a clean machine only NeoForm has to come from its publisher. Never write into Prism's cache.
+    private void stageNeoForm(Path sharedFile, Path tmp, String hash) throws IOException {
+        for (Path source : new Path[] {sharedFile, local.resolve(FORM_FILE)}) {
+            if (verified(source, hash)) {
+                Files.copy(source, tmp, StandardCopyOption.REPLACE_EXISTING);
+                return;
+            }
+        }
+        System.out.println("[Create Friends] Downloading missing NeoForm from " + FORM_URL);
+        HttpsURLConnection connection = (HttpsURLConnection) FORM_URL.toURL().openConnection();
+        connection.setInstanceFollowRedirects(false);
+        connection.setConnectTimeout(12000);
+        connection.setReadTimeout(25000);
+        try {
+            int status = connection.getResponseCode();
+            if (status != 200) throw new IOException("HTTP " + status);
+            try (InputStream input = connection.getInputStream()) {
+                byte[] data = input.readNBytes(FORM_SIZE + 1);
+                if (data.length != FORM_SIZE) throw new IOException("Wrong NeoForm size");
+                Files.write(tmp, data);
+            }
+            if (!verified(tmp, hash)) throw new IOException("Wrong NeoForm SHA-256");
+        } catch (IOException e) {
+            throw new IOException("Cannot fetch NeoForm. Place the original " + FORM_FILE
+                    + " in the instance's libraries folder and retry. Source: " + FORM_URL, e);
+        } finally {
+            connection.disconnect();
+        }
+    }
+
     private void prepare(Path shared) throws IOException {
         int copied = 0;
         try (var in = new BufferedReader(new InputStreamReader(
@@ -60,8 +101,10 @@ public final class FriendsLibraries implements IFileDetector {
                     throw new IOException("Invalid library path " + rel);
                 }
                 boolean bundled = row[0].equals("local");
+                boolean form = row[0].equals("neoform") && rel.endsWith(FORM_FILE);
+                if (!bundled && !form && !row[0].equals("prism")) throw new IOException("Unknown source " + rel);
                 Path src = bundled ? local.resolve(rel.getFileName()) : shared.resolve(rel);
-                if (!Files.isRegularFile(src) || !sha256(src).equals(hash)) {
+                if (!form && !verified(src, hash)) {
                     throw new IOException("Missing or corrupt " + (bundled ? "bundled" : "Prism")
                             + " library " + rel.getFileName());
                 }
@@ -74,11 +117,12 @@ public final class FriendsLibraries implements IFileDetector {
                     if (!Files.exists(dir, LinkOption.NOFOLLOW_LINKS)) Files.createDirectory(dir);
                     if (!dir.toRealPath().equals(dir)) throw new IOException("Unexpected linked directory " + dir);
                 }
-                if (Files.isRegularFile(dest, LinkOption.NOFOLLOW_LINKS) && sha256(dest).equals(hash)) continue;
+                if (verified(dest, hash)) continue;
                 Path tmp = Files.createTempFile(dir, ".cf-", ".tmp");
                 try {
-                    Files.copy(src, tmp, StandardCopyOption.REPLACE_EXISTING);
-                    if (!sha256(tmp).equals(hash)) throw new IOException("Copy failed for " + rel);
+                    if (form) stageNeoForm(src, tmp, hash);
+                    else Files.copy(src, tmp, StandardCopyOption.REPLACE_EXISTING);
+                    if (!verified(tmp, hash)) throw new IOException("Copy failed for " + rel);
                     Files.move(tmp, dest, StandardCopyOption.REPLACE_EXISTING);
                     copied++;
                 } finally {

@@ -39,9 +39,16 @@ public final class Probe {
     @SuppressWarnings("unchecked")
     public static void main(String[] args) throws Throwable {
         boolean fresh = args.length != 0 && args[0].equals("fresh");
+        boolean download = args.length != 0 && args[0].equals("download");
         var requests = new ConcurrentLinkedQueue<String>();
         ProxySelector.setDefault(new ProxySelector() {
             public List<Proxy> select(URI uri) {
+                if (download && "maven.neoforged.net".equals(uri.getHost()) &&
+                        (("https".equals(uri.getScheme()) && uri.getPath().equals(
+                         "/releases/net/neoforged/neoform/1.21.1-20240808.144430/neoform-1.21.1-20240808.144430.zip"))
+                         || ("socket".equals(uri.getScheme()) && uri.getPort() == 443))) {
+                    return List.of(Proxy.NO_PROXY);
+                }
                 if (fresh && ("https".equals(uri.getScheme()) ||
                         ("socket".equals(uri.getScheme()) && uri.getPort() == 443)) && Set.of("launchermeta.mojang.com",
                         "piston-meta.mojang.com", "launcher.mojang.com", "piston-data.mojang.com").contains(uri.getHost())) {
@@ -62,7 +69,7 @@ public final class Probe {
         Path installer = d.getInstallerJar("net.neoforged", "neoforge", "21.1.268");
         if (!dir.equals(Path.of("../libraries").toRealPath()) || !installer.startsWith(dir)
                 || mc.startsWith(dir)) throw new AssertionError("Unexpected library directory");
-        if (args.length != 0 && args[0].equals("paths")) return;
+        if (download || (args.length != 0 && args[0].equals("paths"))) return;
         var urls = new URL[] { IFileDetector.class.getProtectionDomain().getCodeSource().getLocation(),
                                installer.toUri().toURL() };
         try (var cl = URLClassLoader.newInstance(urls, ModuleUtil.getPlatformClassLoader())) {

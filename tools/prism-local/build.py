@@ -1,4 +1,4 @@
-"""Build a personal, importable Prism profile from a verified local library cache."""
+"""Build an importable Prism profile from a verified local library cache."""
 import argparse
 import hashlib
 import io
@@ -15,6 +15,11 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 BASE = REPO / 'Create-Friends-S2-Test-Prism.zip'
+PUBLIC = REPO / 'Create-Friends-S2-Test-Prism-Local.zip'
+NOTICES = 'third-party/Notices-and-sources.zip'
+NOTICES_SHA256 = '87e7f8cd0a19c467410f55e5cddb2dcf7eebf216e6cb301f9a3e3440644d0b2c'
+FORM = PurePosixPath('net/neoforged/neoform/1.21.1-20240808.144430/neoform-1.21.1-20240808.144430.zip')
+FORM_SHA256 = '3fcdf0f0d115774cfceaf206a05a6dc964e2189bfd00f5b5f863e37f4b7733c7'
 PROFILE = 'patches/net.neoforged.json'
 MC, NF = '1.21.1', '21.1.268'
 META_SHA256 = 'eb3e4b9cee0f1c76e53f79dccae4cbade921dcc28065e7f30b3d410e0968395d'
@@ -80,7 +85,7 @@ def adapter(wrapper, records):
         return out.getvalue()
 
 
-def embedded(profile, dirs):
+def embedded(profile, dirs, personal):
     """Keep the original main class, upstream arguments, non-NeoForged URLs and packwiz."""
     files, records, seen = {}, [], {}
     wrapper = None
@@ -93,6 +98,12 @@ def embedded(profile, dirs):
                 wrapper, _ = resolve(dirs, dep)
             elif host == NEO:
                 rel = maven_path(dep['name'])
+                if rel == FORM and not personal:
+                    # The NeoForm POM expressly disallows redistribution. Only record its hash.
+                    check(part == 'mavenFiles' and rel.name not in seen, 'Unexpected NeoForm entry')
+                    seen[rel.name] = (rel, a['sha1'])
+                    records.append('neoform\t' + FORM_SHA256 + '\t' + str(rel))
+                    continue
                 if rel.name not in seen:
                     _, data = resolve(dirs, dep)
                     files['libraries/' + rel.name] = data
@@ -103,8 +114,11 @@ def embedded(profile, dirs):
             else:
                 check(host == MOJANG, 'Unexpected host ' + host)
 
+    if not personal:
+        profile['mavenFiles'] = [x for x in profile['mavenFiles'] if maven_path(x['name']) != FORM]
     installer = files['libraries/' + INSTALLER]
-    check(sha(installer) == INSTALLER_SHA256 and len(files) == 52 and wrapper, 'Unexpected release')
+    check(sha(installer) == INSTALLER_SHA256 and len(files) == (52 if personal else 51)
+          and FORM.name in seen and wrapper, 'Unexpected release')
     with ZipFile(io.BytesIO(installer)) as jar:
         deps = {}
         jvm = json.loads(jar.read('version.json'))['arguments']['jvm']
@@ -140,7 +154,20 @@ def embedded(profile, dirs):
     return files
 
 
-def build(metadata, libraries, output):
+def verify_notices(data, files):
+    check(sha(data) == NOTICES_SHA256, 'Unexpected source and license bundle')
+    with ZipFile(io.BytesIO(data)) as z:
+        rows = z.read('libraries.tsv').decode('utf8').splitlines()[1:]
+        checksums = {row.split('\t')[0]: row.split('\t')[1] for row in rows}
+        bundled = {name.split('/')[1]: sha(raw) for name, raw in files.items()
+                   if name.startswith('libraries/') and name != 'libraries/' + maven_path(ADAPTER).name}
+        check(len(checksums) == 51 and checksums == bundled, 'Unexpected public libraries')
+
+
+def build(metadata, libraries, output, personal=False, notices=None):
+    check(output.suffix == '.zip' and output.resolve() != BASE.resolve(), 'Use a separate ZIP')
+    if personal:
+        check(not output.resolve().is_relative_to(REPO), 'Personal builds must stay outside the repository')
     raw = metadata.read_bytes()
     check(sha(raw) == META_SHA256, 'Use verified Prism net.neoforged 21.1.268 metadata')
     profile = json.loads(raw)
@@ -156,8 +183,15 @@ def build(metadata, libraries, output):
     name = b'name=Create Friends - Season 2 Test'
     check(cfg.count(name) == 1, 'Expected one instance name')
     files['instance.cfg'] = cfg.replace(name, name + b' (Local NeoForge)')
-    files.update(embedded(profile, libraries))
-    check(output.suffix == '.zip' and output.resolve() != BASE.resolve(), 'Use a separate ZIP')
+    files.update(embedded(profile, libraries, personal))
+    if not personal:
+        if notices:
+            data = notices.read_bytes()
+        else:
+            with ZipFile(PUBLIC) as released:
+                data = released.read(NOTICES)
+        verify_notices(data, files)
+        files[NOTICES] = data
     output.parent.mkdir(exist_ok=True, parents=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         work = Path(tmp) / 'profile.zip'
@@ -179,5 +213,8 @@ if __name__ == '__main__':
     parser.add_argument('--metadata', type=Path, required=True)
     parser.add_argument('--libraries', type=Path, action='append', required=True)
     parser.add_argument('--out', type=Path, required=True)
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument('--personal', action='store_true', help='Include NeoForm locally. Do not redistribute.')
+    options.add_argument('--notices', type=Path, help='Use a separate copy of the pinned notices ZIP')
     args = parser.parse_args()
-    build(args.metadata, args.libraries, args.out)
+    build(args.metadata, args.libraries, args.out, args.personal, args.notices)
