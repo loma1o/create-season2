@@ -21,6 +21,11 @@ NOTICES_SHA256 = '87e7f8cd0a19c467410f55e5cddb2dcf7eebf216e6cb301f9a3e3440644d0b
 FORM = PurePosixPath('net/neoforged/neoform/1.21.1-20240808.144430/neoform-1.21.1-20240808.144430.zip')
 FORM_SHA256 = '3fcdf0f0d115774cfceaf206a05a6dc964e2189bfd00f5b5f863e37f4b7733c7'
 PROFILE = 'patches/net.neoforged.json'
+PROFILE_SUFFIX = b' (Local NeoForge 2)'
+MAPPINGS = 'third-party/FriendsMappings-1.21.1.zip'
+MAPPINGS_SHA256 = '03c94acc7843b287aa61cda5956e969dbf06fc2842b9b875aecc7b6aa7a2059b'
+TABLE_SHA256 = '8081431dcb7c2428db07582db7135be739fa50b123103b3eaf14b2ae16ea37a6'
+LICENSE_SHA256 = '32a22d22823a34d21582fbdc72c1b64cc55ebc6a06f364c6ea5ef96dd164cf18'
 MC, NF = '1.21.1', '21.1.268'
 META_SHA256 = 'eb3e4b9cee0f1c76e53f79dccae4cbade921dcc28065e7f30b3d410e0968395d'
 BASE_SHA256 = 'bf48db79b05b68e03b6e87de0381442d1b3144cc1c81fa981ef2c38f0f61cacb'
@@ -30,7 +35,7 @@ NEO = 'maven.neoforged.net'
 MOJANG = 'libraries.minecraft.net'
 SPI = 'io.github.zekerzhayard.forgewrapper.installer.detector.IFileDetector'
 PROVIDER = 'friends.prism.FriendsLibraries'
-ADAPTER = 'friends.prism:ForgeWrapper-Friends:1.0.0'
+ADAPTER = 'friends.prism:ForgeWrapper-Friends:1.1.0'
 
 
 def check(ok, message):
@@ -99,10 +104,10 @@ def embedded(profile, dirs, personal):
             elif host == NEO:
                 rel = maven_path(dep['name'])
                 if rel == FORM and not personal:
-                    # The NeoForm POM expressly disallows redistribution. Only record its hash.
+                    # Use the separately licensed source table. No NeoForm release or Maven request.
                     check(part == 'mavenFiles' and rel.name not in seen, 'Unexpected NeoForm entry')
                     seen[rel.name] = (rel, a['sha1'])
-                    records.append('neoform\t' + FORM_SHA256 + '\t' + str(rel))
+                    records.append('mappings\t' + MAPPINGS_SHA256 + '\t' + str(rel))
                     continue
                 if rel.name not in seen:
                     _, data = resolve(dirs, dep)
@@ -164,7 +169,44 @@ def verify_notices(data, files):
         check(len(checksums) == 51 and checksums == bundled, 'Unexpected public libraries')
 
 
-def build(metadata, libraries, output, personal=False, notices=None):
+def source_mappings(root):
+    """Package only the upstream GitHub data and license required for the client's MCP_DATA step."""
+    table = (root / 'versions/release/1.21.1/joined.tsrg').read_bytes()
+    license_text = (root / 'LICENSE').read_bytes()
+    check(sha(table) == TABLE_SHA256 and sha(license_text) == LICENSE_SHA256,
+          'Use unmodified data and LICENSE from the pinned GitHub revision with LF line endings')
+    upstream = 'https://github.com/neoforged/NeoForm/blob/0f44c2ccf09c86a04dd5382df47fe7bd158b4ebb/'
+    notice = (
+        'Create Friends / Minecraft 1.21.1 / mapping input for the client installer\n'
+        '\nThis is a custom mapping-only package assembled by Create Friends.\n'
+        'It is not the NeoForm release or a general-purpose replacement.\n'
+        'The data file is unmodified. The minimal config.json is ours.\n'
+        'Only the instance-local installer input path follows the original coordinate.\n'
+        'Original data copyright (c) 2018 Forge Development LLC.\n'
+        f'Source: {upstream}versions/release/1.21.1/joined.tsrg\n'
+        f'License: {upstream}LICENSE (included verbatim)\n'
+        'No official Mojang mappings, client JAR or original Maven package included.\n')
+    data = io.BytesIO()
+    with ZipFile(data, 'w') as z:
+        put(z, 'config.json', b'{"data":{"mappings":"config/joined.tsrg"}}\n')
+        put(z, 'config/joined.tsrg', table)
+        put(z, 'LICENSE', license_text)
+        put(z, 'NOTICE.txt', notice.encode())
+    return data.getvalue()
+
+
+def verify_mappings(data):
+    check(sha(data) == MAPPINGS_SHA256, 'Unexpected mapping package')
+    with ZipFile(io.BytesIO(data)) as z:
+        check(z.namelist() == ['config.json', 'config/joined.tsrg', 'LICENSE', 'NOTICE.txt'],
+              'Unexpected mapping package entries')
+        check(json.loads(z.read('config.json')) == {'data': {'mappings': 'config/joined.tsrg'}},
+              'Unexpected mapping config')
+        check(sha(z.read('config/joined.tsrg')) == TABLE_SHA256 and sha(z.read('LICENSE')) == LICENSE_SHA256,
+              'Invalid source table or license')
+
+
+def build(metadata, libraries, output, personal=False, notices=None, neoform_source=None):
     check(output.suffix == '.zip' and output.resolve() != BASE.resolve(), 'Use a separate ZIP')
     if personal:
         check(not output.resolve().is_relative_to(REPO), 'Personal builds must stay outside the repository')
@@ -182,7 +224,7 @@ def build(metadata, libraries, output, personal=False, notices=None):
     cfg = files['instance.cfg']
     name = b'name=Create Friends - Season 2 Test'
     check(cfg.count(name) == 1, 'Expected one instance name')
-    files['instance.cfg'] = cfg.replace(name, name + b' (Local NeoForge)')
+    files['instance.cfg'] = cfg.replace(name, name + PROFILE_SUFFIX)
     files.update(embedded(profile, libraries, personal))
     if not personal:
         if notices:
@@ -192,6 +234,13 @@ def build(metadata, libraries, output, personal=False, notices=None):
                 data = released.read(NOTICES)
         verify_notices(data, files)
         files[NOTICES] = data
+        if neoform_source:
+            table = source_mappings(neoform_source)
+        else:
+            with ZipFile(PUBLIC) as released:
+                table = released.read(MAPPINGS)
+        verify_mappings(table)
+        files[MAPPINGS] = table
     output.parent.mkdir(exist_ok=True, parents=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         work = Path(tmp) / 'profile.zip'
@@ -199,7 +248,7 @@ def build(metadata, libraries, output, personal=False, notices=None):
             for name, data in files.items():
                 put(z, name, data)
         with ZipFile(work) as z:
-            check(z.testzip() is None and len(z.namelist()) == 60, 'Incomplete archive')
+            check(z.testzip() is None and len(z.namelist()) == (60 if personal else 61), 'Incomplete archive')
         digest = sha(work.read_bytes())
         if output.exists():
             check(sha(output.read_bytes()) == digest, 'Use a fresh destination for a new build')
@@ -216,5 +265,8 @@ if __name__ == '__main__':
     options = parser.add_mutually_exclusive_group()
     options.add_argument('--personal', action='store_true', help='Include NeoForm locally. Do not redistribute.')
     options.add_argument('--notices', type=Path, help='Use a separate copy of the pinned notices ZIP')
+    parser.add_argument('--neoform-source', type=Path, help='Root of the pinned NeoForm source checkout')
     args = parser.parse_args()
-    build(args.metadata, args.libraries, args.out, args.personal, args.notices)
+    if args.personal and args.neoform_source:
+        parser.error('Choose either --personal or --neoform-source')
+    build(args.metadata, args.libraries, args.out, args.personal, args.notices, args.neoform_source)

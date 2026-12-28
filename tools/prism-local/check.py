@@ -1,4 +1,4 @@
-"""Exercise the real installer without starting Minecraft. Default to an offline NeoForge cache."""
+"""Exercise the real installer without starting Minecraft. Start without any shared NeoForge cache."""
 import argparse
 import json
 import os
@@ -7,10 +7,14 @@ import subprocess
 import tempfile
 from zipfile import ZipFile
 
-from build import (ADAPTER, BASE, FORM, FORM_SHA256, HERE, INSTALLER, MC, MOJANG, NEO,
-                   NF, NOTICES, PROFILE, check, maven_path, resolve, sha, urlsplit, verify_notices)
+from build import (ADAPTER, BASE, FORM, FORM_SHA256, HERE, INSTALLER, MAPPINGS, MC, MOJANG, NEO, NF,
+                   NOTICES, PROFILE, PROFILE_SUFFIX, TABLE_SHA256, check, maven_path, resolve, sha,
+                   urlsplit, verify_mappings, verify_notices)
 
 CLIENT = 'net/neoforged/neoforge/21.1.268/neoforge-21.1.268-client.jar'
+EXTRA = 'net/minecraft/client/1.21.1-20240808.144430/client-1.21.1-20240808.144430-extra.jar'
+EXTRA_SHA256 = 'fd02f80f4eec9dfaa1714cb62595d013cbac03d52d19dd0623d1922b999c40b7'
+MERGED_SHA256 = '7bd3e2be95fa246778b90b078dbb78b5d1a7a98853baea5e1321a6c3d5383929'
 MC_SHA256 = '499f6897d1837516680f3114072d8106e11c9adcd933fe5cf051b551089b0c99'
 PATCHED_SHA256 = '374997701b28d3c9374d5dd5fa8bdd96e4143a6786ccba660246b4451a0be23d'
 
@@ -19,17 +23,19 @@ def digest(folder):
     return {f.relative_to(folder): sha(f.read_bytes()) for f in folder.rglob('*') if f.is_file()}
 
 
-def exercise(bundle, prism, work, download=False):
+def exercise(bundle, prism, work):
     inst = work / 'Новый профиль' / 'Create Friends'
     shared = work / 'Prism' / 'libraries'
     local = inst / 'libraries'
     classes = work / 'classes'
     with ZipFile(bundle) as z, ZipFile(BASE) as base:
-        check(z.testzip() is None and len(z.namelist()) == len(set(z.namelist())) == 60, 'ZIP entries')
+        public = NOTICES in z.namelist()
+        check(z.testzip() is None and len(z.namelist()) == len(set(z.namelist())) == (61 if public else 60),
+              'ZIP entries')
         for name in base.namelist():
             data = z.read(name)
             if name == 'instance.cfg':
-                data = data.replace(b' (Local NeoForge)', b'')
+                data = data.replace(PROFILE_SUFFIX, b'')
             check(data == base.read(name), name)
         meta = json.loads(z.read(PROFILE))
         check(meta['uid'] == 'net.neoforged' and meta['version'] == NF, 'NeoForge version')
@@ -37,14 +43,14 @@ def exercise(bundle, prism, work, download=False):
         expected = set(base.namelist()) | {PROFILE}
         expected.update('libraries/' + maven_path(x['name']).name
                         for kind in ('libraries', 'mavenFiles') for x in meta[kind] if x.get('MMC-hint') == 'local')
-        public = NOTICES in z.namelist()
         if public:
-            expected.add(NOTICES)
+            expected.update((NOTICES, MAPPINGS))
+            verify_mappings(z.read(MAPPINGS))
             verify_notices(z.read(NOTICES), {n: z.read(n) for n in expected if n.startswith('libraries/')})
             check('libraries/' + FORM.name not in expected, 'NeoForm in public archive')
         else:
-            check(not download and sha(z.read('libraries/' + FORM.name)) == FORM_SHA256,
-                  'Use --download only for a public archive')
+            check(sha(z.read('libraries/' + FORM.name)) == FORM_SHA256,
+                  'Incorrect personal NeoForm')
         check(expected == set(z.namelist()), 'Unexpected archive contents')
         z.extractall(inst)
 
@@ -84,11 +90,6 @@ def exercise(bundle, prism, work, download=False):
         stage(dep, False)
     stage(mc['mainJar'], True)
     check(wrapper and ADAPTER in cp and not (shared / 'net/neoforged').exists(), 'Clean fixture')
-    if public and not download:
-        cache = (prism / 'libraries' / FORM).read_bytes()
-        check(sha(cache) == FORM_SHA256, 'Expected valid NeoForm in Prism cache')
-        (shared / FORM).parent.mkdir(parents=True)
-        (shared / FORM).write_bytes(cache)
     check(len([v for v in cp.values() if v.parent == local]) == 24, 'Wrong local classpath')
     java_home = Path(os.environ['JAVA_HOME']) / 'bin'
     subprocess.run([java_home / 'javac', '--release', '21', '-encoding', 'UTF-8', '-proc:none', '-cp',
@@ -102,7 +103,7 @@ def exercise(bundle, prism, work, download=False):
             '-cp', classpath, 'org.prismlauncher.EntryPoint']
 
     def run(*extra, expect=None):
-        args = base if 'fresh' in extra or 'download' in extra else [
+        args = base if 'fresh' in extra else [
             base[0], '-Djdk.net.hosts.file=' + str(hosts), *base[1:]]
         # NewLaunch reads its launcher parameters from stdin. Probe replaces the game entry point.
         commands = ['mainClass friends.check.Probe', 'param ' + (extra[0] if extra else 'warm'),
@@ -118,11 +119,17 @@ def exercise(bundle, prism, work, download=False):
         return out
 
     before = digest(shared)
-    paths = run('download' if download else 'paths')
+    paths = run('paths')
     check('prepared 70 files' in paths, 'Fresh profile without Mojang mapping')
-    check(('Downloading missing NeoForm' in paths) == download, 'Unexpected NeoForm request')
-    check(sha((local / FORM).read_bytes()) == FORM_SHA256, 'Incorrect NeoForm')
+    with ZipFile(local / FORM) as data:
+        check(sha(data.read('config/joined.tsrg')) == TABLE_SHA256, 'Incorrect table')
     check('OK: bootstrap resolved' in run('fresh'), 'First installation')
+    check(sha((local / FORM).with_name(FORM.stem + '-mappings.txt').read_bytes()) == TABLE_SHA256,
+          'Installer did not extract the expected mappings')
+    merged = (local / FORM).with_name(FORM.stem + '-mappings-merged.txt')
+    check(sha(merged.read_bytes()) == MERGED_SHA256, 'Merged mappings mismatch')
+    check(sha((local / EXTRA).read_bytes()) == EXTRA_SHA256, 'Extra client archive mismatch')
+    print('OK: extracted table, merged mappings and extra client archive match the reference install')
     generated = local / CLIENT
     check(generated.stat().st_size > 1_000_000, 'No patched client')
     with ZipFile(generated) as z:
@@ -136,21 +143,17 @@ def exercise(bundle, prism, work, download=False):
     test_library.write_bytes(b'broken copy')
     check('prepared 1 files' in run('paths') and test_library.read_bytes() == (local / test_library.name).read_bytes(),
           'Copy recovery failed')
-    check(before == digest(shared), 'Shared library folder changed')
     if public:
-        # Only alter fixtures in the temporary directory, never the real Prism data.
-        original = (local / FORM).read_bytes()
-        (shared / FORM).parent.mkdir(parents=True, exist_ok=True)
-        (shared / FORM).write_bytes(b'corrupt cache')
-        check('prepared 0 files' in run('paths'), 'Warm profile needs shared NeoForm')
+        original = (inst / MAPPINGS).read_bytes()
         (local / FORM).write_bytes(b'corrupt copy')
-        (local / FORM.name).write_bytes(original)
         check('prepared 1 files' in run('paths') and (local / FORM).read_bytes() == original,
-              'Manual offline NeoForm recovery')
-        check((shared / FORM).read_bytes() == b'corrupt cache', 'Real cache must be read only')
-        print('OK: offline recovery from instance libraries with bad shared NeoForm')
+              'Mapping recovery failed')
+        (inst / MAPPINGS).write_bytes(b'corrupt package')
+        run('paths', expect='Missing or corrupt bundled library ' + Path(MAPPINGS).name)
+        (inst / MAPPINGS).write_bytes(original)
     (local / INSTALLER).write_bytes(b'corrupt')
     run('paths', expect='Missing or corrupt bundled library ' + INSTALLER)
+    check(before == digest(shared), 'Shared library folder changed')
     print('OK: no shared writes, original packwiz command and clean output. Client SHA-256', first)
 
 
@@ -158,7 +161,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('bundle', type=Path)
     parser.add_argument('--prism', type=Path, required=True)
-    parser.add_argument('--download', action='store_true', help='Exercise first-run NeoForm retrieval without a cache')
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
-        exercise(args.bundle.resolve(), args.prism.resolve(), Path(tmp).resolve(), args.download)
+        exercise(args.bundle.resolve(), args.prism.resolve(), Path(tmp).resolve())
