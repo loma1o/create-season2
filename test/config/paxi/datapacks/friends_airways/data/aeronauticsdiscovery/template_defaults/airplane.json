@@ -1,0 +1,28 @@
+{
+  "template": "aeronauticsdiscovery:airplane",
+  "initial_velocity": {
+    "linear": [
+      0,
+      0,
+      0
+    ],
+    "angular": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "impulse": false
+  },
+  "plan": {
+    "goals": [
+      {
+        "type": "aeronauticsdiscovery:straight"
+      },
+      {
+        "type": "aeronauticsdiscovery:altitude",
+        "min_altitude": 252,
+        "max_altitude": 320
+      }
+    ]
+  }
+}

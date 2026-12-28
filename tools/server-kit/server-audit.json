@@ -587,6 +587,11 @@
       "sha256": "87d05fa6a82346445915ef333dcde53891113dee24542e1aa8ecd43f9e9badec"
     },
     {
+      "file": "aeronauticsdiscovery-2.4.0.jar",
+      "metafile": "create-aeronautics-discovery.pw.toml",
+      "sha256": "526150807c9fd82fee79258c890de729e7a9fc23d5f38f9e06cc32bbd50cc099"
+    },
+    {
       "file": "gadgets-and-gizmos-bundled-2.2.4.jar",
       "metafile": "create-aeronautics-gadgets-and-gizmos.pw.toml",
       "sha256": "3673082959852038b627f928b97e7b982f0c6ecdaa4e8bf2a79ccf13855b81e9"
@@ -825,6 +830,11 @@
       "file": "create-integrated-farming-1.4.4.jar",
       "metafile": "create-integrated-farming.pw.toml",
       "sha256": "ed9ee886491a9d42912bda674de5c86827ef097406538dca5eb4ae3f55490f01"
+    },
+    {
+      "file": "liftlines-1.0.0.jar",
+      "metafile": "create-lift-lines.pw.toml",
+      "sha256": "6afc91cfe342b0b5a22a6c3be458a0e8f7606edaf63a212eecb95cc36dc01bf1"
     },
     {
       "file": "createlightworks-neoforge-1.21.1-1.3.0.jar",
@@ -1257,9 +1267,9 @@
       "sha256": "0d7443434c4f54da9a8a8ef9f6eba534aa0c15b8c24561992816983c28304cb6"
     },
     {
-      "file": "friends-maritime-weather-1.3.1.jar",
+      "file": "friends-maritime-weather-1.3.2.jar",
       "metafile": "friends-maritime-weather.pw.toml",
-      "sha256": "6665cb75a0554d9b87aa74d534ba5d872682572a852588da4d586384b1f3b9b2"
+      "sha256": "988cf4eef1be39772f9d95604cd8ee2b0d968f483fd5e9c2ac7e497307e533c0"
     },
     {
       "file": "friends-monument-floor-1.2.0.jar",
@@ -1267,9 +1277,9 @@
       "sha256": "e267f7e746f5e4b41267769a51b3b6c1027f2b4e4279919177efb1e41b3d9c91"
     },
     {
-      "file": "friends-nature-compat-1.8.1.jar",
+      "file": "friends-nature-compat-1.8.2.jar",
       "metafile": "friends-nature-compat.pw.toml",
-      "sha256": "43ca3f8d3b36350829a9593d5537f4b8b44f6a5b3ed138e0aeedacb6c1a2e7d1"
+      "sha256": "92a34669b3f96542861d4fac5dd8b1b2c06300785d0b802e417fb047b081e934"
     },
     {
       "file": "friends-village-presentation-1.0.1.jar",
@@ -1630,6 +1640,11 @@
       "file": "CreateNumismatics-1.1.0+neoforge-mc1.21.1.jar",
       "metafile": "numismatics.pw.toml",
       "sha256": "d33a33b46f923462ae6806a024851afaefa473ced0e95bf405f8ebc13abce767"
+    },
+    {
+      "file": "occultengineering-1.21.1-0.13.1.jar",
+      "metafile": "occult-engineering.pw.toml",
+      "sha256": "ed2c93a14ada06e86c10cf5606676a7e3c28541778dee6ff5ede32062c89c7f1"
     },
     {
       "file": "occultism-1.21.1-neoforge-1.228.0.jar",
@@ -2065,7 +2080,7 @@
     "friends-client-preferences-1.3.6.jar",
     "friends-controls-1.2.0.jar",
     "friends-ore-guide-1.2.6.jar",
-    "friends-russian-1.1.1.jar",
+    "friends-russian-1.1.2.jar",
     "ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar",
     "immersivearmorhud-neoforge-1.0.1-1.21.1.jar",
     "iris_bonk-1.21.1-0.1.5-neoforge.jar",
@@ -2120,6 +2135,7 @@
     "aeronautics_curios_compat",
     "aeronautics_fly_by_instruments",
     "aeronautics_utility_objects",
+    "aeronauticsdiscovery",
     "aeroworks",
     "alexsmobs",
     "alltheleaks",
@@ -2446,6 +2462,7 @@
     "lambdynlights_api",
     "leaky",
     "let_it_walk",
+    "liftlines",
     "lightworks",
     "lionfishapi",
     "lithium",
@@ -2495,6 +2512,7 @@
     "nuggets",
     "nullscape",
     "numismatics",
+    "occultengineering",
     "occultism",
     "offroad",
     "openpartiesandclaims",

@@ -1,0 +1,19 @@
+# At 20 TPS the regular flyover cooldown is 30–45 min. Patrols are separate.
+[flyover]
+baseCooldownTicks = 36000
+obstacleCheck = true
+
+[impact.explosion]
+blocks = false
+fire = false
+
+[trader]
+guaranteedMap = true
+structureMaps = [
+  "minecraft:mansion", "minecraft:jungle_pyramid", "minecraft:desert_pyramid",
+  "minecraft:trail_ruins", "minecraft:igloo", "minecraft:ancient_city",
+  "minecraft:mineshaft", "minecraft:trial_chambers",
+  "cataclysm:sunken_city", "cataclysm:cursed_pyramid", "cataclysm:ancient_factory",
+  "nova_structures:creeping_crypt", "nova_structures:conduit_ruin",
+  "nova_structures:illager_manor", "nova_structures:shrine_tower"
+]

@@ -1,0 +1,13 @@
+name = "Create Aeronautics Discovery"
+filename = "aeronauticsdiscovery-2.4.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/MtpVp9HL/versions/jhg0TABw/aeronauticsdiscovery-2.4.0.jar"
+hash-format = "sha256"
+hash = "526150807c9fd82fee79258c890de729e7a9fc23d5f38f9e06cc32bbd50cc099"
+
+[update]
+[update.modrinth]
+mod-id = "MtpVp9HL"
+version = "jhg0TABw"

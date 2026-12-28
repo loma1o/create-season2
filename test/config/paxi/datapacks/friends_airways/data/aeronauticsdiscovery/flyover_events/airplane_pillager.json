@@ -1,0 +1,49 @@
+{
+  "template": "aeronauticsdiscovery:airplane_pillager",
+  "min_altitude": 278,
+  "max_altitude": 318,
+  "weight": 1,
+  "initial_velocity": {
+    "linear": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "angular": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "impulse": false
+  },
+  "dimensions": [
+    "minecraft:overworld"
+  ],
+  "plan": {
+    "goals": [
+      {
+        "type": "aeronauticsdiscovery:straight"
+      },
+      {
+        "type": "aeronauticsdiscovery:altitude",
+        "min_altitude": 252,
+        "max_altitude": 320
+      }
+    ]
+  },
+  "biome_filter": {
+    "exclude": [
+      "minecraft:jagged_peaks",
+      "minecraft:frozen_peaks",
+      "minecraft:stony_peaks",
+      "minecraft:windswept_savanna",
+      "minecraft:windswept_hills",
+      "minecraft:windswept_gravelly_hills",
+      "minecraft:windswept_forest",
+      "*:*mountain*",
+      "*:*peaks*",
+      "*:*highlands*",
+      "*:*cliffs*"
+    ]
+  }
+}

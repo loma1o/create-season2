@@ -90,7 +90,7 @@ hash = "c8f7e755df1ee5a9cb19d846ae61baac0a17ec08eac77e8ca7ad8391e7bfe663"
 
 [[files]]
 file = "config/paxi/datapack_load_order.json"
-hash = "fbe7150c7aa77b333cdf0bbce025e30ded7c757fccc68400660aa395aee40304"
+hash = "4cfc3b7f2aa527212c3ab0eaadac44ab9fea09d1a12e4e0d1ffae3cb9623389e"
 
 [[files]]
 file = "config/paxi/datapacks/amplified-nether-height.pw.toml"
@@ -1971,7 +1971,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-maritime-weather.pw.toml"
-hash = "a2aea3ae4ce1ff0ac7083279d343a4eb509d940b4aa529100e9e1385cf06b523"
+hash = "806318944a8501e279a618f85e3d90c2cd833dd79413f5b2621db50029bb4c14"
 metafile = true
 
 [[files]]
@@ -1986,7 +1986,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-russian.pw.toml"
-hash = "6b8d70511e062aacff3a62d4c3ff2e136364324d7374e59084be1de798d1e622"
+hash = "df43bd554892c8d6d4fbcb5b023e07ecd8a7049552b3b4d3deae046ee122a430"
 metafile = true
 
 [[files]]
@@ -4768,7 +4768,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "63ce03e1a8130409215bce4b44f464f6bfed3690753f0418f876b0e61ad1e646"
+hash = "6ba610798600dbed8c0e92c30c4e82c884ecf27bc6d141e7e20f6b96fba1c18b"
 metafile = true
 
 [[files]]
@@ -7271,3 +7271,54 @@ hash = "3f9cf7e31d8de7e32266d84c1ef1b20222b8d2b1c6f8a8ed74321174bedcecba"
 [[files]]
 file = "config/paxi/resourcepacks/friends_spell_visuals/assets/mowziesmobs/animations/umvuthi.animation.json.patch"
 hash = "986cfdc00d213a8afd57cc44a840584ae50336cbcd34cecb1cf7c56396e6ea49"
+
+[[files]]
+file = "config/aeronauticsdiscovery-common.toml"
+hash = "37def84196da94f93a20a76f71b1bf6cb6a3137e8297096cc645a3e3360a3e0c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_airways/data/aeronauticsdiscovery/flyover_events/airplane.json"
+hash = "1d7d474e11687562f021aec64a363adad2c406487892139086896a0510874248"
+
+[[files]]
+file = "config/paxi/datapacks/friends_airways/data/aeronauticsdiscovery/flyover_events/airplane_pillager.json"
+hash = "952264fb82dd30ea3387eb10f79c10618e39ccdf37a4f275d6532c079a3c80ef"
+
+[[files]]
+file = "config/paxi/datapacks/friends_airways/data/aeronauticsdiscovery/patrols/mansion_patrol.json"
+hash = "6dd7307b9f82db7b060d6c4cdb33a831ea147f18058ecc8f86ea39979e2098a1"
+
+[[files]]
+file = "config/paxi/datapacks/friends_airways/data/aeronauticsdiscovery/patrols/outpost_patrol.json"
+hash = "7fc5dbbba02a7ecaab8d7eb26da9d9c72591f2bf1ee230e84a0d0128a22f1e79"
+
+[[files]]
+file = "config/paxi/datapacks/friends_airways/data/aeronauticsdiscovery/template_defaults/airplane.json"
+hash = "84817c13c035ff93c3dd6b3d1469089f9eea2aae6abea90abfd86875cea024ef"
+
+[[files]]
+file = "config/paxi/datapacks/friends_airways/data/aeronauticsdiscovery/worldgen/structure/balloon_loot.json"
+hash = "93bcc928b0ba573f772702257a26f763a53981373edb732e2a23001e2aafed93"
+
+[[files]]
+file = "config/paxi/datapacks/friends_airways/pack.mcmeta"
+hash = "a5bf3a413b7a4a022cedcf0dcbcdb96dfcc1deb74445af8c4cf371383804e6e1"
+
+[[files]]
+file = "mods/create-aeronautics-discovery.pw.toml"
+hash = "261be1a436e00eb75adf2cb110401b305f8f9163f92c8fe6c84eb64f87cea1c6"
+metafile = true
+
+[[files]]
+file = "mods/create-lift-lines.pw.toml"
+hash = "94522afd3a10a143c3a369d83dc1387a65f608abbf1e8fd2dad00546fe75eb50"
+metafile = true
+
+[[files]]
+file = "mods/occult-engineering.pw.toml"
+hash = "3c5faf1967696d00c993baf5274e8e39c0bfa937a3c137db9af1a2c82a4aa4e4"
+metafile = true
+
+[[files]]
+file = "config/paxi/datapacks/friends_magic_compat/data/occultengineering/recipe/smelting/silver_ingot.json.patch"
+hash = "69f26750ff4657f143ff9c146201b018bc223fca75f7ebc618aa6c465b02ea88"

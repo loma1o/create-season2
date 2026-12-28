@@ -1,0 +1,15 @@
+[
+  {
+    "op": "add",
+    "path": "/neoforge:conditions",
+    "value": [
+      {
+        "type": "neoforge:not",
+        "value": {
+          "type": "neoforge:mod_loaded",
+          "modid": "galosphere"
+        }
+      }
+    ]
+  }
+]

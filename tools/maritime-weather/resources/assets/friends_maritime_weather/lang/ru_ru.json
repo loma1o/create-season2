@@ -20,5 +20,18 @@
   "friends.depth.redstone_ore": "Редстоун",
   "friends.depth.diamond_ore": "Алмаз",
   "friends.depth.mithril_ore": "Мифрил",
-  "friends.depth.platinum_ore": "Платина"
+  "friends.depth.platinum_ore": "Платина",
+  "filled_map.friends.minecraft.mansion": "Карта лесного особняка",
+  "filled_map.friends.minecraft.desert_pyramid": "Карта пустынной пирамиды",
+  "filled_map.friends.minecraft.trail_ruins": "Карта руин тропы",
+  "filled_map.friends.minecraft.igloo": "Карта иглу",
+  "filled_map.friends.minecraft.ancient_city": "Карта древнего города",
+  "filled_map.friends.minecraft.mineshaft": "Карта заброшенной шахты",
+  "filled_map.friends.cataclysm.sunken_city": "Карта затопленного города",
+  "filled_map.friends.cataclysm.cursed_pyramid": "Карта проклятой пирамиды",
+  "filled_map.friends.cataclysm.ancient_factory": "Карта древней фабрики",
+  "filled_map.friends.nova_structures.creeping_crypt": "Карта заросшего склепа",
+  "filled_map.friends.nova_structures.conduit_ruin": "Карта руин морского источника",
+  "filled_map.friends.nova_structures.illager_manor": "Карта усадьбы разбойников",
+  "filled_map.friends.nova_structures.shrine_tower": "Карта башни-святилища"
 }

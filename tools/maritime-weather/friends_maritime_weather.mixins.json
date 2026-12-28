@@ -4,6 +4,12 @@
   "package": "friends.maritime.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "LiftCableMixin",
+    "LiftGripMixin",
+    "DiscoveryRouteMixin",
+    "TraderMapMixin",
+    "BalloonHeightMixin",
+    "PulverizerOutputMixin",
     "AvionicsProbeMixin",
     "RadarSurfaceMixin",
     "RadarFluidMixin",

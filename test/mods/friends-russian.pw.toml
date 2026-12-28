@@ -1,8 +1,8 @@
 name = "Create Friends Russian"
-filename = "friends-russian-1.1.1.jar"
+filename = "friends-russian-1.1.2.jar"
 side = "client"
 
 [download]
-url = "https://loma1o.github.io/create-season2/artifacts/friends-russian-1.1.1.jar"
+url = "https://loma1o.github.io/create-season2/artifacts/friends-russian-1.1.2.jar"
 hash-format = "sha256"
-hash = "78a650db7aefac9a2820ea399307339f3f1ab4cf21a78e5999298c9ebc47ac08"
+hash = "f197bf4e0b3200db8a6888b0fa3373d2a89c4b002076a792a360ea3648eccbf7"
