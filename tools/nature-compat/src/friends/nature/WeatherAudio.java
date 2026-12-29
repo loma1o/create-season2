@@ -18,12 +18,11 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.*;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import sereneseasons.api.season.*;
 
 @EventBusSubscriber(value=Dist.CLIENT, modid="friends_nature_compat")
 public final class WeatherAudio {
     private static final RandomSource random=RandomSource.create();
-    private static int shore,wild,hull;
+    private static int shore,dripWait,hull;
     private static boolean submerged;
     private static final ResourceLocation SURF=ResourceLocation.fromNamespaceAndPath("friends_nature_compat","surf");
     private static long last=-1000;
@@ -69,20 +68,19 @@ public final class WeatherAudio {
         long now=level.getGameTime();
         if(previous.get()!=level || now<last) {
             previous=new java.lang.ref.WeakReference<>(level);
-            shore=hull=0; wild=3;
+            shore=hull=0; dripWait=3;
         }
         last=now;
         if(shore>0)shore--;
-        if(wild>0)wild--;
+        if(dripWait>0)dripWait--;
         if(hull>0)hull--;
         var eye=BlockPos.containing(player.getEyePosition());
         if(wet || !level.hasChunkAt(eye))return;
-        var rain=level.getRainLevel(1);
         var wind=AtmosphereCurve.breeze(ClientWind.localKmh());
         int light=level.getBrightness(LightLayer.SKY,eye);
         if(light<5 && !level.canSeeSky(eye)){
-            if(wild==0){
-                wild=10+random.nextInt(19);
+            if(dripWait==0){
+                dripWait=10+random.nextInt(19);
                 for(int i=0;i<8;i++){
                     var p=eye.offset(random.nextInt(13)-6,random.nextInt(5)+1,random.nextInt(13)-6);
                     if(!level.hasChunkAt(p) || !level.isEmptyBlock(p))continue;
@@ -91,19 +89,6 @@ public final class WeatherAudio {
                         at(level,p,"drip",SoundSource.AMBIENT,0.22f);
                         break;
                     }
-                }
-            }
-        } else if(wild==0 && rain<0.05f && wind<0.63f && level.isDay()){
-            var season=SeasonHelper.getSeasonState(level).getSeason();
-            wild=4;
-            if(season!=Season.WINTER){
-                for(int i=0;i<18;i++){
-                    var p=eye.offset(random.nextInt(19)-9,random.nextInt(7),random.nextInt(19)-9);
-                    if(!level.hasChunkAt(p) || !level.getBlockState(p).is(BlockTags.LEAVES)
-                            || level.getBiome(p).value().coldEnoughToSnow(p)) continue;
-                    at(level,p,"bird",SoundSource.AMBIENT,season==Season.SPRING?0.12f:0.085f);
-                    wild=(season==Season.SPRING?65:season==Season.SUMMER?90:130)+random.nextInt(45);
-                    break;
                 }
             }
         }

@@ -1,0 +1,281 @@
+{
+	filename: "first_launch"
+	group: "3B8AF43E1258A852"
+	icon: { id: "northstar:rocket_station" }
+	id: "55BC28B32C8996A1"
+	order_index: 20
+	quests: [
+		{
+			id: "41A6FFA379931CA6"
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "2BEA44FB369315ED"
+					type: "item"
+					item: { count: 1, id: "northstar:rutile_concentrate" }
+				}
+			]
+			rewards: [ { id: "1D14AF6A76C786FD", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "5F402664C0FAD0B7"
+			x: 1.75d
+			y: 0.0d
+			dependencies: [ "41A6FFA379931CA6" ]
+			tasks: [
+				{
+					id: "2996920C3F321605"
+					type: "item"
+					item: { count: 1, id: "northstar:titanium_ingot" }
+				}
+			]
+			rewards: [ { id: "0EBCD874BEB9C101", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "248A735EF7D5FDD2"
+			x: 3.5d
+			y: 0.0d
+			dependencies: [ "5F402664C0FAD0B7" ]
+			tasks: [
+				{
+					id: "7F6C4E37D31DBE66"
+					type: "item"
+					item: { count: 1, id: "northstar:titanium_sheet" }
+				}
+			]
+			rewards: [ { id: "51BB4959605836F4", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "2D374A3A2A9F41E0"
+			x: 5.25d
+			y: 0.0d
+			dependencies: [ "248A735EF7D5FDD2" ]
+			tasks: [
+				{
+					id: "4EFD9BCFEC14E4F4"
+					type: "item"
+					item: { count: 1, id: "northstar:circuit_engraver" }
+				}
+			]
+			rewards: [ { id: "314C798397C01238", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "30DB5CDBFF2BBEB6"
+			x: 7.0d
+			y: 0.0d
+			dependencies: [ "2D374A3A2A9F41E0" ]
+			tasks: [
+				{ id: "6BEEA32D1EBF891D", type: "item", item: { count: 1, id: "northstar:circuit" } }
+			]
+			rewards: [ { id: "61D99FAAC35EE9FD", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "5F7240E28D75FC16"
+			x: 8.75d
+			y: 0.0d
+			dependencies: [ "30DB5CDBFF2BBEB6" ]
+			tasks: [
+				{
+					id: "06A9B1F678F018B6"
+					type: "item"
+					item: { count: 1, id: "northstar:targeting_computer" }
+				}
+			]
+			rewards: [ { id: "176CDB7EE736227E", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "5EBCC4F877A4AD64"
+			x: 10.5d
+			y: 0.0d
+			dependencies: [ "5F7240E28D75FC16" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "0326AE3EA28646FA"
+					type: "item"
+					item: { count: 1, id: "northstar:rocket_station" }
+				}
+			]
+			rewards: [
+				{ id: "716B2355093E0FAA", type: "xp", xp: 12 }
+				{
+					id: "6BDD67D427EE3F07"
+					type: "item"
+					item: { count: 1, id: "minecraft:redstone" }
+					count: 2
+				}
+			]
+		}
+		{
+			id: "17EA6AACE49934BB"
+			x: 7.0d
+			y: -1.5d
+			dependencies: [ "30DB5CDBFF2BBEB6" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "020215D683D29578"
+					type: "item"
+					item: { count: 1, id: "northstar:rocket_controls" }
+				}
+			]
+			rewards: [ { id: "258177AAA243E480", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "0A76CDC41CC0F020"
+			x: 5.25d
+			y: 1.5d
+			tasks: [
+				{
+					id: "09B7CDA8A12368CA"
+					type: "item"
+					item: { count: 1, id: "northstar:oxygen_separator" }
+				}
+			]
+			rewards: [ { id: "5D6A12ABE5C69750", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "378B918BFB281F23"
+			x: 5.25d
+			y: 3.0d
+			dependencies: [ "0A76CDC41CC0F020" ]
+			tasks: [
+				{
+					id: "2B61D47C7CD865E8"
+					type: "item"
+					item: { count: 1, id: "northstar:rocket_combustion_chamber" }
+				}
+			]
+			rewards: [ { id: "35168B51A1B87E77", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "3E6617752B18D272"
+			x: 7.0d
+			y: 3.0d
+			dependencies: [ "378B918BFB281F23" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "7416818843F32D34"
+					type: "item"
+					item: { count: 1, id: "northstar:rocket_thruster" }
+				}
+			]
+			rewards: [ { id: "56D87D578E31F909", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "6931C0611950AD78"
+			x: 7.0d
+			y: 1.5d
+			dependencies: [ "30DB5CDBFF2BBEB6", "0A76CDC41CC0F020" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "6F01CD1946DC53AC"
+					type: "item"
+					item: { count: 1, id: "northstar:oxygen_filler" }
+				}
+			]
+			rewards: [ { id: "179B33D0D71ED01B", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "6388FB0406B6A620"
+			x: 0.0d
+			y: -3.0d
+			tasks: [
+				{
+					id: "3D1D59FDDBC73AF5"
+					type: "item"
+					item: { count: 1, id: "northstar:telescope" }
+				}
+			]
+			rewards: [ { id: "55A578C946677A56", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "6FD9381D8F2C70C8"
+			x: 0.0d
+			y: -1.5d
+			dependencies: [ "6388FB0406B6A620" ]
+			tasks: [
+				{
+					id: "72ADE526AEB18A8D"
+					type: "item"
+					item: { count: 1, id: "northstar:astronomy_table" }
+				}
+			]
+			rewards: [ { id: "66C54341FCE50ED3", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "3B020B255F962998"
+			x: 1.75d
+			y: -1.5d
+			dependencies: [ "6FD9381D8F2C70C8", "5F402664C0FAD0B7" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "2D5A82547E968072"
+					type: "item"
+					item: { count: 1, id: "northstar:space_atlas" }
+				}
+			]
+			rewards: [ { id: "3C1CD4FD32C6D02B", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "31C14C8B566DB602"
+			x: 0.0d
+			y: 1.5d
+			tasks: [
+				{
+					id: "238E7156D59DC6D2"
+					type: "item"
+					item: { count: 1, id: "northstar:iron_space_suit_helmet" }
+				}
+			]
+			rewards: [ { id: "0B4E095B951AA280", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "73BBEEFDAE680547"
+			x: 1.75d
+			y: 1.5d
+			dependencies: [ "31C14C8B566DB602" ]
+			tasks: [
+				{
+					id: "75993B545063A2A2"
+					type: "item"
+					item: { count: 1, id: "northstar:iron_space_suit_chestpiece" }
+				}
+			]
+			rewards: [ { id: "7C37325E69967B1D", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "440D3DD37FDBF478"
+			x: 1.75d
+			y: 3.0d
+			dependencies: [ "73BBEEFDAE680547" ]
+			tasks: [
+				{
+					id: "62EBD366EC86CE8E"
+					type: "item"
+					item: { count: 1, id: "northstar:iron_space_suit_leggings" }
+				}
+			]
+			rewards: [ { id: "689B2D6467EC951A", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "6D828C8ACB5DDBD2"
+			x: 3.5d
+			y: 3.0d
+			dependencies: [ "440D3DD37FDBF478" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "49E8F1F569E83059"
+					type: "item"
+					item: { count: 1, id: "northstar:iron_space_suit_boots" }
+				}
+			]
+			rewards: [ { id: "2DA46E81F5ECD045", type: "xp", xp: 7 } ]
+		}
+	]
+}

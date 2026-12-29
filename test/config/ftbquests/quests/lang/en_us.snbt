@@ -22,4 +22,79 @@
 	chapter.016D52CB8F1295E5.title: "Create New Age"
 	chapter.3EB5BFE2EDEFDD48.title: "Spirit workshop"
 	chapter.51D2631964351F3A.title: "Vector thrust"
+	chapter.00ACF47409FAA157.title: "Tracks and torsion bars"
+	quest.2343EB208EAE0BA6.quest_desc: [
+		"In Mechanical Drive the road wheels move with the suspension. Torsion bars cushion the ride over rough ground and the drive sprocket pulls the track."
+	]
+	quest.5227CD02621FA56F.quest_desc: [
+		"The suspension mounts and wheels both use bearings. Brass nuggets make the balls for those bearings."
+	]
+	quest.28A7C7B4F5A1EACA.quest_desc: [
+		"The torsion bar mount takes a road wheel. A wrench flips its arm so you can mirror the suspension on the other side."
+	]
+	quest.333F280C0D94FF96.quest_desc: [
+		"The suspension arm rises as the wheel climbs an obstacle. Leave room between the road wheel and the hull for this travel."
+	]
+	quest.31CF0C313A939A4A.quest_desc: [
+		"A shaft drives the sprocket through its mount. Both tracks need to push the vehicle in the same direction."
+	]
+	quest.467A9AC5C8861DBB.quest_desc: [
+		"The adjustment wrench changes running gear offsets. You can copy an offset to the other mounts."
+	]
+	chapter.7A113A578875A730.title: "Magic and rotation"
+	quest.291B28FD2DD9ABD9.quest_desc: [
+		"There are two ways to drive a Create shaft with magic. A Starbuncle spins its own wheel, while the Ars Technica motor draws Source from a nearby jar."
+	]
+	quest.67F53F52436E5AD1.quest_desc: [
+		"An Imbuement Chamber converts an amethyst shard into a Source Gem. Save a few gems for calibrating a Create mechanism."
+	]
+	quest.75846DB84B9DAC7D.quest_desc: [
+		"Place the Enchanting Apparatus on an Arcane Core and put the ingredients on pedestals around it."
+	]
+	quest.0EBF86A48C37384F.quest_desc: [
+		"The Create Precision Mechanism goes in the centre, with four amethyst shards and four Source Gems on eight pedestals. Calibration costs 500 Source."
+	]
+	quest.56E6AB03D0A8BFFB.quest_desc: [
+		"Set the RPM on the side of the motor. The ratio of stress units to RPM determines how quickly the motor drains the jar."
+	]
+	quest.386AEEFEE14C3C7B.quest_desc: [
+		"An Agronomic Sourcelink collects Source as nearby crops grow. A jar between the crops and the motor stores energy for when the farm is idle."
+	]
+	quest.096CF2646A32323C.quest_desc: [
+		"A gold block in front of the wheel makes the Starbuncle run faster. A Create speedometer shows the difference."
+	]
+	chapter.55BC28B32C8996A1.title: "First flight to the Moon"
+	quest.41A6FFA379931CA6.quest_desc: [
+		"You can make titanium on Earth before your first flight. Crushing sand has a 25% chance of yielding one Rutile Concentrate. Limestone has a 50% chance of yielding two."
+	]
+	quest.5F402664C0FAD0B7.quest_desc: [
+		"Rutile Concentrate is used to make Titanium Tetrachloride. The Create assembly line uses it to process a Sturdy Sheet. Once you reach the Moon you can mine titanium ore."
+	]
+	quest.30DB5CDBFF2BBEB6.quest_desc: [
+		"Both flight controls and ground equipment use circuits. JEI shows the sequence of operations for each unfinished circuit."
+	]
+	quest.5EBCC4F877A4AD64.quest_desc: [
+		"The station assembles your rocket and shows the fuel and heat shielding required for each route. A trip to the Moon does not require an Interplanetary Navigator."
+	]
+	quest.17EA6AACE49934BB.quest_desc: [
+		"The onboard controls launch the assembled rocket. The rocket needs at least one seat."
+	]
+	quest.0A76CDC41CC0F020.quest_desc: [
+		"One crafting operation makes two Oxygen Separators. The combustion chamber and the spacesuit filler each use one."
+	]
+	quest.3E6617752B18D272.quest_desc: [
+		"Larger, heavier rockets need more thrusters. Fuel is stored in tanks on board."
+	]
+	quest.6931C0611950AD78.quest_desc: [
+		"The filler charges the suit with oxygen gas. Wearing the complete set does not replenish its air supply."
+	]
+	quest.6388FB0406B6A620.quest_desc: [
+		"Use the telescope at night to record an observation on paper. Each celestial body counts once per in-game day."
+	]
+	quest.3B020B255F962998.quest_desc: [
+		"The Astronomy Table transfers observation notes to the atlas. Once you have enough observations, the route becomes available at the Rocket Station."
+	]
+	quest.31C14C8B566DB602.quest_desc: [
+		"Outside the atmosphere you need a complete spacesuit and an oxygen supply. You can build a filler in the workshop while collecting observations."
+	]
 }

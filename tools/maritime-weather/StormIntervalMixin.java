@@ -13,6 +13,8 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 abstract class StormIntervalMixin {
     @ModifyConstant(method="tickLightning", constant=@Constant(intValue=100), require=1, allow=1)
     private static int friends$interval(int base, ServerPlayer player, ServerLevel level, WeatherTypes weather) {
-        return weather == WeatherTypes.THUNDERSTORM ? base + 500 : base;
+        // Advanced Weather adds 0..199 ticks and resumes on the next tick.
+        // Leave the native Nether and End cooldown untouched.
+        return weather == WeatherTypes.THUNDERSTORM ? 20 * 20 : base;
     }
 }

@@ -6,12 +6,10 @@ public final class WildlifeGain {
 
     public static float gain(String mod, String path) {
         return switch (mod) {
-            case "fowlplay" -> path.startsWith("entity.") &&
-                    (path.endsWith(".call") || path.endsWith(".long_call") || path.endsWith(".song"))
-                    ? (path.endsWith(".song") || path.endsWith(".long_call") ? .36f : .52f) : 1f;
-            case "naturalist" -> path.startsWith("entity.bird.ambient_") ? .42f : 1f;
-            case "alexsmobs" -> switch (path) {
-                case "blue_jay_song", "blue_jay_idle", "seagull_idle", "hummingbird_idle", "sunbird_idle" -> .46f;
+            // Lotus pads play recordings even if no wildlife is present. Avoid
+            // damping nearby mobs, tools, water drips or the actual frog calls.
+            case "fintastic" -> switch (path) {
+                case "lotus_bug", "lotus_bug_night", "lotus_frog", "lotus_frog_night" -> .625f;
                 default -> 1f;
             };
             // The vanilla looping stereo wash fades up to full volume on entry.

@@ -1,0 +1,217 @@
+{
+	filename: "tracked_suspension"
+	group: "62A749137B71D06F"
+	icon: { id: "mechanical_drive:torsion_mount" }
+	id: "00ACF47409FAA157"
+	order_index: 18
+	quests: [
+		{
+			id: "2343EB208EAE0BA6"
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "459D0B745F89B5DE"
+					type: "item"
+					item: { count: 1, id: "mechanical_drive:iron_rod" }
+				}
+			]
+			rewards: [ { id: "37DA98607630D418", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "64630BAC3AC66C50"
+			x: 1.75d
+			y: 0.0d
+			dependencies: [ "2343EB208EAE0BA6" ]
+			tasks: [
+				{
+					id: "4EB65583B78E48BC"
+					type: "item"
+					item: { count: 1, id: "mechanical_drive:short_torsion_bar" }
+				}
+			]
+			rewards: [ { id: "57D47CCD2C73045C", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "5227CD02621FA56F"
+			x: 0.0d
+			y: 1.5d
+			tasks: [
+				{
+					id: "712144ADCF7D68CD"
+					type: "item"
+					item: { count: 1, id: "mechanical_drive:bearing_balls" }
+				}
+			]
+			rewards: [ { id: "02E35D20037729B5", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "5E8AEE9270A212DA"
+			x: 1.75d
+			y: 1.5d
+			dependencies: [ "5227CD02621FA56F" ]
+			tasks: [
+				{
+					id: "06C73B9434A73EA1"
+					type: "item"
+					item: { count: 1, id: "mechanical_drive:bearing_element" }
+				}
+			]
+			rewards: [ { id: "44853F372547AF28", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "3EB6C509F706E4CF"
+			x: 3.5d
+			y: 1.5d
+			dependencies: [ "5E8AEE9270A212DA" ]
+			tasks: [
+				{
+					id: "34264A3C81AD3271"
+					type: "item"
+					item: { count: 1, id: "mechanical_drive:torsion_mount_component" }
+				}
+			]
+			rewards: [ { id: "352B725C3E36AE5E", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "28A7C7B4F5A1EACA"
+			x: 3.5d
+			y: 0.0d
+			dependencies: [ "64630BAC3AC66C50", "3EB6C509F706E4CF" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "72F892A21743BD8F"
+					type: "item"
+					item: { count: 1, id: "mechanical_drive:torsion_mount" }
+				}
+			]
+			rewards: [
+				{ id: "59FEA5E4D9A53DE3", type: "xp", xp: 12 }
+				{
+					id: "52D68FA2417520DD"
+					type: "item"
+					item: { count: 1, id: "minecraft:iron_ingot" }
+					count: 2
+				}
+			]
+		}
+		{
+			id: "3876FDBDFB59584F"
+			x: 1.75d
+			y: 3.0d
+			dependencies: [ "5E8AEE9270A212DA" ]
+			tasks: [
+				{
+					id: "7BF9AEC425CF5CEC"
+					type: "item"
+					item: { count: 1, id: "mechanical_drive:tank_wheel_base" }
+				}
+			]
+			rewards: [ { id: "0D160E94AD14D68A", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "1AFDE17FEC44F374"
+			x: 3.5d
+			y: 3.0d
+			dependencies: [ "3876FDBDFB59584F" ]
+			tasks: [
+				{
+					id: "13F5F94348625C9D"
+					type: "item"
+					item: { count: 1, id: "mechanical_drive:tank_drive_wheel" }
+				}
+			]
+			rewards: [ { id: "34F185F1F9503ED5", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "333F280C0D94FF96"
+			x: 5.25d
+			y: 3.0d
+			dependencies: [ "1AFDE17FEC44F374" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "62497E15E94AE290"
+					type: "item"
+					item: { count: 1, id: "mechanical_drive:drive_wheel" }
+				}
+			]
+			rewards: [ { id: "0759DE14B9DBE3F4", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "5428E2007E2E47B6"
+			x: 3.5d
+			y: 4.5d
+			dependencies: [ "1AFDE17FEC44F374" ]
+			tasks: [
+				{
+					id: "1EDB007882221567"
+					type: "item"
+					item: { count: 1, id: "mechanical_drive:tank_sprocket_wheel" }
+				}
+			]
+			rewards: [ { id: "640804BF1661CF94", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "04ECFA6C2DCE2E8F"
+			x: 0.0d
+			y: 3.0d
+			dependencies: [ "5E8AEE9270A212DA" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "0BB93750A34D3450"
+					type: "item"
+					item: { count: 1, id: "mechanical_drive:sprocket_mount" }
+				}
+			]
+			rewards: [ { id: "161C96617A50C072", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "31CF0C313A939A4A"
+			x: 5.25d
+			y: 4.5d
+			dependencies: [ "5428E2007E2E47B6" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "5DEBC5B333320707"
+					type: "item"
+					item: { count: 1, id: "mechanical_drive:sprocket_wheel" }
+				}
+			]
+			rewards: [ { id: "5264B3753E67FD71", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "409EA332D637E206"
+			x: 0.0d
+			y: -1.5d
+			dependencies: [ "2343EB208EAE0BA6" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "763D40BFE48EFDA5"
+					type: "item"
+					item: { count: 1, id: "mechanical_drive:track_single_narrow" }
+				}
+			]
+			rewards: [ { id: "46F7FD1547451390", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "467A9AC5C8861DBB"
+			x: 1.75d
+			y: -1.5d
+			dependencies: [ "2343EB208EAE0BA6" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "684B0EE066E17475"
+					type: "item"
+					item: { count: 1, id: "mechanical_drive:adjustment_wrench" }
+				}
+			]
+			rewards: [ { id: "371067589D6D1F98", type: "xp", xp: 7 } ]
+		}
+	]
+}

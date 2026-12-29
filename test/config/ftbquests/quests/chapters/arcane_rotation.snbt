@@ -1,0 +1,173 @@
+{
+	filename: "arcane_rotation"
+	group: "3B8AF43E1258A852"
+	icon: { id: "ars_technica:source_motor" }
+	id: "7A113A578875A730"
+	order_index: 19
+	quests: [
+		{
+			id: "291B28FD2DD9ABD9"
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "03E8E1453B0A1B6A"
+					type: "item"
+					item: { count: 1, id: "ars_nouveau:imbuement_chamber" }
+				}
+			]
+			rewards: [ { id: "76ACEC7DAA1C0E9D", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "67F53F52436E5AD1"
+			x: 1.75d
+			y: 0.0d
+			dependencies: [ "291B28FD2DD9ABD9" ]
+			tasks: [
+				{
+					id: "2FC327995CA48D46"
+					type: "item"
+					item: { count: 1, id: "ars_nouveau:source_gem" }
+				}
+			]
+			rewards: [ { id: "6E50EE4E3F7856B7", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "709A03D32385FE56"
+			x: 3.5d
+			y: 0.0d
+			dependencies: [ "67F53F52436E5AD1" ]
+			tasks: [
+				{
+					id: "781C4D5D7E4A7969"
+					type: "item"
+					item: { count: 1, id: "ars_nouveau:arcane_core" }
+				}
+			]
+			rewards: [ { id: "571A2E02695374DB", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "0799B519AEEF8A30"
+			x: 3.5d
+			y: 1.5d
+			dependencies: [ "67F53F52436E5AD1" ]
+			tasks: [
+				{
+					id: "0B05DC56C7839370"
+					type: "item"
+					item: { count: 1, id: "ars_nouveau:arcane_pedestal" }
+				}
+			]
+			rewards: [ { id: "1C19C32B5B88C4C4", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "75846DB84B9DAC7D"
+			x: 5.25d
+			y: 0.0d
+			dependencies: [ "709A03D32385FE56", "0799B519AEEF8A30" ]
+			tasks: [
+				{
+					id: "5BDF99CB1E0FA83D"
+					type: "item"
+					item: { count: 1, id: "ars_nouveau:enchanting_apparatus" }
+				}
+			]
+			rewards: [ { id: "209EB581C5D12038", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "0EBF86A48C37384F"
+			x: 7.0d
+			y: 0.0d
+			dependencies: [ "75846DB84B9DAC7D" ]
+			tasks: [
+				{
+					id: "0F4C65DE14E7681A"
+					type: "item"
+					item: { count: 1, id: "ars_technica:calibrated_precision_mechanism" }
+				}
+			]
+			rewards: [ { id: "6F8D98534408824A", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "56E6AB03D0A8BFFB"
+			x: 8.75d
+			y: 0.0d
+			dependencies: [ "0EBF86A48C37384F" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "3C0C1A7DC868891F"
+					type: "item"
+					item: { count: 1, id: "ars_technica:source_motor" }
+				}
+			]
+			rewards: [
+				{ id: "4FB0E6B6CD232997", type: "xp", xp: 12 }
+				{
+					id: "3E75A05050B2B84A"
+					type: "item"
+					item: { count: 1, id: "minecraft:amethyst_shard" }
+					count: 2
+				}
+			]
+		}
+		{
+			id: "2DA7E775DCDE142A"
+			x: 1.75d
+			y: -1.5d
+			dependencies: [ "67F53F52436E5AD1" ]
+			tasks: [
+				{
+					id: "12B48357AD82CC48"
+					type: "item"
+					item: { count: 1, id: "ars_nouveau:source_jar" }
+				}
+			]
+			rewards: [ { id: "35E6356DF7B62ECF", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "386AEEFEE14C3C7B"
+			x: 3.5d
+			y: -1.5d
+			dependencies: [ "2DA7E775DCDE142A" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "3477016B3EF4AF2B"
+					type: "item"
+					item: { count: 1, id: "ars_nouveau:agronomic_sourcelink" }
+				}
+			]
+			rewards: [ { id: "5081B50FDC1F0146", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "0A21CBA9659B25D7"
+			x: 5.25d
+			y: 1.5d
+			dependencies: [ "75846DB84B9DAC7D" ]
+			tasks: [
+				{
+					id: "536B34E9927A6747"
+					type: "item"
+					item: { count: 1, id: "ars_nouveau:starbuncle_charm" }
+				}
+			]
+			rewards: [ { id: "3C9526D27E3D057D", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "096CF2646A32323C"
+			x: 7.0d
+			y: 1.5d
+			dependencies: [ "0A21CBA9659B25D7" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "0E4B012070A63AC3"
+					type: "item"
+					item: { count: 1, id: "ars_creo:starbuncle_wheel" }
+				}
+			]
+			rewards: [ { id: "755600B9EFBCCF73", type: "xp", xp: 7 } ]
+		}
+	]
+}

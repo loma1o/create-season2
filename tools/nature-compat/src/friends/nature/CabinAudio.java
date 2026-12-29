@@ -28,7 +28,7 @@ public final class CabinAudio {
         var id=sound.getLocation();
         if(id.getNamespace().equals("friends_nature_compat")){
             String path=id.getPath();
-            return path.startsWith("thunder_") || path.equals("surf") || path.equals("bird") ? g : 1;
+            return path.startsWith("thunder_") || path.equals("surf") ? g : 1;
         }
         return sound.getSource()==SoundSource.WEATHER ? g : 1;
     }

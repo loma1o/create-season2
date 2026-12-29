@@ -48,14 +48,21 @@ public final class FlyoverFuel {
                 next[engines.length] = pos;
                 tag.putLongArray(ENGINES, next);
             }
-            return new BurnTimeBehavior(Math.min(stock.burnTime(), 5 * 60 * 20), stock.superheated());
         }
-        // The upstream proximity and impact pins re-fuel the plane for ten minutes.
-        // Never start a stopped engine or increase the remaining time on handoff.
-        int limit = tag.getBoolean(LANDED) || kind == PinTrigger.Kind.EXTERNAL_FORCE
-                || kind == PinTrigger.Kind.EXPLOSION ? RUN_DOWN : 30 * 20;
-        return new BurnTimeBehavior(Math.min(limit, Math.min(stock.burnTime(), engine.getCurrentBurnTime())),
-                stock.superheated());
+        int time = remaining(kind, tag.getBoolean(LANDED), stock.burnTime(), engine.getCurrentBurnTime());
+        return new BurnTimeBehavior(time, stock.superheated());
+    }
+
+    // The trigger for player proximity is one-shot. It can fire before the
+    // crash trigger, so the registered impact listener must still stop all
+    // three engines. Never grant a second tank on handoff to a player.
+    static int remaining(PinTrigger.Kind kind, boolean landed, int supplied, int current) {
+        int capacity = Math.min(supplied, 10 * 60 * 20);
+        if (kind == PinTrigger.Kind.ASSEMBLED && !landed) return capacity;
+        if (landed || kind == PinTrigger.Kind.EXTERNAL_FORCE || kind == PinTrigger.Kind.EXPLOSION) {
+            capacity = Math.min(capacity, RUN_DOWN);
+        }
+        return Math.min(capacity, current);
     }
 
     @SubscribeEvent
