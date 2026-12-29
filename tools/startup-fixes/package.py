@@ -3,6 +3,8 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import subprocess
+import sys
 import tomllib
 import zipfile
 
@@ -49,6 +51,9 @@ version = tomllib.loads(pack)['version']
 pack, count = re.subn(r'(?m)^hash = "[a-f0-9]+"$', 'hash = "' + index_hash + '"', pack)
 assert count == 1
 pack_path.write_text(pack, encoding='utf-8', newline='\n')
+# Check the JARs selected by the refreshed index before reporting a release.
+subprocess.run([sys.executable, '-B', str(REPO / 'tools' / 'verify_friends_pins.py')],
+               check=True, stdout=subprocess.DEVNULL)
 report = {'packVersion': version, 'indexedFiles': len(entries), 'indexSha256': index_hash,
           'dockerZip': archive.name, 'dockerZipBytes': archive.stat().st_size,
           'dockerZipSha256': hashlib.sha256(archive.read_bytes()).hexdigest(),
