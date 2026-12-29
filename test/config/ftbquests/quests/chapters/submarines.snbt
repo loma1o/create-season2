@@ -1,0 +1,131 @@
+{
+	filename: "submarines"
+	group: "408D0BD6C358F867"
+	icon: { id: "create_submarine:submarine_propeller" }
+	id: "4B00D4E48F5BB361"
+	order_index: 11
+	quests: [
+		{
+			id: "0AE2FE19B8454D3C"
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "5E846B42A48F5927"
+					type: "item"
+					item: { count: 1, id: "create_submarine:barometer" }
+				}
+			]
+			rewards: [ { id: "5F19A6B0832D9797", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "35C4C73E7B986F10"
+			x: 1.75d
+			y: 0.0d
+			dependencies: [ "0AE2FE19B8454D3C" ]
+			tasks: [
+				{
+					id: "7DD761AECCE2E991"
+					type: "item"
+					item: { count: 1, id: "create_submarine:ballast_tank" }
+				}
+			]
+			rewards: [ { id: "2FFF51CDC29BD5EF", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "4497058141F1020C"
+			x: 3.5d
+			y: 0.0d
+			dependencies: [ "35C4C73E7B986F10" ]
+			tasks: [
+				{
+					id: "467D5F3E9285AC46"
+					type: "item"
+					item: { count: 1, id: "create_submarine:ballast_vent" }
+				}
+			]
+			rewards: [ { id: "5489486A4DEEFD7D", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "09E896628F8DBA90"
+			x: 5.25d
+			y: 0.0d
+			dependencies: [ "4497058141F1020C" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "641770E52A5F8E6A"
+					type: "item"
+					item: { count: 1, id: "create_submarine:submarine_propeller" }
+				}
+			]
+			rewards: [
+				{ id: "7647567B6A33F067", type: "xp", xp: 12 }
+				{
+					id: "2829E9B1BB6BBE6D"
+					type: "item"
+					item: { count: 1, id: "minecraft:copper_ingot" }
+					count: 2
+				}
+			]
+		}
+		{
+			id: "71D491DD676A5640"
+			x: 1.75d
+			y: 1.5d
+			dependencies: [ "35C4C73E7B986F10" ]
+			tasks: [
+				{
+					id: "7A450B650E562546"
+					type: "item"
+					item: { count: 1, id: "create_submarine:electrolyzer" }
+				}
+			]
+			rewards: [ { id: "508E853D3C32B945", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "7B70F091C3B6343B"
+			x: 1.75d
+			y: 3.0d
+			dependencies: [ "71D491DD676A5640" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "15DC8CA2708E62FC"
+					type: "item"
+					item: { count: 1, id: "create_submarine:oxygene_diffuser" }
+				}
+			]
+			rewards: [ { id: "75AFCF3994744917", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "2362400DE6C692C6"
+			x: 0.0d
+			y: 1.5d
+			dependencies: [ "0AE2FE19B8454D3C" ]
+			tasks: [
+				{
+					id: "71C0CE943486B07E"
+					type: "item"
+					item: { count: 1, id: "create_submarine:pressure_goggles" }
+				}
+			]
+			rewards: [ { id: "7937F0FFD7604648", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "14B2422273495AB6"
+			x: 0.0d
+			y: 3.0d
+			dependencies: [ "2362400DE6C692C6" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "3080416504939566"
+					type: "item"
+					item: { count: 1, id: "create_submarine:sonar" }
+				}
+			]
+			rewards: [ { id: "4C6AD72E34EE1479", type: "xp", xp: 7 } ]
+		}
+	]
+}

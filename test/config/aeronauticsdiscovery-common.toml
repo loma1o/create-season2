@@ -1,9 +1,8 @@
-# At 20 TPS: first attempt after 15–30 min in this dimension, then 30–45 min per player.
-# Successful flights reserve the local area for 30 min. Where both are eligible the weights
-# are 3 for the trader and 1 for the raiders. Patrols are separate.
-# No eligible event or no clear loaded approach: retry after 3 min without reserving the area.
+# At 20 TPS the first player rolls after 48–96 min, then 96–144 min between
+# periodic aircraft in a dimension. The same wait is shared by nearby and distant players.
+# Patrols and manual spawns are separate. A failed approach retries after three minutes.
 [flyover]
-baseCooldownTicks = 36000
+baseCooldownTicks = 115200
 obstacleCheck = true
 
 [impact.explosion]

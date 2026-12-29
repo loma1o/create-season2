@@ -62,6 +62,9 @@ def chapter(code, title, icon, intro, parent=None, order=None):
         raise ValueError(code)
     obj = dict(name=title, description=rich(intro), icon=stack(icon),
                sortnum=order if order is not None else int(code))
+    # Keep the existing IDs (including saved bookmarks) when lifting Routes to the front page.
+    if not parent and code != '05/routes' and obj['sortnum'] >= 6:
+        obj['sortnum'] += 1
     if parent:
         if parent not in categories:
             raise ValueError(parent)

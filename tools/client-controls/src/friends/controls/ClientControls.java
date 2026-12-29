@@ -52,7 +52,7 @@ public final class ClientControls {
             // Resolve every key before mutating anything. A typo cannot half-apply a layout.
             for (String code : plan.defaults().values()) codes.computeIfAbsent(code, Shortcut::parse);
             for (String code : plan.changes().values()) codes.computeIfAbsent(code, Shortcut::parse);
-            boolean confirmed = installation == ControlProfile.Installation.V2;
+            boolean confirmed = installation == ControlProfile.Installation.V3;
             if (!confirmed) files.backup(prior, plan.changes().keySet());
             for (KeyMapping k : keys) {
                 String id = k.getName();
@@ -70,9 +70,6 @@ public final class ClientControls {
             if (!plan.changes().isEmpty()) KeyMapping.resetMapping();
             LOG.log(System.Logger.Level.INFO, "Test controls: {0} registered, {1} reviewed, {2} updated",
                     keys.length, plan.defaults().size(), plan.changes().size());
-            if (!plan.blocked().isEmpty()) {
-                LOG.log(System.Logger.Level.INFO, "Skipped occupied shortcuts to keep personal bindings: " + plan.blocked());
-            }
             if (!plan.unexpected().isEmpty()) {
                 LOG.log(System.Logger.Level.WARNING, "Kept unexpected native controls: " + plan.unexpected());
             }

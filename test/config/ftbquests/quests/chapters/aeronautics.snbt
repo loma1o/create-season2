@@ -1,0 +1,188 @@
+{
+	filename: "aeronautics"
+	group: "408D0BD6C358F867"
+	icon: { id: "simulated:engine_assembly" }
+	id: "048AB9655BAEC29A"
+	order_index: 8
+	quests: [
+		{
+			id: "5E89E093362958B4"
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "3DFD6D5F050682F5"
+					type: "item"
+					item: { count: 1, id: "simulated:honey_glue" }
+				}
+			]
+			rewards: [ { id: "25B61B71C52E572A", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "0C29CEB04D73AB53"
+			x: 1.75d
+			y: 0.0d
+			dependencies: [ "5E89E093362958B4" ]
+			tasks: [
+				{
+					id: "4F40C5FE7BDFC16B"
+					type: "item"
+					item: { count: 1, id: "simulated:physics_assembler" }
+				}
+			]
+			rewards: [ { id: "64F91CF662AC44CD", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "02B0448DA14595B0"
+			x: 3.5d
+			y: 0.0d
+			dependencies: [ "0C29CEB04D73AB53" ]
+			tasks: [
+				{
+					id: "75ED7A5226975BF6"
+					type: "item"
+					item: { count: 1, id: "simulated:contraption_diagram" }
+				}
+			]
+			rewards: [ { id: "0B54497FC6C30E9D", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "73BD53E9130BA3C5"
+			x: 5.25d
+			y: 0.0d
+			dependencies: [ "02B0448DA14595B0" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "13FF0EC023F7B73A"
+					type: "item"
+					item: { count: 1, id: "simulated:engine_assembly" }
+				}
+			]
+			rewards: [
+				{ id: "4E72DAB126AFC9A9", type: "xp", xp: 12 }
+				{
+					id: "3747C172B7229633"
+					type: "item"
+					item: { count: 1, id: "create:andesite_alloy" }
+					count: 2
+				}
+			]
+		}
+		{
+			id: "7971AD11B9C4EBE5"
+			x: 1.75d
+			y: 1.5d
+			dependencies: [ "0C29CEB04D73AB53" ]
+			tasks: [
+				{
+					id: "0C5157C5882A67D6"
+					type: "item"
+					item: { count: 1, id: "simulated:iron_handle" }
+				}
+			]
+			rewards: [ { id: "781E082CE46B3ACC", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "670EE1E72CCE9C2B"
+			x: 1.75d
+			y: 3.0d
+			dependencies: [ "7971AD11B9C4EBE5" ]
+			tasks: [
+				{
+					id: "586B88D2BDAFBA15"
+					type: "item"
+					item: { count: 1, id: "simulated:throttle_lever" }
+				}
+			]
+			rewards: [ { id: "63E4FDD0CD539254", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "7BE8110B77ACE902"
+			x: 1.75d
+			y: 4.5d
+			dependencies: [ "670EE1E72CCE9C2B" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "42ECD2C55B0D660F"
+					type: "item"
+					item: { count: 1, id: "simulated:analog_transmission" }
+				}
+			]
+			rewards: [ { id: "105E10772DF78BC7", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "07DF5B2E7A87C00D"
+			x: 1.75d
+			y: -1.5d
+			dependencies: [ "0C29CEB04D73AB53" ]
+			tasks: [
+				{
+					id: "57BE5E0DC5B70151"
+					type: "item"
+					item: { count: 1, id: "simulated:rope_coupling" }
+				}
+			]
+			rewards: [ { id: "5A1482EA76FF1543", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "0EC563188254E0A6"
+			x: 1.75d
+			y: -3.0d
+			dependencies: [ "07DF5B2E7A87C00D" ]
+			tasks: [
+				{
+					id: "74341C1F99D4673E"
+					type: "item"
+					item: { count: 1, id: "simulated:rope_winch" }
+				}
+			]
+			rewards: [ { id: "59DE193BE2D56947", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "27E521E443209518"
+			x: 1.75d
+			y: -4.5d
+			dependencies: [ "0EC563188254E0A6" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "6241209F0E3391D5"
+					type: "item"
+					item: { count: 1, id: "simulated:docking_connector" }
+				}
+			]
+			rewards: [ { id: "5DEA8179F205303C", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "3BD85D07B2A60A0B"
+			x: 3.5d
+			y: 1.5d
+			dependencies: [ "02B0448DA14595B0" ]
+			tasks: [
+				{
+					id: "1A3C612295625C67"
+					type: "item"
+					item: { count: 1, id: "simulated:gyroscopic_mechanism" }
+				}
+			]
+			rewards: [ { id: "2C145FEAAC7EFE3B", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "54C3551FD7854C95"
+			x: 3.5d
+			y: 3.0d
+			dependencies: [ "3BD85D07B2A60A0B" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "49E82C02D74B66A1"
+					type: "item"
+					item: { count: 1, id: "simulated:gimbal_sensor" }
+				}
+			]
+			rewards: [ { id: "43ED0C616A011B72", type: "xp", xp: 7 } ]
+		}
+	]
+}

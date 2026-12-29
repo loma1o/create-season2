@@ -17,13 +17,11 @@ import java.util.Set;
 public final class ControlProfile {
     public static final String NONE = "key.keyboard.unknown";
 
-    public enum Installation { NEW, V1, V2 }
-    public record Rule(String group, String scope, String id, String original, String target, String previous) {
-        boolean revised() { return !previous.equals(target); }
-    }
+    public enum Installation { NEW, V1, V2, V3 }
+    public record Rule(String group, String scope, String id, String original, String target, String v2, String previous) {}
     public record Binding(String id, String builtin, String current, boolean saved) {}
     public record Decision(Map<String, String> defaults, Map<String, String> changes,
-                           List<String> blocked, List<String> unexpected) {}
+                           List<String> unexpected) {}
 
     private final Map<String, Rule> rules;
 
@@ -48,9 +46,9 @@ public final class ControlProfile {
             for (String line; (line = reader.readLine()) != null;) {
                 if (line.isBlank() || line.startsWith("#")) continue;
                 String[] columns = line.split("\t", -1);
-                if (columns.length != 5 && columns.length != 6) throw new IOException("Invalid control row " + line);
+                if (columns.length != 7) throw new IOException("Invalid control row " + line);
                 var rule = new Rule(columns[0], columns[1], columns[2], expand(columns[3]),
-                        expand(columns[4]), expand(columns[columns.length - 1]));
+                        expand(columns[4]), expand(columns[5]), expand(columns[6]));
                 if (!Set.of("world", "pilot", "screen", "context").contains(rule.scope())
                         || rules.putIfAbsent(rule.id(), rule) != null) {
                     throw new IOException("Invalid or duplicate action " + rule.id());
@@ -69,63 +67,38 @@ public final class ControlProfile {
         return rules;
     }
 
-    private static String base(String key) {
-        int suffix = key.indexOf(':');
-        return suffix < 0 ? key : key.substring(0, suffix);
-    }
-
     public Decision decide(List<Binding> bindings, Installation installation) {
         Map<String, String> defaults = new LinkedHashMap<>();
         Map<String, String> changes = new LinkedHashMap<>();
-        List<String> blocked = new ArrayList<>();
         List<String> unexpected = new ArrayList<>();
-        Set<String> occupied = new HashSet<>();
-        Set<String> preserved = new HashSet<>();
         Set<String> seen = new HashSet<>();
         Set<String> duplicate = new HashSet<>();
         for (Binding b : bindings) {
             if (!seen.add(b.id())) duplicate.add(b.id());
         }
-        // Decide from the original registry snapshot, never from intermediate remaps.
-        // An unknown key handler can read raw GLFW codes and ignore NeoForge modifiers.
+        // A shared physical key does not imply a shared action. The native handlers
+        // check the held item, screen or vehicle. Never turn a collision into NONE.
         for (Binding b : bindings) {
             Rule r = rules.get(b.id());
-            boolean known = r != null && !duplicate.contains(b.id())
-                    && (b.builtin().equals(r.original()) || b.builtin().equals(r.target()));
-            if (known) {
-                defaults.put(b.id(), r.target());
-            } else if (r != null) {
+            if (r == null) continue;
+            if (duplicate.contains(b.id()) || !(b.builtin().equals(r.original())
+                    || b.builtin().equals(r.target()) || b.builtin().equals(r.v2()))) {
                 unexpected.add(b.id());
+                continue;
             }
-            // Only a binding still at its exact old pack default may move on upgrade.
-            // Returning to a mod's upstream default by hand counts as a personal choice.
-            boolean personal = !known || switch (b.saved() ? installation : Installation.NEW) {
-                case NEW -> !b.current().equals(r.original());
-                case V1 -> !r.revised() || !b.current().equals(r.previous());
-                case V2 -> true;
+            defaults.put(b.id(), r.target());
+            if (b.current().equals(r.target())) continue;
+            Installation from = b.saved() ? installation : Installation.NEW;
+            // Earlier versions cleared bindings if *any* other mod shared their
+            // physical key. Repair these empty slots on migration only.
+            boolean automatic = switch (from) {
+                case NEW -> b.current().equals(r.original());
+                case V1 -> b.current().equals(r.previous()) || b.current().equals(NONE);
+                case V2 -> b.current().equals(r.v2()) || b.current().equals(NONE);
+                case V3 -> false;
             };
-            if (personal) {
-                preserved.add(b.id());
-                // A user who already chose the new key keeps it, including its paired Alt action.
-                if (!NONE.equals(b.current()) && (!known || !b.current().equals(r.target()))) {
-                    occupied.add(base(b.current()));
-                }
-            }
+            if (automatic) changes.put(b.id(), r.target());
         }
-        for (Binding b : bindings) {
-            if (preserved.contains(b.id())) continue;
-            Rule r = rules.get(b.id());
-            String next = r.target();
-            // A physical key may be polled even if its NeoForge shortcut has a modifier.
-            if (!NONE.equals(next) && occupied.contains(base(next))
-                    && !r.group().equals("Vanilla") && (r.scope().equals("world") || r.revised())) {
-                blocked.add(b.id());
-                // Keep a working v1 shortcut when someone already uses the new key.
-                if (installation == Installation.V1 && b.saved()) continue;
-                next = NONE;
-            }
-            if (!next.equals(b.current())) changes.put(b.id(), next);
-        }
-        return new Decision(defaults, changes, blocked, unexpected);
+        return new Decision(defaults, changes, unexpected);
     }
 }

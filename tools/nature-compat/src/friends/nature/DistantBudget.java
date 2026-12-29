@@ -19,6 +19,11 @@ public final class DistantBudget {
     private static final HorizonPolicy policy=new HorizonPolicy();
     private static boolean disabled;
 
+    public static float minimumOverdraw(float floor) {
+        var entry=Config.Client.Advanced.Graphics.Culling.overdrawPrevention;
+        return OWNER.equals(entry.getApiUser()) && entry.getTrueValue()<0f ? 0f : floor;
+    }
+
     public static float vanillaFadeClip(float clip){
         var overdraw=Config.Client.Advanced.Graphics.Culling.overdrawPrevention;
         if(!OWNER.equals(overdraw.getApiUser()) || overdraw.getTrueValue()>=0f
@@ -38,7 +43,7 @@ public final class DistantBudget {
         apply(true);
     }
 
-    // DH 3.3.3 exposes the writer name only on its backing entry. Respect other
+    // DH 3.5.0 exposes the writer name only on its backing entry. Respect other
     // writers even if their override happens to equal ours.
     private static <T extends Comparable<T>> boolean cap(IDhApiConfigValue<T> value,String writer,T target){
         T current=value.getApiValue();
@@ -60,7 +65,7 @@ public final class DistantBudget {
                 if(release || radius.getTrueValue()>=0f){
                     if(OWNER.equals(writer))radius.clearValue();
                 }else if(radius.getApiValue()==null && radius.getCanBeOverrodeByApi()){
-                    radius.setValue(.12f,OWNER);
+                    radius.setValue(0f,OWNER);
                 }
             }
             var group=config.multiThreading();

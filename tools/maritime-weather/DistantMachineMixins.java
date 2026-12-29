@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.At;
 abstract class PropellerFadeMixin {
     @ModifyReturnValue(method="gameplayGain", at=@At("RETURN"))
     private static double friends$fade(double gain, double distance, double range, SoundPhysicsConfig config) {
-        return gain * RangeFade.gain(distance, range);
+        return gain * RangeFade.aircraft(distance, range);
     }
 }
 
@@ -28,8 +28,7 @@ abstract class ThrusterFadeMixin {
     private static LongRangeFarFieldResult friends$fade(LongRangeFarFieldResult result, double distance,
             double range, CreatePropulsionThrusterSnapshot.Style style) {
         if (style == null || range <= 0 || !Double.isFinite(range) || !Double.isFinite(distance)) return result;
-        double fade = RangeFade.gain(distance, range);
-        if (fade == 1) return result;
+        double fade = RangeFade.aircraft(distance, range);
         return new LongRangeFarFieldResult(result.cutoffMultiplier(), (float)(result.gainMultiplier() * fade),
                 result.airAbsorptionBonus(), result.reflectionWork());
     }

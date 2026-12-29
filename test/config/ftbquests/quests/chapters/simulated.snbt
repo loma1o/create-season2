@@ -1,0 +1,159 @@
+{
+	filename: "simulated"
+	group: "408D0BD6C358F867"
+	icon: { id: "aeronautics:gyroscopic_propeller_bearing" }
+	id: "2E4EDF68FD3370DA"
+	order_index: 10
+	quests: [
+		{
+			id: "3F891FB92BDD9743"
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "73DE367E59DE0349"
+					type: "item"
+					item: { count: 1, id: "aeronautics:aviators_goggles" }
+				}
+			]
+			rewards: [ { id: "2B2AC71F47929C7D", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "5C57943A4AA32FB1"
+			x: 1.75d
+			y: 0.0d
+			dependencies: [ "3F891FB92BDD9743" ]
+			tasks: [
+				{
+					id: "55F130F803E59E46"
+					type: "item"
+					item: { count: 1, id: "aeronautics:propeller_bearing" }
+				}
+			]
+			rewards: [ { id: "593FBA0AB3AE6360", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "4D09D7BD2399B1C6"
+			x: 3.5d
+			y: 0.0d
+			dependencies: [ "5C57943A4AA32FB1" ]
+			tasks: [
+				{
+					id: "2D6C7AD159EBFAEE"
+					type: "item"
+					item: { count: 1, id: "aeronautics:andesite_propeller" }
+				}
+			]
+			rewards: [ { id: "16495C0450FCD1FA", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "49D48F359FEDCE62"
+			x: 5.25d
+			y: 0.0d
+			dependencies: [ "4D09D7BD2399B1C6" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "7117D15FF90FA794"
+					type: "item"
+					item: { count: 1, id: "aeronautics:gyroscopic_propeller_bearing" }
+				}
+			]
+			rewards: [
+				{ id: "1F198CD254D67232", type: "xp", xp: 12 }
+				{
+					id: "571249396D9CDF82"
+					type: "item"
+					item: { count: 1, id: "minecraft:string" }
+					count: 2
+				}
+			]
+		}
+		{
+			id: "1D8DB9025EC63135"
+			x: 1.75d
+			y: 1.5d
+			dependencies: [ "5C57943A4AA32FB1" ]
+			tasks: [
+				{
+					id: "78F69C860C6BA997"
+					type: "item"
+					item: { count: 1, id: "aeronautics:adjustable_burner" }
+				}
+			]
+			rewards: [ { id: "1104E0A2FADC2A4E", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "242E73C55EA48037"
+			x: 1.75d
+			y: 3.0d
+			dependencies: [ "1D8DB9025EC63135" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "744598A96C56BF2B"
+					type: "item"
+					item: { count: 1, id: "aeronautics:white_envelope" }
+				}
+			]
+			rewards: [ { id: "1DF54B12E0B8107D", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "0E63BDC7311B03E6"
+			x: 0.0d
+			y: 1.5d
+			dependencies: [ "3F891FB92BDD9743" ]
+			tasks: [
+				{
+					id: "24D5AFD7C295DF2D"
+					type: "item"
+					item: { count: 1, id: "aeroengineering:engine_compressor" }
+				}
+			]
+			rewards: [ { id: "639D78324151147B", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "000FB9D8863071E2"
+			x: 0.0d
+			y: 3.0d
+			dependencies: [ "0E63BDC7311B03E6" ]
+			tasks: [
+				{
+					id: "729A19E269253D2B"
+					type: "item"
+					item: { count: 1, id: "aeroengineering:engine_combustor" }
+				}
+			]
+			rewards: [ { id: "70D61A038B0B0990", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "72A51B731402A677"
+			x: 0.0d
+			y: 4.5d
+			dependencies: [ "000FB9D8863071E2" ]
+			tasks: [
+				{
+					id: "0B3DE8888D274A9C"
+					type: "item"
+					item: { count: 1, id: "aeroengineering:engine_turbine" }
+				}
+			]
+			rewards: [ { id: "556B00C173F14074", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "7215B7062497F5A1"
+			x: 0.0d
+			y: 6.0d
+			dependencies: [ "72A51B731402A677" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "64F594E5A94DC644"
+					type: "item"
+					item: { count: 1, id: "aeroengineering:engine_exhaust_nozzle" }
+				}
+			]
+			rewards: [ { id: "6B9A49A8C63DFE80", type: "xp", xp: 7 } ]
+		}
+	]
+}

@@ -1,0 +1,37 @@
+{
+  "target_function": "minecraft:overworld/offset",
+  "wrapper_function": {
+    "type": "minecraft:clamp",
+    "input": {
+      "type": "minecraft:add",
+      "argument1": {
+        "type": "hybrid_aquatic:wrapped_marker"
+      },
+      "argument2": {
+        "type": "minecraft:spline",
+        "spline": {
+          "coordinate": "minecraft:overworld/continents",
+          "points": [
+            {
+              "location": -0.7,
+              "derivative": 0,
+              "value": 0
+            },
+            {
+              "location": -0.67,
+              "derivative": 0,
+              "value": -0.15625
+            },
+            {
+              "location": -0.64,
+              "derivative": 0,
+              "value": 0
+            }
+          ]
+        }
+      }
+    },
+    "min": -2.6875,
+    "max": 8
+  }
+}

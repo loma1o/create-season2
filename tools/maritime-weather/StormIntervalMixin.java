@@ -13,6 +13,6 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 abstract class StormIntervalMixin {
     @ModifyConstant(method="tickLightning", constant=@Constant(intValue=100), require=1, allow=1)
     private static int friends$interval(int base, ServerPlayer player, ServerLevel level, WeatherTypes weather) {
-        return weather == WeatherTypes.THUNDERSTORM ? base + 50 : base;
+        return weather == WeatherTypes.THUNDERSTORM ? base + 500 : base;
     }
 }

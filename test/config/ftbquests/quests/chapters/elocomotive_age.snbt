@@ -1,0 +1,157 @@
+{
+	filename: "elocomotive_age"
+	group: "62A749137B71D06F"
+	icon: { id: "create:schedule" }
+	id: "360DE41615A7530C"
+	order_index: 6
+	quests: [
+		{
+			id: "5160C9AD28A09E93"
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "15F6EA5CC2072383"
+					type: "item"
+					item: { count: 1, id: "create:sturdy_sheet" }
+				}
+			]
+			rewards: [ { id: "5F20820EAF35C7E7", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "33B3C5F33B18C4F3"
+			x: 1.75d
+			y: 0.0d
+			dependencies: [ "5160C9AD28A09E93" ]
+			tasks: [
+				{
+					id: "225A26C939A88E59"
+					type: "item"
+					item: { count: 1, id: "create:railway_casing" }
+				}
+			]
+			rewards: [ { id: "60761D18C60D67AA", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "4FFD9BAC2F94ADBB"
+			x: 3.5d
+			y: 0.0d
+			dependencies: [ "33B3C5F33B18C4F3" ]
+			tasks: [
+				{ id: "75F4C77DFA0E90EC", type: "item", item: { count: 1, id: "create:track" } }
+			]
+			rewards: [ { id: "14B4F17F22E4F9D9", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "0F315FD3B94735A5"
+			x: 5.25d
+			y: 0.0d
+			dependencies: [ "4FFD9BAC2F94ADBB" ]
+			tasks: [
+				{
+					id: "08BED928D60F9FC8"
+					type: "item"
+					item: { count: 1, id: "create:track_station" }
+				}
+			]
+			rewards: [ { id: "0B59E0AE7AE2C273", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "538ED1B4F997F491"
+			x: 7.0d
+			y: 0.0d
+			dependencies: [ "0F315FD3B94735A5" ]
+			tasks: [
+				{ id: "44694D2C2B7F4AC4", type: "item", item: { count: 1, id: "create:controls" } }
+			]
+			rewards: [ { id: "41BB6A59833648DA", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "0BCAAE3D64E3FF14"
+			x: 8.75d
+			y: 0.0d
+			dependencies: [ "538ED1B4F997F491" ]
+			shape: "gear"
+			tasks: [
+				{ id: "5780A739FEF0E0CA", type: "item", item: { count: 1, id: "create:schedule" } }
+			]
+			rewards: [
+				{ id: "3F8EB1B02D3F49A8", type: "xp", xp: 12 }
+				{
+					id: "0AC983F4301E5B75"
+					type: "item"
+					item: { count: 1, id: "create:track" }
+					count: 2
+				}
+			]
+		}
+		{
+			id: "4B24E4B0330823E0"
+			x: 3.5d
+			y: 1.5d
+			dependencies: [ "4FFD9BAC2F94ADBB" ]
+			tasks: [
+				{
+					id: "5FD65E60E1E1E225"
+					type: "item"
+					item: { count: 1, id: "create:track_signal" }
+				}
+			]
+			rewards: [ { id: "573FDF63DFF414F9", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "313B89CDDEC26A69"
+			x: 3.5d
+			y: 3.0d
+			dependencies: [ "4B24E4B0330823E0" ]
+			tasks: [
+				{
+					id: "0FA6546CAE67F2C4"
+					type: "item"
+					item: { count: 1, id: "create:track_observer" }
+				}
+			]
+			rewards: [ { id: "6C7F8075A88E3547", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "1692963EFCCF7E13"
+			x: 3.5d
+			y: 4.5d
+			dependencies: [ "313B89CDDEC26A69" ]
+			shape: "gear"
+			tasks: [
+				{ id: "741EF09D2640B960", type: "item", item: { count: 1, id: "create:train_door" } }
+			]
+			rewards: [ { id: "2D47B87672149050", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "6F7B8AD6377B3621"
+			x: 5.25d
+			y: 1.5d
+			dependencies: [ "0F315FD3B94735A5" ]
+			tasks: [
+				{
+					id: "068384C2310F46AB"
+					type: "item"
+					item: { count: 1, id: "create:mechanical_roller" }
+				}
+			]
+			rewards: [ { id: "7FE3980C6F565B16", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "4CBBEB16C464E8C8"
+			x: 5.25d
+			y: 3.0d
+			dependencies: [ "6F7B8AD6377B3621" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "51337A8A4EA5EB70"
+					type: "item"
+					item: { count: 1, id: "create:train_trapdoor" }
+				}
+			]
+			rewards: [ { id: "310E48F0721EF688", type: "xp", xp: 7 } ]
+		}
+	]
+}

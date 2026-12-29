@@ -1,3 +1,2 @@
-# SPRA can only mix propellers on a tracked vessel. Leave 32 blocks for a
-# stern-mounted emitter beyond its 512-block fade. No solver or chunk changes.
-sub_level_tracking_range = 544.0
+# Native Sable vessel tracking. Only aircraft audio falls off at 128 blocks.
+sub_level_tracking_range = 320.0

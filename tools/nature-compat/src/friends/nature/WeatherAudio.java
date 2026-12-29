@@ -24,6 +24,8 @@ import sereneseasons.api.season.*;
 public final class WeatherAudio {
     private static final RandomSource random=RandomSource.create();
     private static int shore,wild,hull;
+    private static boolean submerged;
+    private static final ResourceLocation SURF=ResourceLocation.fromNamespaceAndPath("friends_nature_compat","surf");
     private static long last=-1000;
     private static java.lang.ref.WeakReference<ClientLevel> previous=new java.lang.ref.WeakReference<>(null);
 
@@ -57,7 +59,13 @@ public final class WeatherAudio {
         var level=mc.level;
         var player=mc.player;
         if(level==null || player==null || mc.isPaused() || level.dimension()!=Level.OVERWORLD
-                || !level.tickRateManager().runsNormally() || player.tickCount%20!=0)return;
+                || !level.tickRateManager().runsNormally())return;
+        // Don't let an already playing shore sample follow a diver below the surface.
+        boolean wet=player.isUnderWater() || mc.gameRenderer.getMainCamera().getFluidInCamera()
+                ==net.minecraft.world.level.material.FogType.WATER;
+        if(wet && !submerged)mc.getSoundManager().stop(SURF,SoundSource.AMBIENT);
+        submerged=wet;
+        if(player.tickCount%20!=0)return;
         long now=level.getGameTime();
         if(previous.get()!=level || now<last) {
             previous=new java.lang.ref.WeakReference<>(level);
@@ -68,7 +76,7 @@ public final class WeatherAudio {
         if(wild>0)wild--;
         if(hull>0)hull--;
         var eye=BlockPos.containing(player.getEyePosition());
-        if(!level.hasChunkAt(eye) || player.isUnderWater())return;
+        if(wet || !level.hasChunkAt(eye))return;
         var rain=level.getRainLevel(1);
         var wind=AtmosphereCurve.breeze(ClientWind.localKmh());
         int light=level.getBrightness(LightLayer.SKY,eye);
@@ -93,8 +101,8 @@ public final class WeatherAudio {
                     var p=eye.offset(random.nextInt(19)-9,random.nextInt(7),random.nextInt(19)-9);
                     if(!level.hasChunkAt(p) || !level.getBlockState(p).is(BlockTags.LEAVES)
                             || level.getBiome(p).value().coldEnoughToSnow(p)) continue;
-                    at(level,p,"bird",SoundSource.AMBIENT,season==Season.SPRING?0.34f:0.23f);
-                    wild=(season==Season.SPRING?12:season==Season.SUMMER?20:35)+random.nextInt(19);
+                    at(level,p,"bird",SoundSource.AMBIENT,season==Season.SPRING?0.12f:0.085f);
+                    wild=(season==Season.SPRING?65:season==Season.SUMMER?90:130)+random.nextInt(45);
                     break;
                 }
             }
@@ -117,7 +125,7 @@ public final class WeatherAudio {
                 var edge=water.offset(-Integer.signum(dx)*2,0,-Integer.signum(dz)*2);
                 if(ship==null && (!level.hasChunkAt(edge) || !level.getBlockState(edge).isSolid()
                         || !level.getFluidState(edge).isEmpty()))continue;
-                at(level,water.above(),"surf",SoundSource.AMBIENT,0.24f+0.29f*wind);
+                at(level,water.above(),"surf",SoundSource.AMBIENT,0.14f+0.18f*wind);
                 shore=6+random.nextInt(4);
             }
             break;

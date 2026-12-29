@@ -16,9 +16,9 @@ import org.joml.Vector4f;
 
 public final class ShaderSea {
     private static final ShoreMap shore = new ShoreMap();
-    // All eight gravity waves. SW3's four additional capillaries are below
-    // the resolution of the block mesh at our shipped overlay detail.
-    private static final Vector4f[] waves = new Vector4f[8];
+    // Four long crests for the block mesh. Vessel physics keeps the full SW3 spectrum.
+    private static final Vector4f[] waves = new Vector4f[4];
+    private static final SeaEnvelope envelope = new SeaEnvelope();
     private static final Vector4f frame = new Vector4f();
     private static final Vector4f pattern = new Vector4f();
     private static final Vector4f region = new Vector4f();
@@ -42,6 +42,7 @@ public final class ShaderSea {
         replacing = false;
         frame.set(0, -1.0e9f, 0, 0);
         shore.reset();
+        envelope.reset();
         ocean = null;
         lastLevel = null;
     }
@@ -89,6 +90,7 @@ public final class ShaderSea {
                 SeaSync.shape().applyTo(config);
             }
             ocean = new OceanConditions(config);
+            if (level != lastLevel) envelope.reset();
             lastLevel = level;
             localRevision = WavesConfig.revision();
             remoteRevision = SeaSync.revision();
@@ -103,13 +105,13 @@ public final class ShaderSea {
         double time = WeatherClock.seconds();
         LocalSea.weather(level, ocean, camera.x, camera.z);
         ocean.updateAt(level, time);
-        float unknownGain=(float)BiomeWaves.gain(level,camera.x,camera.z);
-        appearance.set(SeaVisualConfig.CREST_FOAM.get().floatValue(),0,0,unknownGain);
+        envelope.begin(time, ocean.tideOffset(), BiomeWaves.gain(level,camera.x,camera.z));
+        appearance.set(SeaVisualConfig.CREST_FOAM.get().floatValue(),0,0,envelope.region());
         int patternX=Math.floorDiv(bx,64),patternZ=Math.floorDiv(bz,64);
         pattern.set(patternX,patternZ,(float)(camera.x-patternX*64.0),(float)(camera.z-patternZ*64.0));
         // Keep coordinates and phases small even far from spawn. Shader vertices are camera-relative.
         frame.set((float)((bx & 127) + camera.x - bx), (float)(level.getSeaLevel() - camera.y),
-                  (float)((bz & 127) + camera.z - bz), (float)ocean.tideOffset());
+                  (float)((bz & 127) + camera.z - bz), envelope.tide());
         region.set((float)((Math.floorDiv(bx,8)&127)+(camera.x-Math.floorDiv(bx,8)*8.0)/8.0),
                    (float)((Math.floorDiv(bz,8)&127)+(camera.z-Math.floorDiv(bz,8)*8.0)/8.0),
                    (float)(((bx>>4)-32)*16.0-camera.x), (float)(((bz>>4)-32)*16.0-camera.z));
@@ -118,7 +120,7 @@ public final class ShaderSea {
             var w = components[i];
             double kx = w.dirX * w.k, kz = w.dirZ * w.k;
             double phase = Math.IEEEremainder(kx * camera.x + kz * camera.z - w.omega * time + w.seed, 2 * Math.PI);
-            waves[i].set((float)kx, (float)kz, (float)phase, (float)w.amplitude);
+            waves[i].set((float)kx, (float)kz, (float)phase, envelope.amplitude(i, w.amplitude));
         }
     }
 }

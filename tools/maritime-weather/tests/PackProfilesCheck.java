@@ -32,13 +32,14 @@ public final class PackProfilesCheck {
                 String raw=new String(zip.getInputStream(zip.getEntry(name)).readAllBytes(),StandardCharsets.UTF_8);
                 boolean sea=i==0 && water;
                 String result=sea?SeaShaderSource.patchDistant(raw):ShaderVariants.patch(Path.of(name),raw);
-                String marker=switch(i){
-                    case 0 -> "min(far * 0.6, 96.0)";
-                    case 1 -> "min(dhNearPlane + inf, 96.0)";
-                    default -> "16.0 + min(far, 96.0)";
-                };
-                if(!result.contains(marker) || (water && i!=1 && !result.contains("friendsMoveSea(")))
-                    throw new AssertionError(name);
+                if(!result.contains("// Friends: native depth only") || (water && i!=1 && !result.contains("friendsMoveSea("))
+                        || result.contains("visibleDistance < dhNearPlane") || result.contains("if (viewLength < minDist)")
+                        || result.contains("smoothstep(far * 0.4, far * 0.6, lengthCylinder)")
+                        || water && !result.contains(switch (i) {
+                            case 0 -> "texture2D(depthtex0, screenPos.xy).r < 1.0";
+                            case 1 -> "if(linearDepth < 0.9999)";
+                            default -> "if (opaqueDepth < 1.0)";
+                        })) throw new AssertionError(name);
                 String custom=raw+"//modified";
                 if(!(sea?SeaShaderSource.patchDistant(custom):ShaderVariants.patch(Path.of(name),custom)).equals(custom))
                     throw new AssertionError("custom "+name);
@@ -75,14 +76,30 @@ public final class PackProfilesCheck {
             if(i==2 && (!defaults.contains("\n#define GALAXY\n") || defaults.contains("  #define LIGHTNING_FLASH")))
                 throw new AssertionError("Photon sky");
             if(i==2){
+                try (var fs = java.nio.file.FileSystems.newFileSystem(Path.of(file))) {
+                    Path folder = fs.getPath("/shaders/program");
+                    Path vertex = folder.resolve("gbuffers_all_translucent.vsh");
+                    Path fragment = folder.resolve("gbuffers_all_translucent.fsh");
+                    String vs = ShaderVariants.patch(vertex, java.nio.file.Files.readString(vertex));
+                    String fsSource = ShaderVariants.patch(fragment, java.nio.file.Files.readString(fragment));
+                    if (!vs.contains("out vec3 friendsPhotonWave;") || !vs.contains("if (!friendsMoved)")
+                            || !fsSource.contains("in vec3 friendsPhotonWave;")
+                            || !fsSource.contains("if (friendsPhotonWave.z > 0.5")
+                            || vs.indexOf("bool friendsMoved") > vs.indexOf("position_scene = animate_vertex("))
+                        throw new AssertionError("Photon water mesh and lighting");
+                    Path helper = fs.getPath("/shaders/include/misc/distant_water.glsl");
+                    if (!ShaderVariants.patch(helper, java.nio.file.Files.readString(helper)).contains("abs(position_world.y - 144.0) > 6.0"))
+                        throw new AssertionError("Photon distant lighting");
+                }
                 for(String part:List.of("program/dh_water.fsh","program/dh_terrain.fsh",
                     "include/fog/overworld/constants.glsl","include/fog/overworld/raymarched.glsl")){
                     String entry="shaders/"+part;
                     String input=new String(zip.getInputStream(zip.getEntry(entry)).readAllBytes(),StandardCharsets.UTF_8);
                     String patched=ShaderVariants.patch(Path.of(entry),input);
                     if(part.startsWith("program/") ?
-                        !patched.contains("float dh_fade_end_distance = friendsEnd;") ||
-                        !patched.contains("friendsEnd - max(1.0, DH_OVERDRAW_FADE_LENGTH)") :
+                        !patched.contains("// Friends: native depth only") || patched.contains("dh_fade_end_distance")
+                        || part.contains("water") && (!patched.contains("is_water == 1u && back_depth_mc < 1.0")
+                            || patched.indexOf("float back_depth_mc =") != patched.lastIndexOf("float back_depth_mc =")) :
                         patched.contains("SEA_LEVEL") || !patched.contains("144.0") ||
                         (part.contains("raymarched") && !patched.contains("0.72 + 0.56 * noise")))
                         throw new AssertionError(entry);
@@ -174,13 +191,21 @@ public final class PackProfilesCheck {
                                 || !result.contains("nearMask *= coastalAnchor;") || !result.contains("mix(1.0/3.0,1.0,value)")
                                 || !result.contains("float wave = shape.x * waterGain;")
                                 || !result.contains("friendsMoveSea("+(dh?"worldPos":"wp")+".xyz, lmcoord.y)")
-                                || result.indexOf("friendsWaterSlope = friendsSeaSurface.xyw") > result.indexOf("gl_Position ="))
+                                || result.indexOf("friendsWaterSlope = vec3(friendsSeaSurface.xy, 0.0);") > result.indexOf("gl_Position ="))
                             throw new AssertionError(path);
                     } else if (!result.contains("friendsWaterSlope.xy + waves.yz") || !result.contains("friendsWaterSlope.z * shelter"))
                         throw new AssertionError(path);
                 }
                 if (result.contains("fract(jitter)") || result.contains("gl_FragCoord.xy, vec2(0.06711056"))
                     throw new AssertionError(path);
+            }
+            // Solstice has no radial cutout of its own.
+            for (String fileName : List.of("shaders/program/dh_water.fsh", "shaders/program/dh_terrain.fsh")) {
+                String raw = new String(zip.getInputStream(zip.getEntry(fileName)).readAllBytes(), StandardCharsets.UTF_8);
+                String result = ShaderVariants.patch(Path.of(fileName), raw);
+                if (result.contains("dh_fade_") || result.contains("viewLength < minDist")
+                        || fileName.contains("water") && !result.contains("nativePosition.z >= viewPosV.z"))
+                    throw new AssertionError(fileName);
             }
             if (!ShaderVariants.active("Solstice-v3.1.zip")) throw new AssertionError("Solstice overlay");
             String source=new String(zip.getInputStream(zip.getEntry("shaders/shaders.properties")).readAllBytes(),

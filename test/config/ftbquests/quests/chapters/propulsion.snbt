@@ -1,0 +1,117 @@
+{
+	filename: "propulsion"
+	group: "3B8AF43E1258A852"
+	icon: { id: "createpropulsion:vector_thruster" }
+	id: "51D2631964351F3A"
+	order_index: 17
+	quests: [
+		{
+			id: "1C9318863B86DE36"
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "0CB88256197190B6"
+					type: "item"
+					item: { count: 1, id: "createpropulsion:solid_burner" }
+				}
+			]
+			rewards: [ { id: "1950B3D4E9269309", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "64D485944845F231"
+			x: 1.75d
+			y: 0.0d
+			dependencies: [ "1C9318863B86DE36" ]
+			tasks: [
+				{
+					id: "5EC0EB720CEEBD25"
+					type: "item"
+					item: { count: 1, id: "createpropulsion:stirling_engine" }
+				}
+			]
+			rewards: [ { id: "4756ADF23BE00A9B", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "4B25075C31109A90"
+			x: 3.5d
+			y: 0.0d
+			dependencies: [ "64D485944845F231" ]
+			tasks: [
+				{
+					id: "4F0527E5945CBEF4"
+					type: "item"
+					item: { count: 1, id: "createpropulsion:thruster" }
+				}
+			]
+			rewards: [ { id: "29D5D21027FC9B15", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "07B2E02E2328F4C2"
+			x: 5.25d
+			y: 0.0d
+			dependencies: [ "4B25075C31109A90" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "2769539B30B516EA"
+					type: "item"
+					item: { count: 1, id: "createpropulsion:vector_thruster" }
+				}
+			]
+			rewards: [
+				{ id: "02E4AB2480417582", type: "xp", xp: 12 }
+				{
+					id: "4DDC4432E0C5FC38"
+					type: "item"
+					item: { count: 1, id: "minecraft:coal" }
+					count: 2
+				}
+			]
+		}
+		{
+			id: "2E907AC52B8EE2E9"
+			x: 1.75d
+			y: 1.5d
+			dependencies: [ "64D485944845F231" ]
+			tasks: [
+				{
+					id: "1BB3CEFA47E8EE4E"
+					type: "item"
+					item: { count: 1, id: "createpropulsion:liquid_vector_thruster" }
+				}
+			]
+			rewards: [ { id: "2935E00EFE671D97", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "51ED2D53445DAB57"
+			x: 1.75d
+			y: 3.0d
+			dependencies: [ "2E907AC52B8EE2E9" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "59B65B129C897071"
+					type: "item"
+					item: { count: 1, id: "createpropulsion:ion_thruster" }
+				}
+			]
+			rewards: [ { id: "67611E66B51F5477", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "19D25E21CB4DD55C"
+			x: 0.0d
+			y: 1.5d
+			dependencies: [ "1C9318863B86DE36" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "07DDE5AE5CAF84B4"
+					type: "item"
+					item: { count: 1, id: "createpropulsion:redstone_transmission" }
+				}
+			]
+			rewards: [ { id: "3A10FD0824947BC0", type: "xp", xp: 7 } ]
+		}
+	]
+}

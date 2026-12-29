@@ -9,8 +9,16 @@ public final class DisplayRules {
   int percent=80+Math.clamp(depth/10-2,0,15);
   return (percent*255+50)/100;
  }
+ public static boolean retiredPack(String namespace,String path){
+  return namespace.equals("create_sa") && switch (path) {
+   case "andesite_jetpack_chestplate", "copper_jetpack_chestplate",
+        "brass_jetpack_chestplate", "netherite_jetpack_chestplate" -> true;
+   default -> false;
+  };
+ }
  public record Search(String text,boolean album,boolean cards,boolean explicit){
   public boolean show(String namespace,String path){
+   if(retiredPack(namespace,path))return false;
    boolean fromAlbum=namespace.equals("collectorsalbum");
    boolean card=fromAlbum && path.endsWith("_card");
    return album?fromAlbum:cards?card:explicit||!card;

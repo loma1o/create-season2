@@ -1,0 +1,186 @@
+{
+	filename: "ecopper_age"
+	group: "78A51F76210E9975"
+	icon: { id: "create:steam_engine" }
+	id: "109548EFF2C9417E"
+	order_index: 1
+	quests: [
+		{
+			id: "0CD9F34CBBCA3D44"
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "4DFC7DDEBFC2F9E3"
+					type: "item"
+					item: { count: 1, id: "create:copper_sheet" }
+				}
+			]
+			rewards: [ { id: "0295C42B37A28048", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "2BBF057C171BFA29"
+			x: 1.75d
+			y: 0.0d
+			dependencies: [ "0CD9F34CBBCA3D44" ]
+			tasks: [
+				{ id: "5A7109DF22BA48CA", type: "item", item: { count: 1, id: "create:fluid_pipe" } }
+			]
+			rewards: [ { id: "00CE426AA8309616", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "7AFC6022D86C0AA6"
+			x: 3.5d
+			y: 0.0d
+			dependencies: [ "2BBF057C171BFA29" ]
+			tasks: [
+				{
+					id: "6FDD86F6DBD8123D"
+					type: "item"
+					item: { count: 1, id: "create:mechanical_pump" }
+				}
+			]
+			rewards: [ { id: "756B8883FD8A1254", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "26448F616ABCCAF2"
+			x: 5.25d
+			y: 0.0d
+			dependencies: [ "7AFC6022D86C0AA6" ]
+			tasks: [
+				{ id: "3EEA0F1326952060", type: "item", item: { count: 1, id: "create:fluid_tank" } }
+			]
+			rewards: [ { id: "443429BF1EC7A515", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "66490B01994C2AA4"
+			x: 7.0d
+			y: 0.0d
+			dependencies: [ "26448F616ABCCAF2" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "43728B8A69759E0C"
+					type: "item"
+					item: { count: 1, id: "create:steam_engine" }
+				}
+			]
+			rewards: [
+				{ id: "2873BADBD87CEC60", type: "xp", xp: 12 }
+				{
+					id: "4D8D2C68A4441FCA"
+					type: "item"
+					item: { count: 1, id: "create:copper_sheet" }
+					count: 2
+				}
+			]
+		}
+		{
+			id: "3D4D092FF8BDB1A0"
+			x: 1.75d
+			y: 1.5d
+			dependencies: [ "2BBF057C171BFA29" ]
+			tasks: [
+				{
+					id: "5FF54CA34BCA3E86"
+					type: "item"
+					item: { count: 1, id: "create:fluid_valve" }
+				}
+			]
+			rewards: [ { id: "08F9ABA006DAFD17", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "46118D84C56B11A7"
+			x: 1.75d
+			y: 3.0d
+			dependencies: [ "3D4D092FF8BDB1A0" ]
+			tasks: [
+				{
+					id: "145DF5712A3FB7C1"
+					type: "item"
+					item: { count: 1, id: "create:copper_casing" }
+				}
+			]
+			rewards: [ { id: "7B427BD1CDF0631F", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "1A389BBE7CDB0F96"
+			x: 1.75d
+			y: 4.5d
+			dependencies: [ "46118D84C56B11A7" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "2878ECF2B27B7D00"
+					type: "item"
+					item: { count: 1, id: "create:hose_pulley" }
+				}
+			]
+			rewards: [ { id: "2F8E691C78E6F7FE", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "30D5CEA810CE1978"
+			x: 5.25d
+			y: 1.5d
+			dependencies: [ "26448F616ABCCAF2" ]
+			tasks: [
+				{ id: "57BE60BEC3344605", type: "item", item: { count: 1, id: "create:spout" } }
+			]
+			rewards: [ { id: "7A668AC00A114407", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "2005FA370149167D"
+			x: 5.25d
+			y: 3.0d
+			dependencies: [ "30D5CEA810CE1978" ]
+			shape: "gear"
+			tasks: [
+				{ id: "4E7506FBCD5220D6", type: "item", item: { count: 1, id: "create:item_drain" } }
+			]
+			rewards: [ { id: "2680A953D30B13C3", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "48FF65D5CA0A9DB0"
+			x: 0.0d
+			y: 1.5d
+			dependencies: [ "0CD9F34CBBCA3D44" ]
+			tasks: [
+				{
+					id: "6C7C95F7ABCD57C6"
+					type: "item"
+					item: { count: 1, id: "create:copper_backtank" }
+				}
+			]
+			rewards: [ { id: "3CF619BE00827AA5", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "25DABD7C2D1C733C"
+			x: 0.0d
+			y: 3.0d
+			dependencies: [ "48FF65D5CA0A9DB0" ]
+			tasks: [
+				{
+					id: "0836404EAC86BFDD"
+					type: "item"
+					item: { count: 1, id: "create:copper_diving_helmet" }
+				}
+			]
+			rewards: [ { id: "0144ED22E5CE518C", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "053A085A1D02EEF0"
+			x: 0.0d
+			y: 4.5d
+			dependencies: [ "25DABD7C2D1C733C" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "2BBB02BFDF9ABA0A"
+					type: "item"
+					item: { count: 1, id: "create:copper_diving_boots" }
+				}
+			]
+			rewards: [ { id: "144D82D821CC15BA", type: "xp", xp: 7 } ]
+		}
+	]
+}

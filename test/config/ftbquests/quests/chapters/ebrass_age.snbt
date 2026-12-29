@@ -1,0 +1,222 @@
+{
+	filename: "ebrass_age"
+	group: "78A51F76210E9975"
+	icon: { id: "create:rotation_speed_controller" }
+	id: "69CCE99A776B2D66"
+	order_index: 2
+	quests: [
+		{
+			id: "544B17D3DB510272"
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{ id: "70890C59EBE8E305", type: "item", item: { count: 1, id: "create:basin" } }
+			]
+			rewards: [ { id: "11C95A77BC8ACF71", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "6933441D38037E5A"
+			x: 1.75d
+			y: 0.0d
+			dependencies: [ "544B17D3DB510272" ]
+			tasks: [
+				{
+					id: "3D86C962724FEA5A"
+					type: "item"
+					item: { count: 1, id: "create:mechanical_mixer" }
+				}
+			]
+			rewards: [ { id: "5745D3948A1E7204", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "15D95A2FF1A8B638"
+			x: 3.5d
+			y: 0.0d
+			dependencies: [ "6933441D38037E5A" ]
+			tasks: [
+				{
+					id: "083A3434CC20035D"
+					type: "item"
+					item: { count: 1, id: "create:empty_blaze_burner" }
+				}
+			]
+			rewards: [ { id: "7F0CE4AD37D98668", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "6D83651A67C0727C"
+			x: 5.25d
+			y: 0.0d
+			dependencies: [ "15D95A2FF1A8B638" ]
+			tasks: [
+				{
+					id: "65595AE2FF79EA29"
+					type: "item"
+					item: { count: 1, id: "create:brass_ingot" }
+				}
+			]
+			rewards: [ { id: "7F445FA63B000A9D", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "5C61D230E8A41A99"
+			x: 7.0d
+			y: 0.0d
+			dependencies: [ "6D83651A67C0727C" ]
+			tasks: [
+				{
+					id: "1536715B1E8B49AD"
+					type: "item"
+					item: { count: 1, id: "create:brass_sheet" }
+				}
+			]
+			rewards: [ { id: "64FB78351D463EBA", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "0335A87D46B28982"
+			x: 8.75d
+			y: 0.0d
+			dependencies: [ "5C61D230E8A41A99" ]
+			tasks: [
+				{
+					id: "300C16E051A5E15E"
+					type: "item"
+					item: { count: 1, id: "create:precision_mechanism" }
+				}
+			]
+			rewards: [ { id: "2354CA01B4258555", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "4C2CD6515EF0DD39"
+			x: 10.5d
+			y: 0.0d
+			dependencies: [ "0335A87D46B28982" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "7205E882A282FC40"
+					type: "item"
+					item: { count: 1, id: "create:rotation_speed_controller" }
+				}
+			]
+			rewards: [
+				{ id: "1E16DC8E82E2A1E2", type: "xp", xp: 12 }
+				{
+					id: "188AB28C734CAB78"
+					type: "item"
+					item: { count: 1, id: "create:brass_nugget" }
+					count: 2
+				}
+			]
+		}
+		{
+			id: "73C8DAA9A9CBC28B"
+			x: 5.25d
+			y: 1.5d
+			dependencies: [ "6D83651A67C0727C" ]
+			tasks: [
+				{
+					id: "6BE53F51794691A6"
+					type: "item"
+					item: { count: 1, id: "create:brass_casing" }
+				}
+			]
+			rewards: [ { id: "566F5B38C01A919F", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "3E68562B397B60E0"
+			x: 5.25d
+			y: 3.0d
+			dependencies: [ "73C8DAA9A9CBC28B" ]
+			tasks: [
+				{ id: "73C7892087F173FC", type: "item", item: { count: 1, id: "create:deployer" } }
+			]
+			rewards: [ { id: "7CB78DFDDC6566FF", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "4B5020F5AA388FAA"
+			x: 5.25d
+			y: 4.5d
+			dependencies: [ "3E68562B397B60E0" ]
+			tasks: [
+				{
+					id: "4ABA9688AD647EBD"
+					type: "item"
+					item: { count: 1, id: "create:mechanical_crafter" }
+				}
+			]
+			rewards: [ { id: "4AB2F8D6B25E2BF2", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "509F43D5C5B9E7D6"
+			x: 5.25d
+			y: 6.0d
+			dependencies: [ "4B5020F5AA388FAA" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "1E92DC2D52CCA48F"
+					type: "item"
+					item: { count: 1, id: "create:crushing_wheel" }
+				}
+			]
+			rewards: [ { id: "4D04FFE3EF7A0F55", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "741FF683D9F3C990"
+			x: 7.0d
+			y: 1.5d
+			dependencies: [ "5C61D230E8A41A99" ]
+			tasks: [
+				{
+					id: "22823EF36A52B783"
+					type: "item"
+					item: { count: 1, id: "create:electron_tube" }
+				}
+			]
+			rewards: [ { id: "01A671410468C85C", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "1D0911E494CA0184"
+			x: 7.0d
+			y: 3.0d
+			dependencies: [ "741FF683D9F3C990" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "6D4C2879844FBF14"
+					type: "item"
+					item: { count: 1, id: "create:mechanical_arm" }
+				}
+			]
+			rewards: [ { id: "0F7912A7EFF9F509", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "3151475431766DAF"
+			x: 5.25d
+			y: -1.5d
+			dependencies: [ "6D83651A67C0727C" ]
+			tasks: [
+				{
+					id: "7AEFE47AEBDBE7E5"
+					type: "item"
+					item: { count: 1, id: "create:brass_funnel" }
+				}
+			]
+			rewards: [ { id: "2E58BDCD9EC207B5", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "31CC7F2DE56B10CD"
+			x: 5.25d
+			y: -3.0d
+			dependencies: [ "3151475431766DAF" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "3D384129C4D5147D"
+					type: "item"
+					item: { count: 1, id: "create:brass_tunnel" }
+				}
+			]
+			rewards: [ { id: "29A50F6B4EF897E2", type: "xp", xp: 7 } ]
+		}
+	]
+}

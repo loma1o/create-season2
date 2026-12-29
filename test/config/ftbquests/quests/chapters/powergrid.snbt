@@ -1,0 +1,151 @@
+{
+	filename: "powergrid"
+	group: "3B8AF43E1258A852"
+	icon: { id: "powergrid:generator_commutator" }
+	id: "3A0D0DF8D5288144"
+	order_index: 14
+	quests: [
+		{
+			id: "332664B96B5EE6BA"
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{ id: "037C0090B36633A0", type: "item", item: { count: 1, id: "powergrid:wire" } }
+			]
+			rewards: [ { id: "2D1869F6141F83D3", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "2601A28796C24C9E"
+			x: 1.75d
+			y: 0.0d
+			dependencies: [ "332664B96B5EE6BA" ]
+			tasks: [
+				{
+					id: "496E0AD37B8510D8"
+					type: "item"
+					item: { count: 1, id: "powergrid:copper_coil" }
+				}
+			]
+			rewards: [ { id: "5569A3AA78BAEAAD", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "7AA7153B709E2600"
+			x: 3.5d
+			y: 0.0d
+			dependencies: [ "2601A28796C24C9E" ]
+			tasks: [
+				{
+					id: "50B73786AFF33EC0"
+					type: "item"
+					item: { count: 1, id: "powergrid:generator_housing" }
+				}
+			]
+			rewards: [ { id: "6652C52F231EE3D4", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "7F0F1AEB30ABFA67"
+			x: 5.25d
+			y: 0.0d
+			dependencies: [ "7AA7153B709E2600" ]
+			tasks: [
+				{
+					id: "142A19396156BF47"
+					type: "item"
+					item: { count: 1, id: "powergrid:generator_induction_rotor" }
+				}
+			]
+			rewards: [ { id: "3CECB1DEE063B7B6", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "09E3760E6F843E5A"
+			x: 7.0d
+			y: 0.0d
+			dependencies: [ "7F0F1AEB30ABFA67" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "6285FED0BFF9ED8C"
+					type: "item"
+					item: { count: 1, id: "powergrid:generator_commutator" }
+				}
+			]
+			rewards: [
+				{ id: "60A5EFE561549802", type: "xp", xp: 12 }
+				{
+					id: "579891C05564C717"
+					type: "item"
+					item: { count: 1, id: "minecraft:copper_ingot" }
+					count: 2
+				}
+			]
+		}
+		{
+			id: "6A9E7AB246C11114"
+			x: 1.75d
+			y: 1.5d
+			dependencies: [ "2601A28796C24C9E" ]
+			tasks: [
+				{
+					id: "56CD0961572C4147"
+					type: "item"
+					item: { count: 1, id: "powergrid:electric_motor" }
+				}
+			]
+			rewards: [ { id: "5CD69936657A6359", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "7A6E65872E3B076A"
+			x: 1.75d
+			y: 3.0d
+			dependencies: [ "6A9E7AB246C11114" ]
+			tasks: [
+				{
+					id: "18E5D4D54D534F04"
+					type: "item"
+					item: { count: 1, id: "powergrid:voltage_gauge" }
+				}
+			]
+			rewards: [ { id: "0DB71F8FBEAFF692", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "7B5014AD7E63FBB3"
+			x: 1.75d
+			y: 4.5d
+			dependencies: [ "7A6E65872E3B076A" ]
+			shape: "gear"
+			tasks: [
+				{ id: "26C0ECA66D728EC8", type: "item", item: { count: 1, id: "powergrid:battery" } }
+			]
+			rewards: [ { id: "7BAD58EC7C499A42", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "0F70CFF86F2AA6F9"
+			x: 0.0d
+			y: 1.5d
+			dependencies: [ "332664B96B5EE6BA" ]
+			tasks: [
+				{
+					id: "077EF7657B9EAFA3"
+					type: "item"
+					item: { count: 1, id: "powergrid:insulated_copper_wire" }
+				}
+			]
+			rewards: [ { id: "5EEB7C38E97A5BD1", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "0F2042B10F0ECBE4"
+			x: 0.0d
+			y: 3.0d
+			dependencies: [ "0F70CFF86F2AA6F9" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "7D402BE889D068BD"
+					type: "item"
+					item: { count: 1, id: "powergrid:transformer_core" }
+				}
+			]
+			rewards: [ { id: "14539DC7734F599D", type: "xp", xp: 7 } ]
+		}
+	]
+}

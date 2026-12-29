@@ -1,0 +1,117 @@
+{
+	filename: "gadgets_and_gizmos"
+	group: "408D0BD6C358F867"
+	icon: { id: "createthrusters:industrial_motor" }
+	id: "24A48F8DA4024C8F"
+	order_index: 12
+	quests: [
+		{
+			id: "4D73BF9B7B5574C8"
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "190C332B07C051A0"
+					type: "item"
+					item: { count: 1, id: "createthrusters:physics_goggles" }
+				}
+			]
+			rewards: [ { id: "74C478FE55D714CB", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "0431188A112E63AC"
+			x: 1.75d
+			y: 0.0d
+			dependencies: [ "4D73BF9B7B5574C8" ]
+			tasks: [
+				{
+					id: "385FBAA87E64EA67"
+					type: "item"
+					item: { count: 1, id: "createthrusters:variable_transmission" }
+				}
+			]
+			rewards: [ { id: "4CDA5F29103398ED", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "54E08420DDDF9C5E"
+			x: 3.5d
+			y: 0.0d
+			dependencies: [ "0431188A112E63AC" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "2A4AE9C4C188CA03"
+					type: "item"
+					item: { count: 1, id: "createthrusters:industrial_motor" }
+				}
+			]
+			rewards: [
+				{ id: "3A1B10F610B9F253", type: "xp", xp: 12 }
+				{
+					id: "7ABC07F4B87959C8"
+					type: "item"
+					item: { count: 1, id: "minecraft:redstone" }
+					count: 2
+				}
+			]
+		}
+		{
+			id: "72F1E2CDE6FB5A85"
+			x: 0.0d
+			y: 1.5d
+			dependencies: [ "4D73BF9B7B5574C8" ]
+			tasks: [
+				{
+					id: "04FFD55A7D6282DB"
+					type: "item"
+					item: { count: 1, id: "createthrusters:physics_gantry_belt_wheel" }
+				}
+			]
+			rewards: [ { id: "33D7DF2B03E0E760", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "48537CB165B7C13C"
+			x: 0.0d
+			y: 3.0d
+			dependencies: [ "72F1E2CDE6FB5A85" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "3B5D937050A58CBF"
+					type: "item"
+					item: { count: 1, id: "createthrusters:vertical_bidirectional_gearbox" }
+				}
+			]
+			rewards: [ { id: "7861CC516D49D9B0", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "69A3BB8B19F905F3"
+			x: 0.0d
+			y: -1.5d
+			dependencies: [ "4D73BF9B7B5574C8" ]
+			tasks: [
+				{
+					id: "3005CBB1A063A766"
+					type: "item"
+					item: { count: 1, id: "createthrusters:thruster" }
+				}
+			]
+			rewards: [ { id: "35EFFABDC84A600F", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "776D3E4656FECF89"
+			x: 0.0d
+			y: -3.0d
+			dependencies: [ "69A3BB8B19F905F3" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "6E0E84562064B02C"
+					type: "item"
+					item: { count: 1, id: "createthrusters:thruster_bearing" }
+				}
+			]
+			rewards: [ { id: "07580DF93A5A10A8", type: "xp", xp: 7 } ]
+		}
+	]
+}

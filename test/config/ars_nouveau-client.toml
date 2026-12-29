@@ -1,2 +1,5 @@
 [misc]
 disable_skyweave = true
+
+[overlays]
+informLights = false

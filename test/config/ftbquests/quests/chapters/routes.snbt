@@ -1,0 +1,187 @@
+{
+	filename: "routes"
+	group: "62A749137B71D06F"
+	icon: { id: "create:contraption_controls" }
+	id: "28F24B56AEB56DAB"
+	order_index: 7
+	quests: [
+		{
+			id: "5B82C634CE484977"
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "1BA92640A2AC2C9F"
+					type: "item"
+					item: { count: 1, id: "create:rope_pulley" }
+				}
+			]
+			rewards: [ { id: "4A11C05159838EEA", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "3D3989E80BF08149"
+			x: 1.75d
+			y: 0.0d
+			dependencies: [ "5B82C634CE484977" ]
+			tasks: [
+				{
+					id: "7D57C78B6E632DC7"
+					type: "item"
+					item: { count: 1, id: "create:elevator_pulley" }
+				}
+			]
+			rewards: [ { id: "153ED4E93C636E3E", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "1B4EA9D4B62D0237"
+			x: 3.5d
+			y: 0.0d
+			dependencies: [ "3D3989E80BF08149" ]
+			tasks: [
+				{
+					id: "50F762801B734CDF"
+					type: "item"
+					item: { count: 1, id: "create:redstone_contact" }
+				}
+			]
+			rewards: [ { id: "0FA4A03F9C0311DB", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "1F4456568BDB3EAD"
+			x: 5.25d
+			y: 0.0d
+			dependencies: [ "1B4EA9D4B62D0237" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "692A974E45FF01E7"
+					type: "item"
+					item: { count: 1, id: "create:contraption_controls" }
+				}
+			]
+			rewards: [
+				{ id: "2C378DF47E187936", type: "xp", xp: 12 }
+				{
+					id: "7BBE4D723A75E0D2"
+					type: "item"
+					item: { count: 1, id: "minecraft:redstone" }
+					count: 2
+				}
+			]
+		}
+		{
+			id: "3B0061A5D6FE909F"
+			x: 0.0d
+			y: 1.5d
+			dependencies: [ "5B82C634CE484977" ]
+			tasks: [
+				{
+					id: "767B5B8A20128504"
+					type: "item"
+					item: { count: 1, id: "create_hypertube:hypertube" }
+				}
+			]
+			rewards: [ { id: "33425975DD332DE7", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "1BC27821FA34B9CC"
+			x: 0.0d
+			y: 3.0d
+			dependencies: [ "3B0061A5D6FE909F" ]
+			tasks: [
+				{
+					id: "47832813BA957769"
+					type: "item"
+					item: { count: 1, id: "create_hypertube:hypertube_entrance" }
+				}
+			]
+			rewards: [ { id: "7134B2878A1C1DEC", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "4A11B9C2E91E34ED"
+			x: 0.0d
+			y: 4.5d
+			dependencies: [ "1BC27821FA34B9CC" ]
+			tasks: [
+				{
+					id: "3BDD505BC28DB37D"
+					type: "item"
+					item: { count: 1, id: "create_hypertube:hypertube_accelerator" }
+				}
+			]
+			rewards: [ { id: "60335D28A2ACA27D", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "27163D802864661D"
+			x: 0.0d
+			y: 6.0d
+			dependencies: [ "4A11B9C2E91E34ED" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "4900D60553579F2E"
+					type: "item"
+					item: { count: 1, id: "create_hypertube:hypertube_junction" }
+				}
+			]
+			rewards: [ { id: "6FAA8FE16C7C95DC", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "671414006F7DD10C"
+			x: 0.0d
+			y: -1.5d
+			dependencies: [ "5B82C634CE484977" ]
+			tasks: [
+				{
+					id: "3B813BAD727BF1BF"
+					type: "item"
+					item: { count: 1, id: "liftlines:iron_cable" }
+				}
+			]
+			rewards: [ { id: "7AEA613FE47B0F40", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "6F4078C6FE4B7DA6"
+			x: 0.0d
+			y: -3.0d
+			dependencies: [ "671414006F7DD10C" ]
+			tasks: [
+				{
+					id: "7E3EF62727F61196"
+					type: "item"
+					item: { count: 1, id: "liftlines:cable_wheel" }
+				}
+			]
+			rewards: [ { id: "52780E5FB47AB699", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "7ACFC1AB0B741DC0"
+			x: 0.0d
+			y: -4.5d
+			dependencies: [ "6F4078C6FE4B7DA6" ]
+			tasks: [
+				{
+					id: "23574A6D254897A8"
+					type: "item"
+					item: { count: 1, id: "liftlines:cable_grip" }
+				}
+			]
+			rewards: [ { id: "1B17FAD37898EDEB", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "586E7136A0D9DB45"
+			x: 0.0d
+			y: -6.0d
+			dependencies: [ "7ACFC1AB0B741DC0" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "321AB0B4C744CAE7"
+					type: "item"
+					item: { count: 1, id: "liftlines:tower_sheave" }
+				}
+			]
+			rewards: [ { id: "438D1A3DE79C1319", type: "xp", xp: 7 } ]
+		}
+	]
+}

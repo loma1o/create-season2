@@ -48,6 +48,15 @@ public final class ClientPreferences extends BuiltInLanguageLoader {
                     text -> disableTomlSetting(text, "client.advanced.graphics.genericRendering.enableMultiLayerClouds"));
             migrate(game, "DistantHorizons.toml", "dh-lod-ssao",
                     text -> disableTomlSetting(text, "client.advanced.graphics.enableSsao"));
+            // New profiles already get the same defaults from the Xaero builders.
+            // Import only the old stock choices; never seed a partial Xaero file.
+            String radar = "xaero/minimap/default_radar_categories_client.json";
+            String zoom = "xaero/minimap/profiles/default.cfg";
+            if (Files.isRegularFile(game.resolve("config").resolve(zoom)))
+                migrate(game, zoom, "xaero-zoom-2", ClientPreferences::minimapZoom);
+            if (Files.isRegularFile(game.resolve("config").resolve(radar)))
+                migrate(game, radar, "xaero-radar-dots", ClientPreferences::minimapDots);
+            migrate(game, "create_submarine-vortex.toml", "vortex-water", ClientPreferences::vortexWater);
             migrate(game, "create-client.toml", "create-factory-detail", ClientPreferences::factoryDetail);
             migrate(game, "terralith.json", "terralith-intro", ClientPreferences::terralith);
             migrate(game, "iris.properties", "complementary-r5.10", ClientPreferences::selectTestShader);
@@ -90,6 +99,43 @@ public final class ClientPreferences extends BuiltInLanguageLoader {
         } finally {
             Files.deleteIfExists(temporary);
         }
+    }
+
+    static String vortexWater(String text) {
+        // Only migrate stock values once. Keep custom lights, resolution, caustics
+        // and all per-user settings outside the three expensive defaults.
+        var cfg = new TomlParser().parse(text);
+        boolean changed = false;
+        if ("FULL".equals(cfg.get("lights.lightResolution"))) {
+            cfg.set("lights.lightResolution", "HALF");
+            changed = true;
+        }
+        if ("ALL_RAYS".equals(cfg.get("styles.waterStyle"))) {
+            cfg.set("styles.waterStyle", "NONE");
+            changed = true;
+        }
+        if ("PLANKTON".equals(cfg.get("styles.motesStyle"))) {
+            cfg.set("styles.motesStyle", "NONE");
+            changed = true;
+        }
+        return changed ? new TomlWriter().writeToString(cfg) : text;
+    }
+
+    static String minimapZoom(String text) {
+        if (Pattern.compile("(?m)^\\h*minimap_further_zoomout\\h*=\\h*true\\b").matcher(text).find()) return text;
+        return text.replaceFirst("(?m)^(?<prefix>\\h*minimap_zoom\\h*=\\h*)1(?=\\h*(?:#.*)?$)", "${prefix}2");
+    }
+
+    static String minimapDots(String text) {
+        JsonObject root = JsonParser.parseString(text).getAsJsonObject();
+        JsonObject settings = root.getAsJsonObject("settingOverrides");
+        // "Icons with Tab" falls back to names for unsupported modded entities.
+        // Leave explicit icon mode, tracked players and all category overrides intact.
+        if (settings == null || !settings.has("icons") || settings.get("icons").getAsDouble() != 1
+                || !settings.has("names") || settings.get("names").getAsDouble() != 0) return text;
+        settings.addProperty("icons", 0.0);
+        settings.addProperty("displayNameWhenIconFails", false);
+        return new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(root) + "\n";
     }
 
     private static String selectTestShader(String text) {

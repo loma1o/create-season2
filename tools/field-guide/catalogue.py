@@ -93,7 +93,7 @@ tools = {
     'Мотыга':'iron_hoe','Бирка для ошейника':'redomesticate:collar_tag','Капюшон':'caverns_and_chasms:cowl',
     'Страддлборд':'alexsmobs:straddleboard','Баклер':'piglinproliferation:buckler',
     'Строительный пояс':'caverns_and_chasms:toolbelt','Кисть':'brush','Картофельная пушка':'create:potato_cannon',
-    'Реактивный ранец':'create_sa:andesite_jetpack_chestplate','Портативная дрель':'create_sa:portable_drill',
+    'Портативная дрель':'create_sa:portable_drill',
     'Магнитная блокопушка':'create_sa:block_picker','Огнемёт':'create_sa:flamethrower',
     'Абордажный венчик':'create_sa:grapplin_whisk','Соляная табличка':'galosphere:saltbound_tablet',
     'Рогатка':'supplementaries:slingshot',

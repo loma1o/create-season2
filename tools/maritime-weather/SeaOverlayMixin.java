@@ -155,6 +155,12 @@ abstract class SeaOverlayMixin {
     @Inject(method="render",at=@At(value="INVOKE",
         target="Ldev/ashok/sablewaves/client/WaveOverlayRenderer;acquireSprite()Z"),cancellable=true,require=1,allow=1)
     private void friends$waterView(RenderLevelStageEvent event, WavesConfig display, WavesConfig ocean, CallbackInfo ci) {
+        // The extra foam mesh sits above the water surface. Drawing it from
+        // below is both incorrect and expensive, particularly with open ocean in view.
+        if (event.getCamera().getFluidInCamera() == net.minecraft.world.level.material.FogType.WATER) {
+            ci.cancel();
+            return;
+        }
         friends$view.begin(com.mojang.blaze3d.systems.RenderSystem.getProjectionMatrix(),
                 com.mojang.blaze3d.systems.RenderSystem.getModelViewMatrix(),
                 event.getPoseStack().last().pose(), event.getCamera().getPosition().y);

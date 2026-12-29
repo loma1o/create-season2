@@ -27,9 +27,11 @@ def resources():
             raw = f.read_bytes()
             files[f.relative_to(sources).as_posix()] = raw if f.suffix == '.png' else raw.replace(b'\r\n', b'\n')
     assert len({k.split(':')[0] for k in stacks}) > 30
-    assert len([c for c in categories.values() if 'parent' not in c])==12
+    assert len([c for c in categories.values() if 'parent' not in c])==13
+    assert 'parent' not in categories['05/routes']
+    assert all(not s.startswith('create_sa:') or 'jetpack' not in s for s in stacks)
     assert len([k for k in entries if k.startswith('fish/')])==126
-    assert len([k for k in entries if k.startswith('charms/')])==155
+    assert len([k for k in entries if k.startswith('charms/')])==154
     assert len([k for k in recipes if k.startswith('reelrivals:lure_')])==24
     assert set(obtaining.notes) <= {s.partition('[')[0] for s in stacks}
     for path,b in files.items():

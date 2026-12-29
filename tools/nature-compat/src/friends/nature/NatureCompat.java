@@ -22,7 +22,18 @@ public final class NatureCompat {
         public Type<Results> type(){return ID;}
     }
     private final Map<ServerPlayer,Integer> last=new WeakHashMap<>();
-    public NatureCompat(IEventBus bus){ProwlerNest.REGISTRY.register(bus);RodStand.ITEMS.register("incomplete_mithril_weave",()->new net.minecraft.world.item.Item(new net.minecraft.world.item.Item.Properties()));AnglerPouch.register();RodStand.register(bus);Colossus.register(bus);DeepHunter.register(bus);Meals.register(bus);bus.addListener(this::register);}
+    public NatureCompat(IEventBus bus){ProwlerNest.REGISTRY.register(bus);RodStand.ITEMS.register("incomplete_mithril_weave",()->new net.minecraft.world.item.Item(new net.minecraft.world.item.Item.Properties()));AnglerPouch.register();RodStand.register(bus);Colossus.register(bus);DeepHunter.register(bus);Meals.register(bus);bus.addListener(this::register);bus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, NatureCompat::filterTab);}
+    private static void filterTab(net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent tab) {
+        var visible = new java.util.ArrayList<>(tab.getParentEntries());
+        visible.addAll(tab.getSearchEntries());
+        for (var stack : visible) {
+            var id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
+            if (DisplayRules.retiredPack(id.getNamespace(), id.getPath())) {
+                tab.remove(stack, net.minecraft.world.item.CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            }
+        }
+    }
+
     private void register(RegisterPayloadHandlersEvent event) {
         var registrar=event.registrar("12");
         MealLedger.register(registrar);

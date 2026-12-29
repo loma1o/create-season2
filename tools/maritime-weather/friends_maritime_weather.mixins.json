@@ -8,6 +8,7 @@
     "LiftGripMixin",
     "DiscoveryRouteMixin",
     "DiscoveryCooldownMixin",
+    "DiscoveryFuelMixin",
     "DiscoveryMapMixin",
     "TraderMapMixin",
     "OccultDisplayMixin",

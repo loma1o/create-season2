@@ -11,6 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class CabinSoundMixin {
     @ModifyReturnValue(method="calculateVolume(Lnet/minecraft/client/resources/sounds/SoundInstance;)F",at=@At("RETURN"),require=1)
     private float friends$cabin(float volume,SoundInstance sound){
-        return volume*CabinAudio.gain(sound);
+        var id=sound.getLocation();
+        return volume*CabinAudio.gain(sound)*friends.nature.WildlifeGain.gain(id.getNamespace(),id.getPath());
     }
 }

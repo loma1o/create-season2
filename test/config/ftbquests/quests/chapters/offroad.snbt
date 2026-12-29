@@ -1,0 +1,170 @@
+{
+	filename: "offroad"
+	group: "62A749137B71D06F"
+	icon: { id: "offroad:large_tire" }
+	id: "010F3251541FC7DC"
+	order_index: 9
+	quests: [
+		{
+			id: "1498C78F14A0F91B"
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "2FA01A5EC9321B9C"
+					type: "item"
+					item: { count: 1, id: "offroad:wheel_mount" }
+				}
+			]
+			rewards: [ { id: "03754DB2804F61FA", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "1FD5D2A8CEB4D418"
+			x: 1.75d
+			y: 0.0d
+			dependencies: [ "1498C78F14A0F91B" ]
+			tasks: [
+				{
+					id: "1149671096347781"
+					type: "item"
+					item: { count: 1, id: "offroad:small_tire" }
+				}
+			]
+			rewards: [ { id: "399721967028A5B0", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "63ABA4CA92CAA675"
+			x: 3.5d
+			y: 0.0d
+			dependencies: [ "1FD5D2A8CEB4D418" ]
+			tasks: [
+				{ id: "0A3E6E53180DD7F3", type: "item", item: { count: 1, id: "offroad:tire" } }
+			]
+			rewards: [ { id: "383E8563C87B59B6", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "45E7B061B7E02E68"
+			x: 5.25d
+			y: 0.0d
+			dependencies: [ "63ABA4CA92CAA675" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "058E362BA3A92DB6"
+					type: "item"
+					item: { count: 1, id: "offroad:large_tire" }
+				}
+			]
+			rewards: [
+				{ id: "7E6EA04F82086777", type: "xp", xp: 12 }
+				{
+					id: "78039753F7464A6B"
+					type: "item"
+					item: { count: 1, id: "create:shaft" }
+					count: 2
+				}
+			]
+		}
+		{
+			id: "0F3FC5DEB8E6ABB8"
+			x: 0.0d
+			y: 1.5d
+			dependencies: [ "1498C78F14A0F91B" ]
+			tasks: [
+				{
+					id: "7BD9792CFD2AD0C2"
+					type: "item"
+					item: { count: 1, id: "bits_n_tracks:flanged_cogwheel" }
+				}
+			]
+			rewards: [ { id: "0432507FE2D19320", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "15DC5518ED9B7239"
+			x: 0.0d
+			y: 3.0d
+			dependencies: [ "0F3FC5DEB8E6ABB8" ]
+			tasks: [
+				{
+					id: "67AE2F6886D77166"
+					type: "item"
+					item: { count: 1, id: "bits_n_tracks:cog_alignment_lever" }
+				}
+			]
+			rewards: [ { id: "135EA6F04DFD1522", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "13FB3DD5B6B12D95"
+			x: 0.0d
+			y: 4.5d
+			dependencies: [ "15DC5518ED9B7239" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "076335FF571620C8"
+					type: "item"
+					item: { count: 1, id: "bits_n_tracks:suspension_tool" }
+				}
+			]
+			rewards: [ { id: "088BAC1AB69E738D", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "65A9FAD0517C2951"
+			x: 1.75d
+			y: 1.5d
+			dependencies: [ "1FD5D2A8CEB4D418" ]
+			tasks: [
+				{
+					id: "0C60B76345486BB7"
+					type: "item"
+					item: { count: 1, id: "bits_n_tracks:industrial_belt" }
+				}
+			]
+			rewards: [ { id: "3B18B34D4977B5CD", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "2B8BCB09D44FEE5B"
+			x: 1.75d
+			y: 3.0d
+			dependencies: [ "65A9FAD0517C2951" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "2D2CA043B1AA65A9"
+					type: "item"
+					item: { count: 1, id: "bits_n_tracks:grouser" }
+				}
+			]
+			rewards: [ { id: "7074A8ECFB8A88ED", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "1B67448AD335E5E4"
+			x: 0.0d
+			y: -1.5d
+			dependencies: [ "1498C78F14A0F91B" ]
+			tasks: [
+				{
+					id: "181E9F4521805628"
+					type: "item"
+					item: { count: 1, id: "offroad:borehead_bearing" }
+				}
+			]
+			rewards: [ { id: "1FECD584FA0723BF", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "163364A51A8AC02E"
+			x: 0.0d
+			y: -3.0d
+			dependencies: [ "1B67448AD335E5E4" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "7EBA5850E229C5D5"
+					type: "item"
+					item: { count: 1, id: "offroad:rockcutting_wheel" }
+				}
+			]
+			rewards: [ { id: "01B0FF429ECC821A", type: "xp", xp: 7 } ]
+		}
+	]
+}

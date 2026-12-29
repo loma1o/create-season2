@@ -1,0 +1,131 @@
+{
+	filename: "occult_workshop"
+	group: "3B8AF43E1258A852"
+	icon: { id: "occultengineering:chalk_brass" }
+	id: "3EB5BFE2EDEFDD48"
+	order_index: 16
+	quests: [
+		{
+			id: "458566EE4937BA7D"
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "7B5737EFE8B4DF0A"
+					type: "item"
+					item: { count: 1, id: "occultism:dictionary_of_spirits" }
+				}
+			]
+			rewards: [ { id: "3C1231AA4D8086C3", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "6DEAC1090422A904"
+			x: 1.75d
+			y: 0.0d
+			dependencies: [ "458566EE4937BA7D" ]
+			tasks: [
+				{
+					id: "3D4B8C07932A80B8"
+					type: "item"
+					item: { count: 1, id: "occultengineering:chalk_copper" }
+				}
+			]
+			rewards: [ { id: "25726AD28C6F23DE", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "3722BC2F069F3E23"
+			x: 3.5d
+			y: 0.0d
+			dependencies: [ "6DEAC1090422A904" ]
+			tasks: [
+				{
+					id: "79E3EF6D62D1C27C"
+					type: "item"
+					item: { count: 1, id: "occultengineering:chalk_zinc" }
+				}
+			]
+			rewards: [ { id: "3569EAC5EA9A3E24", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "159DB921AFA51878"
+			x: 5.25d
+			y: 0.0d
+			dependencies: [ "3722BC2F069F3E23" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "78B3C557A9ED2024"
+					type: "item"
+					item: { count: 1, id: "occultengineering:chalk_brass" }
+				}
+			]
+			rewards: [
+				{ id: "589F85A0FD5A8760", type: "xp", xp: 12 }
+				{
+					id: "0A63797F55E8290A"
+					type: "item"
+					item: { count: 1, id: "minecraft:amethyst_shard" }
+					count: 2
+				}
+			]
+		}
+		{
+			id: "43EFEE34EA1FA088"
+			x: 0.0d
+			y: 1.5d
+			dependencies: [ "458566EE4937BA7D" ]
+			tasks: [
+				{
+					id: "49600617C2C87C73"
+					type: "item"
+					item: { count: 1, id: "occultengineering:encyclopedia_of_souls" }
+				}
+			]
+			rewards: [ { id: "648EFFC28B139A9C", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "6D27B6FA0220E1E7"
+			x: 0.0d
+			y: 3.0d
+			dependencies: [ "43EFEE34EA1FA088" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "3031A284E6A69B31"
+					type: "item"
+					item: { count: 1, id: "occultengineering:combined_goggles" }
+				}
+			]
+			rewards: [ { id: "0DF25A5AA5606969", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "36D8F5242A4C7C50"
+			x: 1.75d
+			y: 1.5d
+			dependencies: [ "6DEAC1090422A904" ]
+			tasks: [
+				{
+					id: "5E097224C3524A3A"
+					type: "item"
+					item: { count: 1, id: "occultengineering:mechanical_chamber" }
+				}
+			]
+			rewards: [ { id: "43290D16FF49D3A0", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "6014966A2C037C29"
+			x: 1.75d
+			y: 3.0d
+			dependencies: [ "36D8F5242A4C7C50" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "63447C475FEC7DE8"
+					type: "item"
+					item: { count: 1, id: "occultengineering:mechanical_pulverizer" }
+				}
+			]
+			rewards: [ { id: "28F9DCB067921DE1", type: "xp", xp: 7 } ]
+		}
+	]
+}

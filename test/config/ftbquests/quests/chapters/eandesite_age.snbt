@@ -1,0 +1,202 @@
+{
+	filename: "eandesite_age"
+	group: "78A51F76210E9975"
+	icon: { id: "create:mechanical_press" }
+	id: "68332475542ACEA2"
+	order_index: 0
+	quests: [
+		{
+			id: "24693FD7ECC78DDF"
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "2568D8B7BCBA52DB"
+					type: "item"
+					item: { count: 1, id: "create:andesite_alloy" }
+				}
+			]
+			rewards: [ { id: "6800955ADEA96BEB", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "156DC76AB7CD1065"
+			x: 1.75d
+			y: 0.0d
+			dependencies: [ "24693FD7ECC78DDF" ]
+			tasks: [
+				{ id: "16C4FC16C8D5CF4F", type: "item", item: { count: 1, id: "create:shaft" } }
+			]
+			rewards: [ { id: "3B25E4B2826859DA", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "25DFBF847CB91C7A"
+			x: 3.5d
+			y: 0.0d
+			dependencies: [ "156DC76AB7CD1065" ]
+			tasks: [
+				{ id: "620F08C704120866", type: "item", item: { count: 1, id: "create:cogwheel" } }
+			]
+			rewards: [ { id: "6A36FBBA513F1540", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "0013FD56165BCB86"
+			x: 5.25d
+			y: 0.0d
+			dependencies: [ "25DFBF847CB91C7A" ]
+			tasks: [
+				{
+					id: "20209F143E5F126A"
+					type: "item"
+					item: { count: 1, id: "create:water_wheel" }
+				}
+			]
+			rewards: [ { id: "24CF154747843DAF", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "3D65C935CDC38F88"
+			x: 7.0d
+			y: 0.0d
+			dependencies: [ "0013FD56165BCB86" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "6F2D5F4F6E6DE3D8"
+					type: "item"
+					item: { count: 1, id: "create:mechanical_press" }
+				}
+			]
+			rewards: [
+				{ id: "0594790822EBB117", type: "xp", xp: 12 }
+				{
+					id: "79E564F1ABF954F8"
+					type: "item"
+					item: { count: 1, id: "create:andesite_alloy" }
+					count: 2
+				}
+			]
+		}
+		{
+			id: "4643735856150DA8"
+			x: 1.75d
+			y: 1.5d
+			dependencies: [ "156DC76AB7CD1065" ]
+			tasks: [
+				{
+					id: "58E6E11C1C1388ED"
+					type: "item"
+					item: { count: 1, id: "create:andesite_casing" }
+				}
+			]
+			rewards: [ { id: "0839D906B030A42F", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "7123D5EC2157E788"
+			x: 1.75d
+			y: 3.0d
+			dependencies: [ "4643735856150DA8" ]
+			tasks: [
+				{ id: "6F6DC975FE92FD5D", type: "item", item: { count: 1, id: "create:gearbox" } }
+			]
+			rewards: [ { id: "7C94C8F4E50B4EB1", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "5F161C9839C62F0C"
+			x: 1.75d
+			y: 4.5d
+			dependencies: [ "7123D5EC2157E788" ]
+			tasks: [
+				{ id: "08B5F3B095EE7B3E", type: "item", item: { count: 1, id: "create:clutch" } }
+			]
+			rewards: [ { id: "38CC1E9F0A734FBF", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "4958D7FCD507F6F7"
+			x: 1.75d
+			y: 6.0d
+			dependencies: [ "5F161C9839C62F0C" ]
+			shape: "gear"
+			tasks: [
+				{ id: "2D002FA5ECA1F544", type: "item", item: { count: 1, id: "create:gearshift" } }
+			]
+			rewards: [ { id: "496D6E3E07147935", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "5188F35E57A03EF2"
+			x: 5.25d
+			y: 1.5d
+			dependencies: [ "0013FD56165BCB86" ]
+			tasks: [
+				{
+					id: "4DA4D3A685282A06"
+					type: "item"
+					item: { count: 1, id: "create:large_water_wheel" }
+				}
+			]
+			rewards: [ { id: "2FA4721E2F00E199", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "2B76FCB1361847B4"
+			x: 5.25d
+			y: 3.0d
+			dependencies: [ "5188F35E57A03EF2" ]
+			tasks: [
+				{
+					id: "056B075BA3865650"
+					type: "item"
+					item: { count: 1, id: "create:speedometer" }
+				}
+			]
+			rewards: [ { id: "5426C24E1524A3F9", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "1AFEF2789E7179B1"
+			x: 5.25d
+			y: 4.5d
+			dependencies: [ "2B76FCB1361847B4" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "3173020B313E8F7D"
+					type: "item"
+					item: { count: 1, id: "create:stressometer" }
+				}
+			]
+			rewards: [ { id: "53C79E4167237D4B", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "07EC5E450BA9712D"
+			x: 7.0d
+			y: 1.5d
+			dependencies: [ "3D65C935CDC38F88" ]
+			tasks: [
+				{ id: "1FE467FC7E1DF732", type: "item", item: { count: 1, id: "create:depot" } }
+			]
+			rewards: [ { id: "376F6E4FE7DF5D59", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "5A352C042058324D"
+			x: 7.0d
+			y: 3.0d
+			dependencies: [ "07EC5E450BA9712D" ]
+			tasks: [
+				{ id: "007CF3DC68FAB18F", type: "item", item: { count: 1, id: "create:millstone" } }
+			]
+			rewards: [ { id: "68C841BD8715ED03", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "094A700254F965DE"
+			x: 7.0d
+			y: 4.5d
+			dependencies: [ "5A352C042058324D" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "6FFCB48CDE99A864"
+					type: "item"
+					item: { count: 1, id: "create:encased_fan" }
+				}
+			]
+			rewards: [ { id: "57068867C6131A40", type: "xp", xp: 7 } ]
+		}
+	]
+}

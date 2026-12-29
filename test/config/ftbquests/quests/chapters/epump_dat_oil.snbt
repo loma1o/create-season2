@@ -1,0 +1,230 @@
+{
+	filename: "epump_dat_oil"
+	group: "3B8AF43E1258A852"
+	icon: { id: "createdieselgenerators:huge_diesel_engine" }
+	id: "06DB0353E8EA3593"
+	order_index: 13
+	quests: [
+		{
+			id: "1209EAFCD7457303"
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "2979BF3067916B70"
+					type: "item"
+					item: { count: 1, id: "createdieselgenerators:oil_scanner" }
+				}
+			]
+			rewards: [ { id: "41F215ED20977F8A", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "496FC8106904193E"
+			x: 1.75d
+			y: 0.0d
+			dependencies: [ "1209EAFCD7457303" ]
+			tasks: [
+				{
+					id: "51B72972B2A34382"
+					type: "item"
+					item: { count: 1, id: "createdieselgenerators:diesel_engine" }
+				}
+			]
+			rewards: [ { id: "57B32775541FD96D", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "5272D9AC88702DE2"
+			x: 3.5d
+			y: 0.0d
+			dependencies: [ "496FC8106904193E" ]
+			tasks: [
+				{
+					id: "118BA0269DB8F06D"
+					type: "item"
+					item: { count: 1, id: "createdieselgenerators:large_diesel_engine" }
+				}
+			]
+			rewards: [ { id: "2AA5C94413667229", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "5C251AB7110F0E5F"
+			x: 5.25d
+			y: 0.0d
+			dependencies: [ "5272D9AC88702DE2" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "6A5744228C8D11E6"
+					type: "item"
+					item: { count: 1, id: "createdieselgenerators:huge_diesel_engine" }
+				}
+			]
+			rewards: [
+				{ id: "73248156AFCD1264", type: "xp", xp: 12 }
+				{
+					id: "414ACF896CDC64E3"
+					type: "item"
+					item: { count: 1, id: "minecraft:coal" }
+					count: 2
+				}
+			]
+		}
+		{
+			id: "769F61187F53A4EA"
+			x: 0.0d
+			y: 1.5d
+			dependencies: [ "1209EAFCD7457303" ]
+			tasks: [
+				{
+					id: "1F610E25B2F9C1A7"
+					type: "item"
+					item: { count: 1, id: "create_engines:engine_casing" }
+				}
+			]
+			rewards: [ { id: "2AF57004ACFDF547", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "33204EAF739394F3"
+			x: 0.0d
+			y: 3.0d
+			dependencies: [ "769F61187F53A4EA" ]
+			tasks: [
+				{
+					id: "00A86D43F118008A"
+					type: "item"
+					item: { count: 1, id: "create_engines:crankshaft" }
+				}
+			]
+			rewards: [ { id: "4B27265AABABCC09", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "785DA1873032E010"
+			x: 0.0d
+			y: 4.5d
+			dependencies: [ "33204EAF739394F3" ]
+			tasks: [
+				{
+					id: "0DFDBDA5D2B13CC3"
+					type: "item"
+					item: { count: 1, id: "create_engines:connecting_rod" }
+				}
+			]
+			rewards: [ { id: "47CDC70C9F5FF7C3", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "77BD76472CCDC09C"
+			x: 0.0d
+			y: 6.0d
+			dependencies: [ "785DA1873032E010" ]
+			tasks: [
+				{
+					id: "25E4640F18AA1A64"
+					type: "item"
+					item: { count: 1, id: "create_engines:piston" }
+				}
+			]
+			rewards: [ { id: "7938B407EBE5F08E", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "2D84BE04F6C49B4C"
+			x: 0.0d
+			y: 7.5d
+			dependencies: [ "77BD76472CCDC09C" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "7DF872D7F4DAEA52"
+					type: "item"
+					item: { count: 1, id: "create_engines:cylinder" }
+				}
+			]
+			rewards: [ { id: "4DB5A9F1C4DC3295", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "6E47CBEE15E3F01C"
+			x: 0.0d
+			y: -1.5d
+			dependencies: [ "1209EAFCD7457303" ]
+			tasks: [
+				{
+					id: "7EFF9CA11A1077EE"
+					type: "item"
+					item: { count: 1, id: "create_engines:air_intake" }
+				}
+			]
+			rewards: [ { id: "6949DCDB3FB075C4", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "076B681BCB6E533C"
+			x: 0.0d
+			y: -3.0d
+			dependencies: [ "6E47CBEE15E3F01C" ]
+			tasks: [
+				{
+					id: "49A21EDEC9298C7C"
+					type: "item"
+					item: { count: 1, id: "create_engines:carburetor" }
+				}
+			]
+			rewards: [ { id: "4D0B8C137DC4672B", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "3E9BCF9316451877"
+			x: 0.0d
+			y: -4.5d
+			dependencies: [ "076B681BCB6E533C" ]
+			tasks: [
+				{
+					id: "460B1C0EA7407FF2"
+					type: "item"
+					item: { count: 1, id: "create_engines:spark_plug" }
+				}
+			]
+			rewards: [ { id: "6A1AEF785BECA652", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "412D33B45B5A2113"
+			x: 0.0d
+			y: -6.0d
+			dependencies: [ "3E9BCF9316451877" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "5AF317892CD3E33C"
+					type: "item"
+					item: { count: 1, id: "create_engines:starter" }
+				}
+			]
+			rewards: [ { id: "7EE1730E197B24BC", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "4D325CBCA997D464"
+			x: 1.75d
+			y: 1.5d
+			dependencies: [ "496FC8106904193E" ]
+			tasks: [
+				{
+					id: "7A576982A2D5B021"
+					type: "item"
+					item: { count: 1, id: "create_engines:radiator" }
+				}
+			]
+			rewards: [ { id: "52C9DC7EA629CF54", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "1FD65DE273657052"
+			x: 1.75d
+			y: 3.0d
+			dependencies: [ "4D325CBCA997D464" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "23AE1DDDDC35A00E"
+					type: "item"
+					item: { count: 1, id: "create_engines:dyno" }
+				}
+			]
+			rewards: [ { id: "2207FB9C30986B72", type: "xp", xp: 7 } ]
+		}
+	]
+}

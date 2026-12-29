@@ -120,7 +120,7 @@ public final class ShaderVariants {
             "Solstice-v3.1.zip", anchor, """
             if (isWater > 0.5 && friendsMoveSea(%s.xyz, lmcoord.y)) {
                 %s = gbufferModelView * %s;
-                friendsWaterSlope = friendsSeaSurface.xyw;
+                friendsWaterSlope = vec3(friendsSeaSurface.xy, 0.0);
             }
             """.formatted(position, view, position));
         // Solstice has no matching beach terrain pass. Pin the entire shoreline.
@@ -128,10 +128,50 @@ public final class ShaderVariants {
             .replaceFirst("(?s)vec2 inland = .*?return true;", "return true;");
     }
 
+    // If the sea mesh is displaced, the normal must come from the same
+    // surface. A second animated surface on top made the reflection wobble.
     private static String solsticeOptics(String source) {
         return source.replace("varying float isWater;", "varying float isWater;\nvarying vec3 friendsWaterSlope;")
             .replace("float slopeScale = shelter", "float slopeScale = friendsWaterSlope.z * shelter")
             .replace("vec2 slope = waves.yz * slopeScale;", "vec2 slope = friendsWaterSlope.xy + waves.yz * slopeScale;");
+    }
+
+    private static final String PHOTON_VERTEX = "a885964d5c9a71071b0e0e8a3be995a07b8de5bf23999205013e58bcedb01977";
+    private static final String PHOTON_FRAGMENT = "97751405d481eb0e4b0275fe7dd535fd8e471999cf6f0ac25a44fa4e122ff6d4";
+
+    // Varyings have to link. Do not patch half of a user-modified program.
+    private static boolean photonPair(Path path, boolean vertex) throws IOException, NoSuchAlgorithmException {
+        var file = path.resolveSibling("gbuffers_all_translucent." + (vertex ? "fsh" : "vsh"));
+        if (!java.nio.file.Files.isRegularFile(file)) return false;
+        String other = java.nio.file.Files.readString(file).replace("\r\n","\n").strip();
+        byte[] digest = MessageDigest.getInstance("SHA-256").digest(other.getBytes(StandardCharsets.UTF_8));
+        return (vertex ? PHOTON_FRAGMENT : PHOTON_VERTEX).equals(HexFormat.of().formatHex(digest));
+    }
+
+    private static String photonVertex(String source) throws IOException {
+        String result = inject(source,
+            "defined WORLD_OVERWORLD && defined PROGRAM_GBUFFERS_WATER",false,"photon_v1.4.zip",
+            "position_scene = position_scene + cameraPosition;", """
+            bool friendsMoved = material_mask == 1u && friendsMoveSea(position_scene, light_levels.y);
+            if (friendsMoved) friendsPhotonWave = vec3(friendsSeaSurface.xy, 1.0);
+            """);
+        return result.replace("out vec3 position_scene;", "out vec3 position_scene;\nout vec3 friendsPhotonWave;")
+            .replace("void main() {", "void main() {\n    friendsPhotonWave = vec3(0.0);")
+            .replace("position_scene = animate_vertex(", """
+                #if defined WORLD_OVERWORLD && defined PROGRAM_GBUFFERS_WATER
+                if (!friendsMoved)
+                #endif
+                    position_scene = animate_vertex(""");
+    }
+
+    private static String photonFragment(String source) {
+        return source.replace("in vec3 position_scene;", "in vec3 position_scene;\nin vec3 friendsPhotonWave;")
+            .replace("if (true) {", """
+                if (friendsPhotonWave.z > 0.5 && abs(tbn[2].y) > 0.9) {
+                    normal = normalize(vec3(-friendsPhotonWave.x, 1.0, -friendsPhotonWave.y));
+                    if (tbn[2].y < 0.0) normal = -normal;
+                    normal_tangent = normal * tbn;
+                } else {""");
     }
 
     public static String patch(Path path, String source) {
@@ -170,7 +210,9 @@ public final class ShaderVariants {
             case "src/position_vertex_water.glsl" -> "def2ef5e6943a7719f2d24e0f5d94e2378a62633378f288db27dde3e5a209eb4";
             case "src/position_vertex_dh.glsl" -> "1df8327a2b4184a05e55e67691fd32e26a49e4a6c1b7895e1d446a079c9b18b3";
             case "lib/config.glsl" -> "96d22be9ef5e39dd76b14e253a24f16f186e295aa434ffc8c6e6fac4ca1cdb92";
-            case "program/gbuffers_all_translucent.vsh" -> "a885964d5c9a71071b0e0e8a3be995a07b8de5bf23999205013e58bcedb01977";
+            case "program/gbuffers_all_translucent.vsh" -> PHOTON_VERTEX;
+            case "program/gbuffers_all_translucent.fsh" -> PHOTON_FRAGMENT;
+            case "include/misc/distant_water.glsl" -> "713eb0f857fecbcaf92e999f9db9cbfeec000631cae96bc2e52c826a45381853";
             case "program/dh_water.vsh" -> "0d9b11f0e709d19aba6e714da5adcf8aec370d9020c22ee49e7b7615491cdf68";
             case "include/fog/overworld/constants.glsl" -> "9e07cc5d8033145393b4fd8c7b4de431fc7d856e10de545f52851a682a6031eb";
             case "include/fog/overworld/raymarched.glsl" -> "19268cb9fdaa66a1cd0bddf0b04ab5d6ec65f54acba3374197bfb49993298f06";
@@ -290,22 +332,30 @@ public final class ShaderVariants {
                         friendsMoveSea(position.xyz, (gl_TextureMatrix[1]*gl_MultiTexCoord1).y);
                         #endif
                         """);
-                case "program/gbuffers_all_translucent.vsh" -> inject(source,
-                    "defined WORLD_OVERWORLD && defined PROGRAM_GBUFFERS_WATER",false,"photon_v1.4.zip",
-                    "position_scene = position_scene + cameraPosition;", """
-                    if (material_mask == 1u) friendsMoveSea(position_scene, light_levels.y);
+                case "program/gbuffers_all_translucent.vsh" -> photonPair(path,true) ? photonVertex(source) : source;
+                case "program/gbuffers_all_translucent.fsh" -> photonPair(path,false) ? photonFragment(source) : source;
+                case "include/misc/distant_water.glsl" -> source.replace("if (flat_normal.y > eps) {", """
+                    #ifdef WORLD_OVERWORLD
+                    if (flat_normal.y > eps && abs(position_world.y - 144.0) > 6.0) {
+                    #else
+                    if (flat_normal.y > eps) {
+                    #endif
                     """);
                 case "program/dh_water.vsh" -> inject(source,"defined WORLD_OVERWORLD",true,"photon_v1.4.zip",
                     "vec4 clip_pos = dhProjection", """
-                    if (is_water == 1u && friendsMoveSea(scene_pos,light_levels.y))
+                    if (is_water == 1u && friendsMoveSea(scene_pos,light_levels.y)) {
                         pos = transform(gbufferModelView,scene_pos);
+                        if (normal.y > 0.9)
+                            normal = normalize(vec3(-friendsSeaSurface.x, 1.0, -friendsSeaSurface.y));
+                    }
                     """);
                 case "program/dh_terrain.glsl" -> complementaryFade(source);
-                // MakeUp has a hard LOD cutoff. Leave the vanilla detail pass and
-                // depth checks intact so loaded full-resolution blocks still win.
-                case "common/solid_dh_blocks_fragment.glsl", "common/solid_dh_water_fragment.glsl" ->
-                    source.replace("visibleDistance < dhNearPlane + inf",
-                        "visibleDistance < min(dhNearPlane + inf, 96.0)");
+                // Remove the radial mask, keeping the native full-resolution depth checks.
+                case "common/solid_dh_blocks_fragment.glsl" ->
+                    removeBand(source, "// Avoid render unnecessary DH", "vec4 blockColor = tintColor;");
+                case "common/solid_dh_water_fragment.glsl" ->
+                    removeBand(source, "// Avoid render unnecessary DH", "float d = texture2DLod(")
+                        .replace("linearDepth < 0.9999 || visibleDistance < dhNearPlane + inf", "linearDepth < 0.9999");
                 case "programs/dh_terrain.glsl" -> solasFade(source);
                 case "programs/gbuffers_water.glsl", "programs/dh_water.glsl" -> inject(
                     key.endsWith("/dh_water.glsl") ? solasFade(source) : source,
@@ -341,15 +391,16 @@ public final class ShaderVariants {
                         float shoreWeight = 1.0 - smoothstep(4.0, 22.0, abs(world_pos.y - 144.0));
                         density.y *= mix(4.0 * sqr(noise), 0.72 + 0.56 * noise, shoreWeight);
                         """);
-                // Photon discards LOD fragments independently of DH's own near clip.
-                // Cap both fades together, keeping a nonzero interval at short distances.
-                case "program/dh_water.fsh", "program/dh_terrain.fsh" -> source
-                    .replace("float dh_fade_start_distance", """
-                        float friendsEnd = clamp(far - DH_OVERDRAW_DISTANCE, 2.0, 96.0);
-                        float dh_fade_start_distance""")
-                    .replace("max0(far - DH_OVERDRAW_DISTANCE - DH_OVERDRAW_FADE_LENGTH)",
-                             "max0(friendsEnd - max(1.0, DH_OVERDRAW_FADE_LENGTH))")
-                    .replace("max0(far - DH_OVERDRAW_DISTANCE)", "friendsEnd");
+                case "program/dh_terrain.fsh" ->
+                    removeBand(source, "// Overdraw fade", "#ifdef NOISE_ON_DH_TERRAIN");
+                // Photon's water used to return before checking the native depth.
+                // Don't shade the same nearby ocean twice when LODs overlap it.
+                case "program/dh_water.fsh" -> removeBand(source, "// Overdraw fade", "// Encode gbuffer data")
+                    .replace("float back_depth_mc = texelFetch(depthtex0, ivec2(gl_FragCoord.xy), 0).x;", "")
+                    .replace("// Encode gbuffer data", """
+                        float back_depth_mc = texelFetch(depthtex0, ivec2(gl_FragCoord.xy), 0).x;
+                        if (is_water == 1u && back_depth_mc < 1.0) discard;
+                        // Encode gbuffer data""");
                 case "settings.glsl" -> source
                     // Photon multiplies world-space height by this scale. Keep
                     // the native 1200 m layer clear of our raised Y=144 sea.
@@ -379,12 +430,22 @@ public final class ShaderVariants {
         }
     }
 
+    // Called only for the exact shader versions pinned above. Don't use
+    // smoothstep(0,0,x): its result is undefined at coincident endpoints.
+    private static String removeBand(String source, String from, String until) {
+        int start = source.indexOf(from);
+        int end = source.indexOf(until, start);
+        if (start < 0 || end < start) return source;
+        return source.substring(0, start) + "// Friends: native depth only\n" + source.substring(end);
+    }
+
     static String complementaryFade(String source) {
-        return source.replace("smoothstep(far * 0.4, far * 0.6, lengthCylinder)",
-            "smoothstep(min(far * 0.4, 80.0), min(far * 0.6, 96.0), lengthCylinder)");
+        return source.replace("color.a *= smoothstep(far * 0.4, far * 0.6, lengthCylinder);",
+            "// Friends: native depth only");
     }
 
     private static String solasFade(String source) {
-        return source.replace("(dither - 1.0) * 16.0 + far;", "(dither - 1.0) * 16.0 + min(far, 96.0);");
+        return removeBand(source, "float dither = Bayer8(gl_FragCoord.xy);",
+                source.contains("//Volumetric Clouds Blending") ? "//Volumetric Clouds Blending" : "vec3 noisePos = (worldPos");
     }
 }

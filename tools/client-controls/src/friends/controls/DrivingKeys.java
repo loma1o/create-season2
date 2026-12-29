@@ -65,8 +65,8 @@ public final class DrivingKeys {
             if (cockpit != null && cockpit != key) {
                 key.setKeyConflictContext(new Outside(key, cockpit));
                 switched.add(key);
-            } else if (rule.revised() && key.getKeyConflictContext() == KeyConflictContext.UNIVERSAL
-                    && !rule.id().equals("createcasing.keyinfo.material_selector")) {
+            } else if (rule.id().equals("key.createrailwaysnavigator.route_overlay_options")
+                    && key.getKeyConflictContext() == KeyConflictContext.UNIVERSAL) {
                 // Navigator shares Ctrl+R with the quest editor. The recaser, however,
                 // tests its mapping again on release inside its own radial screen.
                 key.setKeyConflictContext(KeyConflictContext.IN_GAME);

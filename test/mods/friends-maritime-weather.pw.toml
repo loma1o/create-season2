@@ -1,8 +1,8 @@
 name = "Create Friends Maritime Weather"
-filename = "friends-maritime-weather-1.3.3.jar"
+filename = "friends-maritime-weather-1.4.0.jar"
 side = "both"
 
 [download]
-url = "https://loma1o.github.io/create-season2/artifacts/friends-maritime-weather-1.3.3.jar"
+url = "https://loma1o.github.io/create-season2/artifacts/friends-maritime-weather-1.4.0.jar"
 hash-format = "sha256"
-hash = "edc0853a2047fa0baf54630daae74578df8af379229622aa5b6c61990c36bf3c"
+hash = "e606f37e665470deb07cdbf4618d715ee21059b702f74b5057e5d5b3c514887f"

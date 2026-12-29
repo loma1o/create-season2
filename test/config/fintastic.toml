@@ -16,10 +16,10 @@
 	#Defines the weight of aquarium shops in plains villages. The higher the value the more common they become. Default value is 30 and the number must be 0 or higher.
 	"Plains aquarium shop weight:" = 30
 	#Defines the volume of the sounds produced by Lotus Pads. Should be a floating number, ranging from 0 to 1.
-	"Lotus Pad Volume" = 0.5
+	"Lotus Pad Volume" = 0.16
 	#Defines if Fintastic's revamped Salmon is allowed to spawn. turned on by default
 	"Allow Fintastic Salmon?" = false
 	#Defines the frequency that Lotus Pads will produce a sound. Lotus Pads will have this much change out of a 1000 to play a sound every tick. Number should not be above 1000.
-	"Lotus Pad Sound Frequency, This Many Times Every 1000 Ticks" = 30
+	"Lotus Pad Sound Frequency, This Many Times Every 1000 Ticks" = 4
 	#Defines how often Hounen Fairy Shrimp will bonemeal plants. The value is once every X amount of ticks, resulting in lower values making bonemealing more often and higher values making bonemealing less often.Default value is 250 and the number must be 0 or higher.
 	"Hounen Fairy Shrimp Bonemeal Rate:" = 250

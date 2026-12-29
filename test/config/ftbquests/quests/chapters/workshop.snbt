@@ -1,0 +1,196 @@
+{
+	filename: "workshop"
+	group: "78A51F76210E9975"
+	icon: { id: "create:item_vault" }
+	id: "3B7CC3387BF17A5E"
+	order_index: 3
+	quests: [
+		{
+			id: "778CCF75E93579B4"
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "0A25B9205939B20E"
+					type: "item"
+					item: { count: 1, id: "create:belt_connector" }
+				}
+			]
+			rewards: [ { id: "21A2C5A6C0018EB5", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "5B826E13BE0F7B0C"
+			x: 1.75d
+			y: 0.0d
+			dependencies: [ "778CCF75E93579B4" ]
+			tasks: [
+				{
+					id: "0695B4A780941E8D"
+					type: "item"
+					item: { count: 1, id: "create:andesite_funnel" }
+				}
+			]
+			rewards: [ { id: "0F5BAC5E58E6206A", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "289D978A3CB3FE69"
+			x: 3.5d
+			y: 0.0d
+			dependencies: [ "5B826E13BE0F7B0C" ]
+			tasks: [
+				{
+					id: "2CE799F32656D3A8"
+					type: "item"
+					item: { count: 1, id: "create:andesite_tunnel" }
+				}
+			]
+			rewards: [ { id: "75ABA90D6183615E", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "11EAA6665DE956FF"
+			x: 5.25d
+			y: 0.0d
+			dependencies: [ "289D978A3CB3FE69" ]
+			tasks: [
+				{ id: "02E3BD941A469228", type: "item", item: { count: 1, id: "create:chute" } }
+			]
+			rewards: [ { id: "1B2E3D6778486503", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "54AA2FBE635E3746"
+			x: 7.0d
+			y: 0.0d
+			dependencies: [ "11EAA6665DE956FF" ]
+			shape: "gear"
+			tasks: [
+				{ id: "661BA340263388A1", type: "item", item: { count: 1, id: "create:item_vault" } }
+			]
+			rewards: [
+				{ id: "230DCE6D524D6315", type: "xp", xp: 12 }
+				{
+					id: "6A26267EBA0FE804"
+					type: "item"
+					item: { count: 1, id: "create:shaft" }
+					count: 2
+				}
+			]
+		}
+		{
+			id: "4A4F682FF5FC3617"
+			x: 1.75d
+			y: 1.5d
+			dependencies: [ "5B826E13BE0F7B0C" ]
+			tasks: [
+				{ id: "7B43D5164DB5CE0A", type: "item", item: { count: 1, id: "create:filter" } }
+			]
+			rewards: [ { id: "5BB4032A0F76EEE4", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "22BCBE0EBE80FEC7"
+			x: 1.75d
+			y: 3.0d
+			dependencies: [ "4A4F682FF5FC3617" ]
+			tasks: [
+				{
+					id: "6D9959EED1B43529"
+					type: "item"
+					item: { count: 1, id: "create:attribute_filter" }
+				}
+			]
+			rewards: [ { id: "2199B758BD61F132", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "4601FF19A911B628"
+			x: 1.75d
+			y: 4.5d
+			dependencies: [ "22BCBE0EBE80FEC7" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "7A4405E75340420D"
+					type: "item"
+					item: { count: 1, id: "create:smart_chute" }
+				}
+			]
+			rewards: [ { id: "7215FEAAC1CAC454", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "628B4647AA410A19"
+			x: 3.5d
+			y: 1.5d
+			dependencies: [ "289D978A3CB3FE69" ]
+			tasks: [
+				{
+					id: "0158D979D8AE1D0F"
+					type: "item"
+					item: { count: 1, id: "create:mechanical_saw" }
+				}
+			]
+			rewards: [ { id: "42C8E66BCB8BA3BD", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "715B648D1C6D34C1"
+			x: 3.5d
+			y: 3.0d
+			dependencies: [ "628B4647AA410A19" ]
+			tasks: [
+				{
+					id: "5776197DBBF9C6DA"
+					type: "item"
+					item: { count: 1, id: "create:mechanical_drill" }
+				}
+			]
+			rewards: [ { id: "7503712CA1EE6CCE", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "58D28CB6DE1D1F91"
+			x: 3.5d
+			y: 4.5d
+			dependencies: [ "715B648D1C6D34C1" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "40F0A5B3BBBC5A4B"
+					type: "item"
+					item: { count: 1, id: "create:portable_storage_interface" }
+				}
+			]
+			rewards: [ { id: "038B61E20702414E", type: "xp", xp: 7 } ]
+		}
+		{
+			id: "35C8929631187831"
+			x: 5.25d
+			y: 1.5d
+			dependencies: [ "11EAA6665DE956FF" ]
+			tasks: [
+				{ id: "77A2DF93DCACA53A", type: "item", item: { count: 1, id: "create:packager" } }
+			]
+			rewards: [ { id: "7C76F31AA3FF67B6", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "4091961A273EB541"
+			x: 5.25d
+			y: 3.0d
+			dependencies: [ "35C8929631187831" ]
+			tasks: [
+				{ id: "226FBD4A6024031B", type: "item", item: { count: 1, id: "create:stock_link" } }
+			]
+			rewards: [ { id: "64789C044B2F1190", type: "xp", xp: 3 } ]
+		}
+		{
+			id: "71D9C066363FC60F"
+			x: 5.25d
+			y: 4.5d
+			dependencies: [ "4091961A273EB541" ]
+			shape: "gear"
+			tasks: [
+				{
+					id: "04EA59474338EC1C"
+					type: "item"
+					item: { count: 1, id: "create:stock_ticker" }
+				}
+			]
+			rewards: [ { id: "4E3669AC1B8ECCD2", type: "xp", xp: 7 } ]
+		}
+	]
+}

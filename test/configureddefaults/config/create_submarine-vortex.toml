@@ -1,0 +1,38 @@
+# Default Vortex profile for new clients. Keep the native depth fog and coloured lights.
+
+[vortex]
+enabled = true
+
+[lights]
+lights = true
+brightness = 100
+reach = 100
+saturation = 100
+animatedLights = true
+lightDistance = 64
+maxLights = 256
+pixelLighting = true
+lightResolution = "HALF"
+temporalAccumulation = false
+shadows = true
+haze = true
+autoGlow = true
+allBlocks = false
+bloom = true
+bloomStrength = 100
+haloStrength = 100
+sunlight = 100
+
+[effects]
+reflections = false
+
+[mist]
+mist = true
+maxPuffs = 1500
+
+[styles]
+lightStyle = "FLOOD"
+haloStyle = "GLOW_FOG"
+waterStyle = "NONE"
+mistStyle = "VOXEL"
+motesStyle = "NONE"

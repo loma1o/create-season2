@@ -17,8 +17,5 @@
     "tick": {
       "trigger": "minecraft:tick"
     }
-  },
-  "rewards": {
-    "function": "reelrivals:verify_loot"
   }
 }

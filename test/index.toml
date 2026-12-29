@@ -759,7 +759,7 @@ hash = "fb5ff1984232edecfce6fbfa6deb6374bcd7bf898f58d2c51b9e46cbbbbb78fe"
 
 [[files]]
 file = "config/sablewaves.json"
-hash = "7bfdfb7bbefa95d4c2bef9c52c91a3aa0ef2641f63367a4da22cbee8d7844826"
+hash = "22a9d1486ad1867780d328da4c0f980b5c2d182b928cf2ab25457408df98248d"
 
 [[files]]
 file = "config/sereneseasons/fertility.toml"
@@ -1956,12 +1956,12 @@ metafile = true
 
 [[files]]
 file = "mods/friends-client-preferences.pw.toml"
-hash = "529ac174971641b5967eb6e6d34c1b75ebbd5cc0b45ef075a3d8ca41d9065039"
+hash = "86aa656725ff1d6140dffbd2a6a177e17dd092d4b74553e1fd21cd796ac59ee6"
 metafile = true
 
 [[files]]
 file = "mods/friends-controls.pw.toml"
-hash = "bcf7dfaf82ad4949db18f624cff4abff33810b8dc6ea369ae2108b37b7bf7af5"
+hash = "696abce51d6ab2572b7c2d2e0c065d24f7dc3eba66d16773020a2c887b885c03"
 metafile = true
 
 [[files]]
@@ -1971,7 +1971,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-maritime-weather.pw.toml"
-hash = "8716c631874e44d177f2b50f712720dbffdcfb5a68494df8fb93c524fde77487"
+hash = "601ef0d802d0870cecd591dc4b943ba7497ffc0111aea320aa5c6f263d385e7b"
 metafile = true
 
 [[files]]
@@ -2569,7 +2569,7 @@ hash = "d6e1ab6ea9ba276bae6a99352588fabe42121c18dcedd5ccc47d1d37b9400aa4"
 
 [[files]]
 file = "config/ars_nouveau-client.toml"
-hash = "601b416b892de06e50e1e2eb8188bbcda2eb70b3ff4f04e24b3a1b55139a65c9"
+hash = "422752d41c081f53cb96d0ae39d9eeb4dbb47901315a29cfa7c5d0507b9d1b16"
 
 [[files]]
 file = "mods/create-compact-gearbox-transmisson.pw.toml"
@@ -4527,7 +4527,7 @@ hash = "9d845561cf25da2c9347929062e7cc94d1afe2458707985b1317ce9b9c10e602"
 
 [[files]]
 file = "config/fintastic.toml"
-hash = "be1acb2e1ab2ca3b8faa56c60d65f185a5b206e8f1665db3535d47f221ffe113"
+hash = "17b47b4ff767e6ee7a637e9d495b4d73ec2db45d17f4d857c4b11b14078e9449"
 
 [[files]]
 file = "config/paxi/datapacks/friends_fishing/data/friends_fishing/function/species/ha_african_butterflyfish.mcfunction"
@@ -4768,7 +4768,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "9f19277d2a78478eed018da18911cfa20317dcb7ec53a1ffda8e898e9aa9341c"
+hash = "e331ee5fb84c2e4fd94bffc4f428cfedc933067c84d31329bbbee64115e83576"
 metafile = true
 
 [[files]]
@@ -4941,7 +4941,7 @@ hash = "f0276b01e17d7ac345ae5bb1d95fd746fc5f92697b5918ef1a2ac64e841771a3"
 
 [[files]]
 file = "config/paxi/datapacks/friends_nature/data/hybrid_aquatic/hybrid_aquatic/density_function_wrapper/ocean_depth_modifier.json"
-hash = "d9877da4378f1c8c9dbe2b868de055a57efedd3d06df804d34ff40411333afa7"
+hash = "d9853a8a0838e13f220d38a22c6244e69f11c413e0bb7a40c2ee57a850057fed"
 
 [[files]]
 file = "config/bettermineshafts-neoforge-1_21.toml"
@@ -5993,7 +5993,7 @@ hash = "ebd1243fda66cb352d94909c83091e7987f8655fda04319fdf4ffa02804a9f1b"
 
 [[files]]
 file = "config/sable-common.toml"
-hash = "ace0307c050c73295d4d1497ea671b184ce5d752a1763876ec403c2b828bcd57"
+hash = "d4c305d4b8e12fe37412c77df8e98c9fd66a261eacd04fc8b2360a1d69d494cb"
 
 [[files]]
 file = "mods/sound-physics-remastered.pw.toml"
@@ -7004,11 +7004,11 @@ hash = "e7a1138b3b2af6967d3a95ace7d12030d21fb37850a15394b889378c09f2f02b"
 
 [[files]]
 file = "config/paxi/datapacks/friends_fishing/data/reelrivals/advancement/root.json"
-hash = "d6a6fd8ec2062d4836545e718d6cc5a2ca357ca3affb036338f427c7766a4cee"
+hash = "288d1409a69870404a17cc448bd8711bef6196819ec3a654fe1fb7ff4ea031f3"
 
 [[files]]
 file = "mods/friends-field-guide.pw.toml"
-hash = "d869146908a15001b982aad796c839276f4aa91bb3ecb9160ea211ffb604d48a"
+hash = "456def2073eaf53420d7392092aab457c5320a60bdb9029efe1c0e3914518255"
 metafile = true
 
 [[files]]
@@ -7162,7 +7162,7 @@ hash = "a5b0a3afabe948a01deac4e7c88133aa96113c58de8619e8c4b409f7455b6f77"
 
 [[files]]
 file = "config/sound_physics_aeronautics/soundphysics.properties"
-hash = "36f0b1aebcae1b7f828de953df95df1e8d9cef67e64e4baffe0540c12ff6928d"
+hash = "5928762f6b5b7c6e7b70dd7027f080a6517c7c287963ece098b890c6d0aa880d"
 
 [[files]]
 file = "defaultconfigs/create_horns-server.toml"
@@ -7274,7 +7274,7 @@ hash = "986cfdc00d213a8afd57cc44a840584ae50336cbcd34cecb1cf7c56396e6ea49"
 
 [[files]]
 file = "config/aeronauticsdiscovery-common.toml"
-hash = "2120f51a39e44433687a1a6cb26f60b22b004cd7854bb6129b1e05d4197f1a1a"
+hash = "0e9247ab6d0505c6ea161661a863a8a8860d9c8eb930021d867359b2afc4212d"
 
 [[files]]
 file = "config/paxi/datapacks/friends_airways/data/aeronauticsdiscovery/flyover_events/airplane.json"
@@ -7346,3 +7346,163 @@ hash = "b098a76b1d6b1a2909c04f4cc9f409babb4c86871618abe6e6b057aacb44583d"
 [[files]]
 file = "config/paxi/datapacks/friends_startup_fixes/data/thaumaturge/data_maps/block/smelter_stats.json"
 hash = "60ab6e7ddccf7091770771202af000c93de4a3d1859ff66597862f5a7d6a0ba6"
+
+[[files]]
+file = "config/ftbquests/quests/chapter_groups.snbt"
+hash = "7323ecbc038f566dd8893401615306fb2753cbd20a09781fc03aaa383047308a"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/aeronautics.snbt"
+hash = "d0052f9194308ee4dea2558e00a2675df261952581091778d5757d8cbcedf5a0"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/create_connected.snbt"
+hash = "d18fc81ca4652d8a24ad2a3500ac05a7102ef69a650510d6a41fb57857f0dcfe"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/e_central_kitchen.snbt"
+hash = "5e5d0730f3a3cd3cad7425b9339436034f4fc8bfa293a1feeb7aedb8ab084d8a"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/eandesite_age.snbt"
+hash = "efd1ddfddea3b80bc59f39b7e34f42f13aaf2a7510a3a089add7ecd0a6f13e6e"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/ebrass_age.snbt"
+hash = "de517119d0a7d37c6654739701193f42b43b8d98aa74434430713ce6a75337a7"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/ecopper_age.snbt"
+hash = "e847e46a157ffcf03540e39a1ac08bca964b0650d662c35cb28a1c95ab9948cd"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/elocomotive_age.snbt"
+hash = "b65e1abea3cdc9c97f8283af8712886668cbfb36754515a46961d58e44a9408a"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/epump_dat_oil.snbt"
+hash = "1737981863ddeb8c75aea767b2a59e1759e18664fc8dfcade9fa92985da082cb"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/gadgets_and_gizmos.snbt"
+hash = "6c3264bccb3f34e2f975272d37608209e10c7aa431df18212b91639d12cf681e"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/new_age.snbt"
+hash = "d396e51308fe9b5c01310e4e6d7ad4c9c2e900d33fe172e127707b1f7f3f4a61"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/occult_workshop.snbt"
+hash = "60ec3cb112398a05485ae98c3f6ca4c36f4223d123d20ed13b912b73239a47d1"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/offroad.snbt"
+hash = "0e53e4b67818f37f5f564336b5dc281fe394281b0d770c3cdb3e874c5885ed8d"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/powergrid.snbt"
+hash = "a9f65594eaa7786073385430bec7993e169c558722ef3676dd6833a5177c6633"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/propulsion.snbt"
+hash = "4d396335d921d6859b4eafec7af228c8c76a72cca40274f5a75d1d99cc1cdada"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/routes.snbt"
+hash = "c6298d4c535dfd643be1f72f76092f86db19a6ee0b1a6e6d961c30072fd63af4"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/simulated.snbt"
+hash = "2294662b84552a97d4f2de014b80c03b4b8a95120b52ad0a7d4560ac12f47de6"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/submarines.snbt"
+hash = "c8d32df5ca3b821c1eea6f8a8c836d4f5ec6e3ed74c791f40cb87aee95292512"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/workshop.snbt"
+hash = "63a445d5b4835aab2470001fa7a99c1eca2a90c31af1102e408b9d03c0b83642"
+
+[[files]]
+file = "config/ftbquests/quests/data.snbt"
+hash = "4b084e75fbd6423eacd2689a8f6bd151d20c6ba4c7f9302a35aeae18b8f70ecd"
+
+[[files]]
+file = "config/ftbquests/quests/lang/en_us.snbt"
+hash = "c083377a480ea042c0291dd636eb97d73fad41152b85346bbaa540d093afabf3"
+
+[[files]]
+file = "config/ftbquests/quests/lang/ru_ru.snbt"
+hash = "1a5ed502622695c499722b0ee84ea8c27532cae2f4e76ac219d1973266373600"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/cataclysm/tags/worldgen/biome/has_structure/sunken_city_biomes.json"
+hash = "0613f41071c2555712ab12e4ecc157ef4428232c25c825b0299a14f6d917d2c3"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/caverns_and_chasms/tags/worldgen/biome/has_structure/forge.json"
+hash = "b3b200dc13ce33ccb1c518ce60211fed7cdc487c2bfd66daafe0750e7d5a52d1"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/caverns_and_chasms/tags/worldgen/biome/has_structure/vault.json"
+hash = "b3b200dc13ce33ccb1c518ce60211fed7cdc487c2bfd66daafe0750e7d5a52d1"
+
+[[files]]
+file = "config/paxi/datapacks/friends_caves/data/minecraft/tags/worldgen/biome/has_structure/trial_chambers.json"
+hash = "b3b200dc13ce33ccb1c518ce60211fed7cdc487c2bfd66daafe0750e7d5a52d1"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/fintastic/tags/worldgen/biome/duckweed_blacklisted_biomes.json"
+hash = "89d6a8fb0fe0eaaa1b7c3a1c2537febdfbced4e27200c2df8ebb407754c4f125"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/fintastic/worldgen/configured_feature/duckweed_key.json"
+hash = "31125a1f6fcb26bd5fe0c0f9ffa724bb21d0cd36f8c6107443f29255f1bb0b31"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/fintastic/worldgen/placed_feature/duckweed_placed.json"
+hash = "4fbbb6cd47e5ec764e50a947120310d40fe42c43da2a0640b13c976120fa5627"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/hybrid_aquatic/hybrid_aquatic/density_function_wrapper/trench_depth_modifier.json"
+hash = "601cce08613668453e46d77d0c9d236795caab824908730beefb96c32513663e"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/hybrid_aquatic/worldgen/placed_feature/floating_sargassum.json"
+hash = "ce8b33d90736076b615187a18ef2746303b58c745d8981d53fa4348b8c1f8940"
+
+[[files]]
+file = "config/paxi/datapacks/friends_nature/data/hybrid_aquatic/worldgen/placed_feature/sargassum.json"
+hash = "7064bc32caaf68b2efeb28dfefd424d11f232882b1b911c82c11cb36eaae27cd"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/create_sa/recipe/andesite_jetpack_recipe.json"
+hash = "b3355d28e5862963778317737a7e53b07df33ee91b810add34417f0c7126137c"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/create_sa/recipe/brass_jetpack_recipe.json"
+hash = "ff3cf7bfdb5cd35e5a19cf8e3241876d59e5920ce064150d0f1ee538d0839b9a"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/create_sa/recipe/copper_propeler_recipe.json"
+hash = "668ac1979d34189e76655933d96185819bc400d259798411a43e65e1f34c4b8b"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/create_sa/recipe/netherite_jetpack_recipe.json"
+hash = "04203ec5d825d1db39de206b0783c625cce2b575d269f8e3f1abd73e067d6cb8"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/minecraft/tags/enchantment/non_treasure.json"
+hash = "dbdbb7f8d4651ff7aae518519d367d71af36ca4bc72522cb56869c90b172f6c1"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/minecraft/tags/enchantment/on_random_loot.json"
+hash = "dbdbb7f8d4651ff7aae518519d367d71af36ca4bc72522cb56869c90b172f6c1"
+
+[[files]]
+file = "config/paxi/datapacks/friends_recipes/data/minecraft/tags/enchantment/tradeable.json"
+hash = "dbdbb7f8d4651ff7aae518519d367d71af36ca4bc72522cb56869c90b172f6c1"
+
+[[files]]
+file = "configureddefaults/config/create_submarine-vortex.toml"
+hash = "003af9a7b12e08e911b6f39a769b1c04fbc052e7c4474ce63a025b39f1f943ff"
