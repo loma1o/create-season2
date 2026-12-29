@@ -130,6 +130,11 @@
     "defaultRequire": 1
   },
   "client": [
+    "CloudTemplateMixin",
+    "BookKeysMixin",
+    "MissingSoundFilesMixin",
+    "RainbowLayerMixin",
+    "PetLayerMixin",
     "PhantomSpriteMixin",
     "BoatJeiTypesMixin",
     "BoatJeiRecipesMixin",

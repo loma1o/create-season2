@@ -1,6 +1,6 @@
-name = "PowerGrid native7 source archive (Linux server only)"
+name = "PowerGrid native7 source archive (Linux server and Windows x64 client)"
 filename = "powergrid-native7.bin"
-side = "server"
+side = "both"
 
 [download]
 url = "https://cdn.modrinth.com/data/eWiBLJ9R/versions/ip4gJrgx/powergrid-mc1.21.1-0.6.1.jar"

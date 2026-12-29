@@ -83,6 +83,7 @@
     "FishingRecipeMixin"
   ],
   "client": [
+    "PowerGridNativeMixin",
     "DepthNeedleMixin",
     "DepthReadoutMixin",
     "DiveSpeedMixin",

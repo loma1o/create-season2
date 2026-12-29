@@ -18,7 +18,7 @@ EXTRA = {
     'createbionics': {
         'item/entity/' + path + str(num)
         for path, numbers in [
-            ('matchbox/matchbox_glow_', range(4)), ('organ/oxhauler_', range(3)),
+            ('matchbox/matchbox_glow_', range(1)), ('organ/oxhauler_', range(3)),
             ('oxhauler/color/', set(range(16)) - {5}), ('oxhauler/gui/gui', range(1, 13)),
             ('oxhauler/oxhauler_', (0, 2)), ('oxhauler/oxhauler_glow', range(1, 4)),
             ('replete/replete_', range(2)), ('replete/replete_glow', range(1, 4))
@@ -153,7 +153,7 @@ def verify(mods):
                          if file.startswith(prefix) and file.endswith('.png')}
             check_filter('blocks', {domain + ':' + key for key in keys}, available)
     check_resources(mods)
-    print('Checked 148 block sprites, 16 independent explosion sheets and 3 empty source images.')
+    print(f'Checked {len(BLOCKS | EXTRA_BLOCKS)} block sprites, {len(PARTICLES)} independent explosion sheets and {len(EMPTY)} empty source images.')
 
 
 def compare(original, updated):
@@ -169,7 +169,7 @@ def compare(original, updated):
     for key in after:
         size = ('16', '16') if key[1] in EMPTY else before[key][:2]
         assert after[key][:2] == size, (key, size, after[key][:2])
-    print('Atlas diff: only the 164 expected entries removed. Only empty images may change dimensions.')
+    print(f'Atlas diff: only the {len(expected)} expected entries removed. Only empty images may change dimensions.')
 
 
 if __name__ == '__main__':

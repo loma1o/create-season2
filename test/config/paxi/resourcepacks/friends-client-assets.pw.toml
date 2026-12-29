@@ -1,0 +1,8 @@
+name = "Create Friends Client Assets"
+filename = "friends-client-assets-1.0.0.zip"
+side = "client"
+
+[download]
+url = "https://loma1o.github.io/create-season2/artifacts/friends-client-assets-1.0.0.zip"
+hash-format = "sha256"
+hash = "b79fa72cc77571059ad2cd2bd2b594603d7b23862bde008756be74a66842736d"

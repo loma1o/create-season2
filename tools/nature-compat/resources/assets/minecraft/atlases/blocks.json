@@ -11,7 +11,7 @@
       "type": "minecraft:filter",
       "pattern": {
         "namespace": "^createbionics$",
-        "path": "^item/entity/(?:matchbox/matchbox_(?:alt|glow_[0-3])|organ/oxhauler_[0-2]|oxhauler/(?:color/(?:[0-46-9]|1[0-5])|gui/gui(?:[1-9]|1[0-2])|oxhauler_(?:[02]|glow[1-3]))|replete/replete_(?:[01]|alt|glow[1-3]))$"
+        "path": "^item/entity/(?:matchbox/matchbox_(?:alt|glow_0)|organ/oxhauler_[0-2]|oxhauler/(?:color/(?:[0-46-9]|1[0-5])|gui/gui(?:[1-9]|1[0-2])|oxhauler_(?:[02]|glow[1-3]))|replete/replete_(?:[01]|alt|glow[1-3]))$"
       }
     },
     {

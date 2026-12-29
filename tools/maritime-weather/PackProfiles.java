@@ -16,11 +16,12 @@ import java.util.regex.Pattern;
 
 /** Only modify pinned shaders.properties files. */
 public final class PackProfiles {
+    private static final String COMPLEMENTARY = "558cdf00f1e17df1238524c2862d55cb415570ae40dee1087148bd8f58a7358d";
     private static final String SOLSTICE = "f86ea3485c451e4335e07ec6f02b59e217eadc6b955c1288cdfe8924cab907ea";
     private static final Pattern PROFILE = Pattern.compile("(?m)^[ \\t]*profile\\.([A-Za-z0-9_]+)[ \\t]*=([^\\r\\n]*)");
     private static Map<String,String> styles(String hash) {
         return switch(hash) {
-            case "558cdf00f1e17df1238524c2862d55cb415570ae40dee1087148bd8f58a7358d" -> Map.of(
+            case COMPLEMENTARY -> Map.of(
                 "LOW","SHADER_STYLE=1 CLOUD_STYLE_DEFINE=1 WATER_STYLE_DEFINE=1",
                 "MEDIUM","SHADER_STYLE=1 CLOUD_STYLE_DEFINE=1 WATER_STYLE_DEFINE=2",
                 "HIGH","SHADER_STYLE=4 CLOUD_STYLE_DEFINE=3 WATER_STYLE_DEFINE=3");
@@ -131,6 +132,13 @@ public final class PackProfiles {
         });
         if(styles.containsKey("LOW") && source.contains("dhClouds=off") && source.contains("screen.VANILLA_CLOUDS_CONFIG"))
             result=result.replace("clouds=off","#ifndef VANILLA_CLOUDS\nclouds=off\n#endif");
+        if (hash.equals(COMPLEMENTARY)) {
+            // MC 1.21.1 / Iris 1.8.14 has none of these inputs. The shader still
+            // reads the resulting uniforms. Preserve them with their neutral values.
+            result = Pattern.compile("(?m)^([ \\t]*(?:uniform\\.float\\.in(?:PaleGarden|SulfurCaves|IceCaves)"
+                    + "|variable\\.float\\.endFlashFactor0)=)[^\\r\\n]*")
+                .matcher(result).replaceAll(m -> m.group(1) + "0.0");
+        }
         return result;
     }
 }

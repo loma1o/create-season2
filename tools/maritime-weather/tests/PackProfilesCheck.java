@@ -122,6 +122,18 @@ public final class PackProfilesCheck {
             if(!PackProfiles.select(source+" ").equals(source+" "))throw new AssertionError("Unpinned archive");
             Properties props=new Properties();
             props.load(new StringReader(edited));
+            if (i == 0) {
+                for (String key : List.of("uniform.float.inPaleGarden", "uniform.float.inSulfurCaves",
+                        "uniform.float.inIceCaves", "variable.float.endFlashFactor0")) {
+                    if (!"0.0".equals(props.getProperty(key))) throw new AssertionError(key);
+                }
+                Properties before = new Properties();
+                before.load(new StringReader(source));
+                for (String key : List.of("uniform.float.inSoulValley", "variable.float.endFlashFactor1",
+                        "uniform.float.endFlashIntensityM")) {
+                    if (!before.getProperty(key).equals(props.getProperty(key))) throw new AssertionError(key);
+                }
+            }
             Set<String> names=new TreeSet<>();
             for(String key:props.stringPropertyNames())if(key.startsWith("profile.")){
                 names.add(key.substring(8));
