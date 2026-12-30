@@ -68,6 +68,10 @@ public class PinnedWaveProgramsCheck {
    String vs=addMacros(expand(root,vp,patch,new HashSet<>()),true,dh),fs=addMacros(expand(root,fp,patch,new HashSet<>()),false,dh);
    vs=options(vs,options);fs=options(fs,options);
    String label=pack+" "+name+" "+profile+(patch?" patched":" baseline");
+   if(patch&&pack.equals("MakeUp-UltraFast-9.6b.zip")){
+    if(!vs.contains("friendsWavelets")||!fs.contains("friendsMakeupSurface")||!fs.contains("friendsMakeupSafeRay(normalizedReflectWaterVector,upVector)")||!fs.contains("friendsMakeupBelowPlane(pos.xy"))
+     throw new AssertionError("Missing new MakeUp source adapter: "+label);
+   }
    Files.writeString(output.resolve(pack.replaceAll("[^A-Za-z0-9]","_")+"_"+profile+"_"+name+(patch?"_patched":"_base")+".vsh"),vs);
    Files.writeString(output.resolve(pack.replaceAll("[^A-Za-z0-9]","_")+"_"+profile+"_"+name+(patch?"_patched":"_base")+".fsh"),fs);
    int a=compile(vs,true,label+" VSH"),b=compile(fs,false,label+" FSH");
@@ -102,7 +106,19 @@ public class PinnedWaveProgramsCheck {
        pair(root,name,filename,true,name.startsWith("dh"),out,opts,"local");
       }
      }
+     if(filename.equals("MakeUp-UltraFast-9.6b.zip")){
+      for(int quality:new int[]{0,1,2}){
+       Properties opts=new Properties();opts.setProperty("REFLECTION_SLIDER",Integer.toString(quality));opts.setProperty("WATER_TURBULENCE",quality==0?"7.0":quality==1?"0.9":"0.5");
+       pair(root,name,filename,true,name.startsWith("dh"),out,opts,"makeup"+quality);
+      }
+      Path settings=pack.resolveSibling(filename+".txt");
+      if(Files.exists(settings)){
+       Properties opts=new Properties();try(var in=Files.newInputStream(settings)){opts.load(in);}
+       pair(root,name,filename,true,name.startsWith("dh"),out,opts,"local");
+      }
+     }
     }}}
+  if(java.util.Arrays.stream(args).anyMatch(p->p.endsWith("MakeUp-UltraFast-9.6b.zip"))&&!ShaderVariants.active("MakeUp-UltraFast-9.6b.zip"))throw new AssertionError("Incomplete MakeUp source coverage");
   glfwDestroyWindow(w);glfwTerminate();if(linked<17)throw new AssertionError("Expected at least 17 pinned program links: "+linked);System.out.println("PASS "+linked+" pinned shader program links");
  }
 }

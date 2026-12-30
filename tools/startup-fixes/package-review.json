@@ -1,9 +1,9 @@
 {
-  "packVersion": "0.8.21",
+  "packVersion": "0.8.22",
   "indexedFiles": 1763,
-  "indexSha256": "fb2ecc5ce944ae04bfa82535a92979c106fd609b3f295d76995cddeafa0ecb6b",
+  "indexSha256": "0534a3b7ebb64715b8426e7cb95a3fbb749a528a005090597ebd1071a2b4b5be",
   "dockerZip": "Create-Friends-S2-Test-Docker.zip",
-  "dockerZipBytes": 6859,
-  "dockerZipSha256": "195e4c83b4e2948ca4925a7fd95e61a60c9ca6344b3bda32b6845b3d1e73892b",
+  "dockerZipBytes": 6860,
+  "dockerZipSha256": "ea07c5afa46099288096daaabe40bd207fe1e9c12b24709c2d727440bc3beb14",
   "minecraftOrDockerStarted": false
 }

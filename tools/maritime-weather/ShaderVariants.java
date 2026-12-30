@@ -14,6 +14,7 @@ public final class ShaderVariants {
     private static final Set<String> ready = ConcurrentHashMap.newKeySet();
 
     public static boolean active(String pack) {
+        if(MakeupSea.PACK.equals(pack))return MakeupSea.active();
         return pack != null && ready.contains(pack);
     }
 
@@ -178,6 +179,12 @@ public final class ShaderVariants {
         int root = key.lastIndexOf("shaders/");
         if (root < 0) return source;
         key = key.substring(root + 8);
+        try {
+            String makeup=MakeupSea.patch(key,source);
+            if(makeup!=null)return makeup;
+        } catch(IOException | NoSuchAlgorithmException ignored) {
+            return source;
+        }
         String expected = switch (key) {
             case "lib/colors/lightAndAmbientColors.glsl" -> "5e36bf56ae61c2f90abba01b4a7ce3abf162cfd67a5afd3923fad850ec365516";
             case "lib/atmospherics/sky.glsl" -> "b5a2873e336f9f0d066bc99f86462e423de36be50c5837de70a193175d090501";
@@ -204,10 +211,6 @@ public final class ShaderVariants {
             case "common/final_fragment.glsl" -> "908460e1fa2840be3d5dac40d18f4db4693d71ebc7ccc94b6afb4380972667f4";
             case "program/final.fsh" -> "6ecc85ecca5994b81cf42c492cd02e5692b6b20ef1f6ea6709d4c938a3b29ea1";
             case "programs/final.glsl" -> "65cc04ef1b9db10201e6f2c12194f3bc5d0acaf8d84c624a2c5df8e2943d3480";
-            case "world0/gbuffers_water.vsh" -> "905e3c821d0bdbe7e323cc6d1ee93e19df5c71746898ea9593b57164f77f4e55";
-            case "world0/dh_water.vsh" -> "5f88c5a8dfda31ca95a315d4c98fd2e2de001a665fcf95f5783c1996c47c7306";
-            case "src/position_vertex_water.glsl" -> "def2ef5e6943a7719f2d24e0f5d94e2378a62633378f288db27dde3e5a209eb4";
-            case "src/position_vertex_dh.glsl" -> "1df8327a2b4184a05e55e67691fd32e26a49e4a6c1b7895e1d446a079c9b18b3";
             case "lib/config.glsl" -> "96d22be9ef5e39dd76b14e253a24f16f186e295aa434ffc8c6e6fac4ca1cdb92";
             case "program/gbuffers_all_translucent.vsh" -> PHOTON_VERTEX;
             case "program/gbuffers_all_translucent.fsh" -> PHOTON_FRAGMENT;
@@ -221,7 +224,6 @@ public final class ShaderVariants {
             case "programs/gbuffers_water.glsl" -> "4b4d8f7b7d5da334dfc88c8236a2d9095520aa2e2e84cc0ffa027e7d4786ebbf";
             case "program/dh_terrain.glsl" -> "7a343b8272b84626a499ca2baa9f30d30cfe0c2010add45bc07d484f91e7aced";
             case "common/solid_dh_blocks_fragment.glsl" -> "af67afb4da001fee8bef57dbe9ed6fb606cd0cc70d4e1ef3eea0c4779b568fa9";
-            case "common/solid_dh_water_fragment.glsl" -> "2a16365e8d080dc2a80aa15792729710db3075ca8448a161656138ddd27a7f25";
             case "programs/dh_terrain.glsl" -> "2759f4745e7c13b5924acf5bd1962b9fb2468a242e40b24e928a4ea36781b944";
             case "programs/dh_water.glsl" -> "bd14e5142ca580ba26225031b1704de764252c9391b0935a79ccbff8029159a1";
             case "lib/common.glsl" -> "284fe64052d1a0c3d8ddb5317a765ae618c96a64ce7232a20b44646e26f43526";
@@ -302,35 +304,6 @@ public final class ShaderVariants {
                 case "programs/final.glsl" -> mist(source,"texCoord","gl_FragColor.rgb = color;","gl_FragColor.rgb = friendsMist(color, texCoord);");
                 case "common/final_fragment.glsl" -> mist(source,"texcoord","gl_FragData[0] = vec4(blockColor,","gl_FragData[0] = vec4(friendsMist(blockColor, texcoord),");
                 case "program/final.fsh" -> mist(source,"uv","fragment_color = dither_8bit(fragment_color,","fragment_color = dither_8bit(friendsMist(fragment_color, uv),");
-                case "world0/gbuffers_water.vsh", "world0/dh_water.vsh" -> {
-                    boolean dh = key.endsWith("/dh_water.vsh");
-                    String header = "\n#define FRIENDS_MAKEUP\n" + (dh ? "#define FRIENDS_DISTANT\n" : "") + geometry();
-                    yield source.replace("#version 120","#version 130").replace("#include ",header+"\n#include ");
-                }
-                case "src/position_vertex_water.glsl" -> {
-                    ready.add("MakeUp-UltraFast-9.6b.zip");
-                    yield source.replace("worldposition = position +", """
-                        #ifdef FRIENDS_MAKEUP
-                        if (mc_Entity.x == ENTITY_WATER && friendsMoveSea(position.xyz,gl_MultiTexCoord1.y/240.0)) {
-                            viewSpacePos4D = gbufferModelView * position;
-                            fragposition = viewSpacePos4D.xyz;
-                        }
-                        #endif
-                        worldposition = position +""")
-                        .replace("gl_Position = gl_ModelViewProjectionMatrix * gl_Vertex;", """
-                        #ifdef FRIENDS_MAKEUP
-                        gl_Position = gl_ProjectionMatrix * viewSpacePos4D;
-                        #else
-                        gl_Position = gl_ModelViewProjectionMatrix * gl_Vertex;
-                        #endif
-                        """);
-                }
-                case "src/position_vertex_dh.glsl" -> source.replace("position.y -= 0.125;", """
-                        position.y -= 0.125;
-                        #ifdef FRIENDS_MAKEUP
-                        friendsMoveSea(position.xyz, (gl_TextureMatrix[1]*gl_MultiTexCoord1).y);
-                        #endif
-                        """);
                 case "program/gbuffers_all_translucent.vsh" -> photonPair(path,true) ? photonVertex(source) : source;
                 case "program/gbuffers_all_translucent.fsh" -> photonPair(path,false) ? photonFragment(source) : source;
                 case "include/misc/distant_water.glsl" -> source.replace("if (flat_normal.y > eps) {", """
@@ -352,9 +325,6 @@ public final class ShaderVariants {
                 // Remove the radial mask, keeping the native full-resolution depth checks.
                 case "common/solid_dh_blocks_fragment.glsl" ->
                     removeBand(source, "// Avoid render unnecessary DH", "vec4 blockColor = tintColor;");
-                case "common/solid_dh_water_fragment.glsl" ->
-                    removeBand(source, "// Avoid render unnecessary DH", "float d = texture2DLod(")
-                        .replace("linearDepth < 0.9999 || visibleDistance < dhNearPlane + inf", "linearDepth < 0.9999");
                 case "programs/dh_terrain.glsl" -> solasFade(source);
                 case "programs/gbuffers_water.glsl", "programs/dh_water.glsl" -> inject(
                     key.endsWith("/dh_water.glsl") ? solasFade(source).replace("uniform sampler2D texture, noisetex;", "uniform sampler2D gtexture, noisetex;") : source,

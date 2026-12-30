@@ -53,7 +53,7 @@ public final class ProjectedSeaCheck {
     }
     private static FloatBuffer render(int mode,int mesh,int width,int height){
         glBindFramebuffer(GL_FRAMEBUFFER,fbo);glViewport(0,0,width,height);value("mode",mode);value("mesh",mesh);
-        int grid=(mode==0||mode==3||mode==4||mode==7)?(mesh==0?64:8):1;value("grid",grid);
+        int grid=(mode==0||mode==3||mode==4||mode==7||mode==9||mode==12)?(mesh==0?64:8):1;value("grid",grid);
         glDrawArrays(GL_TRIANGLES,0,grid*grid*6);FloatBuffer pixels=BufferUtils.createFloatBuffer(width*height*4);
         glReadPixels(0,0,width,height,GL_RGBA,GL_FLOAT,pixels);return pixels;
     }
@@ -136,6 +136,8 @@ public final class ProjectedSeaCheck {
     public static void main(String[] args)throws Exception{
         String shared;
         try(InputStream in=ProjectedSeaCheck.class.getResourceAsStream("/friends-sea-projected.glsl")){if(in==null)throw new AssertionError("missing shader");shared=new String(in.readAllBytes(),StandardCharsets.UTF_8);}
+        String makeup;
+        try(InputStream in=ProjectedSeaCheck.class.getResourceAsStream("/friends-makeup-water.glsl")){if(in==null)throw new AssertionError("missing MakeUp adapter");makeup="\n#define FRIENDS_MAKEUP\n"+new String(in.readAllBytes(),StandardCharsets.UTF_8);}
         if(!glfwInit())throw new AssertionError("GLFW");glfwWindowHint(GLFW_VISIBLE,GLFW_FALSE);glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR,3);glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR,3);glfwWindowHint(GLFW_OPENGL_PROFILE,GLFW_OPENGL_COMPAT_PROFILE);
         long window=glfwCreateWindow(16,16,"Projected sea offline QA",0,0);if(window==0)throw new AssertionError("OpenGL context");
         try{
@@ -160,12 +162,12 @@ public final class ProjectedSeaCheck {
                     float fine=1.0+.06*cos(uv.x*57.0)*sin(uv.y*43.0);
                     float coarse=1.0+.14*cos(uv.x*9.0)*sin(uv.y*7.0);
                     rasterPosition=ray*t*(mesh==0?fine:coarse);
-                    float w=(mode==0||mode==3||mode==4||mode==7)?rasterPosition.z:1.0;
-                    friendsSeaSurface=vec4(0,0,0,1);friendsSeaBase=vec3((mode==4||mode==7)?vec2(100):mode==5?vec2(7,9):vec2(0),1);friendsIceDamping=1;
+                    float w=(mode==0||mode==3||mode==4||mode==7||mode==9||mode==12)?rasterPosition.z:1.0;
+                    friendsSeaSurface=vec4(0,0,0,1);friendsSeaBase=vec3((mode==4||mode==7||mode==9||mode==12)?vec2(100):(mode==5||mode==10)?vec2(7,9):vec2(0),1);friendsIceDamping=1;
                     gl_Position=vec4(ndc*w,(mesh==0?.3:.8)*w,w);
                 }
                 """;
-            String fragment="#version 150 compatibility\n#define OVERWORLD\n#define FRAGMENT_SHADER\n"+shared+"""
+            String fragment="#version 150 compatibility\n#define OVERWORLD\n#define FRAGMENT_SHADER\n"+shared+makeup+"""
                 noperspective in vec2 uv;
                 in vec3 rasterPosition;
                 uniform int mode,mesh;
@@ -181,6 +183,11 @@ public final class ProjectedSeaCheck {
                     if(mode==6){result=vec4(friendsRainRipple(point,0.02),friendsRainRipple(point,0.5));return;}
                     if(mode==7){vec2 p=friendsMaterialPoint(rasterPosition);float fp=max(0.02,max(length(dFdx(p)),length(dFdy(p))));result=vec4(friendsNativeWaterDetail(nativeTexture,p*0.096,vec2(.1,.2),fp,nativeBump,friendsProjectedGain(p),0.4),0,1);return;}
                     if(mode==8){result=vec4(friendsNativeWaterDetail(nativeTexture,point,vec2(.1,.2),.02,nativeBump,1.0,.4),friendsNativeWaterDetail(nativeTexture,point,vec2(.1,.2),6.0,nativeBump,1.0,.4));return;}
+                    if(mode==9){vec2 p;float fp;result=friendsMakeupSurface(rasterPosition,p,fp);return;}
+                    if(mode==10){vec2 p;float fp;vec4 shape=friendsMakeupSurface(rasterPosition,p,fp);vec2 expected=friendsProjectedHeight(friendsSeaBase.xy,max(1.0,fp)).yz*friendsProjectedGain(friendsSeaBase.xy);result=vec4(shape.xy-expected,p-friendsSeaBase.xy);return;}
+                    if(mode==11){vec3 ray=friendsMakeupSafeRay(vec3(point.x,point.y,1),vec3(0,1,0));result=vec4(ray.y,length(ray),float(friendsMakeupBelowPlane(vec2(.5,.2),.5,mat4(1),mat4(1))),float(friendsMakeupBelowPlane(vec2(.5,.8),.5,mat4(1),mat4(1))));return;}
+                    if(mode==12){vec2 p;float fp;vec4 shape=friendsMakeupSurface(rasterPosition,p,fp);result=vec4(friendsMakeupRipple(nativeTexture,p,144.0,fp,length(friendsSeaBase.xy),.2,nativeBump.x,shape.z),0,1);return;}
+                    if(mode==13){result=vec4(friendsMakeupRipple(nativeTexture,point,144,.02,0,.2,nativeBump.x,1),friendsMakeupRipple(nativeTexture,point,144,6,0,.2,nativeBump.x,1));return;}
                     if(mode==0){result=friendsProjectedSurface(rasterPosition);return;}
                     float elevation=mode==0?-0.04-uv.y*0.78:uv.y*0.60-0.44;
                     vec3 ray=normalize(vec3((uv.x-0.5)*1.72,elevation,1));
@@ -208,7 +215,7 @@ public final class ProjectedSeaCheck {
             int candidate=program;
             String old;
             try(var jar=new java.util.zip.ZipFile(args.length>1?args[1]:"artifacts/friends-maritime-weather-1.4.6.jar");var in=jar.getInputStream(jar.getEntry("friends-sea-projected.glsl"))){old=new String(in.readAllBytes(),StandardCharsets.UTF_8);}
-            String oldFragment=fragment.replace(shared,old).replace("if(mode==3){vec2 ripple;vec4 macro=friendsProjectedSurface(rasterPosition,ripple);result=vec4(ripple,macro.xy);return;}","").replaceAll("(?m)^\\s*if\\(mode==[45678]\\).*\\R","");
+            String oldFragment=fragment.replace(shared,old).replace(makeup,"").replace("if(mode==3){vec2 ripple;vec4 macro=friendsProjectedSurface(rasterPosition,ripple);result=vec4(ripple,macro.xy);return;}","").replaceAll("(?m)^\\s*if\\(mode==(?:[456789]|1[0-3])\\).*\\R","");
             v=compile(GL_VERTEX_SHADER,vertex);f=compile(GL_FRAGMENT_SHADER,oldFragment);int baseline=glCreateProgram();glAttachShader(baseline,v);glAttachShader(baseline,f);glLinkProgram(baseline);require(glGetProgrami(baseline,GL_LINK_STATUS)==GL_TRUE,glGetProgramInfoLog(baseline));glDeleteShader(v);glDeleteShader(f);
             for(float amp:new float[]{.12f,.8f,2.4f})for(int region:new int[]{0,255})for(boolean hasCoast:new boolean[]{false,true}){
                 program=baseline;setup(amp,region);if(hasCoast)coast(0,region);FloatBuffer oldPixels=render(0,0,WIDTH,HEIGHT);
@@ -281,6 +288,38 @@ public final class ProjectedSeaCheck {
                     require(Math.hypot(detail.get(0),detail.get(1))<=.221&&detail.get(2)==0&&detail.get(3)==0,"native extreme settings remain bounded, distant texture fades");
                 }
                 System.out.printf("Native detail max %.4f, RMS %.4f, near/DH delta %.8f%n",max,Math.sqrt(sum/(WIDTH*HEIGHT)),difference);
+                glDeleteTextures(texture);
+            }
+            if(args.length>3){
+                BufferedImage normalTexture;
+                try(var pack=new java.util.zip.ZipFile(args[3]);var input=pack.getInputStream(pack.getEntry("shaders/textures/water_256_RG_8bit.png"))){normalTexture=ImageIO.read(input);}
+                ByteBuffer texels=BufferUtils.createByteBuffer(normalTexture.getWidth()*normalTexture.getHeight()*4);
+                for(int y=0;y<normalTexture.getHeight();y++)for(int x=0;x<normalTexture.getWidth();x++){int rgba=normalTexture.getRGB(x,y);texels.put((byte)(rgba>>16)).put((byte)(rgba>>8)).put((byte)rgba).put((byte)(rgba>>24));}
+                texels.flip();glActiveTexture(GL_TEXTURE1);int texture=glGenTextures();glBindTexture(GL_TEXTURE_2D,texture);
+                glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA8,normalTexture.getWidth(),normalTexture.getHeight(),0,GL_RGBA,GL_UNSIGNED_BYTE,texels);
+                glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_LINEAR);glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_LINEAR);
+                for(float amp:new float[]{.12f,1.2f,2.4f})for(int region:new int[]{0,255}){
+                    setup(amp,region);uniform("friendsSeaAppearance",.35f,224,3,region==0?1f/3:1);
+                    FloatBuffer a=render(9,0,WIDTH,HEIGHT),b=render(9,1,WIDTH,HEIGHT);float delta=0;
+                    for(int i=0;i<a.capacity();i++)delta=Math.max(delta,Math.abs(a.get(i)-b.get(i)));
+                    require(delta<.002f,"MakeUp projected DH surface agreement "+delta);
+                    FloatBuffer base=render(10,0,1,1);
+                    for(int i=0;i<4;i++)require(Math.abs(base.get(i))<.00001f,"MakeUp near base geometry");
+                }
+                setup(2.4f,255);uniform("friendsSeaAppearance",.35f,224,3,1);value("nativeTexture",1);uniform("nativeBump",.9f,0,0,0);
+                FloatBuffer a=render(12,0,WIDTH,HEIGHT),b=render(12,1,WIDTH,HEIGHT);float max=0,delta=0;double sum=0;
+                for(int i=0;i<a.capacity();i+=4){float slope=(float)Math.hypot(a.get(i),a.get(i+1));max=Math.max(max,slope);sum+=slope*slope;for(int j=0;j<2;j++)delta=Math.max(delta,Math.abs(a.get(i+j)-b.get(i+j)));}
+                require(delta<.002f&&max<=.181f&&max>.02f,"MakeUp native detail agreement and cap");
+                uniform("nativeBump",7,0,0,0);FloatBuffer calm=render(12,0,WIDTH,HEIGHT);double calmSum=0;
+                for(int i=0;i<calm.capacity();i+=4)calmSum+=calm.get(i)*calm.get(i)+calm.get(i+1)*calm.get(i+1);
+                require(sum>calmSum*3,"MakeUp turbulence slider controls native optics");
+                uniform("nativeBump",.5f,0,0,0);uniform("friendsSeaFrame",0,0,0,0);
+                for(int i=0;i<120;i++){
+                    glUniform2f(glGetUniformLocation(program,"point"),i*.037f,i*.071f-4.0f);
+                    FloatBuffer detail=render(13,0,1,1);require(Math.hypot(detail.get(0),detail.get(1))<=.181&&detail.get(2)==0&&detail.get(3)==0,"MakeUp detail bound/footprint fade");
+                    FloatBuffer ray=render(11,0,1,1);require(ray.get(0)>.02f&&Math.abs(ray.get(1)-1)<.00001f&&ray.get(2)==1&&ray.get(3)==0,"MakeUp reflection hemisphere and below-plane depth rejection");
+                }
+                System.out.printf("MakeUp native max %.4f, RMS %.4f, near/DH delta %.8f%n",max,Math.sqrt(sum/(WIDTH*HEIGHT)),delta);
                 glDeleteTextures(texture);
             }
             setup(1.4f,255);java.util.Random rng=new java.util.Random(43);
