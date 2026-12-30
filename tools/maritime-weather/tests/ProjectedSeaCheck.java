@@ -177,6 +177,7 @@ public final class ProjectedSeaCheck {
                     if(mode==4){vec2 ripple;vec4 macro=friendsGeometrySurface(rasterPosition,ripple);result=vec4(ripple,macro.xy);return;}
                     if(mode==5){vec2 ripple;vec4 macro=friendsGeometrySurface(rasterPosition,ripple);vec2 p=friendsSeaBase.xy;float gain=friendsProjectedGain(p);vec2 expected=(friendsProjectedHeight(p,1.0).yz+friendsFineRipple(p,1.0))*gain;result=vec4(macro.xy-expected,ripple-friendsOpticalRipple(p,0.02,gain));return;}
                     if(mode==6){result=vec4(friendsRainRipple(point,0.02),friendsRainRipple(point,0.5));return;}
+                    if(mode==7){float gain=friendsProjectedGain(point);vec4 shape=vec4(0.7,0,0,0);result=vec4(friendsSurfaceFoam(point,0.02,shape,gain),friendsSurfaceFoam(point,4.0,shape,gain),0,1);return;}
                     if(mode==0){result=friendsProjectedSurface(rasterPosition);return;}
                     float elevation=mode==0?-0.04-uv.y*0.78:uv.y*0.60-0.44;
                     vec3 ray=normalize(vec3((uv.x-0.5)*1.72,elevation,1));
@@ -204,15 +205,22 @@ public final class ProjectedSeaCheck {
             int candidate=program;
             String old;
             try(var jar=new java.util.zip.ZipFile(args.length>1?args[1]:"artifacts/friends-maritime-weather-1.4.6.jar");var in=jar.getInputStream(jar.getEntry("friends-sea-projected.glsl"))){old=new String(in.readAllBytes(),StandardCharsets.UTF_8);}
-            String oldFragment=fragment.replace(shared,old).replace("if(mode==3){vec2 ripple;vec4 macro=friendsProjectedSurface(rasterPosition,ripple);result=vec4(ripple,macro.xy);return;}","").replaceAll("(?m)^\\s*if\\(mode==[456]\\).*\\R","");
+            String oldFragment=fragment.replace(shared,old).replace("if(mode==3){vec2 ripple;vec4 macro=friendsProjectedSurface(rasterPosition,ripple);result=vec4(ripple,macro.xy);return;}","").replaceAll("(?m)^\\s*if\\(mode==[4567]\\).*\\R","");
             v=compile(GL_VERTEX_SHADER,vertex);f=compile(GL_FRAGMENT_SHADER,oldFragment);int baseline=glCreateProgram();glAttachShader(baseline,v);glAttachShader(baseline,f);glLinkProgram(baseline);require(glGetProgrami(baseline,GL_LINK_STATUS)==GL_TRUE,glGetProgramInfoLog(baseline));glDeleteShader(v);glDeleteShader(f);
             for(float amp:new float[]{.12f,.8f,2.4f})for(int region:new int[]{0,255})for(boolean hasCoast:new boolean[]{false,true}){
                 program=baseline;setup(amp,region);if(hasCoast)coast(0,region);FloatBuffer oldPixels=render(0,0,WIDTH,HEIGHT);
                 program=candidate;setup(amp,region);if(hasCoast)coast(0,region);uniform("friendsSeaAppearance",.35f,224,2,region==0?1f/3:1);
                 FloatBuffer newPixels=render(0,0,WIDTH,HEIGHT),dhPixels=render(0,1,WIDTH,HEIGHT);
-                float diff=0,dhDiff=0;
-                for(int i=0;i<newPixels.capacity();i++){diff=Math.max(diff,Math.abs(oldPixels.get(i)-newPixels.get(i)));dhDiff=Math.max(dhDiff,Math.abs(newPixels.get(i)-dhPixels.get(i)));}
+                float diff=0,dhDiff=0,foamPeak=0;int foamPixels=0;
+                for(int i=0;i<newPixels.capacity();i++){
+                    if(i%4!=2)diff=Math.max(diff,Math.abs(oldPixels.get(i)-newPixels.get(i)));
+                    else {float foam=newPixels.get(i);if(foam>.015f)foamPixels++;foamPeak=Math.max(foamPeak,foam);if(foam<0||foam>.35001f)throw new AssertionError("foam coverage bound");}
+                    dhDiff=Math.max(dhDiff,Math.abs(newPixels.get(i)-dhPixels.get(i)));
+                }
                 require(diff<.00001f,"accepted macro surface regression "+diff);require(dhDiff<.002f,"near/DH macro difference "+dhDiff);
+                if(amp==.12f)require(foamPeak==0,"calm water has no whitecaps");
+                if(amp==2.4f&&region==255&&!hasCoast)require(foamPeak>.07f&&foamPixels>1000&&foamPixels<WIDTH*HEIGHT/2,"localized visible storm foam");
+                System.out.printf("Foam peak %.4f, visible pixels %d%n",foamPeak,foamPixels);
                 FloatBuffer ripple=render(3,0,WIDTH,HEIGHT),rippleDh=render(3,1,WIDTH,HEIGHT);float max=0,rippleDiff=0;double sum=0;int count=0;
                 for(int i=0;i<ripple.capacity();i++)rippleDiff=Math.max(rippleDiff,Math.abs(ripple.get(i)-rippleDh.get(i)));
                 require(rippleDiff<.002f,"near/DH detail difference "+rippleDiff);
@@ -226,6 +234,20 @@ public final class ProjectedSeaCheck {
                 uniform("friendsSeaAppearance",.35f,224,0,region==0?1f/3:1);FloatBuffer off=render(3,0,WIDTH,HEIGHT);for(int i=0;i<off.capacity();i+=4)if(off.get(i)!=0||off.get(i+1)!=0)throw new AssertionError("ripple off");
             }
             glDeleteProgram(baseline);program=candidate;meshBaselineCheck(shared,old);
+            String previous;
+            try(var jar=new java.util.zip.ZipFile("artifacts/friends-maritime-weather-1.4.10.jar");var in=jar.getInputStream(jar.getEntry("friends-sea-projected.glsl"))){previous=new String(in.readAllBytes(),StandardCharsets.UTF_8);}
+            require(shared.substring(shared.indexOf("#ifdef VERTEX_SHADER")).replace("\r\n","\n").equals(previous.substring(previous.indexOf("#ifdef VERTEX_SHADER")).replace("\r\n","\n")),"vertex geometry unchanged");
+            String previousFragment=fragment.replace(shared,previous).replaceAll("(?m)^\\s*if\\(mode==7\\).*\\R","");
+            v=compile(GL_VERTEX_SHADER,vertex);f=compile(GL_FRAGMENT_SHADER,previousFragment);int prior=glCreateProgram();glAttachShader(prior,v);glAttachShader(prior,f);glLinkProgram(prior);require(glGetProgrami(prior,GL_LINK_STATUS)==GL_TRUE,glGetProgramInfoLog(prior));glDeleteShader(v);glDeleteShader(f);
+            for(int mode:new int[]{0,3,4,5}){
+                program=prior;setup(2.4f,255);coast(0);uniform("friendsSeaAppearance",0,224,3,1);uniform("friendsSeaDetail",1,12.25f,0,0);
+                FloatBuffer before=render(mode,0,WIDTH,HEIGHT);
+                program=candidate;setup(2.4f,255);coast(0);uniform("friendsSeaAppearance",0,224,3,1);uniform("friendsSeaDetail",1,12.25f,0,0);
+                FloatBuffer after=render(mode,0,WIDTH,HEIGHT);float unchanged=0;
+                for(int i=0;i<before.capacity();i++)unchanged=Math.max(unchanged,Math.abs(before.get(i)-after.get(i)));
+                require(unchanged<.00001f,"foam disabled preserves 0.8.19 macro and ripple "+unchanged);
+            }
+            glDeleteProgram(prior);program=candidate;
             setup(1.4f,255);uniform("friendsSeaAppearance",.35f,224,3,1);
             uniform("friendsSeaDetail",1,12.25f,0,0);
             FloatBuffer wet=render(3,0,WIDTH,HEIGHT),wetDh=render(3,1,WIDTH,HEIGHT);float rainDiff=0;
@@ -248,6 +270,24 @@ public final class ProjectedSeaCheck {
                 require(Math.abs(wrapped.get(0)-rain.get(0))<.00001f&&Math.abs(wrapped.get(1)-rain.get(1))<.00001f,"rain clock wraps cleanly");
             }
             require(visibleDrops>5,"visible rain ring slopes");
+            setup(2.4f,255);coast(0);uniform("friendsSeaAppearance",.35f,224,3,1);
+            int shoreFoam=0;
+            for(int i=0;i<80;i++){
+                float z=i*.25f;
+                glUniform2f(glGetUniformLocation(program,"point"),2,z);
+                FloatBuffer wetEdge=render(7,0,1,1);
+                if(wetEdge.get(0)>.015f)shoreFoam++;
+                require(wetEdge.get(1)==0,"subpixel foam fades away");
+                for(float x:new float[]{-2,10,48}){
+                    glUniform2f(glGetUniformLocation(program,"point"),x,z);
+                    require(render(7,0,1,1).get(0)==0,"shore foam stays on wet band");
+                }
+            }
+            require(shoreFoam>3&&shoreFoam<80,"patchy shore foam");
+            uniform("friendsSeaAppearance",0,224,3,1);
+            FloatBuffer foamOff=render(0,0,WIDTH,HEIGHT);
+            for(int i=2;i<foamOff.capacity();i+=4)if(foamOff.get(i)!=0)throw new AssertionError("foam off");
+            require(true,"foam off");
             setup(1.4f,255);java.util.Random rng=new java.util.Random(43);
             for(int i=0;i<185;i++){float x=rng.nextFloat()*400-200,z=rng.nextFloat()*400-200;float[] a=field(x,z);float dx=(field(x+.02f,z)[0]-field(x-.02f,z)[0])/.04f;float dz=(field(x,z+.02f)[0]-field(x,z-.02f)[0])/.04f;require(Math.abs(dx-a[1])<.003f&&Math.abs(dz-a[2])<.003f,"wavelet derivative");}
             for(int i=-4;i<=4;i++){float[] a=field(i*32-.001f,15.1f),b=field(i*32+.001f,15.1f);require(Math.abs(a[0]-b[0])<.003f&&Math.abs(a[1]-b[1])<.003f&&Math.abs(a[2]-b[2])<.003f,"cell boundary");}

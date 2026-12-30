@@ -194,6 +194,11 @@ public final class SeaShaderSource {
                     #ifdef FRIENDS_PROJECTED_SEA
                     if(friendsUseSurface&&friendsHasReflectionDetail)
                         reflectMult*=1.0-0.08*smoothstep(0.025,0.19,length(friendsOpticalDetail));
+                    if(friendsUseSurface&&isEyeInWater!=1) {
+                        float foamCoverage=clamp(friendsSurface.z,0.0,1.0);
+                        color.rgb=mix(color.rgb,vec3(0.79,0.84,0.83),foamCoverage);
+                        reflectMult*=1.0-0.65*foamCoverage;
+                    }
                     #endif
                     // ============================== End of Step 4""");
         } catch (NoSuchAlgorithmException error) { throw new IllegalStateException(error); }

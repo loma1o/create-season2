@@ -45,6 +45,8 @@ public class SeaShaderSourceCheck {
                     || !projectedMaterial.contains("vec2 normalMed=vec2(0.0), normalSmall=vec2(0.0);")
                     || !projectedMaterial.contains("normalize(mix(normalM,friendsReflectionNormal,0.45))")
                     || !projectedMaterial.contains("reflectMult*=1.0-0.08*smoothstep")
+                    || !projectedMaterial.contains("color.rgb=mix(color.rgb,vec3(0.79,0.84,0.83),foamCoverage)")
+                    || !projectedMaterial.contains("reflectMult*=1.0-0.65*foamCoverage")
                     || !projectedMaterial.contains("friendsHasReflectionDetail=true;")
                     || !SeaShaderSource.patchWaterMaterial(material+"\n").equals(material+"\n"))
                 throw new AssertionError("Projected shared material or source guard");
