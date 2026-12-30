@@ -1971,7 +1971,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-maritime-weather.pw.toml"
-hash = "76fd4d73b06a5972f67b557d6c68c045a3bffcbef993708e77a28df8ad8a7f3f"
+hash = "3a775f16da8ccd0c4000a7b8f35101ce77cb78e0f2e675f92fd7f4fe70e1a3a8"
 metafile = true
 
 [[files]]
@@ -4768,7 +4768,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "7610dd37b2aeb3c5dbbe133621d15651589e6c94f4ad7a9e733ab47cf6aa588a"
+hash = "416f2a8311b23e17e81e3a724035be223d7d9cbe926034a5b690724aacb57d44"
 metafile = true
 
 [[files]]

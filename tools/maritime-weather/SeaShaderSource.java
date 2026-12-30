@@ -97,9 +97,22 @@ public final class SeaShaderSource {
                 """)
                 .replace("#if !defined PHYSICS_OCEAN_V3 && (WATER_STYLE >= 2", """
                     #ifdef FRIENDS_PROJECTED_SEA
+                    #if !defined PHYSICS_OCEAN_V3 && WATER_STYLE >= 2
+                    vec2 normalMed=vec2(0.0), normalSmall=vec2(0.0);
+                    #endif
                     if (!friendsUseSurface) {
                     #endif
                     #if !defined PHYSICS_OCEAN_V3 && (WATER_STYLE >= 2""")
+                .replace("vec2 normalMed = texture2D", """
+                    #ifndef FRIENDS_PROJECTED_SEA
+                    vec2
+                    #endif
+                    normalMed = texture2D""")
+                .replace("vec2 normalSmall = texture2D", """
+                    #ifndef FRIENDS_PROJECTED_SEA
+                    vec2
+                    #endif
+                    normalSmall = texture2D""")
                 .replace("// ============================== End of Step 2", """
                     #ifdef FRIENDS_PROJECTED_SEA
                     } else {
@@ -119,7 +132,13 @@ public final class SeaShaderSource {
                         #endif
                     }
                     #endif
-                    // ============================== End of Step 2""");
+                    // ============================== End of Step 2""")
+                .replace("vec3 lightNormal = normalize(vec3(lightNormalP, 1.0) * tbnMatrix);", """
+                    vec3 lightNormal = normalize(vec3(lightNormalP, 1.0) * tbnMatrix);
+                    #ifdef FRIENDS_PROJECTED_SEA
+                    if (friendsUseSurface) lightNormal=normalM;
+                    #endif
+                    """);
         } catch (NoSuchAlgorithmException error) { throw new IllegalStateException(error); }
     }
     public static String patchTerrain(String text) {

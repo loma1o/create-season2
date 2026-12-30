@@ -47,18 +47,28 @@ public class PinnedWaveProgramsCheck {
   int shader=glCreateShader(v?GL_VERTEX_SHADER:GL_FRAGMENT_SHADER);
   glShaderSource(shader,code);glCompileShader(shader);
   if(glGetShaderi(shader,GL_COMPILE_STATUS)!=GL_TRUE){
-   String error=glGetShaderInfoLog(shader);System.out.println(desc+" "+error.lines().limit(4).reduce("",(a,b)->a+" "+b));glDeleteShader(shader);return 0;
+   String error=glGetShaderInfoLog(shader);System.out.println(desc+" "+error.lines().filter(line->line.contains("error")).limit(12).reduce("",(a,b)->a+" "+b));glDeleteShader(shader);return 0;
   }
   return shader;
  }
- static void pair(Path root,String name,String pack,boolean patch,boolean dh,Path output)throws Exception {
+ static String options(String source,Properties options) {
+  for(String name:options.stringPropertyNames()) {
+   String value=options.getProperty(name);
+   String key=Pattern.quote(name);
+   source=source.replaceAll("(?m)^(?<prefix>\\s*#define\\s+"+key+"\\s+)[^\\s/]+", "${prefix}"+Matcher.quoteReplacement(value));
+   source=source.replaceAll("(?m)^(?<prefix>\\s*const\\s+\\w+\\s+"+key+"\\s*=\\s*)[^;]+", "${prefix}"+Matcher.quoteReplacement(value));
+  }
+  return source;
+ }
+ static void pair(Path root,String name,String pack,boolean patch,boolean dh,Path output,Properties options,String profile)throws Exception {
    Path vp=root.resolve("world0/"+name+".vsh"),fp=root.resolve("world0/"+name+".fsh");
    if(!Files.exists(vp)){vp=root.resolve(name+".vsh");fp=root.resolve(name+".fsh");}
    if(!Files.exists(vp)||!Files.exists(fp)){System.out.println("Missing "+pack+" "+name);return;}
    String vs=addMacros(expand(root,vp,patch,new HashSet<>()),true,dh),fs=addMacros(expand(root,fp,patch,new HashSet<>()),false,dh);
-   String label=pack+" "+name+(patch?" patched":" baseline");
-   Files.writeString(output.resolve(pack.replaceAll("[^A-Za-z0-9]","_")+"_"+name+(patch?"_patched":"_base")+".vsh"),vs);
-   Files.writeString(output.resolve(pack.replaceAll("[^A-Za-z0-9]","_")+"_"+name+(patch?"_patched":"_base")+".fsh"),fs);
+   vs=options(vs,options);fs=options(fs,options);
+   String label=pack+" "+name+" "+profile+(patch?" patched":" baseline");
+   Files.writeString(output.resolve(pack.replaceAll("[^A-Za-z0-9]","_")+"_"+profile+"_"+name+(patch?"_patched":"_base")+".vsh"),vs);
+   Files.writeString(output.resolve(pack.replaceAll("[^A-Za-z0-9]","_")+"_"+profile+"_"+name+(patch?"_patched":"_base")+".fsh"),fs);
    int a=compile(vs,true,label+" VSH"),b=compile(fs,false,label+" FSH");
    if(a!=0&&b!=0){int p=glCreateProgram();glAttachShader(p,a);glAttachShader(p,b);glLinkProgram(p);boolean ok=glGetProgrami(p,GL_LINK_STATUS)==GL_TRUE;System.out.println(label+" "+(ok?"LINK PASS":"LINK ERROR "+glGetProgramInfoLog(p)));glDeleteProgram(p);if(patch){if(!ok)throw new AssertionError(label);linked++;}} else if(patch)throw new AssertionError(label);
    if(a!=0)glDeleteShader(a);if(b!=0)glDeleteShader(b);
@@ -67,7 +77,20 @@ public class PinnedWaveProgramsCheck {
   glfwInit();glfwWindowHint(GLFW_VISIBLE,GLFW_FALSE);glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR,4);glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR,0);glfwWindowHint(GLFW_OPENGL_PROFILE,GLFW_OPENGL_COMPAT_PROFILE);
   long w=glfwCreateWindow(16,16,"offline shader QA",0,0);if(w==0)throw new IllegalStateException();glfwMakeContextCurrent(w);GL.createCapabilities();
   Path out=Paths.get(args[0]);Files.createDirectories(out);
-  for(int i=1;i<args.length;i++){Path pack=Paths.get(args[i]);try(var fs=FileSystems.newFileSystem(pack)){Path root=fs.getPath("/shaders");for(String name:pack.getFileName().toString().startsWith("photon")?new String[]{"gbuffers_water","dh_water","composite1"}:new String[]{"gbuffers_water","dh_water"})for(boolean patch:new boolean[]{true})pair(root,name,pack.getFileName().toString(),patch,name.startsWith("dh"),out);}}
-  glfwDestroyWindow(w);glfwTerminate();if(linked!=11)throw new AssertionError("Expected 11 pinned program links: "+linked);System.out.println("PASS "+linked+" pinned shader program links");
+  for(int i=1;i<args.length;i++){Path pack=Paths.get(args[i]);try(var fs=FileSystems.newFileSystem(pack)){Path root=fs.getPath("/shaders");for(String name:pack.getFileName().toString().startsWith("photon")?new String[]{"gbuffers_water","dh_water","composite1"}:new String[]{"gbuffers_water","dh_water"}) {String filename=pack.getFileName().toString();
+     pair(root,name,filename,true,name.startsWith("dh"),out,new Properties(),"default");
+     if(filename.equals(SeaShaderSource.PACK)) {
+      for(int style:new int[]{1,2,3}) {
+       Properties opts=new Properties();opts.setProperty("SHADER_STYLE","4");opts.setProperty("WATER_STYLE_DEFINE",Integer.toString(style));
+       pair(root,name,filename,true,name.startsWith("dh"),out,opts,"style"+style);
+      }
+      Path settings=pack.resolveSibling(filename+".txt");
+      if(Files.exists(settings)) {
+       Properties opts=new Properties();try(var in=Files.newInputStream(settings)){opts.load(in);}
+       pair(root,name,filename,true,name.startsWith("dh"),out,opts,"local");
+      }
+     }
+    }}}
+  glfwDestroyWindow(w);glfwTerminate();if(linked<17)throw new AssertionError("Expected at least 17 pinned program links: "+linked);System.out.println("PASS "+linked+" pinned shader program links");
  }
 }
