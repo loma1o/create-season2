@@ -133,6 +133,15 @@ public final class SeaShaderSource {
                     }
                     #endif
                     // ============================== End of Step 2""")
+                .replace("// ============================== End of Step 3", """
+                    #ifdef FRIENDS_PROJECTED_SEA
+                    if (friendsUseSurface) {
+                        float crestFoam=clamp(friendsSurface.z,0.0,0.35);
+                        color.rgb=mix(color.rgb,vec3(0.82,0.87,0.90),crestFoam);
+                        reflectMult*=1.0-0.65*crestFoam;
+                    }
+                    #endif
+                    // ============================== End of Step 3""")
                 .replace("vec3 lightNormal = normalize(vec3(lightNormalP, 1.0) * tbnMatrix);", """
                     vec3 lightNormal = normalize(vec3(lightNormalP, 1.0) * tbnMatrix);
                     #ifdef FRIENDS_PROJECTED_SEA

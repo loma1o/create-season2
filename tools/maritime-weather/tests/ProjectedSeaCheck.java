@@ -1,3 +1,4 @@
+import friends.maritime.IceEdges;
 import java.awt.image.BufferedImage;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
@@ -15,6 +16,7 @@ public final class ProjectedSeaCheck {
     private static final int WIDTH=960, HEIGHT=540;
     private static int program,shore,fbo,output,vao;
     private static int checks;
+    private static float lastShore;
     private static void require(boolean passed,String label){if(!passed)throw new AssertionError(label);checks++;}
     private static int compile(int type,String source){int shader=glCreateShader(type);glShaderSource(shader,source);glCompileShader(shader);if(glGetShaderi(shader,GL_COMPILE_STATUS)!=GL_TRUE)throw new AssertionError(glGetShaderInfoLog(shader));return shader;}
     private static void uniform(String name,float x,float y,float z,float w){glUniform4f(glGetUniformLocation(program,name),x,y,z,w);}
@@ -29,9 +31,23 @@ public final class ProjectedSeaCheck {
     }
     private static void fill(int red,int blue,int region){
         ByteBuffer pixels=BufferUtils.createByteBuffer(128*128*4);
-        for(int i=0;i<128*128;i++)pixels.put((byte)red).put((byte)0).put((byte)blue).put((byte)region);
+        for(int i=0;i<128*128;i++)pixels.put((byte)red).put((byte)red).put((byte)blue).put((byte)region);
         pixels.flip();glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA8,128,128,0,GL_RGBA,GL_UNSIGNED_BYTE,pixels);
         glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_NEAREST);glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_NEAREST);
+    }
+    private static void coast(int layout){
+        boolean[] blocked=new boolean[128*128];byte[] distance=new byte[128*128];
+        for(int z=-64;z<64;z++)for(int x=-64;x<64;x++){
+            boolean dry=layout==0?x<0:layout==1?x==0&&z==0:layout==2?x+z<0:x<0||x>=3;
+            blocked[(z&127)*128+(x&127)]=dry;
+        }
+        IceEdges.distances(blocked,distance,-64,-64);
+        ByteBuffer pixels=BufferUtils.createByteBuffer(128*128*4);
+        for(int z=0;z<128;z++)for(int x=0;x<128;x++){
+            int d=distance[((z+64)&127)*128+((x+64)&127)];
+            pixels.put((byte)(blocked[z*128+x]?0:255)).put((byte)(d*255/IceEdges.REACH)).put((byte)255).put((byte)255);
+        }
+        pixels.flip();glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA8,128,128,0,GL_RGBA,GL_UNSIGNED_BYTE,pixels);
     }
     private static FloatBuffer render(int mode,int mesh,int width,int height){
         glBindFramebuffer(GL_FRAMEBUFFER,fbo);glViewport(0,0,width,height);value("mode",mode);value("mesh",mesh);
@@ -50,6 +66,7 @@ public final class ProjectedSeaCheck {
         glBindBufferBase(GL_TRANSFORM_FEEDBACK_BUFFER,0,buffer);
         glEnable(GL_RASTERIZER_DISCARD);glBeginTransformFeedback(GL_POINTS);glDrawArrays(GL_POINTS,0,1);glEndTransformFeedback();glDisable(GL_RASTERIZER_DISCARD);
         FloatBuffer pixels=BufferUtils.createFloatBuffer(4);glBindBuffer(GL_TRANSFORM_FEEDBACK_BUFFER,buffer);glGetBufferSubData(GL_TRANSFORM_FEEDBACK_BUFFER,0,pixels);
+        lastShore=pixels.get(3);
         require(Math.abs(pixels.get(0)-x)<.00001f&&Math.abs(pixels.get(2)-z)<.00001f,"no sideways mesh motion");return pixels.get(1)-y;
     }
     private static void meshCheck(String shared){
@@ -57,7 +74,7 @@ public final class ProjectedSeaCheck {
         int buffer=glGenBuffers();glBindBuffer(GL_TRANSFORM_FEEDBACK_BUFFER,buffer);glBufferData(GL_TRANSFORM_FEEDBACK_BUFFER,16L,GL_DYNAMIC_COPY);
         float[] near=null;
         for(boolean dh:new boolean[]{false,true}){
-            String v="#version 150 compatibility\n#define OVERWORLD\n#define VERTEX_SHADER\n"+(dh?"#define DH_WATER\n":"")+shared+"\nuniform vec3 testInput;out vec4 testPosition;void main(){vec3 p=testInput;friendsMoveSea(p,1.0);testPosition=vec4(p,1);gl_Position=vec4(0,0,0,1);}";
+            String v="#version 150 compatibility\n#define OVERWORLD\n#define VERTEX_SHADER\n"+(dh?"#define DH_WATER\n":"")+shared+"\nuniform vec3 testInput;out vec4 testPosition;void main(){vec3 p=testInput;friendsMoveSea(p,1.0);testPosition=vec4(p,friendsProjectedShore(p.xz));gl_Position=vec4(0,0,0,1);}";
             int vertex=compile(GL_VERTEX_SHADER,v),fragment=compile(GL_FRAGMENT_SHADER,"#version 150 compatibility\nvoid main(){gl_FragColor=vec4(1);}");
             program=glCreateProgram();glAttachShader(program,vertex);glAttachShader(program,fragment);glTransformFeedbackVaryings(program,new CharSequence[]{"testPosition"},GL_INTERLEAVED_ATTRIBS);glLinkProgram(program);require(glGetProgrami(program,GL_LINK_STATUS)==GL_TRUE,glGetProgramInfoLog(program));glDeleteShader(vertex);glDeleteShader(fragment);
             setup(1.5f,255);float[] d={0,4,8,16,24,32,39,40,64,256,512};float[] values=new float[d.length];
@@ -67,6 +84,22 @@ public final class ProjectedSeaCheck {
             fill(255,255,0);require(Math.abs(displaced(buffer,0,-9.11f,0)*3-values[0])<.00001f,"inland height ratio");
             fill(0,255,255);require(displaced(buffer,0,-9.11f,0)==0,"land anchor");
             fill(255,0,255);require(displaced(buffer,0,-9.11f,0)==0,"obstacle/ice anchor");
+            setup(2.4f,255);
+            float[] open=new float[13];for(int i=0;i<open.length;i++)open[i]=displaced(buffer,i,-9.11f,0);
+            coast(0);float previous=0;
+            for(int i=0;i<open.length;i++){
+                float height=displaced(buffer,i,-9.11f,0);
+                require(lastShore>=previous-.0001f&&lastShore-previous<.17f,"gradual coast gain");
+                require(Math.abs(height-open[i]*lastShore)<.00003f,"coast scales displacement");
+                if(i==0)require(lastShore==0&&height==0,"straight shore pinned");
+                if(i==1)require(lastShore<.04f,"first wet block nearly flat");
+                if(i==5)require(lastShore>.25f&&lastShore<.65f,"halfway shore gain");
+                if(i>=11)require(lastShore>.999f,"open sea unchanged after shore fade");
+                previous=lastShore;
+            }
+            coast(1);for(int x=0;x<=1;x++)for(int z=0;z<=1;z++)require(displaced(buffer,x,-9.11f,z)==0,"single block corners pinned");
+            coast(2);for(int i=-5;i<=5;i++)require(displaced(buffer,i,-9.11f,-i)==0,"diagonal shore pinned");
+            coast(3);for(int i=0;i<=3;i++){displaced(buffer,i,-9.11f,0);require(lastShore<.10f,"narrow channel remains quiet");}
             glDeleteProgram(program);
         }
         glDeleteBuffers(buffer);program=original;glUseProgram(program);
@@ -129,6 +162,7 @@ public final class ProjectedSeaCheck {
                     float glint=pow(max(0.0,dot(reflected,normalize(vec3(-0.4,.45,.8)))),90.0);
                     vec3 water=vec3(.035,.145,.19)*(0.65+0.35*max(0.0,dot(n,normalize(vec3(-.4,.7,-.3)))));
                     vec3 color=mix(water,sky,fresnel)+vec3(1,.83,.56)*glint*0.33;
+                    color=mix(color,vec3(.82,.87,.90),shape.z);
                     color=mix(color,vec3(.48,.60,.69),1.0-exp(-t/630.0));
                     result=vec4(color,1);
                 }
@@ -138,8 +172,20 @@ public final class ProjectedSeaCheck {
             for(float amp:new float[]{.12f,.8f,2.4f})for(int region:new int[]{0,255}){
                 setup(amp,region);FloatBuffer near=render(0,0,WIDTH,HEIGHT),dh=render(0,1,WIDTH,HEIGHT);float max=0;
                 for(int i=0;i<near.capacity();i++){float a=near.get(i),b=dh.get(i);if(!Float.isFinite(a)||!Float.isFinite(b))throw new AssertionError("nonfinite pixel "+i);max=Math.max(max,Math.abs(a-b));}
+                int foamPixels=0;float maxFoam=0;
+                for(int i=2;i<near.capacity();i+=4){float foam=near.get(i);if(foam>.002f)foamPixels++;maxFoam=Math.max(maxFoam,foam);}
+                require(maxFoam<=.35f,"foam opacity cap");
+                if(amp<.2f)require(maxFoam==0,"no crest foam in calm weather");
+                if(amp>2&&region==255)require(foamPixels>100&&foamPixels<WIDTH*HEIGHT/3,"scattered storm foam");
+                System.out.printf("Foam pixels %d, max %.5f%n",foamPixels,maxFoam);
                 require(max<.002f,"near/DH per-pixel difference "+max);System.out.printf("Weather %.2f region %d: %d pixels, max slope difference %.8f%n",amp,region,WIDTH*HEIGHT,max);
             }
+            setup(2.4f,255);coast(0);
+            FloatBuffer coastNear=render(0,0,WIDTH,HEIGHT),coastDh=render(0,1,WIDTH,HEIGHT);
+            float coastError=0;
+            for(int i=0;i<coastNear.capacity();i++)coastError=Math.max(coastError,Math.abs(coastNear.get(i)-coastDh.get(i)));
+            require(coastError<.002f,"coast near/DH per-pixel difference "+coastError);
+            System.out.printf("Coast near/DH maximum difference %.8f%n",coastError);
             setup(1.4f,255);java.util.Random rng=new java.util.Random(43);
             for(int i=0;i<185;i++){float x=rng.nextFloat()*400-200,z=rng.nextFloat()*400-200;float[] a=field(x,z);float dx=(field(x+.02f,z)[0]-field(x-.02f,z)[0])/.04f;float dz=(field(x,z+.02f)[0]-field(x,z-.02f)[0])/.04f;require(Math.abs(dx-a[1])<.003f&&Math.abs(dz-a[2])<.003f,"wavelet derivative");}
             for(int i=-4;i<=4;i++){float[] a=field(i*32-.001f,15.1f),b=field(i*32+.001f,15.1f);require(Math.abs(a[0]-b[0])<.003f&&Math.abs(a[1]-b[1])<.003f&&Math.abs(a[2]-b[2])<.003f,"cell boundary");}

@@ -42,6 +42,7 @@ public class SeaShaderSourceCheck {
                     || !projectedMaterial.contains("normalM=surfaceNormal")
                     || !projectedMaterial.contains("vec2 normalMed=vec2(0.0), normalSmall=vec2(0.0);")
                     || !projectedMaterial.contains("if (friendsUseSurface) lightNormal=normalM;")
+                    || !projectedMaterial.contains("float crestFoam=clamp(friendsSurface.z,0.0,0.35);")
                     || !SeaShaderSource.patchWaterMaterial(material+"\n").equals(material+"\n"))
                 throw new AssertionError("Projected shared material or source guard");
             String common = new String(zip.getInputStream(zip.getEntry("shaders/lib/common.glsl")).readAllBytes(),StandardCharsets.UTF_8);

@@ -15,7 +15,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import org.lwjgl.opengl.GL11;
 
 final class ShoreMap {
-    // Same eight by eight loaded chunks. Red = open sea, green = sandy shore,
+    // Same eight by eight loaded chunks. Red = open sea, green = distance from dry columns,
     // blue = capped distance from sea ice; computed only from already scanned data.
     static final int SIZE = 128;
     private static final int COUNT = 64;
@@ -24,7 +24,9 @@ final class ShoreMap {
     private final LevelChunk[] chunks = new LevelChunk[COUNT];
     private final boolean[] ice = new boolean[SIZE*SIZE];
     private final boolean[] obstacles = new boolean[SIZE*SIZE];
+    private final boolean[] coastBlocked = new boolean[SIZE*SIZE];
     private final byte[] obstacleDistance = new byte[SIZE*SIZE];
+    private final byte[] coastDistance = new byte[SIZE*SIZE];
     private final byte[] iceDistance = new byte[SIZE*SIZE];
     private int windowX,windowZ;
     private DynamicTexture texture;
@@ -114,9 +116,15 @@ final class ShoreMap {
                 IceEdges.distances(ice,iceDistance,ox,oz);
                 IceEdges.distances(obstacles,obstacleDistance,ox,oz);
                 for(int z=0;z<SIZE;z++) for(int x=0;x<SIZE;x++) {
+                    int slot=z*SIZE+x;
+                    coastBlocked[slot]=(image.getPixelRGBA(x,z)&255)!=255||obstacles[slot]||ice[slot];
+                }
+                IceEdges.distances(coastBlocked,coastDistance,ox,oz);
+                for(int z=0;z<SIZE;z++) for(int x=0;x<SIZE;x++) {
                     int px=(x+ox)&127,pz=(z+oz)&127;
                     int blue=Math.min(iceDistance[z*SIZE+x]*255/IceEdges.REACH,obstacleDistance[z*SIZE+x]*51);
-                    image.setPixelRGBA(px,pz,(image.getPixelRGBA(px,pz)&0xff00ffff)|(blue<<16));
+                    int green=coastDistance[z*SIZE+x]*255/IceEdges.REACH;
+                    image.setPixelRGBA(px,pz,(image.getPixelRGBA(px,pz)&0xff0000ff)|(blue<<16)|(green<<8));
                 }
             }
             if(dirty || regionDirty) texture.upload();
