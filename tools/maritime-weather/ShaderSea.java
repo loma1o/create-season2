@@ -109,7 +109,8 @@ public final class ShaderSea {
         ocean.updateAt(level, time);
         envelope.begin(time, ocean.tideOffset(), BiomeWaves.gain(level,camera.x,camera.z));
         float meshEnd=Math.clamp((mc.options.getEffectiveRenderDistance()-2)*16.0f,16.0f,224.0f);
-        appearance.set(SeaVisualConfig.CREST_FOAM.get().floatValue(),meshEnd,0,envelope.region());
+        float detail=(SeaVisualConfig.PROJECTED_COAST_FADE.get()?1:0)+(SeaVisualConfig.PROJECTED_RIPPLE.get()?2:0);
+        appearance.set(SeaVisualConfig.CREST_FOAM.get().floatValue(),meshEnd,detail,envelope.region());
         int patternX=Math.floorDiv(bx,64),patternZ=Math.floorDiv(bz,64);
         pattern.set(patternX,patternZ,(float)(camera.x-patternX*64.0),(float)(camera.z-patternZ*64.0));
         // Keep coordinates and phases small even far from spawn. Shader vertices are camera-relative.

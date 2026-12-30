@@ -17,6 +17,7 @@ public class SeaShaderSourceCheck {
                     "friendsSeaSurface = vec4(0.0);", "friendsProjectedSurface(vec3 rasterPosition)", "friendsSeaRegion", "friendsPlanePoint(vec3 rasterPosition)"}) {
                 if (!patched.contains(marker)) throw new AssertionError("Missing " + marker);
             }
+            if (patched.indexOf("if (friendsHasReflectionDetail) normalM=friendsReflectionNormal;") <= patched.indexOf("DoLighting(color")) throw new AssertionError("Near reflection detail must follow lighting");
             String other = original + "\n// unrecognized version\n";
             if (!SeaShaderSource.patch(other).equals(other) || SeaShaderSource.supported)
                 throw new AssertionError("Modified unsupported shader");
@@ -30,6 +31,7 @@ public class SeaShaderSourceCheck {
                         ? SeaShaderSource::patchDistant : SeaShaderSource::patchTerrain;
                 String result = patcher.apply(input);
                 if (result.equals(input)) throw new AssertionError("Missing " + name);
+                if (name.equals("dh_water") && result.indexOf("if (friendsHasReflectionDetail) normalM=friendsReflectionNormal;") <= result.indexOf("DoLighting(color") ) throw new AssertionError("DH reflection detail must follow lighting");
                 String unknown = input+"\n// changed\n";
                 if (!patcher.apply(unknown).equals(unknown)) throw new AssertionError("Modified unknown " + name);
                 if (!patcher.apply(input).equals(result)) throw new AssertionError("Reload " + name);
@@ -37,12 +39,12 @@ public class SeaShaderSourceCheck {
             }
             String material = new String(zip.getInputStream(zip.getEntry("shaders/lib/materials/specificMaterials/translucents/water.glsl")).readAllBytes(),StandardCharsets.UTF_8);
             String projectedMaterial = SeaShaderSource.patchWaterMaterial(material);
-            if(!SeaShaderSource.projectedMaterialSupported || !projectedMaterial.contains("vec4 friendsSurface=friendsProjectedSurface(playerPos)")
+            if(!SeaShaderSource.projectedMaterialSupported || !projectedMaterial.contains("vec4 friendsSurface=friendsProjectedSurface(playerPos,friendsOpticalDetail)")
                     || !projectedMaterial.contains("if (!friendsUseSurface)")
                     || !projectedMaterial.contains("normalM=surfaceNormal")
                     || !projectedMaterial.contains("vec2 normalMed=vec2(0.0), normalSmall=vec2(0.0);")
                     || !projectedMaterial.contains("if (friendsUseSurface) lightNormal=normalM;")
-                    || !projectedMaterial.contains("float crestFoam=clamp(friendsSurface.z,0.0,0.35);")
+                    || !projectedMaterial.contains("friendsHasReflectionDetail=true;")
                     || !SeaShaderSource.patchWaterMaterial(material+"\n").equals(material+"\n"))
                 throw new AssertionError("Projected shared material or source guard");
             String common = new String(zip.getInputStream(zip.getEntry("shaders/lib/common.glsl")).readAllBytes(),StandardCharsets.UTF_8);

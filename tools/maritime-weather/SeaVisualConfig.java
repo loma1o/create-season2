@@ -6,6 +6,7 @@ public final class SeaVisualConfig {
     public static final ModConfigSpec.BooleanValue SHADER_WAVES;
     public static final ModConfigSpec.BooleanValue APPARENT_WIND;
     public static final ModConfigSpec.DoubleValue CREST_FOAM;
+    public static final ModConfigSpec.BooleanValue PROJECTED_COAST_FADE, PROJECTED_RIPPLE;
     public static final ModConfigSpec SPEC;
     static {
         var builder = new ModConfigSpec.Builder();
@@ -15,6 +16,10 @@ public final class SeaVisualConfig {
                 .define("shaderWaves", true);
         CREST_FOAM = builder.comment("Maximum crest foam opacity. Zero disables crest foam; does not change physics.")
                 .defineInRange("crestFoam", 0.35, 0.0, 1.0);
+        PROJECTED_COAST_FADE = builder.comment("Experimental extended shore damping for Complementary.")
+                .define("projectedCoastFade", false);
+        PROJECTED_RIPPLE = builder.comment("Reflection-only small surface ripples for Complementary.")
+                .define("projectedRipple", true);
         SPEC = builder.build();
     }
 }

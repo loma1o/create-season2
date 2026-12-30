@@ -63,11 +63,19 @@ public final class SeaShaderSource {
         } catch (NoSuchAlgorithmException error) { throw new IllegalStateException(error); }
     }
 
+    private static String projectedReflection(String text) {
+        return text.replace("// Reflections", """
+            #ifdef FRIENDS_PROJECTED_SEA
+            if (friendsHasReflectionDetail) normalM=friendsReflectionNormal;
+            #endif
+            // Reflections""");
+    }
+
     public static String patchDistant(String text) {
         try {
             distantSupported = matches(text, "26a848ad9b6757a061b0fc0ca01a0e1a515fc538a6d6d984cf442772c604eaea");
             if (!distantSupported) return text;
-            return ShaderVariants.complementaryFade(text)
+            return projectedReflection(ShaderVariants.complementaryFade(text))
                 .replace("#include \"/lib/common.glsl\"", "#include \"/lib/common.glsl\"\n" + resource("friends-sea-projected.glsl"))
                 .replace("gl_Position = dhProjection * gbufferModelView * position;", """
                     #ifdef OVERWORLD
@@ -87,7 +95,8 @@ public final class SeaShaderSource {
             return text.replace("waterPos = 0.032 * (waterPos + worldPos.y * 2.0);", """
                 waterPos = 0.032 * (waterPos + worldPos.y * 2.0);
                 #ifdef FRIENDS_PROJECTED_SEA
-                vec4 friendsSurface=friendsProjectedSurface(playerPos);
+                vec2 friendsOpticalDetail;
+                vec4 friendsSurface=friendsProjectedSurface(playerPos,friendsOpticalDetail);
                 bool friendsUseSurface=friendsSurface.w>0.5;
                 if (friendsUseSurface) {
                     vec2 seaPoint=friendsPlanePoint(playerPos)+cameraPosition.xz;
@@ -135,10 +144,13 @@ public final class SeaShaderSource {
                     // ============================== End of Step 2""")
                 .replace("// ============================== End of Step 3", """
                     #ifdef FRIENDS_PROJECTED_SEA
-                    if (friendsUseSurface) {
-                        float crestFoam=clamp(friendsSurface.z,0.0,0.35);
-                        color.rgb=mix(color.rgb,vec3(0.82,0.87,0.90),crestFoam);
-                        reflectMult*=1.0-0.65*crestFoam;
+                    if (friendsUseSurface&&dot(friendsOpticalDetail,friendsOpticalDetail)>0.00000001) {
+                        vec3 rippleNormal=normalize(mat3(gbufferModelView)*vec3(-friendsSurface.x-friendsOpticalDetail.x,1.0,-friendsSurface.y-friendsOpticalDetail.y));
+                        if(dot(rippleNormal,normalM)<0.0)rippleNormal=-rippleNormal;
+                        float facing=dot(nViewPos,rippleNormal);
+                        if(facing> -0.02)rippleNormal=normalize(rippleNormal-nViewPos*(facing+0.02));
+                        friendsReflectionNormal=rippleNormal;
+                        friendsHasReflectionDetail=true;
                     }
                     #endif
                     // ============================== End of Step 3""")
@@ -176,7 +188,7 @@ public final class SeaShaderSource {
             try (var stream = SeaShaderSource.class.getResourceAsStream("/friends-sea-projected.glsl")) {
                 if (stream == null) throw new IllegalStateException("Missing friends-sea-projected.glsl");
                 String patch = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
-                return text.replace("#include \"/lib/common.glsl\"", "#include \"/lib/common.glsl\"\n" + patch)
+                return projectedReflection(text).replace("#include \"/lib/common.glsl\"", "#include \"/lib/common.glsl\"\n" + patch)
                     // Deep Seas also patches this translucent program. Expose the pinned
                     // pack's glass material IDs to its hull-depth discard.
                     .replace("flat in int mat;", "flat in int mat;\nbool friendsIsClearGlass() { return mat == 32008 || mat == 32012; }")

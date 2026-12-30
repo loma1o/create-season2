@@ -75,7 +75,8 @@ float friendsProjectedShore(vec2 pos) {
     vec3 edge=friendsProjectedShoreData(pos);
     // Green is the capped distance from dry/blocked columns, in units of 12 blocks.
     float coast=smoothstep(0.5/12.0,10.5/12.0,edge.g);
-    float anchor=smoothstep(0.75,1.0,edge.r)*coast*smoothstep(0.0,0.40,edge.b);
+    float anchor=smoothstep(0.75,1.0,edge.r)*smoothstep(0.0,0.40,edge.b);
+    if(mod(friendsSeaAppearance.z,2.0)>0.5)anchor*=coast;
     return mix(anchor,1.0,smoothstep(32.0,46.0,range));
 }
 float friendsProjectedGain(vec2 pos) {
@@ -88,6 +89,8 @@ vec2 friendsPlanePoint(vec3 rasterPosition) {
     return ray.xz*(plane/ray.y);
 }
 #ifdef FRAGMENT_SHADER
+vec3 friendsReflectionNormal;
+bool friendsHasReflectionDetail=false;
 in vec4 friendsSeaSurface;
 in vec3 friendsSeaBase;
 #ifndef DH_WATER
@@ -106,21 +109,31 @@ vec3 friendsRippleNoise(vec2 p,float footprint,int divisions,uint salt,vec2 drif
     return vec3(mix(0.5,mix(mix(a,b,u.x),mix(c,d,u.x),u.y),keep),
         keep*vec2(mix(b-a,d-c,u.y)*du.x,mix(c-a,d-b,u.x)*du.y));
 }
-vec3 friendsSurfaceDetail(vec2 p,float footprint,vec4 shape,float gain) {
+vec2 friendsOpticalRipple(vec2 p,float footprint,float gain) {
+    if(friendsSeaAppearance.z<1.5)return vec2(0.0);
     float strength=min(1.0,abs(friendsWave0.w));
     vec3 broad=friendsRippleNoise(p,footprint,16,0xc2b2ae35u,
         1.25*vec2(cos(friendsWaveClock.x),sin(friendsWaveClock.z)));
     vec3 fine=friendsRippleNoise(p,footprint,40,0x27d4eb2fu,
         0.65*vec2(sin(friendsWaveClock.y),cos(friendsWaveClock.w)));
-    vec2 ripple=(0.075+0.045*strength)*broad.yz+(0.020+0.032*strength)*fine.yz;
-    float scale=max(0.02,abs(friendsWave0.w)+0.48*abs(friendsWave1.w)+0.58*abs(friendsWave2.w));
-    float crest=smoothstep(0.29,0.70,shape.x/scale)*smoothstep(0.012,0.065,shape.w);
-    float patch=smoothstep(0.42,0.78,0.66*broad.x+0.34*fine.x);
-    float foam=crest*patch*smoothstep(0.40,1.50,scale)*gain*friendsSeaAppearance.x
-        *(1.0-smoothstep(1.0,3.8,footprint));
-    return vec3(ripple*gain,foam);
+    vec2 ripple=(0.24+0.12*strength)*broad.yz+(0.075+0.065*strength)*fine.yz;
+    ripple*=min(1.0,0.22/max(length(ripple),0.0001));
+    return ripple*gain;
 }
-vec4 friendsProjectedSurface(vec3 rasterPosition) {
+vec2 friendsFineRipple(vec2 p,float footprint) {
+    float keep=1.0-smoothstep(1.0,2.8,footprint);
+    if(keep<=0.0)return vec2(0.0);
+    vec2 grid=(p+friendsSeaPattern.zw+1.25*vec2(cos(friendsWaveClock.x),sin(friendsWaveClock.z)))/4.0;
+    ivec2 cell=ivec2(floor(grid))+ivec2(friendsSeaPattern.xy)*16;
+    vec2 f=fract(grid),u=f*f*f*(f*(f*6.0-15.0)+10.0);
+    vec2 du=30.0*f*f*(f-1.0)*(f-1.0)/4.0;
+    float a=friendsPacketHash(cell,0xc2b2ae35u).y,b=friendsPacketHash(cell+ivec2(1,0),0xc2b2ae35u).y;
+    float c=friendsPacketHash(cell+ivec2(0,1),0xc2b2ae35u).y,d=friendsPacketHash(cell+ivec2(1,1),0xc2b2ae35u).y;
+    float amplitude=0.075*min(1.0,abs(friendsWave0.w));
+    return amplitude*keep*vec2(mix(b-a,d-c,u.y)*du.x,mix(c-a,d-b,u.x)*du.y);
+}
+vec4 friendsProjectedSurface(vec3 rasterPosition,out vec2 opticalRipple) {
+    opticalRipple=vec2(0.0);
     vec3 ray=normalize(rasterPosition);
     vec2 p=friendsPlanePoint(rasterPosition);
     float detailFootprint=max(0.02,max(length(dFdx(p)),length(dFdy(p))));
@@ -139,8 +152,11 @@ vec4 friendsProjectedSurface(vec3 rasterPosition) {
     }
     vec4 shape=friendsProjectedHeight(p,footprint);
     gain=friendsProjectedGain(p);
-    vec3 detail=friendsSurfaceDetail(p,detailFootprint,shape,gain);
-    return vec4(shape.yz*gain+detail.xy,detail.z,friendsSeaBase.z);
+    opticalRipple=friendsOpticalRipple(p,detailFootprint,gain);
+    return vec4((shape.yz+friendsFineRipple(p,footprint))*gain,0.0,friendsSeaBase.z);
+}
+vec4 friendsProjectedSurface(vec3 rasterPosition) {
+    vec2 unused;return friendsProjectedSurface(rasterPosition,unused);
 }
 #endif
 #ifdef VERTEX_SHADER
@@ -163,7 +179,12 @@ bool friendsMoveSea(inout vec3 pos,float skyLight) {
     if(abs(pos.y-friendsSeaFrame.y+0.11)>tolerance)return false;
     float range=max(abs(pos.x),abs(pos.z));
     float shore=friendsProjectedShore(pos.xz);
-    if(skyLight<0.9&&(range>=46.0||friendsProjectedShoreData(pos.xz).r<0.25))return false;
+        if(skyLight<0.9) {
+        if(range>=46.0)return false;
+        vec3 edge=friendsProjectedShoreData(pos.xz);
+        float exposed=mix(smoothstep(0.75,1.0,edge.r)*smoothstep(0.0,0.40,edge.b),1.0,smoothstep(32.0,46.0,range));
+        if(exposed<0.95)return false;
+    }
     float region=friendsProjectedRegion(pos.xz);
     friendsSeaBase.z=1.0;
     friendsSeaSurface.w=shore*region;
