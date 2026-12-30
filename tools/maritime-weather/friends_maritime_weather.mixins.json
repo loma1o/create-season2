@@ -157,6 +157,8 @@
     "CloudMotionMixin",
     "GroundFogMixin",
     "GlassOcclusionMixin",
+    "EchoNativeFogMixin",
+    "EchoFogDepthMixin",
     "ShipGlassLayerMixin",
     "DiagramMassReadoutMixin",
     "DefaultBlockMassTooltipMixin",

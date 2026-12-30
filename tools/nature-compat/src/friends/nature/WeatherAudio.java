@@ -52,6 +52,13 @@ public final class WeatherAudio {
         level.playLocalSound(pos,sound(id),source,volume,0.93f+random.nextFloat()*0.14f,false);
     }
 
+    private static boolean exteriorWater(ClientLevel level, Vec3 eye) {
+        var pos=BlockPos.containing(eye);
+        if(!level.hasChunkAt(pos))return false;
+        var fluid=level.getFluidState(pos);
+        return fluid.is(FluidTags.WATER) && eye.y<pos.getY()+fluid.getHeight(level,pos);
+    }
+
     @SubscribeEvent
     public static void tick(ClientTickEvent.Post event) {
         var mc=Minecraft.getInstance();
@@ -62,8 +69,9 @@ public final class WeatherAudio {
         // Don't let an already playing shore sample follow a diver below the surface.
         boolean wet=player.isUnderWater() || mc.gameRenderer.getMainCamera().getFluidInCamera()
                 ==net.minecraft.world.level.material.FogType.WATER;
-        if(wet && !submerged)mc.getSoundManager().stop(SURF,SoundSource.AMBIENT);
-        submerged=wet;
+        boolean surfWet=wet || exteriorWater(level,Sable.HELPER.projectOutOfSubLevel(level,player.getEyePosition()));
+        if(surfWet && !submerged)mc.getSoundManager().stop(SURF,SoundSource.AMBIENT);
+        submerged=surfWet;
         if(player.tickCount%20!=0)return;
         long now=level.getGameTime();
         if(previous.get()!=level || now<last) {
@@ -92,7 +100,7 @@ public final class WeatherAudio {
                 }
             }
         }
-        if(shore!=0 && hull!=0)return;
+        if((shore!=0 || surfWet) && hull!=0)return;
         var ship=Sable.HELPER.getTrackingOrVehicleSubLevel(player);
         if(light<6 && ship==null)return;
         for(int i=0;i<12;i++){
@@ -106,7 +114,7 @@ public final class WeatherAudio {
                 at(level,eye.below(2),"creak",SoundSource.AMBIENT,0.12f+0.13f*wind);
                 hull=13+random.nextInt(17);
             }
-            if(shore==0){
+            if(shore==0 && !surfWet){
                 var edge=water.offset(-Integer.signum(dx)*2,0,-Integer.signum(dz)*2);
                 if(ship==null && (!level.hasChunkAt(edge) || !level.getBlockState(edge).isSolid()
                         || !level.getFluidState(edge).isEmpty()))continue;
