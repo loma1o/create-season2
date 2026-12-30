@@ -199,37 +199,23 @@ public final class PackProfilesCheck {
     private static void checkSolstice(String file) throws Exception {
         try(var zip=new ZipFile(file)){
             checkStorm(zip,"lib/lighting.glsl","program/gbuffers_skybasic.fsh","lib/cloud_view.glsl");
-            for (String name : List.of("gbuffers_water.vsh", "program/gbuffers_water.vsh", "program/dh_water.vsh",
-                    "program/gbuffers_water.fsh", "program/dh_water.fsh", "lib/lighting.glsl", "lib/screen_shadow.glsl")) {
-                String path = "shaders/" + name;
-                String raw = new String(zip.getInputStream(zip.getEntry(path)).readAllBytes(), StandardCharsets.UTF_8);
-                String result = ShaderVariants.patch(Path.of(path), raw);
-                if (result.equals(raw) || !ShaderVariants.patch(Path.of(path), raw+"//custom").equals(raw+"//custom"))
-                    throw new AssertionError(path);
-                if (name.startsWith("program/")) {
-                    if (!result.contains("varying vec3 friendsWaterSlope;")) throw new AssertionError(path);
-                    if (name.endsWith(".vsh")) {
-                        boolean dh = name.contains("dh_water");
-                        if (dh != result.contains("#define FRIENDS_DISTANT") || result.contains("pos.xz += inland")
-                                || !result.contains("nearMask *= coastalAnchor * iceWeight;") || !result.contains("mix(1.0/3.0,1.0,value)")
-                                || !result.contains("float surfaceGain=nearMask*waterGain;")
-                                || !result.contains("friendsMoveSea("+(dh?"worldPos":"wp")+".xyz, lmcoord.y)")
-                                || result.indexOf("friendsWaterSlope = vec3(friendsSeaSurface.xy, 0.0);") > result.indexOf("gl_Position ="))
-                            throw new AssertionError(path);
-                    } else if (!result.contains("friendsWaterSlope.xy + waves.yz") || !result.contains("friendsWaterSlope.z * shelter"))
-                        throw new AssertionError(path);
+            try(var fs=java.nio.file.FileSystems.newFileSystem(Path.of(file))) {
+                for(String name:List.of("gbuffers_water.vsh","gbuffers_water.fsh","program/gbuffers_water.vsh",
+                        "program/dh_water.vsh","program/gbuffers_water.fsh","program/dh_water.fsh",
+                        "lib/lighting.glsl","lib/screen_shadow.glsl","program/dh_terrain.fsh")) {
+                    Path path=fs.getPath("/shaders/"+name);
+                    String raw=java.nio.file.Files.readString(path),result=ShaderVariants.patch(path,raw);
+                    if(!ShaderVariants.patch(path,raw+"//custom").equals(raw+"//custom"))throw new AssertionError(path);
+                    if(name.equals("program/dh_water.vsh")) {
+                        if(!result.equals(raw.replace("\r\n","\n")))throw new AssertionError("DH mesh must be native and flat");
+                    } else if(result.equals(raw))throw new AssertionError(path);
+                    if(name.equals("program/gbuffers_water.vsh")&&!result.contains("friendsMoveSea(wp.xyz,lmcoord.y)"))throw new AssertionError(path);
+                    if(name.equals("program/gbuffers_water.fsh")&&!result.contains("friendsSolsticeNormal(worldPos-cameraPosition,true,unresolvedVariance)"))throw new AssertionError(path);
+                    if(name.equals("program/dh_water.fsh")&&(!result.contains("friendsSolsticeNormal(worldPosV,false,unresolvedVariance)")
+                        || !result.contains("friendsDhSectionReady(worldPosV+cameraPosition)") || !result.contains("nativePosition.z >= viewPosV.z")))throw new AssertionError(path);
+                    if(name.equals("program/dh_terrain.fsh")&&!result.contains("friendsDhSectionReady("))throw new AssertionError(path);
+                    if(result.contains("dh_fade_")||result.contains("viewLength < minDist")||result.contains("fract(jitter)")||result.contains("gl_FragCoord.xy, vec2(0.06711056"))throw new AssertionError(path);
                 }
-                if (result.contains("fract(jitter)") || result.contains("gl_FragCoord.xy, vec2(0.06711056"))
-                    throw new AssertionError(path);
-            }
-            // Solstice has no radial cutout of its own.
-            for (String fileName : List.of("shaders/program/dh_water.fsh", "shaders/program/dh_terrain.fsh")) {
-                String raw = new String(zip.getInputStream(zip.getEntry(fileName)).readAllBytes(), StandardCharsets.UTF_8);
-                String result = ShaderVariants.patch(Path.of(fileName), raw);
-                if (result.contains("dh_fade_") || result.contains("viewLength < minDist")
-                        || fileName.contains("water") && !result.contains("nativePosition.z >= viewPosV.z")
-                        || fileName.contains("terrain") && !result.contains("friendsDhSectionReady("))
-                    throw new AssertionError(fileName);
             }
             if (!ShaderVariants.active("Solstice-v3.1.zip")) throw new AssertionError("Solstice overlay");
             String source=new String(zip.getInputStream(zip.getEntry("shaders/shaders.properties")).readAllBytes(),

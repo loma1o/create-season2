@@ -17,6 +17,7 @@ public final class ShaderVariants {
         if(MakeupSea.PACK.equals(pack))return MakeupSea.active();
         if(PhotonSea.PACK.equals(pack))return PhotonSea.active();
         if(SolasSea.PACK.equals(pack))return SolasSea.active();
+        if(SolsticeSea.PACK.equals(pack))return SolsticeSea.active();
         return pack != null && ready.contains(pack);
     }
 
@@ -184,6 +185,8 @@ public final class ShaderVariants {
         try {
             String makeup=MakeupSea.patch(key,source);
             if(makeup!=null)return makeup;
+            String solstice=SolsticeSea.patch(path,key,source);
+            if(solstice!=null)return solstice;
             String solas=SolasSea.patch(path,key,source);
             if(solas!=null)return solas;
             String photon=PhotonSea.patch(path,key,source);
@@ -243,10 +246,6 @@ public final class ShaderVariants {
         try {
             byte[] data = source.replace("\r\n","\n").strip().getBytes(StandardCharsets.UTF_8);
             String digest = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(data));
-            if (key.equals("program/dh_water.vsh") && digest.equals("63b707ed8301fc1e372d53b5578ce578e7728624947946e42f7c447444f50399"))
-                return solsticeWater(source, true);
-            if (key.equals("program/dh_water.fsh") && digest.equals("ffdd79d8236b11d480d5182e10171e1e610925fea799f7fa1b8222d9dac549c5"))
-                return solsticeOptics(source);
             if (key.equals("program/dh_terrain.fsh") && digest.equals("66657c1423a72a99047e3061b0131510f23a3a3db8d476e0b88300c11dd90ac7"))
                 return DhTerrainMaskSource.insert(source, "vec3 absolutePosition =", "worldPosV+cameraPosition");
             if (!expected.equals(digest)) return source;
@@ -283,9 +282,6 @@ public final class ShaderVariants {
                         "if (lightningBoltPosition.w > 0.5 && friendsStormLight > 0.0) {")
                     .replace("exp(-boltDistance * 0.0035) * 1.6;",
                         "exp(-boltDistance * 0.0035) * (0.22 * friendsStormLight);");
-                case "gbuffers_water.vsh" -> source.replace("#version 120", "#version 150 compatibility");
-                case "program/gbuffers_water.vsh" -> solsticeWater(source, false);
-                case "program/gbuffers_water.fsh" -> solsticeOptics(source);
                 case "lib/lighting.glsl" -> storm(source)
                     .replace("skyAmbient = ambCol * skyLight * 0.95 * ambF;",
                         "skyAmbient = (ambCol + vec3(0.085, 0.10, 0.14) * friendsStormLight) * skyLight * 0.95 * ambF;")
@@ -378,7 +374,7 @@ public final class ShaderVariants {
                     .replace("#define RAIN_PUDDLES_STRENGTH 1.00 ", "#define RAIN_PUDDLES_STRENGTH 1.25 ");
                 default -> source;
             };
-        } catch (IOException | NoSuchAlgorithmException ignored) {
+        } catch (NoSuchAlgorithmException ignored) {
             return source;
         }
     }
