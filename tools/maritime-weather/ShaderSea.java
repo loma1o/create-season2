@@ -21,6 +21,7 @@ public final class ShaderSea {
     private static final SeaEnvelope envelope = new SeaEnvelope();
     private static final Vector4f frame = new Vector4f();
     private static final Vector4f pattern = new Vector4f();
+    private static final Vector4f waveClock = new Vector4f();
     private static final Vector4f region = new Vector4f();
     private static final Vector4f appearance = new Vector4f();
     private static String lastPack;
@@ -53,6 +54,7 @@ public final class ShaderSea {
         holder.uniform4f(perFrame, "friendsSeaAppearance", () -> appearance);
         holder.uniform4f(perFrame, "friendsSeaRegion", () -> region);
         holder.uniform4f(perFrame, "friendsSeaPattern", () -> pattern);
+        holder.uniform4f(perFrame, "friendsWaveClock", () -> waveClock);
         for (int i = 0; i < waves.length; i++) {
             final int index = i;
             holder.uniform4f(perFrame, "friendsWave" + i, () -> waves[index]);
@@ -65,16 +67,16 @@ public final class ShaderSea {
         String pack = level == null ? null : Iris.getCurrentPackName();
         boolean enabled = level != null && SeaVisualConfig.SHADER_WAVES.get();
         replacing = Wind.active(level) && enabled
-                && (SeaShaderSource.PACK.equals(pack) ? SeaShaderSource.supported : ShaderVariants.active(pack)) && IrisApi.getInstance().isShaderPackInUse();
+                && (SeaShaderSource.PACK.equals(pack) ? SeaShaderSource.supported && SeaShaderSource.projectedMaterialSupported : ShaderVariants.active(pack)) && IrisApi.getInstance().isShaderPackInUse();
         if (level != null) {
             boolean overlay = SableWavesMod.config().waveOverlayEnabled;
             int flags = (replacing ? 1 : 0) | (SeaShaderSource.supported ? 2 : 0)
                     | (SeaShaderSource.distantSupported ? 4 : 0) | (SeaShaderSource.terrainSupported ? 8 : 0)
-                    | (enabled ? 16 : 0) | (overlay ? 32 : 0);
+                    | (enabled ? 16 : 0) | (overlay ? 32 : 0) | (SeaShaderSource.projectedMaterialSupported ? 64 : 0);
             if (flags != lastFlags || !java.util.Objects.equals(pack, lastPack)) {
-                com.mojang.logging.LogUtils.getLogger().info("Friends shader sea: active={}, shader={}, supportedSource={}, distantSource={}, groundSource={}, enabled={}, nativeOverlay={}",
+                com.mojang.logging.LogUtils.getLogger().info("Friends shader sea: active={}, shader={}, supportedSource={}, distantSource={}, groundSource={}, projectedMaterial={}, enabled={}, nativeOverlay={}",
                         replacing, pack, SeaShaderSource.supported, SeaShaderSource.distantSupported,
-                        SeaShaderSource.terrainSupported, enabled, overlay);
+                        SeaShaderSource.terrainSupported, SeaShaderSource.projectedMaterialSupported, enabled, overlay);
                 lastFlags = flags;
                 lastPack = pack;
             }
@@ -122,6 +124,7 @@ public final class ShaderSea {
             double kx = w.dirX * w.k, kz = w.dirZ * w.k;
             double phase = Math.IEEEremainder(kx * camera.x + kz * camera.z - w.omega * time + w.seed, 2 * Math.PI);
             waves[i].set((float)kx, (float)kz, (float)phase, envelope.amplitude(i, w.amplitude));
+            waveClock.setComponent(i,(float)Math.IEEEremainder(-w.omega*time+w.seed,2*Math.PI));
         }
     }
 }

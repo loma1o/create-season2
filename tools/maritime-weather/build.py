@@ -10,7 +10,7 @@ from snow_atlas import snow_atlas
 
 src = Path(__file__).resolve().parent
 repo = src.parents[1]
-jar = repo / "artifacts/friends-maritime-weather-1.4.4.jar"
+jar = repo / "artifacts/friends-maritime-weather-1.4.5.jar"
 classpath = Path(sys.argv[1]).read_text().strip().replace("\\", "/")
 if len(sys.argv) > 2:
     classpath += ";" + ";".join(Path(jar_path).resolve().as_posix() for jar_path in sys.argv[2:])
@@ -39,6 +39,7 @@ with tempfile.TemporaryDirectory() as temp:
     entries['assets/carwinch/models/block/coupling.json'] = (src / 'coupling-model.json').read_bytes()
     entries['assets/upgrade_aquatic/models/block/potted_river_sapling.json'] = (src / 'potted-river-sapling-model.json').read_bytes()
     entries["friends-sea.glsl"] = (src / "friends-sea.glsl").read_bytes()
+    entries["friends-sea-projected.glsl"] = (src / "friends-sea-projected.glsl").read_bytes()
     # Same sources as the JEI charts. No scanning loaded blocks for ore.
     entries["friends-depth.json"] = (repo / "tools/ore-guide/resources/ore-guide.json").read_bytes()
     entries["assets/advancedweather/sounds.json"] = (src / "wind-sounds.json").read_bytes()

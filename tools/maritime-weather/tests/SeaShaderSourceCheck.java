@@ -13,8 +13,8 @@ public class SeaShaderSourceCheck {
             String patched = SeaShaderSource.patch(original);
             if (!SeaShaderSource.supported || patched.equals(original)) throw new AssertionError("No patch");
             for (String marker : new String[]{"bool friendsMoved = mat == 32000", "if (!friendsMoved)",
-                    "in vec4 friendsSeaSurface;", "out vec4 friendsSeaSurface;", "normalM = friendsTiltNormal",
-                    "crestFoam = friendsSurface.z", "friendsSeaSurface = vec4(0.0);", "friendsSurfaceDetail()", "uniform vec4 friendsSeaRegion;", "float waterGain = friendsRegionMask(pos.xz);"}) {
+                    "in vec4 friendsSeaSurface;", "out vec4 friendsSeaSurface;", "#define FRIENDS_PROJECTED_SEA",
+                    "friendsSeaSurface = vec4(0.0);", "friendsProjectedSurface(vec3 rasterPosition)", "friendsSeaRegion", "friendsPlanePoint(vec3 rasterPosition)"}) {
                 if (!patched.contains(marker)) throw new AssertionError("Missing " + marker);
             }
             String other = original + "\n// unrecognized version\n";
@@ -35,6 +35,13 @@ public class SeaShaderSourceCheck {
                 if (!patcher.apply(input).equals(result)) throw new AssertionError("Reload " + name);
                 if (args.length > 1) Files.writeString(Path.of(args[1]).resolveSibling(name+".glsl"),result);
             }
+            String material = new String(zip.getInputStream(zip.getEntry("shaders/lib/materials/specificMaterials/translucents/water.glsl")).readAllBytes(),StandardCharsets.UTF_8);
+            String projectedMaterial = SeaShaderSource.patchWaterMaterial(material);
+            if(!SeaShaderSource.projectedMaterialSupported || !projectedMaterial.contains("vec4 friendsSurface=friendsProjectedSurface(playerPos)")
+                    || !projectedMaterial.contains("if (!friendsUseSurface)")
+                    || !projectedMaterial.contains("normalM=surfaceNormal")
+                    || !SeaShaderSource.patchWaterMaterial(material+"\n").equals(material+"\n"))
+                throw new AssertionError("Projected shared material or source guard");
             String common = new String(zip.getInputStream(zip.getEntry("shaders/lib/common.glsl")).readAllBytes(),StandardCharsets.UTF_8);
             String patchedCommon = SeaShaderSource.patchClouds(common);
             for (String marker : new String[]{"const float shadowDistance = 128.0; //[",

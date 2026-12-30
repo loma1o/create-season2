@@ -25,6 +25,8 @@ abstract class SeaShaderReadMixin {
                 || path.endsWith("shaders/lib/atmospherics/clouds/unboundClouds.glsl")
                 || path.endsWith("shaders/lib/lighting/cloudShadows.glsl")) {
             ci.setReturnValue(SeaShaderSource.patchWind(ci.getReturnValue()));
+        } else if (path.endsWith("shaders/lib/materials/specificMaterials/translucents/water.glsl")) {
+            ci.setReturnValue(SeaShaderSource.patchWaterMaterial(ci.getReturnValue()));
         } else if (path.endsWith("shaders/program/gbuffers_water.glsl")) {
             ci.setReturnValue(SeaShaderSource.patch(ci.getReturnValue()));
         } else if (path.endsWith("shaders/program/dh_water.glsl")) {

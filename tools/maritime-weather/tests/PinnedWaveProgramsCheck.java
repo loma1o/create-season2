@@ -14,6 +14,7 @@ public class PinnedWaveProgramsCheck {
   String v=ShaderVariants.patch(p,raw);
   if(v!=raw)return v;
   String n=p.toString();
+  if(n.endsWith("/lib/materials/specificMaterials/translucents/water.glsl"))return SeaShaderSource.patchWaterMaterial(raw);
   if(n.endsWith("/program/gbuffers_water.glsl"))return SeaShaderSource.patch(raw);
   if(n.endsWith("/program/dh_water.glsl"))return SeaShaderSource.patchDistant(raw);
   if(n.endsWith("/program/gbuffers_terrain.glsl"))return SeaShaderSource.patchTerrain(raw);

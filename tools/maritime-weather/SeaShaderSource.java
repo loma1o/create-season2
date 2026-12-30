@@ -10,7 +10,7 @@ public final class SeaShaderSource {
     public static final String PACK = "ComplementaryReimagined_r5.10.zip";
     private static final String FINGERPRINT = "751eae6edaab0cc0f843ef74f33561ba11d6118b5d987fc58fcd8c85fdb49879";
     public static boolean supported;
-    public static boolean distantSupported, terrainSupported;
+    public static boolean distantSupported, terrainSupported, projectedMaterialSupported;
 
     private static boolean matches(String text, String fingerprint) throws NoSuchAlgorithmException {
         return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(text.getBytes(StandardCharsets.UTF_8))).equals(fingerprint);
@@ -68,7 +68,7 @@ public final class SeaShaderSource {
             distantSupported = matches(text, "26a848ad9b6757a061b0fc0ca01a0e1a515fc538a6d6d984cf442772c604eaea");
             if (!distantSupported) return text;
             return ShaderVariants.complementaryFade(text)
-                .replace("#include \"/lib/common.glsl\"", "#include \"/lib/common.glsl\"\n" + resource("friends-sea.glsl"))
+                .replace("#include \"/lib/common.glsl\"", "#include \"/lib/common.glsl\"\n" + resource("friends-sea-projected.glsl"))
                 .replace("gl_Position = dhProjection * gbufferModelView * position;", """
                     #ifdef OVERWORLD
                     friendsSeaSurface = vec4(0.0);
@@ -76,24 +76,52 @@ public final class SeaShaderSource {
                     if (dhMaterialId == DH_BLOCK_WATER) friendsMoveSea(position.xyz, GetLightMapCoordinates().y);
                     if (gl_Normal.y < 0.9) { friendsSeaSurface = vec4(0.0); friendsSeaBase.z = 0.0; }
                     #endif
-                    gl_Position = dhProjection * gbufferModelView * position;""")
-                .replace("float fresnelM = (pow3(fresnel)", """
-                    #ifdef OVERWORLD
-                    vec4 friendsSurface = friendsSurfaceDetail();
-                    if (mat == DH_BLOCK_WATER && friendsSurface.w > 0.001) {
-                        vec3 tiltedUp = normalize(mat3(gbufferModelView) * vec3(-friendsSurface.x,1.0,-friendsSurface.y));
-                        normalM = friendsTiltNormal(normalM,upVec,tiltedUp);
-                        geoNormal = friendsTiltNormal(geoNormal,upVec,tiltedUp);
-                        worldGeoNormal = normalize(mat3(gbufferModelViewInverse)*geoNormal);
-                        fresnel = clamp(1.0+dot(normalM,nViewPos),0.0,1.0);
-                        float foam = friendsSurface.z * smoothstep(0.25,0.7,texture2D(noisetex,(playerPos.xz+cameraPosition.xz)*0.12).g);
-                        if (isEyeInWater != 1) { color = mix(color,vec4(0.9,0.95,1.0,1.0),foam); reflectMult *= 1.0-foam; }
-                    }
-                    #endif
-                    float fresnelM = (pow3(fresnel)""");
+                    gl_Position = dhProjection * gbufferModelView * position;""");
         } catch (IOException | NoSuchAlgorithmException e) { throw new IllegalStateException(e); }
     }
 
+    public static String patchWaterMaterial(String text) {
+        try {
+            projectedMaterialSupported=matches(text, "fc8ac09f090b019cd2000fcd2737b2231092a3b572948bea6609887b424a32dc");
+            if (!projectedMaterialSupported) return text;
+            return text.replace("waterPos = 0.032 * (waterPos + worldPos.y * 2.0);", """
+                waterPos = 0.032 * (waterPos + worldPos.y * 2.0);
+                #ifdef FRIENDS_PROJECTED_SEA
+                vec4 friendsSurface=friendsProjectedSurface(playerPos);
+                bool friendsUseSurface=friendsSurface.w>0.5;
+                if (friendsUseSurface) {
+                    vec2 seaPoint=friendsPlanePoint(playerPos)+cameraPosition.xz;
+                    waterPos=0.032*(seaPoint+(friendsSeaFrame.y+cameraPosition.y-0.11)*2.0);
+                }
+                #endif
+                """)
+                .replace("#if !defined PHYSICS_OCEAN_V3 && (WATER_STYLE >= 2", """
+                    #ifdef FRIENDS_PROJECTED_SEA
+                    if (!friendsUseSurface) {
+                    #endif
+                    #if !defined PHYSICS_OCEAN_V3 && (WATER_STYLE >= 2""")
+                .replace("// ============================== End of Step 2", """
+                    #ifdef FRIENDS_PROJECTED_SEA
+                    } else {
+                        vec3 surfaceNormal=normalize(mat3(gbufferModelView)*vec3(-friendsSurface.x,1.0,-friendsSurface.y));
+                        if(dot(nViewPos,surfaceNormal)>0.0)surfaceNormal=-surfaceNormal;
+                        normalM=surfaceNormal;
+                        geoNormal=surfaceNormal;
+                        worldGeoNormal=normalize(mat3(gbufferModelViewInverse)*surfaceNormal);
+                        fresnel=clamp(1.0+dot(normalM,nViewPos),0.0,1.0);
+                        fresnel2=pow2(fresnel);
+                        fresnel4=pow2(fresnel2);
+                        #ifdef GBUFFERS_WATER
+                        fresnelM=pow3(fresnel);
+                        #endif
+                        #if WATER_STYLE >= 2
+                        wind*=2.5;
+                        #endif
+                    }
+                    #endif
+                    // ============================== End of Step 2""");
+        } catch (NoSuchAlgorithmException error) { throw new IllegalStateException(error); }
+    }
     public static String patchTerrain(String text) {
         try {
             terrainSupported = matches(text, "381e8d1f772a80ddd1314e74c2b0633e92bbfbdfddab5e1fe9c6093a5c5870fe");
@@ -117,8 +145,8 @@ public final class SeaShaderSource {
             var bytes = text.getBytes(StandardCharsets.UTF_8);
             supported = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes)).equals(FINGERPRINT);
             if (!supported) return text;
-            try (var stream = SeaShaderSource.class.getResourceAsStream("/friends-sea.glsl")) {
-                if (stream == null) throw new IllegalStateException("Missing friends-sea.glsl");
+            try (var stream = SeaShaderSource.class.getResourceAsStream("/friends-sea-projected.glsl")) {
+                if (stream == null) throw new IllegalStateException("Missing friends-sea-projected.glsl");
                 String patch = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
                 return text.replace("#include \"/lib/common.glsl\"", "#include \"/lib/common.glsl\"\n" + patch)
                     // Deep Seas also patches this translucent program. Expose the pinned
@@ -135,28 +163,6 @@ public final class SeaShaderSource {
                             { friendsSeaSurface = vec4(0.0); friendsSeaBase.z = 0.0; }
                         #endif
                         playerPos = position.xyz;""")
-                    .replace("// Blending", """
-                        #if defined OVERWORLD && !defined GBUFFERS_COLORWHEEL_TRANSLUCENT
-                        vec4 friendsSurface = friendsSurfaceDetail();
-                        if (mat == 32000 && friendsSurface.w > 0.001) {
-                            vec3 tiltedUp = normalize(mat3(gbufferModelView) *
-                                vec3(-friendsSurface.x, 1.0, -friendsSurface.y));
-                            normalM = friendsTiltNormal(normalM, upVec, tiltedUp);
-                            geoNormal = friendsTiltNormal(geoNormal, upVec, tiltedUp);
-                            worldGeoNormal = normalize(mat3(gbufferModelViewInverse) * geoNormal);
-                            fresnel = clamp(1.0 + dot(normalM, nViewPos), 0.0, 1.0);
-                            if (isEyeInWater != 1) {
-                                fresnelM = pow3(fresnel);
-                                // Texture the crest with the shader's own noise, anchored to the world.
-                                float crestNoise = texture2D(noisetex, (playerPos.xz + cameraPosition.xz) * 0.12).g;
-                                float crestFoam = friendsSurface.z * smoothstep(0.25, 0.7, crestNoise);
-                                color = mix(color, vec4(0.9, 0.95, 1.0, 1.0), crestFoam);
-                                reflectMult *= 1.0 - crestFoam;
-                                translucentMult.rgb *= 1.0 - crestFoam;
-                            }
-                        }
-                        #endif
-                        // Blending""")
                     .replace("DoWave(position.xyz, mat);", """
                         #if defined OVERWORLD && !defined GBUFFERS_COLORWHEEL_TRANSLUCENT
                         if (!friendsMoved)
