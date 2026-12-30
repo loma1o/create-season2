@@ -16,6 +16,7 @@ public final class ShaderVariants {
     public static boolean active(String pack) {
         if(MakeupSea.PACK.equals(pack))return MakeupSea.active();
         if(PhotonSea.PACK.equals(pack))return PhotonSea.active();
+        if(SolasSea.PACK.equals(pack))return SolasSea.active();
         return pack != null && ready.contains(pack);
     }
 
@@ -183,6 +184,8 @@ public final class ShaderVariants {
         try {
             String makeup=MakeupSea.patch(key,source);
             if(makeup!=null)return makeup;
+            String solas=SolasSea.patch(path,key,source);
+            if(solas!=null)return solas;
             String photon=PhotonSea.patch(path,key,source);
             if(photon!=null) {
                 if(key.equals("program/dh_water.fsh") && !photon.equals(source))
@@ -320,11 +323,6 @@ public final class ShaderVariants {
                 // Keep LODs in missing sections, clip only where the actual section is ready.
                 case "common/solid_dh_blocks_fragment.glsl" -> DhTerrainMaskSource.insert(removeBand(source, "// Avoid render unnecessary DH", "vec4 blockColor = tintColor;"), "vec4 blockColor = tintColor;", "position.xyz+cameraPosition");
                 case "programs/dh_terrain.glsl" -> DhTerrainMaskSource.insert(solasFade(source), "vec3 noisePos = (worldPos", "worldPos+cameraPosition");
-                case "programs/gbuffers_water.glsl", "programs/dh_water.glsl" -> inject(
-                    key.endsWith("/dh_water.glsl") ? solasFade(source).replace("uniform sampler2D texture, noisetex;", "uniform sampler2D gtexture, noisetex;") : source,
-                    "defined OVERWORLD && !defined GBUFFERS_WATER_COLORWHEEL",key.endsWith("/dh_water.glsl"),
-                    "Solas Shader V3.9.zip","gl_Position = gl_ProjectionMatrix * gbufferModelView * position;",
-                    "if (mat == 10001) friendsMoveSea(position.xyz,lmCoord.y);");
                 // Match AW's 160 + 288, preserving secondary cloud layers.
                 case "lib/config.glsl" -> storm(source)
                     .replace("#define COLOR_SCHEME 1 ", "#define COLOR_SCHEME 6 ")

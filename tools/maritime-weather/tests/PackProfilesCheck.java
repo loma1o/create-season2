@@ -32,8 +32,12 @@ public final class PackProfilesCheck {
                 String raw=new String(zip.getInputStream(zip.getEntry(name)).readAllBytes(),StandardCharsets.UTF_8);
                 boolean sea=i==0 && water;
                 String result=sea?SeaShaderSource.patchDistant(raw):ShaderVariants.patch(Path.of(name),raw);
+                if(i==3 && water) try(var fs=java.nio.file.FileSystems.newFileSystem(Path.of(file))) {
+                    var entry=fs.getPath("/"+name);
+                    result=ShaderVariants.patch(entry,raw);
+                }
                 if(!water && (!result.contains("friendsDhSectionReady(") || !result.contains("// Friends: native depth only"))) throw new AssertionError("Terrain ready mask missing: "+name);
-                if(water && ((i==1 ? !result.contains("friendsManaged") : !result.contains("// Friends: native depth only")) || (i!=1 && !result.contains("friendsMoveSea("))
+                if(water && i!=3 && ((i==1 ? !result.contains("friendsManaged") : !result.contains("// Friends: native depth only")) || (i!=1 && !result.contains("friendsMoveSea("))
                         || result.contains("visibleDistance < dhNearPlane") || result.contains("if (viewLength < minDist)")
                         || result.contains("smoothstep(far * 0.4, far * 0.6, lengthCylinder)")
                         || !result.contains(switch (i) {
@@ -41,6 +45,7 @@ public final class PackProfilesCheck {
                             case 1 -> "if(linearDepth < 0.9999)";
                             default -> "if (opaqueDepth < 1.0)";
                         }))) throw new AssertionError(name);
+                if(water && i==3 && (!result.contains("friendsSolasNormal(worldPos,friendsFlat,false)") || !result.contains("friendsDhSectionReady(worldPos+cameraPosition)") || result.contains("if (viewLength < minDist)") || result.contains("friendsMoveSea(position.xyz") || !result.contains("friendsSolasNativeZ"))) throw new AssertionError(name);
                 String custom=raw+"//modified";
                 if(!(sea?SeaShaderSource.patchDistant(custom):ShaderVariants.patch(Path.of(name),custom)).equals(custom))
                     throw new AssertionError("custom "+name);
