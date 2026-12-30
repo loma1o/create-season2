@@ -26,6 +26,7 @@ abstract class OptionsMixin {
         if (limited) {
             friendsControls$pending = ClientControls.install(optionsFile.toPath(), keyMappings);
             if (friendsControls$pending != null) save();
+            ClientControls.installLayout(optionsFile.toPath(), keyMappings);
         }
     }
 

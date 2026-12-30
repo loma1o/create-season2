@@ -85,4 +85,6 @@ public final class DrivingKeys {
             ((DefaultKeyAccess) (Object) key).friendsControls$setQueued(0);
         }
     }
+
+    public static boolean isDriving() { return driving; }
 }

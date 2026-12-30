@@ -46,11 +46,16 @@ with tempfile.TemporaryDirectory() as temp:
     native_test_args.write_text('--release 21 -encoding UTF-8 -proc:none\n'
                                 f'-cp "{artifact.as_posix()}{os.pathsep}{classpath}"\n'
                                 f'-d "{test_classes.as_posix()}"\n'
-                                f'"{(source / "tests/NativeResetCheck.java").as_posix()}"', encoding="utf-8")
+                                f'"{(source / "tests/NativeResetCheck.java").as_posix()}"\n'
+                                f'"{(source / "tests/LayoutCheck.java").as_posix()}"', encoding="utf-8")
     subprocess.run(["javac", "@" + str(native_test_args)], check=True)
     native_run_args = directory / "native-test-run.args"
     native_run_args.write_text(f'-ea -cp "{artifact.as_posix()}{os.pathsep}{test_classes.as_posix()}{os.pathsep}{classpath}"\n'
                                f'friends.controls.NativeResetCheck "{(directory / "native-game").as_posix()}"', encoding="utf-8")
+    subprocess.run(["java", "@" + str(native_run_args)], cwd=directory, check=True)
+    native_run_args.write_text(f'-ea -cp "{artifact.as_posix()}{os.pathsep}{test_classes.as_posix()}{os.pathsep}{classpath}"\n'
+                               f'friends.controls.LayoutCheck "{(directory / "layout-game").as_posix()}" '
+                               f'"{(source / "tests/native-0.8.28.tsv").as_posix()}"', encoding="utf-8")
     subprocess.run(["java", "@" + str(native_run_args)], cwd=directory, check=True)
     data = artifact.read_bytes()
 

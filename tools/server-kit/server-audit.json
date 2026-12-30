@@ -1257,9 +1257,9 @@
       "sha256": "5569d1447b6261796c07c80b017e41a55ca51d4ba48b01c9abbfd1b60261d184"
     },
     {
-      "file": "friends-field-guide-1.2.2.jar",
+      "file": "friends-field-guide-1.2.3.jar",
       "metafile": "friends-field-guide.pw.toml",
-      "sha256": "1ad4045434b48156621c6d13c47ab68610130f5185834c2e6aba6f3be698e5e3"
+      "sha256": "2569388bec294126ec3e82885f079e34d4000efc00ed1f79ec6d755f109dbd38"
     },
     {
       "file": "friends-ice-studs-1.0.0.jar",
@@ -2078,7 +2078,7 @@
     "entity_texture_features-7.2.11-1.21-neoforge.jar",
     "friends-chunky-startup-1.0.1.jar",
     "friends-client-preferences-1.3.7.jar",
-    "friends-controls-1.4.0.jar",
+    "friends-controls-1.5.0.jar",
     "friends-ore-guide-1.2.6.jar",
     "friends-russian-1.1.3.jar",
     "ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar",

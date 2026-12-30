@@ -1,0 +1,73 @@
+# id	upstream	target	allowed existing GUI mappings
+iris.keybind.toggleShaders	key.keyboard.k	key.keyboard.k:CONTROL
+key.createthrusters.physics_goggles.edit_overlays_mode	key.keyboard.k	key.keyboard.8:CONTROL
+key.appleseed.diet	key.keyboard.b	key.keyboard.f7
+key.backpacked.open_backpack	key.keyboard.b	key.keyboard.b:ALT
+key.occultism.backpack	key.keyboard.b	key.keyboard.b:CONTROL
+gui.xaero_new_waypoint	key.keyboard.b	key.keyboard.n:CONTROL
+key.cbbees.open_schematic_browser	key.keyboard.b	key.keyboard.b:SHIFT
+key.curios.open.desc	key.keyboard.g	key.keyboard.f6
+create_mobile_packages.keyinfo.open_portable_stock_ticker	key.keyboard.g	key.keyboard.f7:CONTROL
+gui.xaero_pac_key_open_party_screen	key.keyboard.g	key.keyboard.g:CONTROL
+key.ars_nouveau.head_curio_hotkey	key.keyboard.g	key.keyboard.g:SHIFT
+key.thaumaturge.misc_toggle	key.keyboard.g	key.keyboard.i:ALT
+key.createthrusters.physics_goggles.toggle_force_gizmo	key.keyboard.g	key.keyboard.5:CONTROL
+key.createsprings.pse_dash	key.keyboard.g	key.keyboard.7:ALT
+key.sable_player_ragdoll.ragdoll	key.keyboard.h	key.keyboard.backslash
+key.create_kart.toggle_overlay	key.keyboard.h	key.keyboard.h:CONTROL
+create_mobile_packages.keyinfo.open_player_networks_screen	key.keyboard.h	key.keyboard.f6:CONTROL
+key.simplytooltips.capture_gif	key.keyboard.h	key.keyboard.f10:CONTROL
+key.thaumaturge.toggle_hover	key.keyboard.h	key.keyboard.k:ALT
+key.aeroengineering.monitor_helmet_hud	key.keyboard.h	key.keyboard.l:CONTROL
+key.createthrusters.physics_goggles.toggle_diagram	key.keyboard.h	key.keyboard.6:CONTROL
+key.create_horns.vehicle_horn	key.keyboard.h	key.keyboard.u:CONTROL
+key.irons_spellbooks.spell_wheel	key.keyboard.r	key.keyboard.r:SHIFT
+iris.keybind.reload	key.keyboard.r	key.keyboard.f4:CONTROL
+key.elixirum.menu	key.keyboard.r	key.keyboard.j:CONTROL
+quark.keybind.variant_selector	key.keyboard.r	key.keyboard.comma:CONTROL
+key.createrailwaysnavigator.route_overlay_options	key.keyboard.r	key.keyboard.r:CONTROL	key.ftbquests.gui_editor.toggle_crosshairs
+key.cbbees.start_action	key.keyboard.r	key.keyboard.f4:SHIFT
+key.createthrusters.entity_launcher.detach	key.keyboard.r	key.keyboard.g:ALT
+key.ars_nouveau.selection_hud	key.keyboard.v	key.keyboard.v:SHIFT
+key.backpacked.open_management	key.keyboard.v	key.keyboard.backslash:CONTROL
+key.occultism.ender_bag	key.keyboard.v	key.keyboard.v:ALT
+supplementaries.keybind.quiver	key.keyboard.v	key.keyboard.f5:SHIFT
+key.cataclysm.ability	key.keyboard.v	key.keyboard.f5:ALT
+key.cataclysm.boots_ability	key.keyboard.v	key.keyboard.f8:ALT
+create_radar.key.binocular.use	key.keyboard.v	key.keyboard.page.down	key.jei.nextRecipePage
+key.aeronautics_fly_by_instruments.wiring_view	key.keyboard.v	key.keyboard.l:ALT
+key.cbbees.drone_view	key.keyboard.v	key.keyboard.p:ALT
+key.createthrusters.entity_launcher.cycle_power_mode	key.keyboard.v	key.keyboard.f:ALT
+key.createsprings.pse_release	key.keyboard.v	key.keyboard.8:ALT
+gui.xaero_enlarge_map	key.keyboard.z	key.keyboard.m:SHIFT
+quark.keybind.change_hotbar	key.keyboard.z	key.keyboard.z:SHIFT
+key.cbbees.undo	key.keyboard.z	key.keyboard.z:CONTROL	key.ftbquests.gui_editor.undo
+key.cbbees.redo	key.keyboard.y	key.keyboard.y:CONTROL	key.ftbquests.gui_editor.redo
+key.ars_nouveau.previous_slot	key.keyboard.z	key.keyboard.left.bracket:ALT
+key.ars_nouveau.next_slot	key.keyboard.x	key.keyboard.right.bracket:ALT
+key.ars_nouveau.open_book	key.keyboard.c	key.keyboard.y:ALT
+key.sophisticatedbackpacks.inventory_interaction	key.keyboard.c	key.keyboard.c:CONTROL	key.ftbquests.gui_editor.copy
+key.arphex.power_bind	key.keyboard.c	key.keyboard.semicolon:ALT
+key.cataclysm.helmet_ability	key.keyboard.c	key.keyboard.f6:ALT
+key.cataclysm.chestplate_ability	key.keyboard.y	key.keyboard.f7:ALT
+gui.xaero_minimap_settings	key.keyboard.y	key.keyboard.m:ALT
+key.aeronautics_curios_compat.remote_use	key.keyboard.y	key.keyboard.f12:CONTROL
+key.createsprings.pse_open	key.keyboard.z	key.keyboard.5:ALT
+key.createsprings.pse_boost	key.keyboard.x	key.keyboard.6:ALT
+key.toastcontrol.clear	key.keyboard.j	key.keyboard.j:SHIFT
+key.ars_elemental.open_pouch	key.keyboard.j	key.keyboard.j:ALT
+key.aerocouriers.open_board	key.keyboard.j	key.keyboard.m:CONTROL
+key.createthrusters.physics_goggles.diagram_interactive_mode	key.keyboard.j	key.keyboard.7:CONTROL
+key.corpse.death_history	key.keyboard.u	key.keyboard.u:ALT
+key.mca.skin_library	key.keyboard.u	key.keyboard.u:SHIFT
+key.create_thaumaturgy.aura_view_mode	key.keyboard.u	key.keyboard.minus:ALT
+key.occultism.storage_remote	key.keyboard.n	key.keyboard.n:ALT
+key.create_thaumaturgy.flux_signs	key.keyboard.o	key.keyboard.o:ALT
+key.advancedweather.history	key.keyboard.f8	key.keyboard.f8:CONTROL
+key.advancedweather.transitions	key.keyboard.f9	key.keyboard.f9:CONTROL
+key.explosionoverhaul.accept_scan	key.keyboard.1	key.keyboard.home
+key.explosionoverhaul.decline_scan	key.keyboard.2	key.keyboard.end
+key.explosionoverhaul.info_scan	key.keyboard.3	key.keyboard.insert
+key.createsprings.activate_punchcard	key.keyboard.tab	key.keyboard.9:ALT
+key.cameramonitoring.toggle_overlay	key.keyboard.f1	key.keyboard.f9:ALT
+key.cbbees.program_action	key.keyboard.p	key.keyboard.p:SHIFT

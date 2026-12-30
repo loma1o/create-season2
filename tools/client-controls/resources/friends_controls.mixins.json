@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "friends.controls.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["DefaultKeyAccess", "OptionsMixin", "MagneticGunMixin", "DragonLandingMixin", "PilotInputMixin", "LiftLinesBannerMixin", "ToolScrollMixin"],
+  "client": ["DefaultKeyAccess", "OptionsMixin", "MagneticGunMixin", "DragonLandingMixin", "PilotInputMixin", "LiftLinesBannerMixin", "ToolScrollMixin", "DragonLockMixin", "PostureInputMixin", "SchematicSelectionAccess", "ArsModifierMixin", "CataclysmModifierMixin"],
   "injectors": { "defaultRequire": 1 }
 }

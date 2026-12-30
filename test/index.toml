@@ -1961,7 +1961,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-controls.pw.toml"
-hash = "21b0bf7e58c249b37cbd34cad4048cb02288791a3d5059f089227cf1434c3415"
+hash = "60371dc9f2765a6ce972898e1ac49c7be25ce9190527ea1290275519b3efbfc2"
 metafile = true
 
 [[files]]
@@ -7008,7 +7008,7 @@ hash = "288d1409a69870404a17cc448bd8711bef6196819ec3a654fe1fb7ff4ea031f3"
 
 [[files]]
 file = "mods/friends-field-guide.pw.toml"
-hash = "e1b40c138abd17fa33e58377acac3e442faa370aa5692ff49282587e16d9d16d"
+hash = "6ae7ddbe96e64c4af32afffdff8c01f257edaed760bbf83e95c1eeccb2271ea6"
 metafile = true
 
 [[files]]

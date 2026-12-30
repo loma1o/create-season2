@@ -106,9 +106,14 @@ public final class ClientControls {
             var reviewed = new HashSet<String>();
             for (KeyMapping key : keys) if (profile.rules().containsKey(key.getName())) reviewed.add(key.getName());
             DrivingKeys.install(profile, keys, reviewed);
+            ContextKeys.install(keys);
         } catch (IOException | RuntimeException error) {
             LOG.log(System.Logger.Level.WARNING, "Could not apply the control contexts", error);
         }
+    }
+
+    public static void installLayout(Path options, KeyMapping[] keys) {
+        LayoutMigration.install(options, keys);
     }
 
     public static final class Pending {

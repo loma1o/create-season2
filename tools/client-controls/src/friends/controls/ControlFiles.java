@@ -169,4 +169,37 @@ record ControlFiles(Path options, Path folder) {
         if (!applied()) atomicWrite(marker(), APPLIED, false);
         return applied();
     }
+
+    boolean layoutApplied() throws IOException {
+        Path marker = folder.resolve("controls-v5.applied");
+        if (Files.notExists(marker)) return false;
+        if (!Files.isRegularFile(marker) || !Files.readString(marker).equals("context-layout-v5\n"))
+            throw new IOException("Unrecognized controls-v5 marker");
+        return true;
+    }
+
+    void applyLayout(Snapshot before, Map<String, String> changed, String report) throws IOException {
+        if (layoutApplied()) return;
+        if (!before.exists() || !snapshot().equals(before)) throw new IOException("Options changed during layout migration");
+        Files.createDirectories(folder);
+        writeFirst(folder.resolve("controls-v5.before.txt"), keyLines(before.content()));
+        String next = rewrite(before.content(), changed);
+        boolean replaced = false;
+        try {
+            if (!next.equals(before.content())) {
+                atomicWrite(options, next, true);
+                replaced = true;
+            }
+            if (!Files.readString(options).equals(next)
+                    || !savedKeys(next, changed.keySet()).equals(changed)) throw new IOException("Unable to verify context layout");
+            atomicWrite(folder.resolve("controls-v5.layout.tsv"), report, true);
+            atomicWrite(folder.resolve("controls-v5.applied"), "context-layout-v5\n", false);
+        } catch (IOException | RuntimeException error) {
+            if (replaced) {
+                try { if (Files.readString(options).equals(next)) atomicWrite(options, before.content(), true); }
+                catch (IOException | RuntimeException restoreError) { error.addSuppressed(restoreError); }
+            }
+            throw error;
+        }
+    }
 }
