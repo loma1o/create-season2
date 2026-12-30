@@ -8,7 +8,8 @@ profiles=re.findall(r'"([^"]+)"',(root/'src/friends/nature/Temperaments.java').r
 if sorted(profiles)!=sorted(atlas) or len(set(profiles))!=len(profiles):
  raise ValueError(f'Check fish profiles for duplicates and missing species: {set(atlas)^set(profiles)}')
 cp=Path(sys.argv[2]).read_text()
-out=root.parents[1]/'artifacts/friends-nature-compat-1.9.18.jar'
+version=re.search(r'^version="([^"]+)"', (root/'resources/META-INF/neoforge.mods.toml').read_text(encoding='utf8'),re.M).group(1)
+out=root.parents[1]/f'artifacts/friends-nature-compat-{version}.jar'
 # Removed event subscribers (e.g. AtlasScreen$Entry) must not survive a reused build folder.
 with tempfile.TemporaryDirectory(dir=work) as fresh:
  classes=Path(fresh)/'classes';classes.mkdir()
