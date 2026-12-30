@@ -52,7 +52,7 @@ public final class ProjectedSeaCheck {
     }
     private static FloatBuffer render(int mode,int mesh,int width,int height){
         glBindFramebuffer(GL_FRAMEBUFFER,fbo);glViewport(0,0,width,height);value("mode",mode);value("mesh",mesh);
-        int grid=(mode==0||mode==3)?(mesh==0?64:8):1;value("grid",grid);
+        int grid=(mode==0||mode==3||mode==4)?(mesh==0?64:8):1;value("grid",grid);
         glDrawArrays(GL_TRIANGLES,0,grid*grid*6);FloatBuffer pixels=BufferUtils.createFloatBuffer(width*height*4);
         glReadPixels(0,0,width,height,GL_RGBA,GL_FLOAT,pixels);return pixels;
     }
@@ -159,8 +159,8 @@ public final class ProjectedSeaCheck {
                     float fine=1.0+.06*cos(uv.x*57.0)*sin(uv.y*43.0);
                     float coarse=1.0+.14*cos(uv.x*9.0)*sin(uv.y*7.0);
                     rasterPosition=ray*t*(mesh==0?fine:coarse);
-                    float w=(mode==0||mode==3)?rasterPosition.z:1.0;
-                    friendsSeaSurface=vec4(0,0,0,1);friendsSeaBase=vec3(0,0,1);friendsIceDamping=1;
+                    float w=(mode==0||mode==3||mode==4)?rasterPosition.z:1.0;
+                    friendsSeaSurface=vec4(0,0,0,1);friendsSeaBase=vec3(mode==4?vec2(100):mode==5?vec2(7,9):vec2(0),1);friendsIceDamping=1;
                     gl_Position=vec4(ndc*w,(mesh==0?.3:.8)*w,w);
                 }
                 """;
@@ -173,6 +173,8 @@ public final class ProjectedSeaCheck {
                 void main(){
                     if(mode==2){result=friendsProjectedHeight(point,1.0);return;}
                     if(mode==3){vec2 ripple;vec4 macro=friendsProjectedSurface(rasterPosition,ripple);result=vec4(ripple,macro.xy);return;}
+                    if(mode==4){vec2 ripple;vec4 macro=friendsGeometrySurface(rasterPosition,ripple);result=vec4(ripple,macro.xy);return;}
+                    if(mode==5){vec2 ripple;vec4 macro=friendsGeometrySurface(rasterPosition,ripple);vec2 p=friendsSeaBase.xy;float gain=friendsProjectedGain(p);vec2 expected=(friendsProjectedHeight(p,1.0).yz+friendsFineRipple(p,1.0))*gain;result=vec4(macro.xy-expected,ripple-friendsOpticalRipple(p,0.02,gain));return;}
                     if(mode==0){result=friendsProjectedSurface(rasterPosition);return;}
                     float elevation=mode==0?-0.04-uv.y*0.78:uv.y*0.60-0.44;
                     vec3 ray=normalize(vec3((uv.x-0.5)*1.72,elevation,1));
@@ -200,7 +202,7 @@ public final class ProjectedSeaCheck {
             int candidate=program;
             String old;
             try(var jar=new java.util.zip.ZipFile(args.length>1?args[1]:"artifacts/friends-maritime-weather-1.4.6.jar");var in=jar.getInputStream(jar.getEntry("friends-sea-projected.glsl"))){old=new String(in.readAllBytes(),StandardCharsets.UTF_8);}
-            String oldFragment=fragment.replace(shared,old).replace("if(mode==3){vec2 ripple;vec4 macro=friendsProjectedSurface(rasterPosition,ripple);result=vec4(ripple,macro.xy);return;}","");
+            String oldFragment=fragment.replace(shared,old).replace("if(mode==3){vec2 ripple;vec4 macro=friendsProjectedSurface(rasterPosition,ripple);result=vec4(ripple,macro.xy);return;}","").replaceAll("(?m)^\\s*if\\(mode==[45]\\).*\\R","");
             v=compile(GL_VERTEX_SHADER,vertex);f=compile(GL_FRAGMENT_SHADER,oldFragment);int baseline=glCreateProgram();glAttachShader(baseline,v);glAttachShader(baseline,f);glLinkProgram(baseline);require(glGetProgrami(baseline,GL_LINK_STATUS)==GL_TRUE,glGetProgramInfoLog(baseline));glDeleteShader(v);glDeleteShader(f);
             for(float amp:new float[]{.12f,.8f,2.4f})for(int region:new int[]{0,255})for(boolean hasCoast:new boolean[]{false,true}){
                 program=baseline;setup(amp,region);if(hasCoast)coast(0,region);FloatBuffer oldPixels=render(0,0,WIDTH,HEIGHT);
@@ -212,6 +214,10 @@ public final class ProjectedSeaCheck {
                 FloatBuffer ripple=render(3,0,WIDTH,HEIGHT),rippleDh=render(3,1,WIDTH,HEIGHT);float max=0,rippleDiff=0;double sum=0;int count=0;
                 for(int i=0;i<ripple.capacity();i++)rippleDiff=Math.max(rippleDiff,Math.abs(ripple.get(i)-rippleDh.get(i)));
                 require(rippleDiff<.002f,"near/DH detail difference "+rippleDiff);
+                FloatBuffer far=render(4,1,WIDTH,HEIGHT),near=render(5,0,1,1);float farDiff=0;
+                for(int i=0;i<far.capacity();i++)farDiff=Math.max(farDiff,Math.abs(far.get(i)-rippleDh.get(i)));
+                require(farDiff<.00001f,"far geometry blend changed projection "+farDiff);
+                for(int i=0;i<4;i++)require(Math.abs(near.get(i))<.00001f,"near base-position slope or ripple mismatch");
                 for(int i=0;i<ripple.capacity();i+=4){float mag=(float)Math.hypot(ripple.get(i),ripple.get(i+1));max=Math.max(max,mag);if(mag>.01){sum+=mag*mag;count++;}}
                 require(max<=.221f&&max>.02f&&count>1000,"visible bounded ripple");
                 System.out.printf("Macro delta %.8f DH %.8f ripple max %.4f rms %.4f pixels %d%n",diff,dhDiff,max,Math.sqrt(sum/count),count);

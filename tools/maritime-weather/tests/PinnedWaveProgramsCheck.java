@@ -15,6 +15,7 @@ public class PinnedWaveProgramsCheck {
   if(v!=raw)return v;
   String n=p.toString();
   if(n.endsWith("/lib/materials/specificMaterials/translucents/water.glsl"))return SeaShaderSource.patchWaterMaterial(raw);
+   if(n.endsWith("/lib/materials/materialMethods/reflections.glsl"))return SeaShaderSource.patchReflections(raw);
   if(n.endsWith("/program/gbuffers_water.glsl"))return SeaShaderSource.patch(raw);
   if(n.endsWith("/program/dh_water.glsl"))return SeaShaderSource.patchDistant(raw);
   if(n.endsWith("/program/gbuffers_terrain.glsl"))return SeaShaderSource.patchTerrain(raw);
@@ -83,6 +84,10 @@ public class PinnedWaveProgramsCheck {
       for(int style:new int[]{1,2,3}) {
        Properties opts=new Properties();opts.setProperty("SHADER_STYLE","4");opts.setProperty("WATER_STYLE_DEFINE",Integer.toString(style));
        pair(root,name,filename,true,name.startsWith("dh"),out,opts,"style"+style);
+      }
+      for(int quality:new int[]{-1,0,1,2}) {
+       Properties opts=new Properties();opts.setProperty("SHADER_STYLE","4");opts.setProperty("WATER_STYLE_DEFINE","3");opts.setProperty("WATER_REFLECT_QUALITY",Integer.toString(quality));
+       pair(root,name,filename,true,name.startsWith("dh"),out,opts,"reflection"+quality);
       }
       Path settings=pack.resolveSibling(filename+".txt");
       if(Files.exists(settings)) {

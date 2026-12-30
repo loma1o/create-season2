@@ -71,6 +71,35 @@ public final class SeaShaderSource {
             // Reflections""");
     }
 
+    public static String patchReflections(String text) {
+        try {
+            if (!matches(text, "feea6173d9568d565842d3a59702a717362252671539716ddef881d4d36804f8")) return text;
+            return text.replace("// ============================== End of Step 1", """
+                #ifdef FRIENDS_PROJECTED_SEA
+                    bool friendsManagedReflection=friendsSeaBase.z>0.5&&isEyeInWater!=1;
+                    if(friendsManagedReflection) {
+                        vec3 seaUp=normalize(upVec);
+                        vec3 ray=normalize(reflect(nViewPos,normalM));
+                        float elevation=dot(ray,seaUp);
+                        float above=0.025+0.5*(elevation-0.025+sqrt(pow2(elevation-0.025)+0.0016));
+                        ray=normalize(ray+seaUp*(above-elevation));
+                        normalMR=normalize(ray-nViewPos);
+                        nViewPosR=ray;RVdotU=dot(ray,upVec);RVdotS=dot(ray,sunVec);
+                        geoNormal=seaUp;
+                    }
+                #endif
+                // ============================== End of Step 1""")
+                .replace("bool possibleReflection = dot(normalize(viewRefPos - start), geoNormal) > 0.0;", """
+                    bool possibleReflection = dot(normalize(viewRefPos - start), geoNormal) > 0.0;
+                    #ifdef FRIENDS_PROJECTED_SEA
+                    if(friendsManagedReflection) {
+                        vec3 hit=(gbufferModelViewInverse*vec4(viewRefPos,1.0)).xyz;
+                        possibleReflection=possibleReflection&&hit.y>=friendsSeaFrame.y-0.02;
+                    }
+                    #endif""");
+        } catch (NoSuchAlgorithmException error) { throw new IllegalStateException(error); }
+    }
+
     public static String patchDistant(String text) {
         try {
             distantSupported = matches(text, "26a848ad9b6757a061b0fc0ca01a0e1a515fc538a6d6d984cf442772c604eaea");
@@ -96,7 +125,7 @@ public final class SeaShaderSource {
                 waterPos = 0.032 * (waterPos + worldPos.y * 2.0);
                 #ifdef FRIENDS_PROJECTED_SEA
                 vec2 friendsOpticalDetail;
-                vec4 friendsSurface=friendsProjectedSurface(playerPos,friendsOpticalDetail);
+                  vec4 friendsSurface=friendsGeometrySurface(playerPos,friendsOpticalDetail);
                 bool friendsUseSurface=friendsSurface.w>0.5;
                 if (friendsUseSurface) {
                     vec2 seaPoint=friendsPlanePoint(playerPos)+cameraPosition.xz;

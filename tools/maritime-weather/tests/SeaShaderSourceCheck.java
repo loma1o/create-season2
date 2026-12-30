@@ -39,7 +39,7 @@ public class SeaShaderSourceCheck {
             }
             String material = new String(zip.getInputStream(zip.getEntry("shaders/lib/materials/specificMaterials/translucents/water.glsl")).readAllBytes(),StandardCharsets.UTF_8);
             String projectedMaterial = SeaShaderSource.patchWaterMaterial(material);
-            if(!SeaShaderSource.projectedMaterialSupported || !projectedMaterial.contains("vec4 friendsSurface=friendsProjectedSurface(playerPos,friendsOpticalDetail)")
+            if(!SeaShaderSource.projectedMaterialSupported || !projectedMaterial.contains("vec4 friendsSurface=friendsGeometrySurface(playerPos,friendsOpticalDetail)")
                     || !projectedMaterial.contains("if (!friendsUseSurface)")
                     || !projectedMaterial.contains("normalM=surfaceNormal")
                     || !projectedMaterial.contains("vec2 normalMed=vec2(0.0), normalSmall=vec2(0.0);")
@@ -47,6 +47,13 @@ public class SeaShaderSourceCheck {
                     || !projectedMaterial.contains("friendsHasReflectionDetail=true;")
                     || !SeaShaderSource.patchWaterMaterial(material+"\n").equals(material+"\n"))
                 throw new AssertionError("Projected shared material or source guard");
+            String reflections = new String(zip.getInputStream(zip.getEntry("shaders/lib/materials/materialMethods/reflections.glsl")).readAllBytes(),StandardCharsets.UTF_8);
+            String safeReflections = SeaShaderSource.patchReflections(reflections);
+            if(!safeReflections.contains("nViewPosR=ray;RVdotU=dot(ray,upVec);")
+                    || !safeReflections.contains("hit.y>=friendsSeaFrame.y-0.02")
+                    || !SeaShaderSource.patchReflections(reflections+"\n").equals(reflections+"\n")
+                    || !SeaShaderSource.patchReflections(safeReflections).equals(safeReflections))
+                throw new AssertionError("Managed reflection guard");
             String common = new String(zip.getInputStream(zip.getEntry("shaders/lib/common.glsl")).readAllBytes(),StandardCharsets.UTF_8);
             String patchedCommon = SeaShaderSource.patchClouds(common);
             for (String marker : new String[]{"const float shadowDistance = 128.0; //[",

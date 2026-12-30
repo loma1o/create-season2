@@ -89,7 +89,7 @@ vec2 friendsPlanePoint(vec3 rasterPosition) {
     return ray.xz*(plane/ray.y);
 }
 #ifdef FRAGMENT_SHADER
-vec3 friendsReflectionNormal;
+vec3 friendsReflectionNormal=vec3(0.0);
 bool friendsHasReflectionDetail=false;
 in vec4 friendsSeaSurface;
 in vec3 friendsSeaBase;
@@ -157,6 +157,21 @@ vec4 friendsProjectedSurface(vec3 rasterPosition,out vec2 opticalRipple) {
 }
 vec4 friendsProjectedSurface(vec3 rasterPosition) {
     vec2 unused;return friendsProjectedSurface(rasterPosition,unused);
+}
+vec4 friendsGeometrySurface(vec3 rasterPosition,out vec2 ripple) {
+    vec4 projected=friendsProjectedSurface(rasterPosition,ripple);
+    vec2 p=friendsSeaBase.xy;
+    float detailFootprint=max(0.02,max(length(dFdx(p)),length(dFdy(p))));
+    float end=min(40.0,max(8.0,friendsSeaAppearance.y));
+    float range=max(abs(p.x),abs(p.y));
+    float blend=1.0-smoothstep(end*0.55,end,range);
+    if(projected.w<0.5||blend<=0.0)return projected;
+    float footprint=max(1.0,detailFootprint);
+    float gain=friendsProjectedGain(p);
+    vec4 shape=friendsProjectedHeight(p,footprint);
+    ripple=mix(ripple,friendsOpticalRipple(p,detailFootprint,gain),blend);
+    projected.xy=mix(projected.xy,(shape.yz+friendsFineRipple(p,footprint))*gain,blend);
+    return projected;
 }
 #endif
 #ifdef VERTEX_SHADER
