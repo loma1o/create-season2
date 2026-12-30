@@ -45,8 +45,9 @@ public class SeaShaderSourceCheck {
                     || !projectedMaterial.contains("vec2 normalMed=vec2(0.0), normalSmall=vec2(0.0);")
                     || !projectedMaterial.contains("normalize(mix(normalM,friendsReflectionNormal,0.45))")
                     || !projectedMaterial.contains("reflectMult*=1.0-0.08*smoothstep")
-                    || !projectedMaterial.contains("color.rgb=mix(color.rgb,vec3(0.79,0.84,0.83),foamCoverage)")
-                    || !projectedMaterial.contains("reflectMult*=1.0-0.65*foamCoverage")
+                    || !projectedMaterial.contains("friendsNativeWaterDetail(gaux4,nativeUV,wind,friendsDetailFootprint")
+                    || !projectedMaterial.contains("vec4(WATER_BUMP_MED,WATER_BUMP_SMALL,WATER_BUMP_BIG,WATER_BUMPINESS)")
+                    || projectedMaterial.contains("foamCoverage")
                     || !projectedMaterial.contains("friendsHasReflectionDetail=true;")
                     || !SeaShaderSource.patchWaterMaterial(material+"\n").equals(material+"\n"))
                 throw new AssertionError("Projected shared material or source guard");
@@ -62,7 +63,8 @@ public class SeaShaderSourceCheck {
             for (String marker : new String[]{"const float shadowDistance = 128.0; //[",
                     "#define SHADOW_QUALITY 2 //", "#define LIGHTSHAFT_QUALI_DEFINE 1 //",
                     "#define BLOCK_REFLECT_QUALITY 1 //", "#define WATER_REFLECT_QUALITY 2 //",
-                    "#define ENTITY_SHADOW 1 //", "#define CLOUD_QUALITY 2 //"})
+                    "#define ENTITY_SHADOW 1 //", "#define CLOUD_QUALITY 2 //",
+                    "#define WATER_BUMPINESS 1.50 //", "#define WATER_BUMP_SMALL 1.40 //", "#define WATER_SIZE_MULT 120 //"})
                 if (!patchedCommon.contains(marker)) throw new AssertionError("Missing default " + marker);
             if(!patchedCommon.contains("const float rainTexOpacity = 0.65;")
                     || !patchedCommon.contains("const float rainTexOpacity = pow(0.65,")

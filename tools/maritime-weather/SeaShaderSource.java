@@ -45,6 +45,9 @@ public final class SeaShaderSource {
                 .replace("const float shadowDistance = 192.0;", "const float shadowDistance = 128.0;")
                 .replace("#define LIGHTSHAFT_QUALI_DEFINE 2 //", "#define LIGHTSHAFT_QUALI_DEFINE 1 //")
                 .replace("#define BLOCK_REFLECT_QUALITY 3 //", "#define BLOCK_REFLECT_QUALITY 1 //")
+                .replace("#define WATER_BUMPINESS 1.25 //", "#define WATER_BUMPINESS 1.50 //")
+                .replace("#define WATER_BUMP_SMALL 0.75 //", "#define WATER_BUMP_SMALL 1.40 //")
+                .replace("#define WATER_SIZE_MULT 100 //", "#define WATER_SIZE_MULT 120 //")
                 .replace("    float cloudHeightM = isnan(cloudHeight)",
                     "#ifdef OVERWORLD\n"
                     + "    uniform float friendsCloudAltitude;\n"
@@ -127,6 +130,10 @@ public final class SeaShaderSource {
                 vec2 friendsOpticalDetail;
                   vec4 friendsSurface=friendsGeometrySurface(playerPos,friendsOpticalDetail);
                 bool friendsUseSurface=friendsSurface.w>0.5;
+                #if WATER_STYLE >= 2 && !defined PHYSICS_OCEAN_V3
+                vec2 friendsDetailPoint=friendsMaterialPoint(playerPos);
+                float friendsDetailFootprint=max(0.02,max(length(dFdx(friendsDetailPoint)),length(dFdy(friendsDetailPoint))));
+                #endif
                 if (friendsUseSurface) {
                     vec2 seaPoint=friendsPlanePoint(playerPos)+cameraPosition.xz;
                     waterPos=0.032*(seaPoint+(friendsSeaFrame.y+cameraPosition.y-0.11)*2.0);
@@ -173,6 +180,17 @@ public final class SeaShaderSource {
                     // ============================== End of Step 2""")
                 .replace("// ============================== End of Step 3", """
                     #ifdef FRIENDS_PROJECTED_SEA
+                    #if WATER_STYLE >= 2 && !defined PHYSICS_OCEAN_V3
+                    if(friendsUseSurface&&friendsSeaAppearance.z>=1.5) {
+                        vec2 nativeUV=0.08*(friendsDetailPoint+cameraPosition.xz+(friendsSeaFrame.y+cameraPosition.y-0.11)*2.0)
+                            *(float(WATER_SIZE_MULT)*0.01);
+                        vec2 nativeDetail=friendsNativeWaterDetail(gaux4,nativeUV,wind,friendsDetailFootprint,
+                            vec4(WATER_BUMP_MED,WATER_BUMP_SMALL,WATER_BUMP_BIG,WATER_BUMPINESS),
+                            friendsProjectedGain(friendsDetailPoint),fresnel);
+                        friendsOpticalDetail=0.18*friendsOpticalDetail+nativeDetail;
+                        friendsOpticalDetail*=min(1.0,0.22/max(length(friendsOpticalDetail),0.0001));
+                    }
+                    #endif
                     if (friendsUseSurface&&dot(friendsOpticalDetail,friendsOpticalDetail)>0.00000001) {
                         vec3 rippleNormal=normalize(mat3(gbufferModelView)*vec3(-friendsSurface.x-friendsOpticalDetail.x,1.0,-friendsSurface.y-friendsOpticalDetail.y));
                         if(dot(rippleNormal,normalM)<0.0)rippleNormal=-rippleNormal;
@@ -194,11 +212,6 @@ public final class SeaShaderSource {
                     #ifdef FRIENDS_PROJECTED_SEA
                     if(friendsUseSurface&&friendsHasReflectionDetail)
                         reflectMult*=1.0-0.08*smoothstep(0.025,0.19,length(friendsOpticalDetail));
-                    if(friendsUseSurface&&isEyeInWater!=1) {
-                        float foamCoverage=clamp(friendsSurface.z,0.0,1.0);
-                        color.rgb=mix(color.rgb,vec3(0.79,0.84,0.83),foamCoverage);
-                        reflectMult*=1.0-0.65*foamCoverage;
-                    }
                     #endif
                     // ============================== End of Step 4""");
         } catch (NoSuchAlgorithmException error) { throw new IllegalStateException(error); }

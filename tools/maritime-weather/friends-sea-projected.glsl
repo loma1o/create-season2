@@ -152,29 +152,23 @@ vec2 friendsFineRipple(vec2 p,float footprint) {
     float amplitude=0.075*min(1.0,abs(friendsWave0.w));
     return amplitude*keep*vec2(mix(b-a,d-c,u.y)*du.x,mix(c-a,d-b,u.x)*du.y);
 }
-float friendsSurfaceFoam(vec2 p,float footprint,vec4 shape,float gain) {
-    float limit=clamp(friendsSeaAppearance.x,0.0,1.0);
-    float keep=1.0-smoothstep(0.65,3.8,footprint);
-    float scale=max(0.02,abs(friendsWave0.w)+0.48*abs(friendsWave1.w)+0.58*abs(friendsWave2.w));
-    float storm=smoothstep(0.38,1.25,scale);
-    if(limit*keep*storm<=0.0)return 0.0;
-    float crest=smoothstep(0.27,0.65,shape.x/scale)*smoothstep(0.008,0.047,shape.w)*gain;
-    float shore=0.0;
+vec2 friendsMaterialPoint(vec3 rasterPosition) {
+    vec2 p=friendsSeaBase.xy;
+    float end=min(40.0,max(8.0,friendsSeaAppearance.y));
     float range=max(abs(p.x),abs(p.y));
-    if(range<42.0) {
-        vec3 edge=friendsProjectedShoreData(p);
-        float distance=edge.g*12.0;
-        float wet=smoothstep(0.75,1.0,edge.r);
-        float band=smoothstep(0.35,1.35,distance)*(1.0-smoothstep(2.4,4.6,distance));
-        float surge=smoothstep(-0.2,0.55,shape.x/scale);
-        shore=0.55*band*wet*surge*friendsProjectedRegion(p)*(1.0-smoothstep(28.0,42.0,range));
-    }
-    if(max(crest,shore)<=0.0)return 0.0;
-    vec2 drift=0.85*vec2(sin(friendsWaveClock.x),cos(friendsWaveClock.z));
-    float broad=friendsRippleNoise(p,footprint,16,0x7f4a7c15u,drift).x;
-    float flecks=friendsRippleNoise(p,footprint,64,0xd1b54a35u,-0.6*drift).x;
-    float patch=smoothstep(0.39,0.63,0.63*broad+0.37*flecks);
-    return clamp(max(crest,shore)*patch*storm*keep*limit,0.0,limit);
+    return mix(friendsPlanePoint(rasterPosition),p,1.0-smoothstep(end*0.55,end,range));
+}
+vec2 friendsNativeWaterDetail(sampler2D surfaceTexture,vec2 uv,vec2 drift,float footprint,
+                              vec4 bump,float gain,float fresnel) {
+    float mediumFade=1.0-smoothstep(0.35,2.2,footprint);
+    float smallFade=1.0-smoothstep(0.08,0.65,footprint);
+    float broadFade=1.0-smoothstep(1.0,5.0,footprint);
+    vec2 detail=vec2(0.0);
+    if(mediumFade>0.0)detail+=(texture2DLod(surfaceTexture,uv+drift,0.0).rg-0.5)*bump.x*mediumFade;
+    if(smallFade>0.0)detail+=(texture2DLod(surfaceTexture,uv*4.0-2.0*drift,0.0).rg-0.5)*bump.y*smallFade;
+    if(broadFade>0.0)detail+=(texture2DLod(surfaceTexture,uv*0.25-0.5*drift,0.0).rg-0.5)*bump.z*0.18*broadFade;
+    detail*=0.42*bump.w*(1.0-0.45*fresnel)*gain;
+    return detail*min(1.0,0.22/max(length(detail),0.0001));
 }
 vec4 friendsProjectedSurface(vec3 rasterPosition,out vec2 opticalRipple) {
     opticalRipple=vec2(0.0);
@@ -197,8 +191,7 @@ vec4 friendsProjectedSurface(vec3 rasterPosition,out vec2 opticalRipple) {
     vec4 shape=friendsProjectedHeight(p,footprint);
     gain=friendsProjectedGain(p);
     opticalRipple=friendsOpticalRipple(p,detailFootprint,gain);
-    return vec4((shape.yz+friendsFineRipple(p,footprint))*gain,
-        friendsSurfaceFoam(p,detailFootprint,shape,gain),friendsSeaBase.z);
+    return vec4((shape.yz+friendsFineRipple(p,footprint))*gain,0.0,friendsSeaBase.z);
 }
 vec4 friendsProjectedSurface(vec3 rasterPosition) {
     vec2 unused;return friendsProjectedSurface(rasterPosition,unused);
@@ -216,7 +209,6 @@ vec4 friendsGeometrySurface(vec3 rasterPosition,out vec2 ripple) {
     vec4 shape=friendsProjectedHeight(p,footprint);
     ripple=mix(ripple,friendsOpticalRipple(p,detailFootprint,gain),blend);
     projected.xy=mix(projected.xy,(shape.yz+friendsFineRipple(p,footprint))*gain,blend);
-    projected.z=mix(projected.z,friendsSurfaceFoam(p,detailFootprint,shape,gain),blend);
     return projected;
 }
 #endif

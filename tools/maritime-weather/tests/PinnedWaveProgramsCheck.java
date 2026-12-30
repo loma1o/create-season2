@@ -89,6 +89,13 @@ public class PinnedWaveProgramsCheck {
        Properties opts=new Properties();opts.setProperty("SHADER_STYLE","4");opts.setProperty("WATER_STYLE_DEFINE","3");opts.setProperty("WATER_REFLECT_QUALITY",Integer.toString(quality));
        pair(root,name,filename,true,name.startsWith("dh"),out,opts,"reflection"+quality);
       }
+      for(boolean high:new boolean[]{false,true}){
+       Properties opts=new Properties();opts.setProperty("SHADER_STYLE","4");opts.setProperty("WATER_STYLE_DEFINE","3");
+       opts.setProperty("WATER_BUMPINESS",high?"2.50":"0.05");opts.setProperty("WATER_BUMP_MED",high?"5.00":"0.05");
+       opts.setProperty("WATER_BUMP_SMALL",high?"5.00":"0.05");opts.setProperty("WATER_BUMP_BIG",high?"5.00":"0.05");
+       opts.setProperty("WATER_SIZE_MULT",high?"300":"25");opts.setProperty("WATER_SPEED_MULT",high?"5.00":"0.00");
+       pair(root,name,filename,true,name.startsWith("dh"),out,opts,high?"nativeHigh":"nativeLow");
+      }
       Path settings=pack.resolveSibling(filename+".txt");
       if(Files.exists(settings)) {
        Properties opts=new Properties();try(var in=Files.newInputStream(settings)){opts.load(in);}
