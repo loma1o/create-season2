@@ -16,9 +16,9 @@ public final class SeaVisualConfig {
                 .define("shaderWaves", true);
         CREST_FOAM = builder.comment("Maximum crest foam opacity. Zero disables crest foam; does not change physics.")
                 .defineInRange("crestFoam", 0.35, 0.0, 1.0);
-        PROJECTED_COAST_FADE = builder.comment("Experimental extended shore damping for Complementary.")
-                .define("projectedCoastFade", false);
-        PROJECTED_RIPPLE = builder.comment("Reflection-only small surface ripples for Complementary.")
+        PROJECTED_COAST_FADE = builder.comment("Smooth extended shore damping for Complementary.")
+                .define("projectedShoreDamping", true);
+        PROJECTED_RIPPLE = builder.comment("Wind ripples, rain rings and small specular details for Complementary.")
                 .define("projectedRipple", true);
         SPEC = builder.build();
     }

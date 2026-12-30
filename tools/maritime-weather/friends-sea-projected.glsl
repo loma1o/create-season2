@@ -2,6 +2,7 @@
 #define FRIENDS_PROJECTED_SEA
 uniform vec4 friendsSeaFrame, friendsSeaAppearance, friendsSeaRegion, friendsSeaPattern;
 uniform vec4 friendsWave0, friendsWave1, friendsWave2, friendsWave3, friendsWaveClock;
+uniform vec4 friendsSeaDetail;
 uniform sampler2D friendsShoreMap;
 
 vec2 friendsPacketHash(ivec2 cell,uint salt) {
@@ -109,6 +110,22 @@ vec3 friendsRippleNoise(vec2 p,float footprint,int divisions,uint salt,vec2 drif
     return vec3(mix(0.5,mix(mix(a,b,u.x),mix(c,d,u.x),u.y),keep),
         keep*vec2(mix(b-a,d-c,u.y)*du.x,mix(c-a,d-b,u.x)*du.y));
 }
+vec2 friendsRainRipple(vec2 p,float footprint) {
+    float keep=(1.0-smoothstep(0.08,0.28,footprint))*friendsSeaDetail.x;
+    if(keep<=0.0)return vec2(0.0);
+    vec2 grid=(p+friendsSeaPattern.zw)/2.0;
+    ivec2 cell=ivec2(floor(grid))+ivec2(friendsSeaPattern.xy)*32;
+    float phase=fract(friendsSeaDetail.y)+friendsPacketHash(cell,0xa511e9b3u).x;
+    float age=fract(phase);
+    uint cycle=uint((int(floor(friendsSeaDetail.y))+int(floor(phase)))&255);
+    vec2 random=friendsPacketHash(cell,0x68bc21ebu^cycle*0x9e3779b9u);
+    vec2 delta=(fract(grid)-0.5-(random-0.5)*0.20)*2.0;
+    float radius=length(delta);
+    float ring=radius-mix(0.05,0.64,age);
+    float band=1.0-smoothstep(0.025,0.12,abs(ring));
+    float life=smoothstep(0.03,0.15,age)*(1.0-smoothstep(0.62,0.98,age));
+    return 0.13*keep*life*band*cos(ring*32.0)*delta/max(radius,0.001);
+}
 vec2 friendsOpticalRipple(vec2 p,float footprint,float gain) {
     if(friendsSeaAppearance.z<1.5)return vec2(0.0);
     float strength=min(1.0,abs(friendsWave0.w));
@@ -116,7 +133,10 @@ vec2 friendsOpticalRipple(vec2 p,float footprint,float gain) {
         1.25*vec2(cos(friendsWaveClock.x),sin(friendsWaveClock.z)));
     vec3 fine=friendsRippleNoise(p,footprint,40,0x27d4eb2fu,
         0.65*vec2(sin(friendsWaveClock.y),cos(friendsWaveClock.w)));
-    vec2 ripple=(0.24+0.12*strength)*broad.yz+(0.075+0.065*strength)*fine.yz;
+    vec3 micro=friendsRippleNoise(p,footprint,80,0x165667b1u,
+        0.35*vec2(cos(friendsWaveClock.w),sin(friendsWaveClock.y)));
+    vec2 ripple=(0.25+0.13*strength)*broad.yz+(0.09+0.07*strength)*fine.yz
+        +(0.035+0.025*strength)*micro.yz+friendsRainRipple(p,footprint);
     ripple*=min(1.0,0.22/max(length(ripple),0.0001));
     return ripple*gain;
 }

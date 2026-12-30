@@ -26,6 +26,7 @@ public final class ProjectedSeaCheck {
         fill(255,255,region);
         value("friendsShoreMap",0);uniform("friendsSeaFrame",0,-9,0,0);uniform("friendsSeaAppearance",.35f,224,0,region==0?1f/3:1);
         uniform("friendsSeaRegion",0,0,-512,-512);uniform("friendsSeaPattern",0,0,0,0);uniform("friendsWaveClock",1.1f,2.2f,.37f,1.4f);
+        uniform("friendsSeaDetail",0,0,0,0);
         double[] wavelength={56,38,27,18},angle={15,205,75,140};
         for(int i=0;i<4;i++)uniform("friendsWave"+i,(float)(Math.cos(Math.toRadians(angle[i]))*2*Math.PI/wavelength[i]),(float)(Math.sin(Math.toRadians(angle[i]))*2*Math.PI/wavelength[i]),0,amplitude/(i+1));
     }
@@ -87,7 +88,7 @@ public final class ProjectedSeaCheck {
             fill(255,0,255);require(displaced(buffer,0,-9.11f,0)==0,"obstacle/ice anchor");
             setup(2.4f,255);
             float[] open=new float[13];for(int i=0;i<open.length;i++)open[i]=displaced(buffer,i,-9.11f,0);
-            uniform("friendsSeaAppearance",.35f,224,1,1);coast(0);float previous=0;
+            uniform("friendsSeaAppearance",.35f,224,3,1);coast(0);float previous=0;
             for(int i=0;i<open.length;i++){
                 float height=displaced(buffer,i,-9.11f,0);
                 require(lastShore>=previous-.0001f&&lastShore-previous<.17f,"gradual coast gain");
@@ -175,6 +176,7 @@ public final class ProjectedSeaCheck {
                     if(mode==3){vec2 ripple;vec4 macro=friendsProjectedSurface(rasterPosition,ripple);result=vec4(ripple,macro.xy);return;}
                     if(mode==4){vec2 ripple;vec4 macro=friendsGeometrySurface(rasterPosition,ripple);result=vec4(ripple,macro.xy);return;}
                     if(mode==5){vec2 ripple;vec4 macro=friendsGeometrySurface(rasterPosition,ripple);vec2 p=friendsSeaBase.xy;float gain=friendsProjectedGain(p);vec2 expected=(friendsProjectedHeight(p,1.0).yz+friendsFineRipple(p,1.0))*gain;result=vec4(macro.xy-expected,ripple-friendsOpticalRipple(p,0.02,gain));return;}
+                    if(mode==6){result=vec4(friendsRainRipple(point,0.02),friendsRainRipple(point,0.5));return;}
                     if(mode==0){result=friendsProjectedSurface(rasterPosition);return;}
                     float elevation=mode==0?-0.04-uv.y*0.78:uv.y*0.60-0.44;
                     vec3 ray=normalize(vec3((uv.x-0.5)*1.72,elevation,1));
@@ -202,7 +204,7 @@ public final class ProjectedSeaCheck {
             int candidate=program;
             String old;
             try(var jar=new java.util.zip.ZipFile(args.length>1?args[1]:"artifacts/friends-maritime-weather-1.4.6.jar");var in=jar.getInputStream(jar.getEntry("friends-sea-projected.glsl"))){old=new String(in.readAllBytes(),StandardCharsets.UTF_8);}
-            String oldFragment=fragment.replace(shared,old).replace("if(mode==3){vec2 ripple;vec4 macro=friendsProjectedSurface(rasterPosition,ripple);result=vec4(ripple,macro.xy);return;}","").replaceAll("(?m)^\\s*if\\(mode==[45]\\).*\\R","");
+            String oldFragment=fragment.replace(shared,old).replace("if(mode==3){vec2 ripple;vec4 macro=friendsProjectedSurface(rasterPosition,ripple);result=vec4(ripple,macro.xy);return;}","").replaceAll("(?m)^\\s*if\\(mode==[456]\\).*\\R","");
             v=compile(GL_VERTEX_SHADER,vertex);f=compile(GL_FRAGMENT_SHADER,oldFragment);int baseline=glCreateProgram();glAttachShader(baseline,v);glAttachShader(baseline,f);glLinkProgram(baseline);require(glGetProgrami(baseline,GL_LINK_STATUS)==GL_TRUE,glGetProgramInfoLog(baseline));glDeleteShader(v);glDeleteShader(f);
             for(float amp:new float[]{.12f,.8f,2.4f})for(int region:new int[]{0,255})for(boolean hasCoast:new boolean[]{false,true}){
                 program=baseline;setup(amp,region);if(hasCoast)coast(0,region);FloatBuffer oldPixels=render(0,0,WIDTH,HEIGHT);
@@ -224,6 +226,28 @@ public final class ProjectedSeaCheck {
                 uniform("friendsSeaAppearance",.35f,224,0,region==0?1f/3:1);FloatBuffer off=render(3,0,WIDTH,HEIGHT);for(int i=0;i<off.capacity();i+=4)if(off.get(i)!=0||off.get(i+1)!=0)throw new AssertionError("ripple off");
             }
             glDeleteProgram(baseline);program=candidate;meshBaselineCheck(shared,old);
+            setup(1.4f,255);uniform("friendsSeaAppearance",.35f,224,3,1);
+            uniform("friendsSeaDetail",1,12.25f,0,0);
+            FloatBuffer wet=render(3,0,WIDTH,HEIGHT),wetDh=render(3,1,WIDTH,HEIGHT);float rainDiff=0;
+            for(int i=0;i<wet.capacity();i++)rainDiff=Math.max(rainDiff,Math.abs(wet.get(i)-wetDh.get(i)));
+            require(rainDiff<.002f,"rain detail near/DH mismatch "+rainDiff);
+            int visibleDrops=0;
+            for(int i=0;i<240;i++){
+                float x=(i%20)*.093f,z=(i/20)*.177f;
+                glUniform2f(glGetUniformLocation(program,"point"),x,z);
+                uniform("friendsSeaDetail",1,12.25f,0,0);
+                FloatBuffer rain=render(6,0,1,1);
+                float magnitude=(float)Math.hypot(rain.get(0),rain.get(1));
+                require(magnitude<=.131f&&rain.get(2)==0&&rain.get(3)==0,"bounded antialiased rainfall");
+                if(magnitude>.01f)visibleDrops++;
+                uniform("friendsSeaDetail",0,12.25f,0,0);
+                FloatBuffer dry=render(6,0,1,1);
+                require(dry.get(0)==0&&dry.get(1)==0,"no rings in dry weather");
+                uniform("friendsSeaDetail",1,268.25f,0,0);
+                FloatBuffer wrapped=render(6,0,1,1);
+                require(Math.abs(wrapped.get(0)-rain.get(0))<.00001f&&Math.abs(wrapped.get(1)-rain.get(1))<.00001f,"rain clock wraps cleanly");
+            }
+            require(visibleDrops>5,"visible rain ring slopes");
             setup(1.4f,255);java.util.Random rng=new java.util.Random(43);
             for(int i=0;i<185;i++){float x=rng.nextFloat()*400-200,z=rng.nextFloat()*400-200;float[] a=field(x,z);float dx=(field(x+.02f,z)[0]-field(x-.02f,z)[0])/.04f;float dz=(field(x,z+.02f)[0]-field(x,z-.02f)[0])/.04f;require(Math.abs(dx-a[1])<.003f&&Math.abs(dz-a[2])<.003f,"wavelet derivative");}
             for(int i=-4;i<=4;i++){float[] a=field(i*32-.001f,15.1f),b=field(i*32+.001f,15.1f);require(Math.abs(a[0]-b[0])<.003f&&Math.abs(a[1]-b[1])<.003f&&Math.abs(a[2]-b[2])<.003f,"cell boundary");}

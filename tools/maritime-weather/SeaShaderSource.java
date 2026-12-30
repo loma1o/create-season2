@@ -186,9 +186,16 @@ public final class SeaShaderSource {
                 .replace("vec3 lightNormal = normalize(vec3(lightNormalP, 1.0) * tbnMatrix);", """
                     vec3 lightNormal = normalize(vec3(lightNormalP, 1.0) * tbnMatrix);
                     #ifdef FRIENDS_PROJECTED_SEA
-                    if (friendsUseSurface) lightNormal=normalM;
+                      if (friendsUseSurface) lightNormal=friendsHasReflectionDetail
+                          ? normalize(mix(normalM,friendsReflectionNormal,0.45)) : normalM;
                     #endif
-                    """);
+                      """)
+                .replace("// ============================== End of Step 4", """
+                    #ifdef FRIENDS_PROJECTED_SEA
+                    if(friendsUseSurface&&friendsHasReflectionDetail)
+                        reflectMult*=1.0-0.08*smoothstep(0.025,0.19,length(friendsOpticalDetail));
+                    #endif
+                    // ============================== End of Step 4""");
         } catch (NoSuchAlgorithmException error) { throw new IllegalStateException(error); }
     }
     public static String patchTerrain(String text) {

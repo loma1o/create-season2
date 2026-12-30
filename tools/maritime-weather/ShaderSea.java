@@ -24,6 +24,7 @@ public final class ShaderSea {
     private static final Vector4f waveClock = new Vector4f();
     private static final Vector4f region = new Vector4f();
     private static final Vector4f appearance = new Vector4f();
+    private static final Vector4f surfaceDetail = new Vector4f();
     private static String lastPack;
     private static int lastFlags = -1;
     private static OceanConditions ocean;
@@ -42,6 +43,7 @@ public final class ShaderSea {
     public static void clear() {
         replacing = false;
         frame.set(0, -1.0e9f, 0, 0);
+        surfaceDetail.zero();
         shore.reset();
         envelope.reset();
         ocean = null;
@@ -52,6 +54,7 @@ public final class ShaderSea {
         var perFrame = UniformUpdateFrequency.PER_FRAME;
         holder.uniform4f(perFrame, "friendsSeaFrame", () -> frame);
         holder.uniform4f(perFrame, "friendsSeaAppearance", () -> appearance);
+        holder.uniform4f(perFrame, "friendsSeaDetail", () -> surfaceDetail);
         holder.uniform4f(perFrame, "friendsSeaRegion", () -> region);
         holder.uniform4f(perFrame, "friendsSeaPattern", () -> pattern);
         holder.uniform4f(perFrame, "friendsWaveClock", () -> waveClock);
@@ -111,6 +114,15 @@ public final class ShaderSea {
         float meshEnd=Math.clamp((mc.options.getEffectiveRenderDistance()-2)*16.0f,16.0f,224.0f);
         float detail=(SeaVisualConfig.PROJECTED_COAST_FADE.get()?1:0)+(SeaVisualConfig.PROJECTED_RIPPLE.get()?2:0);
         appearance.set(SeaVisualConfig.CREST_FOAM.get().floatValue(),meshEnd,detail,envelope.region());
+        float rain = switch (LocalSea.currentWeather(level)) {
+            case DRIZZLE -> 0.35f;
+            case LIGHT_RAIN -> 0.65f;
+            case FREEZING_RAIN -> 0.5f;
+            case HEAVY_RAIN, HAIL, THUNDERSTORM -> 1.0f;
+            default -> 0.0f;
+        };
+        double dropClock=time*0.8;
+        surfaceDetail.set(rain,(float)(dropClock-Math.floor(dropClock/256.0)*256.0),0,0);
         int patternX=Math.floorDiv(bx,64),patternZ=Math.floorDiv(bz,64);
         pattern.set(patternX,patternZ,(float)(camera.x-patternX*64.0),(float)(camera.z-patternZ*64.0));
         // Keep coordinates and phases small even far from spawn. Shader vertices are camera-relative.

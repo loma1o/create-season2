@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "kitVersion": "1.2.1",
-  "baselinePackVersion": "0.8.18",
+  "baselinePackVersion": "0.8.19",
   "minecraft": "1.21.1",
   "neoforge": "21.1.268",
   "packUrl": "https://loma1o.github.io/create-season2/test/pack.toml",
