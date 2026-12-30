@@ -1,14 +1,12 @@
 package friends.controls;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import friends.controls.mixin.DefaultKeyAccess;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import net.minecraft.client.KeyMapping;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.Mod;
@@ -19,87 +17,114 @@ public final class ClientControls {
     private static final System.Logger LOG = System.getLogger("Create Friends Controls");
 
     private record Shortcut(InputConstants.Key key, KeyModifier modifier) {
-        static Shortcut parse(String value) {
-            int colon = value.indexOf(':');
-            if (colon < 0) return new Shortcut(InputConstants.getKey(value), KeyModifier.NONE);
-            return new Shortcut(InputConstants.getKey(value.substring(0, colon)),
-                    KeyModifier.valueOf(value.substring(colon + 1)));
+        static Shortcut current(KeyMapping mapping) {
+            return new Shortcut(mapping.getKey(), mapping.getKeyModifier());
+        }
+        static Shortcut declared(KeyMapping mapping) {
+            return new Shortcut(mapping.getDefaultKey(), mapping.getDefaultKeyModifier());
+        }
+        Shortcut effective() {
+            return new Shortcut(key, modifier.matches(key) ? KeyModifier.NONE : modifier);
+        }
+        String text() {
+            return key.getName() + (modifier == KeyModifier.NONE ? "" : ":" + modifier.name());
+        }
+        void apply(KeyMapping mapping) {
+            mapping.setKeyModifierAndCode(modifier, key);
         }
     }
 
-    private static String text(InputConstants.Key key, KeyModifier modifier) {
-        return key.getName() + (modifier == KeyModifier.NONE ? "" : ":" + modifier.name());
-    }
-
-    private static String current(KeyMapping mapping) {
-        return text(mapping.getKey(), mapping.getKeyModifier());
+    private static String context(KeyMapping mapping) {
+        var context = mapping.getKeyConflictContext();
+        if (context instanceof Enum<?> value) return value.getDeclaringClass().getName() + ":" + value.name();
+        return context == null ? "" : context.getClass().getName();
     }
 
     public static Pending install(Path options, KeyMapping[] keys) {
         try {
-            var profile = ControlProfile.load();
             var files = new ControlFiles(options);
-            var prior = files.savedKeys(profile.rules().keySet());
-            var installation = files.installation();
-            var original = new ArrayList<ControlProfile.Binding>();
-            for (KeyMapping k : keys) {
-                String id = k.getName();
-                original.add(new ControlProfile.Binding(id, text(k.getDefaultKey(), k.getDefaultKeyModifier()),
-                        current(k), prior.containsKey(id)));
+            if (files.applied() || keys.length == 0) return null;
+            var snapshot = files.snapshot();
+            var rows = new ArrayList<NativeDefaults.Binding>();
+            var previous = new ArrayList<Shortcut>();
+            var desired = new ArrayList<Shortcut>();
+            for (KeyMapping mapping : keys) {
+                var declared = Shortcut.declared(mapping);
+                var effective = declared.effective();
+                rows.add(new NativeDefaults.Binding(mapping.getName(), declared.text(), effective.text(),
+                        mapping.getCategory(), context(mapping)));
+                previous.add(Shortcut.current(mapping));
+                desired.add(effective);
             }
-            var plan = profile.decide(original, installation);
-            var codes = new HashMap<String, Shortcut>();
-            // Resolve every key before mutating anything. A typo cannot half-apply a layout.
-            for (String code : plan.defaults().values()) codes.computeIfAbsent(code, Shortcut::parse);
-            for (String code : plan.changes().values()) codes.computeIfAbsent(code, Shortcut::parse);
-            boolean confirmed = installation == ControlProfile.Installation.V3;
-            if (!confirmed) files.backup(prior, plan.changes().keySet());
-            for (KeyMapping k : keys) {
-                String id = k.getName();
-                Shortcut reset = codes.get(plan.defaults().get(id));
-                if (reset == null) continue;
-                if (!k.getDefaultKey().equals(reset.key()) || k.getDefaultKeyModifier() != reset.modifier()) {
-                    var access = (DefaultKeyAccess) (Object) k;
-                    access.friendsControls$setDefaultKey(reset.key());
-                    access.friendsControls$setDefaultModifier(reset.modifier());
+            var plan = NativeDefaults.plan(rows);
+            files.prepare(snapshot, plan.manifest());
+            int changed = 0;
+            try {
+                for (int i = 0; i < keys.length; i++) {
+                    if (!previous.get(i).equals(desired.get(i))) {
+                        desired.get(i).apply(keys[i]);
+                        changed++;
+                    }
                 }
-                Shortcut active = codes.get(plan.changes().get(id));
-                if (active != null) k.setKeyModifierAndCode(active.modifier(), active.key());
+                KeyMapping.resetMapping();
+                for (int i = 0; i < keys.length; i++) {
+                    if (!Shortcut.current(keys[i]).equals(desired.get(i))) throw new IOException("Native control did not reset: " + keys[i].getName());
+                }
+                if (snapshot.exists()) files.resetExisting(snapshot, plan.bindings());
+            } catch (IOException | RuntimeException error) {
+                restore(keys, previous, error);
+                throw error;
             }
-            DrivingKeys.install(profile, keys, plan.defaults().keySet());
-            if (!plan.changes().isEmpty()) KeyMapping.resetMapping();
-            LOG.log(System.Logger.Level.INFO, "Test controls: {0} registered, {1} reviewed, {2} updated",
-                    keys.length, plan.defaults().size(), plan.changes().size());
-            if (!plan.unexpected().isEmpty()) {
-                LOG.log(System.Logger.Level.WARNING, "Kept unexpected native controls: " + plan.unexpected());
+            LOG.log(System.Logger.Level.INFO, "Native controls V4: {0} registered mappings, {1} restored", keys.length, changed);
+            if (!plan.divergentIds().isEmpty()) {
+                LOG.log(System.Logger.Level.WARNING, "Duplicate key IDs use the last native value on disk: " + plan.divergentIds());
             }
-            return confirmed || plan.defaults().isEmpty() ? null : new Pending(files, plan.defaults().keySet());
+            // Existing files were rewritten and verified above. Only a genuinely new options file needs the native save path.
+            return snapshot.exists() ? null : new Pending(files, plan.bindings());
         } catch (IOException | RuntimeException error) {
-            LOG.log(System.Logger.Level.WARNING, "Could not apply the Test keyboard profile", error);
+            LOG.log(System.Logger.Level.WARNING, "Could not restore native controls V4", error);
             return null;
+        } finally {
+            installContexts(keys);
         }
     }
 
-    // Only the game writes options.txt. A failed or interrupted first save must not
-    // cause the next launch to mistake unmodified upstream keys for custom choices.
+    private static void restore(KeyMapping[] keys, List<Shortcut> before, Exception error) {
+        try {
+            for (int i = 0; i < keys.length; i++) {
+                if (!Shortcut.current(keys[i]).equals(before.get(i))) before.get(i).apply(keys[i]);
+            }
+            KeyMapping.resetMapping();
+        } catch (RuntimeException restoreError) {
+            error.addSuppressed(restoreError);
+        }
+    }
+
+    private static void installContexts(KeyMapping[] keys) {
+        try {
+            var profile = ControlProfile.load();
+            var reviewed = new HashSet<String>();
+            for (KeyMapping key : keys) if (profile.rules().containsKey(key.getName())) reviewed.add(key.getName());
+            DrivingKeys.install(profile, keys, reviewed);
+        } catch (IOException | RuntimeException error) {
+            LOG.log(System.Logger.Level.WARNING, "Could not apply the control contexts", error);
+        }
+    }
+
     public static final class Pending {
         private final ControlFiles files;
-        private final Set<String> ids;
+        private final Map<String, String> expected;
 
-        private Pending(ControlFiles files, Set<String> ids) {
+        private Pending(ControlFiles files, Map<String, String> expected) {
             this.files = files;
-            this.ids = Set.copyOf(ids);
+            this.expected = Map.copyOf(expected);
         }
 
-        public boolean recordIfSaved(KeyMapping[] keys) {
-            Map<String, String> expected = new LinkedHashMap<>();
-            for (KeyMapping k : keys) {
-                if (ids.contains(k.getName())) expected.put(k.getName(), current(k));
-            }
+        public boolean recordIfSaved() {
             try {
-                return expected.size() == ids.size() && files.markIfSaved(expected);
+                return files.markIfSaved(expected);
             } catch (IOException | RuntimeException error) {
-                LOG.log(System.Logger.Level.WARNING, "Could not confirm the first controls save", error);
+                LOG.log(System.Logger.Level.WARNING, "Could not confirm the first native controls save", error);
                 return false;
             }
         }

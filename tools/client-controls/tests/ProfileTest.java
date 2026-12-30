@@ -109,28 +109,79 @@ public final class ProfileTest {
                 NEW).unexpected().contains("key.appleseed.diet");
         var game = Files.createDirectories(Path.of(args[0]));
         var files = new ControlFiles(game.resolve("options.txt"));
-        assert files.savedKeys(rules.keySet()).isEmpty() && files.installation() == NEW;
-        String original = "lang:ru_ru\r\nlastServer:test.invalid\r\nkey_key.appleseed.diet:key.keyboard.b\r\n"
-                + "key_key.unrelated:key.keyboard.o\r\nkey_key.custom:key.mouse.4:ALT\r\n";
+        assert !files.applied() && !files.snapshot().exists();
+        String original = "lang:ru_ru\r\nlastServer:test.invalid\r\nkey_key.appleseed.diet:key.keyboard.unknown\r\n"
+                + "key_key.unrelated:key.keyboard.o\nkey_key.custom:key.mouse.4:ALT\r\nunknownModOption:keep:me\n"
+                + "key_key.duplicate:key.keyboard.b\r\nkey_key.duplicate:key.keyboard.c\nfullscreen:false";
         Files.writeString(files.options(), original);
-        var saved = files.savedKeys(Set.of("key.appleseed.diet","key.custom"));
-        assert saved.size() == 2 && saved.get("key.custom").equals("key.mouse.4:ALT");
-        files.backup(saved, desired.keySet());
-        files.backup(Map.of("key.appleseed.diet", key("o")), desired.keySet());
-        assert Files.readAllLines(files.folder().resolve("controls-v3.before.txt"))
-                .equals(List.of("key_key.appleseed.diet:key.keyboard.b"));
-        assert original.equals(Files.readString(files.options()));
-        assert !files.markIfSaved(Map.of("key.appleseed.diet", key("f7"))) && files.installation() == NEW;
-        Files.writeString(files.folder().resolve("controls-v1.applied"), "applied");
+        Files.createDirectories(files.folder());
         Files.writeString(files.folder().resolve("controls-v1.before.txt"), "keep");
-        assert files.installation() == V1;
-        assert !files.markIfSaved(Map.of("key.appleseed.diet", key("f7"))) && files.installation() == V1;
-        Files.writeString(files.folder().resolve("controls-v2.applied"), "applied");
-        assert files.installation() == V2;
-        assert files.markIfSaved(saved) && files.installation() == V3;
+        Files.writeString(files.folder().resolve("controls-v3.applied"), "applied\n");
+        var bindings = List.of(
+                new NativeDefaults.Binding("key.appleseed.diet",key("b"),key("b"),"diet","IN_GAME"),
+                new NativeDefaults.Binding("key.unrelated",key("unknown"),key("unknown"),"misc","UNIVERSAL"),
+                new NativeDefaults.Binding("key.custom","key.mouse.4:SHIFT","key.mouse.4:SHIFT","misc","custom.Context"),
+                new NativeDefaults.Binding("key.new_mod",key("r"),key("r"),"new","UNIVERSAL"),
+                new NativeDefaults.Binding("key.duplicate",key("x"),key("x"),"misc","IN_GAME"),
+                new NativeDefaults.Binding("key.duplicate",key("y"),key("y"),"misc","IN_GAME"));
+        var plan = NativeDefaults.plan(bindings);
+        assert plan.bindings().size() == 5 && plan.divergentIds().equals(Set.of("key.duplicate"));
+        assert plan.bindings().get("key.appleseed.diet").equals(key("b"));
+        assert plan.bindings().get("key.unrelated").equals(NONE);
+        assert plan.bindings().get("key.new_mod").equals(key("r"));
+        assert plan.bindings().get("key.duplicate").equals(key("y"));
+        assert plan.manifest().startsWith("id\tdefault\tcategory\tcontext\tserialized\n");
+        assert plan.manifest().contains("key.custom\tkey.mouse.4:SHIFT\tmisc\tcustom.Context\tkey.mouse.4:SHIFT\n");
+        var snapshot = files.snapshot();
+        files.prepare(snapshot, plan.manifest());
+        assert Files.readString(files.folder().resolve("controls-v4.before.txt")).equals(
+                "key_key.appleseed.diet:key.keyboard.unknown\r\nkey_key.unrelated:key.keyboard.o\nkey_key.custom:key.mouse.4:ALT\r\n"
+                + "key_key.duplicate:key.keyboard.b\r\nkey_key.duplicate:key.keyboard.c\n");
+        assert Files.readString(files.folder().resolve("controls-v4.defaults.tsv")).equals(plan.manifest());
+        files.prepare(new ControlFiles.Snapshot(true,"key_key.changed:key.keyboard.p\n"), "different");
+        assert Files.readString(files.folder().resolve("controls-v4.defaults.tsv")).equals(plan.manifest());
+        assert Files.readString(files.options()).equals(original);
+        assert !files.markIfSaved(plan.bindings()) && !files.applied();
+        files.resetExisting(snapshot, plan.bindings());
+        String rewritten = "lang:ru_ru\r\nlastServer:test.invalid\r\nkey_key.appleseed.diet:key.keyboard.b\r\n"
+                + "key_key.unrelated:key.keyboard.unknown\nkey_key.custom:key.mouse.4:SHIFT\r\nunknownModOption:keep:me\n"
+                + "key_key.duplicate:key.keyboard.y\r\nkey_key.duplicate:key.keyboard.y\nfullscreen:false\r\nkey_key.new_mod:key.keyboard.r\r\n";
+        assert Files.readString(files.options()).equals(rewritten);
+        assert files.applied();
         assert Files.readString(files.folder().resolve("controls-v1.before.txt")).equals("keep");
+        assert Files.readString(files.folder().resolve("controls-v3.applied")).equals("applied\n");
+        assert ControlFiles.savedKeys(rewritten,plan.bindings().keySet()).equals(plan.bindings());
+        String changedByPlayer = rewritten.replace("key_key.new_mod:key.keyboard.r", "key_key.new_mod:key.keyboard.t");
+        Files.writeString(files.options(), changedByPlayer);
+        // The marker is independent of later edits, so a confirmed migration must not run again.
+        assert files.applied() && !files.markIfSaved(plan.bindings());
+        files.resetExisting(files.snapshot(),plan.bindings());
+        assert Files.readString(files.options()).equals(changedByPlayer);
+        assert ControlFiles.rewrite("lang:ru_ru\nkey_key.stale:key.keyboard.a\n",Map.of("key.new",key("b")))
+                .equals("lang:ru_ru\nkey_key.stale:key.keyboard.a\nkey_key.new:key.keyboard.b\n");
+
+        var fresh = new ControlFiles(game.resolve("fresh/options.txt"));
+        Files.createDirectories(fresh.options().getParent());
+        fresh.prepare(fresh.snapshot(), plan.manifest());
+        assert Files.size(fresh.folder().resolve("controls-v4.before.txt")) == 0;
+        assert !fresh.markIfSaved(plan.bindings()) && !fresh.applied();
+        Files.writeString(fresh.options(), ControlFiles.rewrite("version:3955\n",plan.bindings()));
+        assert fresh.markIfSaved(plan.bindings()) && fresh.applied();
+        assert Files.readString(fresh.options()).startsWith("version:3955\n");
+
+        var interrupted = new ControlFiles(game.resolve("interrupted/options.txt"));
+        Files.createDirectories(interrupted.options().getParent());
+        Files.writeString(interrupted.options(), original);
+        var oldSnapshot = interrupted.snapshot();
+        interrupted.prepare(oldSnapshot,plan.manifest());
+        Files.writeString(interrupted.options(),original+"\nlang:other\n");
+        boolean refused=false;
+        try { interrupted.resetExisting(oldSnapshot,plan.bindings()); } catch (java.io.IOException expected) { refused=true; }
+        assert refused && !interrupted.applied();
+        assert Files.readString(interrupted.options()).equals(original+"\nlang:other\n");
+        System.out.println("PASS native V4: all registered IDs, duplicate serialization, raw key-only backup, atomic key-only write, verified marker, preserved non-key lines and post-reset edits");
         long off = desired.values().stream().filter(NONE::equals).count();
-        System.out.printf("PASS  %d rows, %d changed, %d unbound. World groups %d -> %d (%d actions). "
+        System.out.printf("PASS historical V3 table retained only for contexts: %d rows, %d changed, %d unbound. World groups %d -> %d (%d actions). "
                         + "All shared inputs %d -> %d.%n", rules.size(), desired.size(), off, duplicates(world),
                 duplicates(future), future.size(), duplicates(old), duplicates(next));
     }
