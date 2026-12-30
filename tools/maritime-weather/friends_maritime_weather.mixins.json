@@ -184,7 +184,8 @@
     "DimensionWeatherVisualMotesMixin",
     "DimensionWeatherVisualNetherOverlayMixin",
     "DimensionWeatherVisualEndOverlayMixin",
-    "DimensionWeatherVisualPetalsMixin"
+    "DimensionWeatherVisualPetalsMixin",
+    "DimensionWeatherVisualEndMistMixin"
   ],
   "injectors": {
     "defaultRequire": 1

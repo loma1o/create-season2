@@ -108,6 +108,11 @@ public class DimensionWeatherVisualCheck {
             overlay(jar,"ash_particles.AshOverlay","AWTime","Intensity");
             overlay(jar,"brimstone_particles.BrimstoneOverlay","AWTime","Intensity");
             overlay(jar,"void_storm.VoidStormOverlay","Intensity","Surge");
+            MethodNode mist=method(jar,"ground_fog.GroundFogParticle","tick");
+            int baseAlpha=0;
+            for(AbstractInsnNode insn:mist.instructions)
+                if(insn instanceof FieldInsnNode f&&f.getOpcode()==Opcodes.GETFIELD&&f.name.equals("baseAlpha")&&f.desc.equals("F"))baseAlpha++;
+            check(baseAlpha==1,"End ground fog alpha hook");
         }
         for(boolean lava:new boolean[]{true,false})for(double wind:new double[]{0,0.5,1.4,2.4})
             for(double roof:lava?new double[]{8,14,1000}:new double[]{1000}) {
@@ -119,6 +124,9 @@ public class DimensionWeatherVisualCheck {
         check(DimensionWeatherVisual.budget(75,true,96)==50,"reduced particle budget");
         check(DimensionWeatherVisual.brimstoneCount(48)==60&&DimensionWeatherVisual.ashCount(96)==120,"bounded ash and brimstone");
         check(DimensionWeatherVisual.overlay(1.0f)==0.55f&&DimensionWeatherVisual.voidOverlay(1.0f)==0.7f,"overlay strengths");
+        check(Math.abs(DimensionWeatherVisual.endMistAlpha(0.35f,true)-0.42f)<1e-6f,"End mist alpha raised 20 percent");
+        check(DimensionWeatherVisual.endMistAlpha(0.35f,false)==0.35f&&DimensionWeatherVisual.endMistAlpha(0.0f,true)==0.0f,"other dimensions and zero unchanged");
+        check(DimensionWeatherVisual.endMistAlpha(0.8f,true)==0.85f&&DimensionWeatherVisual.endMistAlpha(0.9f,true)==0.9f,"bounded and preserves high custom values");
         check(DimensionWeatherVisual.compensationScale(100,0,22,true)*100<=36.00001,"offset cap");
         System.out.println("PASS: pinned hooks, density model, reduced and bounded budgets");
     }

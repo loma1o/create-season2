@@ -46,4 +46,7 @@ public final class DimensionWeatherVisual {
 
     public static float overlay(float intensity) { return intensity * 0.55f; }
     public static float voidOverlay(float intensity) { return intensity * 0.70f; }
+    public static float endMistAlpha(float alpha, boolean end) {
+        return end && alpha < 0.85f ? Math.min(0.85f, alpha * 1.20f) : alpha;
+    }
 }

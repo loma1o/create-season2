@@ -10,12 +10,14 @@ import net.antopfr.advancedweather.weather.effect.types.ash_particles.AshParticl
 import net.antopfr.advancedweather.weather.effect.types.brimstone_particles.BrimstoneOverlay;
 import net.antopfr.advancedweather.weather.effect.types.brimstone_particles.BrimstoneParticleHandler;
 import net.antopfr.advancedweather.weather.effect.types.chorus_petals.ChorusPetalHandler;
+import net.antopfr.advancedweather.weather.effect.types.ground_fog.GroundFogParticle;
 import net.antopfr.advancedweather.weather.effect.types.lava_rain.LavaRainHandler;
 import net.antopfr.advancedweather.weather.effect.types.lava_rain.LavaRainSky;
 import net.antopfr.advancedweather.weather.effect.types.void_rain.VoidRainHandler;
 import net.antopfr.advancedweather.weather.effect.types.void_storm.VoidStormHandler;
 import net.antopfr.advancedweather.weather.effect.types.void_storm.VoidStormOverlay;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.world.phys.Vec3;
@@ -124,4 +126,14 @@ abstract class DimensionWeatherVisualEndOverlayMixin {
 abstract class DimensionWeatherVisualPetalsMixin {
     @ModifyConstant(method="onClientTick",constant=@Constant(floatValue=10.0f),require=1,allow=1)
     private static float friends$count(float count) { return 12.5f; }
+}
+
+@Mixin(value=GroundFogParticle.class,remap=false)
+abstract class DimensionWeatherVisualEndMistMixin {
+    @ModifyExpressionValue(method="tick",at=@At(value="FIELD",
+        target="Lnet/antopfr/advancedweather/weather/effect/types/ground_fog/GroundFogParticle;baseAlpha:F"),require=1,allow=1)
+    private float friends$endMist(float alpha) {
+        ClientLevel level=Minecraft.getInstance().level;
+        return DimensionWeatherVisual.endMistAlpha(alpha,level!=null&&level.dimension().equals(Level.END));
+    }
 }
