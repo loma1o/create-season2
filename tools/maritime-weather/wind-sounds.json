@@ -31,5 +31,38 @@
         "stream": true
       }
     ]
+  },
+  "bizarre_wind": {
+    "replace": true,
+    "subtitle": "subtitles.advancedweather.bizarre_wind",
+    "sounds": [
+      {
+        "name": "advancedweather:bizarre_wind",
+        "volume": 0.05,
+        "stream": true
+      }
+    ]
+  },
+  "hellfire": {
+    "replace": true,
+    "subtitle": "subtitles.advancedweather.hellfire",
+    "sounds": [
+      {
+        "name": "advancedweather:hellfire",
+        "volume": 0.07,
+        "stream": true
+      }
+    ]
+  },
+  "enderstorm": {
+    "replace": true,
+    "subtitle": "subtitles.advancedweather.enderstorm",
+    "sounds": [
+      {
+        "name": "advancedweather:enderstorm",
+        "volume": 0.06,
+        "stream": true
+      }
+    ]
   }
 }
