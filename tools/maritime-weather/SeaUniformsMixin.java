@@ -24,6 +24,7 @@ abstract class SeaUniformsMixin {
     @Inject(method = "generalCommonUniforms", at = @At("TAIL"))
     private static void friends$uniforms(UniformHolder holder, FrameUpdateNotifier frames, PackDirectives pack, CallbackInfo ci) {
         ShaderSea.register(holder);
+        friends.maritime.DhReadyMask.register(holder);
         holder.uniform1f(UniformUpdateFrequency.PER_TICK,"friendsStormLight",(FloatSupplier)()->{
             var level=Minecraft.getInstance().level;
             if(level==null || level.dimension()!=Level.OVERWORLD)return 0f;

@@ -15,6 +15,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class SeaSamplerMixin {
     @Inject(method = "addNoiseSampler", at = @At("TAIL"))
     private static void friends$sampler(SamplerHolder holder, TextureAccess noise, CallbackInfo ci) {
+        if (holder.hasSampler("friendsDhReadyMap")) {
+            holder.addDynamicSampler(friends.maritime.DhReadyMask::textureId, "friendsDhReadyMap");
+        }
         if (holder.hasSampler("friendsShoreMap")) {
             holder.addDynamicSampler(ShaderSea::textureId, "friendsShoreMap");
         }

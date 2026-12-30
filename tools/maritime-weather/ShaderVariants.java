@@ -15,6 +15,7 @@ public final class ShaderVariants {
 
     public static boolean active(String pack) {
         if(MakeupSea.PACK.equals(pack))return MakeupSea.active();
+        if(PhotonSea.PACK.equals(pack))return PhotonSea.active();
         return pack != null && ready.contains(pack);
     }
 
@@ -182,6 +183,12 @@ public final class ShaderVariants {
         try {
             String makeup=MakeupSea.patch(key,source);
             if(makeup!=null)return makeup;
+            String photon=PhotonSea.patch(path,key,source);
+            if(photon!=null) {
+                if(key.equals("program/dh_water.fsh") && !photon.equals(source))
+                    return DhTerrainMaskSource.insert(photon,"// Encode gbuffer data","scene_pos+cameraPosition");
+                return photon;
+            }
         } catch(IOException | NoSuchAlgorithmException ignored) {
             return source;
         }
@@ -237,6 +244,8 @@ public final class ShaderVariants {
                 return solsticeWater(source, true);
             if (key.equals("program/dh_water.fsh") && digest.equals("ffdd79d8236b11d480d5182e10171e1e610925fea799f7fa1b8222d9dac549c5"))
                 return solsticeOptics(source);
+            if (key.equals("program/dh_terrain.fsh") && digest.equals("66657c1423a72a99047e3061b0131510f23a3a3db8d476e0b88300c11dd90ac7"))
+                return DhTerrainMaskSource.insert(source, "vec3 absolutePosition =", "worldPosV+cameraPosition");
             if (!expected.equals(digest)) return source;
             return switch (key) {
                 case "lib/colors/lightAndAmbientColors.glsl" -> storm(source)
@@ -304,28 +313,13 @@ public final class ShaderVariants {
                 case "programs/final.glsl" -> mist(source,"texCoord","gl_FragColor.rgb = color;","gl_FragColor.rgb = friendsMist(color, texCoord);");
                 case "common/final_fragment.glsl" -> mist(source,"texcoord","gl_FragData[0] = vec4(blockColor,","gl_FragData[0] = vec4(friendsMist(blockColor, texcoord),");
                 case "program/final.fsh" -> mist(source,"uv","fragment_color = dither_8bit(fragment_color,","fragment_color = dither_8bit(friendsMist(fragment_color, uv),");
-                case "program/gbuffers_all_translucent.vsh" -> photonPair(path,true) ? photonVertex(source) : source;
-                case "program/gbuffers_all_translucent.fsh" -> photonPair(path,false) ? photonFragment(source) : source;
-                case "include/misc/distant_water.glsl" -> source.replace("if (flat_normal.y > eps) {", """
-                    #ifdef WORLD_OVERWORLD
-                    if (flat_normal.y > eps && abs(position_world.y - 144.0) > 6.0) {
-                    #else
-                    if (flat_normal.y > eps) {
-                    #endif
-                    """);
-                case "program/dh_water.vsh" -> inject(source,"defined WORLD_OVERWORLD",true,"photon_v1.4.zip",
-                    "vec4 clip_pos = dhProjection", """
-                    if (is_water == 1u && friendsMoveSea(scene_pos,light_levels.y)) {
-                        pos = transform(gbufferModelView,scene_pos);
-                        if (normal.y > 0.9)
-                            normal = normalize(vec3(-friendsSeaSurface.x, 1.0, -friendsSeaSurface.y));
-                    }
-                    """);
-                case "program/dh_terrain.glsl" -> complementaryFade(source);
-                // Remove the radial mask, keeping the native full-resolution depth checks.
-                case "common/solid_dh_blocks_fragment.glsl" ->
-                    removeBand(source, "// Avoid render unnecessary DH", "vec4 blockColor = tintColor;");
-                case "programs/dh_terrain.glsl" -> solasFade(source);
+                case "program/gbuffers_all_translucent.vsh" -> source;
+                case "program/gbuffers_all_translucent.fsh" -> source;
+                case "include/misc/distant_water.glsl", "program/dh_water.vsh" -> source;
+                case "program/dh_terrain.glsl" -> DhTerrainMaskSource.insert(complementaryFade(source), "float lengthCylinder =", "playerPosAlt+cameraPosition");
+                // Keep LODs in missing sections, clip only where the actual section is ready.
+                case "common/solid_dh_blocks_fragment.glsl" -> DhTerrainMaskSource.insert(removeBand(source, "// Avoid render unnecessary DH", "vec4 blockColor = tintColor;"), "vec4 blockColor = tintColor;", "position.xyz+cameraPosition");
+                case "programs/dh_terrain.glsl" -> DhTerrainMaskSource.insert(solasFade(source), "vec3 noisePos = (worldPos", "worldPos+cameraPosition");
                 case "programs/gbuffers_water.glsl", "programs/dh_water.glsl" -> inject(
                     key.endsWith("/dh_water.glsl") ? solasFade(source).replace("uniform sampler2D texture, noisetex;", "uniform sampler2D gtexture, noisetex;") : source,
                     "defined OVERWORLD && !defined GBUFFERS_WATER_COLORWHEEL",key.endsWith("/dh_water.glsl"),
@@ -360,16 +354,8 @@ public final class ShaderVariants {
                         float shoreWeight = 1.0 - smoothstep(4.0, 22.0, abs(world_pos.y - 144.0));
                         density.y *= mix(4.0 * sqr(noise), 0.72 + 0.56 * noise, shoreWeight);
                         """);
-                case "program/dh_terrain.fsh" ->
-                    removeBand(source, "// Overdraw fade", "#ifdef NOISE_ON_DH_TERRAIN");
-                // Photon's water used to return before checking the native depth.
-                // Don't shade the same nearby ocean twice when LODs overlap it.
-                case "program/dh_water.fsh" -> removeBand(source, "// Overdraw fade", "// Encode gbuffer data")
-                    .replace("float back_depth_mc = texelFetch(depthtex0, ivec2(gl_FragCoord.xy), 0).x;", "")
-                    .replace("// Encode gbuffer data", """
-                        float back_depth_mc = texelFetch(depthtex0, ivec2(gl_FragCoord.xy), 0).x;
-                        if (is_water == 1u && back_depth_mc < 1.0) discard;
-                        // Encode gbuffer data""");
+                case "program/dh_terrain.fsh" -> DhTerrainMaskSource.insert(removeBand(source, "// Overdraw fade", "#ifdef NOISE_ON_DH_TERRAIN"), "// Friends: native depth only", "scene_pos+cameraPosition");
+                case "program/dh_water.fsh" -> source;
                 case "settings.glsl" -> source
                     // Photon multiplies world-space height by this scale. Keep
                     // the native 1200 m layer clear of our raised Y=144 sea.

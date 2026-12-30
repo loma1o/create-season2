@@ -10,13 +10,11 @@
   "windSpreadsFire": false,
   "droughtDriesFarmland": false,
   "denseFogSpawnsMonsters": false,
-  "enableNetherWeather": false,
-  "enableEndWeather": false,
+  "enableNetherWeather": true,
+  "enableEndWeather": true,
   "disabledDimensions": [
     "northstar:*",
-    "create_abyss:*",
-    "minecraft:the_nether",
-    "minecraft:the_end"
+    "create_abyss:*"
   ],
   "archiveForecastHorizonTicks": 3600
 }

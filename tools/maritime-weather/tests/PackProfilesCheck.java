@@ -32,14 +32,15 @@ public final class PackProfilesCheck {
                 String raw=new String(zip.getInputStream(zip.getEntry(name)).readAllBytes(),StandardCharsets.UTF_8);
                 boolean sea=i==0 && water;
                 String result=sea?SeaShaderSource.patchDistant(raw):ShaderVariants.patch(Path.of(name),raw);
-                if(!result.contains("// Friends: native depth only") || (water && i!=1 && !result.contains("friendsMoveSea("))
+                if(!water && (!result.contains("friendsDhSectionReady(") || !result.contains("// Friends: native depth only"))) throw new AssertionError("Terrain ready mask missing: "+name);
+                if(water && ((i==1 ? !result.contains("friendsManaged") : !result.contains("// Friends: native depth only")) || (i!=1 && !result.contains("friendsMoveSea("))
                         || result.contains("visibleDistance < dhNearPlane") || result.contains("if (viewLength < minDist)")
                         || result.contains("smoothstep(far * 0.4, far * 0.6, lengthCylinder)")
-                        || water && !result.contains(switch (i) {
+                        || !result.contains(switch (i) {
                             case 0 -> "texture2D(depthtex0, screenPos.xy).r < 1.0";
                             case 1 -> "if(linearDepth < 0.9999)";
                             default -> "if (opaqueDepth < 1.0)";
-                        })) throw new AssertionError(name);
+                        }))) throw new AssertionError(name);
                 String custom=raw+"//modified";
                 if(!(sea?SeaShaderSource.patchDistant(custom):ShaderVariants.patch(Path.of(name),custom)).equals(custom))
                     throw new AssertionError("custom "+name);
@@ -82,20 +83,25 @@ public final class PackProfilesCheck {
                     Path fragment = folder.resolve("gbuffers_all_translucent.fsh");
                     String vs = ShaderVariants.patch(vertex, java.nio.file.Files.readString(vertex));
                     String fsSource = ShaderVariants.patch(fragment, java.nio.file.Files.readString(fragment));
-                    if (!vs.contains("out vec3 friendsPhotonWave;") || !vs.contains("if (!friendsMoved)")
-                            || !fsSource.contains("in vec3 friendsPhotonWave;")
-                            || !fsSource.contains("if (friendsPhotonWave.z > 0.5")
-                            || vs.indexOf("bool friendsMoved") > vs.indexOf("position_scene = animate_vertex("))
-                        throw new AssertionError("Photon water mesh and lighting");
+                    if (!vs.contains("friendsMoveSea(position_scene") || !fsSource.contains("friendsPhotonNormal(position_scene"))
+                        throw new AssertionError("Photon projected water mesh and lighting");
                     Path helper = fs.getPath("/shaders/include/misc/distant_water.glsl");
-                    if (!ShaderVariants.patch(helper, java.nio.file.Files.readString(helper)).contains("abs(position_world.y - 144.0) > 6.0"))
+                    if (!ShaderVariants.patch(helper, java.nio.file.Files.readString(helper)).contains("friendsPhotonNormal(position_world-cameraPosition"))
                         throw new AssertionError("Photon distant lighting");
+                    Path dhWater=folder.resolve("dh_water.fsh");
+                    String waterSource=ShaderVariants.patch(dhWater,java.nio.file.Files.readString(dhWater));
+                    if (!waterSource.contains("friendsDhSectionReady(") || !waterSource.contains("float back_depth_mc") || waterSource.contains("// Overdraw fade"))
+                        throw new AssertionError("Photon DH water depth/ready mask");
                 }
-                for(String part:List.of("program/dh_water.fsh","program/dh_terrain.fsh",
+                for(String part:List.of("program/dh_terrain.fsh",
                     "include/fog/overworld/constants.glsl","include/fog/overworld/raymarched.glsl")){
                     String entry="shaders/"+part;
                     String input=new String(zip.getInputStream(zip.getEntry(entry)).readAllBytes(),StandardCharsets.UTF_8);
                     String patched=ShaderVariants.patch(Path.of(entry),input);
+                    if(part.equals("program/dh_terrain.fsh")) {
+                        if(!patched.contains("friendsDhSectionReady(") || patched.contains("dh_fade_end_distance")) throw new AssertionError("Photon terrain ready mask");
+                        continue;
+                    }
                     if(part.startsWith("program/") ?
                         !patched.contains("// Friends: native depth only") || patched.contains("dh_fade_end_distance")
                         || part.contains("water") && (!patched.contains("is_water == 1u && back_depth_mc < 1.0")
@@ -216,7 +222,8 @@ public final class PackProfilesCheck {
                 String raw = new String(zip.getInputStream(zip.getEntry(fileName)).readAllBytes(), StandardCharsets.UTF_8);
                 String result = ShaderVariants.patch(Path.of(fileName), raw);
                 if (result.contains("dh_fade_") || result.contains("viewLength < minDist")
-                        || fileName.contains("water") && !result.contains("nativePosition.z >= viewPosV.z"))
+                        || fileName.contains("water") && !result.contains("nativePosition.z >= viewPosV.z")
+                        || fileName.contains("terrain") && !result.contains("friendsDhSectionReady("))
                     throw new AssertionError(fileName);
             }
             if (!ShaderVariants.active("Solstice-v3.1.zip")) throw new AssertionError("Solstice overlay");

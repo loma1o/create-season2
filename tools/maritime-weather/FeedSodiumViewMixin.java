@@ -23,4 +23,11 @@ abstract class FeedSodiumViewMixin {
             ci.cancel();
         }
     }
+
+    @Inject(method = "setupTerrain", at = @At("TAIL"))
+    private void friends$dhMask(Camera camera, Viewport viewport, boolean spectator, boolean immediate, CallbackInfo ci) {
+        if (renderSectionManager != null && !CameraFeedPass.active())
+            friends.maritime.DhReadyMask.update(camera,((FeedTerrainAccess)renderSectionManager).friends$sections(),
+                    ((FeedTerrainAccess)renderSectionManager).friends$lastVisibleFrame());
+    }
 }

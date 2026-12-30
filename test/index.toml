@@ -18,7 +18,7 @@ hash = "13fd35096327ff5167186bc9ca632733186e618630e1f7f6571ef077213f0562"
 
 [[files]]
 file = "config/advancedweather-common.json"
-hash = "c7aab2d4fac6876c9a5ed477dc351af1c17cedbd0e58e4f096d0324098a48409"
+hash = "b9fabd541dc404c8b0bf0e734101cad0d1d5160dd9261f00efc2df0148b70882"
 
 [[files]]
 file = "config/bits_n_tracks-client.toml"
@@ -1971,7 +1971,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-maritime-weather.pw.toml"
-hash = "d3871783453510317869d417be97596f9c8c5ab61f48b83edfc82ddc192f42aa"
+hash = "9955ae65d50d112115017a9333ee0bc4a3702d41c29ee432e062848923323f22"
 metafile = true
 
 [[files]]
@@ -4768,7 +4768,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-nature-compat.pw.toml"
-hash = "c773b5836844194efebce16bf1f4dcfc135d1726544f9f92c340d79d2f0545ca"
+hash = "69549b3ee846b7780c061e66f8c3b6c933f95e861712ef29b5d6bc86897326b7"
 metafile = true
 
 [[files]]

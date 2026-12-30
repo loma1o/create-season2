@@ -19,6 +19,10 @@ abstract class FeedSectionManagerMixin implements FeedTerrainAccess {
     @Shadow @Final private Long2ReferenceMap<RenderSection> sectionByPosition;
     @Shadow @Final private RemovableMultiForest renderableSectionTree;
     @Shadow private SortedRenderLists renderLists;
+    @Shadow private int lastUpdatedFrame;
+
+    @Override public java.util.Collection<RenderSection> friends$sections() {return sectionByPosition.values();}
+    @Override public int friends$lastVisibleFrame() {return lastUpdatedFrame;}
 
     @Override public void friends$prepareFeedTerrain(Viewport viewport) {
         var collector = new FeedSectionCollector(sectionByPosition);
