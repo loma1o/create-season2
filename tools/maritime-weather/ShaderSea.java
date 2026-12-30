@@ -16,8 +16,8 @@ import org.joml.Vector4f;
 
 public final class ShaderSea {
     private static final ShoreMap shore = new ShoreMap();
-    // Four long crests for the block mesh. Vessel physics keeps the full SW3 spectrum.
-    private static final Vector4f[] waves = new Vector4f[4];
+    // Eight swell components from SW3; vessel physics retains its full spectrum.
+    private static final Vector4f[] waves = new Vector4f[8];
     private static final SeaEnvelope envelope = new SeaEnvelope();
     private static final Vector4f frame = new Vector4f();
     private static final Vector4f pattern = new Vector4f();
@@ -106,7 +106,8 @@ public final class ShaderSea {
         LocalSea.weather(level, ocean, camera.x, camera.z);
         ocean.updateAt(level, time);
         envelope.begin(time, ocean.tideOffset(), BiomeWaves.gain(level,camera.x,camera.z));
-        appearance.set(SeaVisualConfig.CREST_FOAM.get().floatValue(),0,0,envelope.region());
+        float meshEnd = Math.clamp((mc.options.getEffectiveRenderDistance()-1)*16.0f-4.0f, 4.0f, 44.0f);
+        appearance.set(SeaVisualConfig.CREST_FOAM.get().floatValue(),meshEnd,0,envelope.region());
         int patternX=Math.floorDiv(bx,64),patternZ=Math.floorDiv(bz,64);
         pattern.set(patternX,patternZ,(float)(camera.x-patternX*64.0),(float)(camera.z-patternZ*64.0));
         // Keep coordinates and phases small even far from spawn. Shader vertices are camera-relative.

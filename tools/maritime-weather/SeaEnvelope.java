@@ -7,7 +7,7 @@ package friends.maritime;
 public final class SeaEnvelope {
     private double last = Double.NaN, blend, dt;
     private double tide, regional;
-    private final double[] heights = new double[4];
+    private final double[] heights = new double[8];
 
     public void reset() { last = Double.NaN; }
 

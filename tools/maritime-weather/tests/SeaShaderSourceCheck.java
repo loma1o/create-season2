@@ -14,12 +14,13 @@ public class SeaShaderSourceCheck {
             if (!SeaShaderSource.supported || patched.equals(original)) throw new AssertionError("No patch");
             for (String marker : new String[]{"bool friendsMoved = mat == 32000", "if (!friendsMoved)",
                     "in vec4 friendsSeaSurface;", "out vec4 friendsSeaSurface;", "normalM = friendsTiltNormal",
-                    "crestFoam = friendsSurface.z", "friendsSeaSurface = vec4(0.0);", "friendsSurfaceDetail()", "uniform vec4 friendsSeaRegion;", "float waterGain = friendsRegionMask(pos.xz);"}) {
+                    "crestFoam = friendsSurface.z", "friendsSeaSurface = vec4(0.0);", "friendsSurfaceDetail()", "uniform vec4 friendsSeaRegion;", "float waterGain=friendsRegionMask(pos.xz);", "friendsOpticalSurface(friendsSeaBase.xy", "meshGain=1.0-smoothstep", "friendsWave7"}) {
                 if (!patched.contains(marker)) throw new AssertionError("Missing " + marker);
             }
             String other = original + "\n// unrecognized version\n";
             if (!SeaShaderSource.patch(other).equals(other) || SeaShaderSource.supported)
                 throw new AssertionError("Modified unsupported shader");
+            if (patched.contains("pos.xz +=") || !patched.contains("#ifndef DH_WATER")) throw new AssertionError("Unsafe shoreline geometry");
             if (!SeaShaderSource.patch(original).equals(patched) || !SeaShaderSource.supported)
                 throw new AssertionError("Reload did not restore supported source");
             if (args.length > 1) Files.writeString(Path.of(args[1]), patched);
