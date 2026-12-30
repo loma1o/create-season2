@@ -17,25 +17,13 @@ public final class ShaderVariants {
         return pack != null && ready.contains(pack);
     }
 
-    private static String sharedSea(String sea) {
-        return sea.substring(sea.indexOf("uniform vec4 friendsSeaFrame"), sea.indexOf("#ifdef FRAGMENT_SHADER"));
-    }
-
-    private static String geometry(String qualifier) throws IOException {
+    private static String geometry() throws IOException {
         String sea = SeaShaderSource.resource("friends-sea.glsl");
+        // Only vertex displacement. No new varyings required in the pack fragment shader.
+        String common = sea.substring(sea.indexOf("uniform vec4 friendsSeaFrame"), sea.indexOf("#ifdef FRAGMENT_SHADER"));
         String vertex = sea.substring(sea.indexOf("out vec4 friendsSeaSurface;"), sea.lastIndexOf("return true;"));
-        return "\n" + sharedSea(sea) + vertex.replaceAll("(?m)^out ", qualifier)
+        return "\n" + common + vertex.replaceAll("(?m)^out ", "")
             .replace("DH_WATER","FRIENDS_DISTANT") + "return true;\n}\n";
-    }
-
-    private static String optics(String qualifier, boolean standalone) throws IOException {
-        String sea = SeaShaderSource.resource("friends-sea.glsl");
-        int begin = sea.indexOf("vec4 friendsOpticalSurface(");
-        int end = standalone ? sea.indexOf("#ifndef FRIENDS_OPTICS_ONLY", begin)
-            : sea.lastIndexOf("#endif", sea.indexOf("#ifdef VERTEX_SHADER"));
-        String fragment = sea.substring(begin, end);
-        return "\n" + sharedSea(sea) + fragment.replaceAll("(?m)^in ", qualifier)
-            .replace("DH_WATER","FRIENDS_DISTANT") + "\n";
     }
 
     private static String inject(String source, String condition, boolean distant, String pack,
@@ -43,14 +31,14 @@ public final class ShaderVariants {
         int main = source.lastIndexOf("void main() {");
         int location = source.lastIndexOf(anchor);
         if (main < 0 || location < main) return source;
-        String qualifier = pack.startsWith("Solstice") ? "varying " : "out ";
         String code = "\n#if " + condition + "\n" + (distant ? "#define FRIENDS_DISTANT\n" : "")
-            + geometry(qualifier) + "\n#endif\n";
+            + geometry() + "\n#endif\n";
         String changed = source.substring(0,main) + code + source.substring(main, location)
             + "\n#if " + condition + "\n" + body + "\n#endif\n" + source.substring(location);
         if (!distant) ready.add(pack);
         return changed;
     }
+
     // Apply after tone mapping, before the GUI. A sky depth of one also
     // covers the distant terrain pass, well beyond both AW visibility limits.
     private static String mist(String source,String uv,String output,String replacement) {
@@ -124,76 +112,29 @@ public final class ShaderVariants {
         String anchor = distant ? "viewPosV = viewPos.xyz;" : "worldPos = wp.xyz + cameraPosition;";
         String vertex = source.replace("void main() {", """
             uniform mat4 gbufferModelView;
+            varying vec3 friendsWaterSlope;
             void main() {
+                friendsWaterSlope = vec3(0.0, 0.0, 1.0);
             """);
-        return inject(vertex, "!defined WORLD_NETHER && !defined WORLD_END", distant,
+        String result = inject(vertex, "!defined WORLD_NETHER && !defined WORLD_END", distant,
             "Solstice-v3.1.zip", anchor, """
-            friendsResetSea(%s.xyz);
             if (isWater > 0.5 && friendsMoveSea(%s.xyz, lmcoord.y)) {
                 %s = gbufferModelView * %s;
-                if (dot(viewNormal,normalize(gbufferModelView[1].xyz)) < 0.9)
-                    friendsSeaBase.z = 0.0;
+                friendsWaterSlope = vec3(friendsSeaSurface.xy, 0.0);
             }
-            """.formatted(position, position, view, position));
+            """.formatted(position, view, position));
+        // Solstice has no matching beach terrain pass. Pin the entire shoreline.
+        return result;
     }
 
-    private static String solsticeOptics(String source, boolean distant) throws IOException {
-        String guard = "!defined WORLD_NETHER && !defined WORLD_END";
-        String optical = "\n#if " + guard + "\n" + (distant ? "#define FRIENDS_DISTANT\n" : "") + optics("varying ",false) + "\n#endif\n";
-        return optical + source.replace("vec2 slope = waves.yz * slopeScale;", """
-            vec2 slope = waves.yz * slopeScale;
-            #if !defined WORLD_NETHER && !defined WORLD_END
-            if (friendsSeaBase.z > 0.5) {
-                vec4 friendsSurface = friendsSurfaceDetail();
-                slope = friendsSurface.xy;
-                slopeScale *= 0.12 * friendsSurface.w;
-            }
-            #endif
-            """);
+    // If the sea mesh is displaced, the normal must come from the same
+    // surface. A second animated surface on top made the reflection wobble.
+    private static String solsticeOptics(String source) {
+        return source.replace("varying float isWater;", "varying float isWater;\nvarying vec3 friendsWaterSlope;")
+            .replace("float slopeScale = shelter", "float slopeScale = friendsWaterSlope.z * shelter")
+            .replace("vec2 slope = waves.yz * slopeScale;", "vec2 slope = friendsWaterSlope.xy + waves.yz * slopeScale;");
     }
 
-    private static String makeupOptics(String source, boolean distant) throws IOException {
-        String guard = "#ifdef FRIENDS_MAKEUP\n";
-        String matrix = distant ? guard + "uniform mat4 gbufferModelView;\n#endif\n" : "";
-        if (!distant) source = source.replace(
-            "#if defined THE_END || (SHADOW_LOCK > 0 && defined SHADOW_CASTING && !defined NETHER)",
-            "#if defined FRIENDS_MAKEUP || defined THE_END || (SHADOW_LOCK > 0 && defined SHADOW_CASTING && !defined NETHER)");
-        return matrix + source.replace("float normalDotEye = dot(surfaceNormal, normalize(fragposition));", """
-            #ifdef FRIENDS_MAKEUP
-            if (friendsSeaBase.z > 0.5 && dot(waterNormal,upVector) > 0.9) {
-                vec4 friendsSurface = friendsSurfaceDetail();
-                surfaceNormal = normalize(mat3(gbufferModelView)*vec3(-friendsSurface.x,1.0,-friendsSurface.y));
-                waterNormalBase = normalize(vec3(dot(surfaceNormal,tangent),dot(surfaceNormal,binormal),dot(surfaceNormal,waterNormal)));
-            }
-            #endif
-            float normalDotEye = dot(surfaceNormal, normalize(fragposition));
-            """);
-    }
-
-    private static String solasWater(String source, boolean distant) throws IOException {
-        if (distant) source=source.replace("uniform sampler2D texture, noisetex;", "uniform sampler2D gtexture, noisetex;");
-        String guard = "defined OVERWORLD && !defined GBUFFERS_WATER_COLORWHEEL";
-        String changed = inject(source,guard,distant,"Solas Shader V3.9.zip",
-            "gl_Position = gl_ProjectionMatrix * gbufferModelView * position;", """
-            friendsResetSea(position.xyz);
-            if (mat == 10001 && friendsMoveSea(position.xyz,lmCoord.y)
-                && dot(normal,normalize(gbufferModelView[1].xyz)) < 0.9) friendsSeaBase.z=0.0;
-            """);
-        int main=changed.indexOf("void main() {");
-        if(main<0)return changed;
-        String optical="\n#if "+guard+"\n"+(distant ? "#define FRIENDS_DISTANT\n" : "")+optics("in ",false)+"\n#endif\n";
-        return (changed.substring(0,main)+optical+changed.substring(main))
-            .replace("refraction = (newNormal.xy - normal.xy) * 0.5 + 0.5;", """
-                #if defined OVERWORLD && !defined GBUFFERS_WATER_COLORWHEEL
-                if (friendsSeaBase.z > 0.5) {
-                    vec4 friendsSurface=friendsSurfaceDetail();
-                    newNormal=normalize(mat3(gbufferModelView)*vec3(-friendsSurface.x,1.0,-friendsSurface.y));
-                    fresnel=clamp(1.0+dot(newNormal,nViewPos),0.0,1.0);
-                }
-                #endif
-                refraction = (newNormal.xy - normal.xy) * 0.5 + 0.5;
-                """);
-    }
     private static final String PHOTON_VERTEX = "a885964d5c9a71071b0e0e8a3be995a07b8de5bf23999205013e58bcedb01977";
     private static final String PHOTON_FRAGMENT = "97751405d481eb0e4b0275fe7dd535fd8e471999cf6f0ac25a44fa4e122ff6d4";
 
@@ -210,49 +151,28 @@ public final class ShaderVariants {
         String result = inject(source,
             "defined WORLD_OVERWORLD && defined PROGRAM_GBUFFERS_WATER",false,"photon_v1.4.zip",
             "position_scene = position_scene + cameraPosition;", """
-            friendsResetSea(position_scene);
             bool friendsMoved = material_mask == 1u && friendsMoveSea(position_scene, light_levels.y);
-            if (friendsMoved && abs(tbn[2].y) < 0.9) friendsSeaBase.z=0.0;
+            if (friendsMoved) friendsPhotonWave = vec3(friendsSeaSurface.xy, 1.0);
             """);
-        return result.replace("position_scene = animate_vertex(", """
+        return result.replace("out vec3 position_scene;", "out vec3 position_scene;\nout vec3 friendsPhotonWave;")
+            .replace("void main() {", "void main() {\n    friendsPhotonWave = vec3(0.0);")
+            .replace("position_scene = animate_vertex(", """
                 #if defined WORLD_OVERWORLD && defined PROGRAM_GBUFFERS_WATER
                 if (!friendsMoved)
                 #endif
                     position_scene = animate_vertex(""");
     }
 
-    private static String photonFragment(String source) throws IOException {
-        String guard="defined WORLD_OVERWORLD && defined PROGRAM_GBUFFERS_WATER";
-        String optical="\n#if "+guard+"\n"+optics("in ",false)+"\n#endif\n";
-        int main=source.indexOf("void main() {");
-        if(main<0)return source;
-        return (source.substring(0,main)+optical+source.substring(main)).replace("if (true) {", """
-            #if defined WORLD_OVERWORLD && defined PROGRAM_GBUFFERS_WATER
-            if (friendsSeaBase.z > 0.5 && abs(tbn[2].y) > 0.9) {
-                vec4 friendsSurface=friendsSurfaceDetail();
-                normal=normalize(vec3(-friendsSurface.x,1.0,-friendsSurface.y));
-                if (tbn[2].y < 0.0) normal=-normal;
-                normal_tangent=normal*tbn;
-            } else
-            #endif
-            {""");
+    private static String photonFragment(String source) {
+        return source.replace("in vec3 position_scene;", "in vec3 position_scene;\nin vec3 friendsPhotonWave;")
+            .replace("if (true) {", """
+                if (friendsPhotonWave.z > 0.5 && abs(tbn[2].y) > 0.9) {
+                    normal = normalize(vec3(-friendsPhotonWave.x, 1.0, -friendsPhotonWave.y));
+                    if (tbn[2].y < 0.0) normal = -normal;
+                    normal_tangent = normal * tbn;
+                } else {""");
     }
 
-    private static String photonDistantOptics(String source) throws IOException {
-        String optical="\n#ifdef WORLD_OVERWORLD\n"+optics("",true)+"\n#endif\n";
-        return source.replace("vec4 draw_distant_water(", optical+"vec4 draw_distant_water(")
-            .replace("if (flat_normal.y > eps) {", """
-                #ifdef WORLD_OVERWORLD
-                vec3 friendsRelative=position_world-cameraPosition;
-                if (flat_normal.y > 0.9 && light_levels.y >= 0.9
-                    && abs(friendsRelative.y-friendsSeaFrame.y+0.11) <= 1.15) {
-                    vec4 friendsSurface=friendsOpticalSurface(friendsRelative.xz,1.0);
-                    normal=normalize(vec3(-friendsSurface.x,1.0,-friendsSurface.y));
-                } else
-                #endif
-                if (flat_normal.y > eps) {
-                """);
-    }
     public static String patch(Path path, String source) {
         String key = path.toString().replace('\\','/');
         int root = key.lastIndexOf("shaders/");
@@ -268,7 +188,6 @@ public final class ShaderVariants {
             case "program/gbuffers_skybasic.fsh" -> "408843531d0eba54aa6b75886e8d98c4d103b14ccaaa11fac21d9fe8c20a735e";
             case "lib/cloud_view.glsl" -> "d68529b5856b115d293b5982634c0d193d9e1fc6e889b41144c29ec353aea5a1";
             case "gbuffers_water.vsh" -> "d651a09cd013063473b414dfa601052463d668326f825869d5e4a2477cbffb4f";
-            case "gbuffers_water.fsh" -> "be5668510f294e854a030c2590b536cbfb2082a706f9960ab1c55e3f0b9c9d3d";
             case "program/gbuffers_water.vsh" -> "1567b153bbd430ce3651627e818caf64dc139c534b26565fe804005b90f52d2e";
             case "program/gbuffers_water.fsh" -> "7a2416232a42682bbaad042cfaac90af52355c93008c6d91bb22903f91eeb3f3";
             case "lib/lighting.glsl" -> "0df522b3c07a47ead986ad7f7920e649a79ccfa7bf2224663db502c41ec614c0";
@@ -287,9 +206,6 @@ public final class ShaderVariants {
             case "programs/final.glsl" -> "65cc04ef1b9db10201e6f2c12194f3bc5d0acaf8d84c624a2c5df8e2943d3480";
             case "world0/gbuffers_water.vsh" -> "905e3c821d0bdbe7e323cc6d1ee93e19df5c71746898ea9593b57164f77f4e55";
             case "world0/dh_water.vsh" -> "5f88c5a8dfda31ca95a315d4c98fd2e2de001a665fcf95f5783c1996c47c7306";
-            case "world0/gbuffers_water.fsh" -> "6fcdb4c6540ef2c3a03e20ce4be0f92de0ed01e18b23497433bb7194159c9240";
-            case "world0/dh_water.fsh" -> "ea212102baab41955359261e4b82a3817a0ae5797ba4cc9da3c8c631aec3d62c";
-            case "common/water_blocks_fragment.glsl" -> "8855726eaf7719a54d80d7149eee38f83b830c04974e60688c9cd7dac82484f4";
             case "src/position_vertex_water.glsl" -> "def2ef5e6943a7719f2d24e0f5d94e2378a62633378f288db27dde3e5a209eb4";
             case "src/position_vertex_dh.glsl" -> "1df8327a2b4184a05e55e67691fd32e26a49e4a6c1b7895e1d446a079c9b18b3";
             case "lib/config.glsl" -> "96d22be9ef5e39dd76b14e253a24f16f186e295aa434ffc8c6e6fac4ca1cdb92";
@@ -318,7 +234,7 @@ public final class ShaderVariants {
             if (key.equals("program/dh_water.vsh") && digest.equals("63b707ed8301fc1e372d53b5578ce578e7728624947946e42f7c447444f50399"))
                 return solsticeWater(source, true);
             if (key.equals("program/dh_water.fsh") && digest.equals("ffdd79d8236b11d480d5182e10171e1e610925fea799f7fa1b8222d9dac549c5"))
-                return solsticeOptics(source,true);
+                return solsticeOptics(source);
             if (!expected.equals(digest)) return source;
             return switch (key) {
                 case "lib/colors/lightAndAmbientColors.glsl" -> storm(source)
@@ -353,9 +269,9 @@ public final class ShaderVariants {
                         "if (lightningBoltPosition.w > 0.5 && friendsStormLight > 0.0) {")
                     .replace("exp(-boltDistance * 0.0035) * 1.6;",
                         "exp(-boltDistance * 0.0035) * (0.22 * friendsStormLight);");
-                case "gbuffers_water.vsh", "gbuffers_water.fsh" -> source.replace("#version 120", "#version 150 compatibility");
+                case "gbuffers_water.vsh" -> source.replace("#version 120", "#version 150 compatibility");
                 case "program/gbuffers_water.vsh" -> solsticeWater(source, false);
-                case "program/gbuffers_water.fsh" -> solsticeOptics(source,false);
+                case "program/gbuffers_water.fsh" -> solsticeOptics(source);
                 case "lib/lighting.glsl" -> storm(source)
                     .replace("skyAmbient = ambCol * skyLight * 0.95 * ambF;",
                         "skyAmbient = (ambCol + vec3(0.085, 0.10, 0.14) * friendsStormLight) * skyLight * 0.95 * ambF;")
@@ -388,20 +304,13 @@ public final class ShaderVariants {
                 case "program/final.fsh" -> mist(source,"uv","fragment_color = dither_8bit(fragment_color,","fragment_color = dither_8bit(friendsMist(fragment_color, uv),");
                 case "world0/gbuffers_water.vsh", "world0/dh_water.vsh" -> {
                     boolean dh = key.endsWith("/dh_water.vsh");
-                    String header = "\n#define FRIENDS_MAKEUP\n" + (dh ? "#define FRIENDS_DISTANT\n" : "") + geometry("varying ");
+                    String header = "\n#define FRIENDS_MAKEUP\n" + (dh ? "#define FRIENDS_DISTANT\n" : "") + geometry();
                     yield source.replace("#version 120","#version 130").replace("#include ",header+"\n#include ");
                 }
-                case "world0/gbuffers_water.fsh", "world0/dh_water.fsh" -> {
-                    boolean dh = key.endsWith("/dh_water.fsh");
-                    String header = "\n#define FRIENDS_MAKEUP\n" + (dh ? "#define FRIENDS_DISTANT\n" : "") + optics("varying ",false);
-                    yield source.replace("#version 120","#version 130").replace("#include ",header+"\n#include ");
-                }
-                case "common/water_blocks_fragment.glsl" -> makeupOptics(source,false);
                 case "src/position_vertex_water.glsl" -> {
                     ready.add("MakeUp-UltraFast-9.6b.zip");
                     yield source.replace("worldposition = position +", """
                         #ifdef FRIENDS_MAKEUP
-                        friendsResetSea(position.xyz);
                         if (mc_Entity.x == ENTITY_WATER && friendsMoveSea(position.xyz,gl_MultiTexCoord1.y/240.0)) {
                             viewSpacePos4D = gbufferModelView * position;
                             fragposition = viewSpacePos4D.xyz;
@@ -416,12 +325,7 @@ public final class ShaderVariants {
                         #endif
                         """);
                 }
-                case "src/position_vertex_dh.glsl" -> source.replace("if(dhMaterialId == DH_BLOCK_WATER)", """
-                        #ifdef FRIENDS_MAKEUP
-                        friendsResetSea(position.xyz);
-                        #endif
-                        if(dhMaterialId == DH_BLOCK_WATER)""")
-                    .replace("position.y -= 0.125;", """
+                case "src/position_vertex_dh.glsl" -> source.replace("position.y -= 0.125;", """
                         position.y -= 0.125;
                         #ifdef FRIENDS_MAKEUP
                         friendsMoveSea(position.xyz, (gl_TextureMatrix[1]*gl_MultiTexCoord1).y);
@@ -429,17 +333,34 @@ public final class ShaderVariants {
                         """);
                 case "program/gbuffers_all_translucent.vsh" -> photonPair(path,true) ? photonVertex(source) : source;
                 case "program/gbuffers_all_translucent.fsh" -> photonPair(path,false) ? photonFragment(source) : source;
-                case "include/misc/distant_water.glsl" -> photonDistantOptics(source);
+                case "include/misc/distant_water.glsl" -> source.replace("if (flat_normal.y > eps) {", """
+                    #ifdef WORLD_OVERWORLD
+                    if (flat_normal.y > eps && abs(position_world.y - 144.0) > 6.0) {
+                    #else
+                    if (flat_normal.y > eps) {
+                    #endif
+                    """);
+                case "program/dh_water.vsh" -> inject(source,"defined WORLD_OVERWORLD",true,"photon_v1.4.zip",
+                    "vec4 clip_pos = dhProjection", """
+                    if (is_water == 1u && friendsMoveSea(scene_pos,light_levels.y)) {
+                        pos = transform(gbufferModelView,scene_pos);
+                        if (normal.y > 0.9)
+                            normal = normalize(vec3(-friendsSeaSurface.x, 1.0, -friendsSeaSurface.y));
+                    }
+                    """);
                 case "program/dh_terrain.glsl" -> complementaryFade(source);
                 // Remove the radial mask, keeping the native full-resolution depth checks.
                 case "common/solid_dh_blocks_fragment.glsl" ->
                     removeBand(source, "// Avoid render unnecessary DH", "vec4 blockColor = tintColor;");
                 case "common/solid_dh_water_fragment.glsl" ->
-                    makeupOptics(removeBand(source, "// Avoid render unnecessary DH", "float d = texture2DLod("),true)
+                    removeBand(source, "// Avoid render unnecessary DH", "float d = texture2DLod(")
                         .replace("linearDepth < 0.9999 || visibleDistance < dhNearPlane + inf", "linearDepth < 0.9999");
                 case "programs/dh_terrain.glsl" -> solasFade(source);
-                case "programs/gbuffers_water.glsl", "programs/dh_water.glsl" ->
-                    solasWater(key.endsWith("/dh_water.glsl") ? solasFade(source) : source, key.endsWith("/dh_water.glsl"));
+                case "programs/gbuffers_water.glsl", "programs/dh_water.glsl" -> inject(
+                    key.endsWith("/dh_water.glsl") ? solasFade(source).replace("uniform sampler2D texture, noisetex;", "uniform sampler2D gtexture, noisetex;") : source,
+                    "defined OVERWORLD && !defined GBUFFERS_WATER_COLORWHEEL",key.endsWith("/dh_water.glsl"),
+                    "Solas Shader V3.9.zip","gl_Position = gl_ProjectionMatrix * gbufferModelView * position;",
+                    "if (mat == 10001) friendsMoveSea(position.xyz,lmCoord.y);");
                 // Match AW's 160 + 288, preserving secondary cloud layers.
                 case "lib/config.glsl" -> storm(source)
                     .replace("#define COLOR_SCHEME 1 ", "#define COLOR_SCHEME 6 ")

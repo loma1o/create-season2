@@ -1267,9 +1267,9 @@
       "sha256": "0d7443434c4f54da9a8a8ef9f6eba534aa0c15b8c24561992816983c28304cb6"
     },
     {
-      "file": "friends-maritime-weather-1.4.3.jar",
+      "file": "friends-maritime-weather-1.4.4.jar",
       "metafile": "friends-maritime-weather.pw.toml",
-      "sha256": "66ad1365e196fcb9e2dc8b727a61453ea93418708cffdeb4d7e778acf43f0ded"
+      "sha256": "c9ed602eb6b6b2f4c745ac9dfd6fbb7e13fd57740be2357081294632581cc83d"
     },
     {
       "file": "friends-monument-floor-1.2.0.jar",
@@ -1277,9 +1277,9 @@
       "sha256": "e267f7e746f5e4b41267769a51b3b6c1027f2b4e4279919177efb1e41b3d9c91"
     },
     {
-      "file": "friends-nature-compat-1.9.3.jar",
+      "file": "friends-nature-compat-1.9.4.jar",
       "metafile": "friends-nature-compat.pw.toml",
-      "sha256": "d9ccc03e426bf6364abbbe21fcbb877d1689e921ca2428287de8c19d3debbf55"
+      "sha256": "21a06d83e6db5767868b126671711087ccbca450919b21675e0ea050a75fa79b"
     },
     {
       "file": "friends-village-presentation-1.0.1.jar",

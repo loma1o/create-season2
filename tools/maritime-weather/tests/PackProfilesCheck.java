@@ -82,13 +82,13 @@ public final class PackProfilesCheck {
                     Path fragment = folder.resolve("gbuffers_all_translucent.fsh");
                     String vs = ShaderVariants.patch(vertex, java.nio.file.Files.readString(vertex));
                     String fsSource = ShaderVariants.patch(fragment, java.nio.file.Files.readString(fragment));
-                    if (!vs.contains("out vec3 friendsSeaBase;") || !vs.contains("if (!friendsMoved)")
-                            || !fsSource.contains("in vec3 friendsSeaBase;")
-                            || !fsSource.contains("if (friendsSeaBase.z > 0.5")
+                    if (!vs.contains("out vec3 friendsPhotonWave;") || !vs.contains("if (!friendsMoved)")
+                            || !fsSource.contains("in vec3 friendsPhotonWave;")
+                            || !fsSource.contains("if (friendsPhotonWave.z > 0.5")
                             || vs.indexOf("bool friendsMoved") > vs.indexOf("position_scene = animate_vertex("))
                         throw new AssertionError("Photon water mesh and lighting");
                     Path helper = fs.getPath("/shaders/include/misc/distant_water.glsl");
-                    if (!ShaderVariants.patch(helper, java.nio.file.Files.readString(helper)).contains("friendsOpticalSurface(friendsRelative.xz,1.0)"))
+                    if (!ShaderVariants.patch(helper, java.nio.file.Files.readString(helper)).contains("abs(position_world.y - 144.0) > 6.0"))
                         throw new AssertionError("Photon distant lighting");
                 }
                 for(String part:List.of("program/dh_water.fsh","program/dh_terrain.fsh",
@@ -188,7 +188,7 @@ public final class PackProfilesCheck {
     private static void checkSolstice(String file) throws Exception {
         try(var zip=new ZipFile(file)){
             checkStorm(zip,"lib/lighting.glsl","program/gbuffers_skybasic.fsh","lib/cloud_view.glsl");
-            for (String name : List.of("gbuffers_water.vsh", "gbuffers_water.fsh", "program/gbuffers_water.vsh", "program/dh_water.vsh",
+            for (String name : List.of("gbuffers_water.vsh", "program/gbuffers_water.vsh", "program/dh_water.vsh",
                     "program/gbuffers_water.fsh", "program/dh_water.fsh", "lib/lighting.glsl", "lib/screen_shadow.glsl")) {
                 String path = "shaders/" + name;
                 String raw = new String(zip.getInputStream(zip.getEntry(path)).readAllBytes(), StandardCharsets.UTF_8);
@@ -196,16 +196,16 @@ public final class PackProfilesCheck {
                 if (result.equals(raw) || !ShaderVariants.patch(Path.of(path), raw+"//custom").equals(raw+"//custom"))
                     throw new AssertionError(path);
                 if (name.startsWith("program/")) {
-                    if (!result.contains("varying vec3 friendsSeaBase;")) throw new AssertionError(path);
+                    if (!result.contains("varying vec3 friendsWaterSlope;")) throw new AssertionError(path);
                     if (name.endsWith(".vsh")) {
                         boolean dh = name.contains("dh_water");
-                        if (dh != result.contains("#define FRIENDS_DISTANT") || result.contains("pos.xz +=")
-                                || !result.contains("meshGain=1.0-smoothstep") || !result.contains("mix(1.0/3.0,1.0,value)")
-                                || !result.contains("pos.y+=(shape.x*waterGain+tide)*anchor*meshGain;")
+                        if (dh != result.contains("#define FRIENDS_DISTANT") || result.contains("pos.xz += inland")
+                                || !result.contains("nearMask *= coastalAnchor * iceWeight;") || !result.contains("mix(1.0/3.0,1.0,value)")
+                                || !result.contains("float surfaceGain=nearMask*waterGain;")
                                 || !result.contains("friendsMoveSea("+(dh?"worldPos":"wp")+".xyz, lmcoord.y)")
-                                || result.indexOf("friendsResetSea("+(dh?"worldPos":"wp")+".xyz);") > result.indexOf("gl_Position ="))
+                                || result.indexOf("friendsWaterSlope = vec3(friendsSeaSurface.xy, 0.0);") > result.indexOf("gl_Position ="))
                             throw new AssertionError(path);
-                    } else if (!result.contains("slope = friendsSurface.xy") || !result.contains("friendsSurfaceDetail()"))
+                    } else if (!result.contains("friendsWaterSlope.xy + waves.yz") || !result.contains("friendsWaterSlope.z * shelter"))
                         throw new AssertionError(path);
                 }
                 if (result.contains("fract(jitter)") || result.contains("gl_FragCoord.xy, vec2(0.06711056"))

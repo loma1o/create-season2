@@ -12,7 +12,7 @@ import static org.lwjgl.opengl.GL33C.*;
 /** Compiles the shipped GLSL on the installed driver without launching Minecraft. */
 public final class WaveShaderCompileCheck {
     private static String source;
-    private static Method geometry, optics;
+    private static Method geometry;
     private static int texture, program, buffer, vao;
     private static int checks;
     private static void check(boolean ok, String message) {
@@ -66,35 +66,48 @@ public final class WaveShaderCompileCheck {
         glGetBufferSubData(GL_TRANSFORM_FEEDBACK_BUFFER,0,result);
         return new float[]{result.get(0),result.get(1),result.get(2),result.get(3)};
     }
-    private static void exercise(int p,boolean dh,String name) {
+    private static float[][] exercise(int p,String name) {
         program=p;glUseProgram(p);glActiveTexture(GL_TEXTURE0);
         glUniform1i(glGetUniformLocation(p,"friendsShoreMap"),0);
         uniform("friendsSeaFrame",0,0,0,0);
-        uniform("friendsSeaAppearance",0.35f,44,0,1);
+        uniform("friendsSeaAppearance",0.35f,224,0,1);
         uniform("friendsSeaRegion",0,0,-512,-512);
         uniform("friendsSeaPattern",0,0,0,0);
         uniform("friendsWave0",0.1122f,0,0,1);
-        for(int i=1;i<8;i++)uniform("friendsWave"+i,0,0,0,0);
+        for(int i=1;i<4;i++)uniform("friendsWave"+i,0,0,0,0);
         fill(255,255,255);
-        float[] near=position(0,-0.11f,0),far=position(50,-0.11f,0);
+        float[] near=position(0,-0.11f,0);
         check(Math.abs(near[0])<0.00001f && Math.abs(near[2])<0.00001f,name+" no sideways motion");
-        check(Math.abs(far[1]+0.11f)<0.00001f,name+" far vertex native");
-        check(near[3]>0.99f&&far[3]>0.99f,name+" optical coverage retained");
-        if(dh) {
-            check(Math.abs(near[1]+0.11f)<0.00001f,name+" DH never moves");
-        } else {
-            check(Math.abs(near[1]+0.11f)>0.01f,name+" near wave");
-            fill(255,255,0);
-            float[] inland=position(0,-0.11f,0);
-            check(Math.abs(3*(inland[1]+0.11f)-(near[1]+0.11f))<0.0001f,name+" inland one third");
-            fill(255,0,255);
-            check(Math.abs(position(0,-0.11f,0)[1]+0.11f)<0.00001f,name+" obstacle pin");
-            fill(0,255,255);
-            check(Math.abs(position(0,-0.11f,0)[1]+0.11f)<0.00001f,name+" coast pin");
-            fill(255,255,255);
-            check(Math.abs(position(44,-0.11f,0)[1]+0.11f)<0.00001f,name+" fade before LOD");
+        check(Math.abs(near[1]+0.11f)>0.01f,name+" visible near wave");
+        fill(255,255,0);
+        float[] inland=position(0,-0.11f,0);
+        check(Math.abs(3*(inland[1]+0.11f)-(near[1]+0.11f))<0.0001f,name+" inland one third");
+        fill(255,0,255);
+        check(Math.abs(position(0,-0.11f,0)[1]+0.11f)<0.00001f,name+" obstacle pin");
+        fill(0,255,255);
+        check(Math.abs(position(0,-0.11f,0)[1]+0.11f)<0.00001f,name+" coast pin");
+        fill(255,255,255);
+        float[] distances={0,16,32,40,46,64,96,124,128,160,192,223,224,256,320,512,1024};
+        float[][] result=new float[distances.length*2*6][];
+        int sample=0;
+        double[] wavelength={56,38,27,18},angle={15,205,75,140};
+        for(float weather:new float[]{0.10f,0.65f,2.4f})for(int biome:new int[]{0,255}) {
+            fill(255,255,biome);
+            uniform("friendsSeaFrame",0,0,0,0.23f);
+            for(int w=0;w<4;w++)uniform("friendsWave"+w,
+                (float)(Math.cos(Math.toRadians(angle[w]))*2*Math.PI/wavelength[w]),
+                (float)(Math.sin(Math.toRadians(angle[w]))*2*Math.PI/wavelength[w]),
+                w*.37f,weather/(w+1));
+            for(float d:distances) {
+                glUniform1i(glGetUniformLocation(p,"testMode"),0);
+                result[sample++]=position(d,-0.11f,d*0.25f);
+                if(d>=224)check(result[sample-1][1]==-0.11f,name+" native plane at coarse LOD "+d);
+                glUniform1i(glGetUniformLocation(p,"testMode"),1);
+                result[sample++]=position(d,-0.11f,d*0.25f);
+            }
         }
         glUseProgram(0);glDeleteProgram(p);
+        return result;
     }
 
     private static void spectrumCheck() throws Exception {
@@ -102,11 +115,11 @@ public final class WaveShaderCompileCheck {
         int p=link(v+"\nuniform vec3 testInput; out vec4 testPosition;\nvoid main(){ testPosition=friendsSpectrum(testInput.xz,testInput.y); gl_Position=vec4(0,0,0,1); }",
             "#version 150 compatibility\nvoid main(){gl_FragColor=vec4(1);}", "spectrum",true);
         program=p;glUseProgram(p);
-        double[] wavelengths={56,38,27,18,12,8,5.5,3.5};
-        double[] angles={15,205,75,140,320,250,40,110};
-        float[] kx=new float[8],kz=new float[8];
-        float[] amplitude={1.0f,.65f,.45f,.34f,.23f,.16f,.12f,.09f};
-        for(int i=0;i<8;i++){
+        double[] wavelengths={56,38,27,18};
+        double[] angles={15,205,75,140};
+        float[] kx=new float[4],kz=new float[4];
+        float[] amplitude={1.0f,.65f,.45f,.34f};
+        for(int i=0;i<4;i++){
             kx[i]=(float)(Math.cos(Math.toRadians(angles[i]))*2*Math.PI/wavelengths[i]);
             kz[i]=(float)(Math.sin(Math.toRadians(angles[i]))*2*Math.PI/wavelengths[i]);
             uniform("friendsWave"+i,kx[i],kz[i],i*.31f,amplitude[i]);
@@ -125,12 +138,12 @@ public final class WaveShaderCompileCheck {
             check(far[0]==0&&far[1]==0&&far[2]==0,"subpixel spectrum vanishes");
             int cx=129,cz=-67;
             uniform("friendsSeaPattern",Math.floorDiv(cx,64),Math.floorDiv(cz,64),Math.floorMod(cx,64),Math.floorMod(cz,64));
-            for(int w=0;w<8;w++)uniform("friendsWave"+w,kx[w],kz[w],
+            for(int w=0;w<4;w++)uniform("friendsWave"+w,kx[w],kz[w],
                 (float)Math.IEEEremainder(w*.31+((double)kx[w])*cx+((double)kz[w])*cz,2*Math.PI),amplitude[w]);
             float[] shifted=position(x-cx,0,z-cz);
             for(int k=0;k<4;k++) check(Math.abs(a[k]-shifted[k])<.0005f,"world/camera rebasing");
             uniform("friendsSeaPattern",0,0,0,0);
-            for(int w=0;w<8;w++)uniform("friendsWave"+w,kx[w],kz[w],w*.31f,amplitude[w]);
+            for(int w=0;w<4;w++)uniform("friendsWave"+w,kx[w],kz[w],w*.31f,amplitude[w]);
         }
         check(different>100,"64-block shift does not repeat the wave field");
         glUseProgram(0);glDeleteProgram(p);
@@ -140,9 +153,8 @@ public final class WaveShaderCompileCheck {
             if(in==null)throw new IllegalStateException("Missing GLSL");
             source=new String(in.readAllBytes(),StandardCharsets.UTF_8);
         }
-        geometry=ShaderVariants.class.getDeclaredMethod("geometry",String.class);
-        optics=ShaderVariants.class.getDeclaredMethod("optics",String.class,boolean.class);
-        geometry.setAccessible(true);optics.setAccessible(true);
+        geometry=ShaderVariants.class.getDeclaredMethod("geometry");
+        geometry.setAccessible(true);
         if(!glfwInit())throw new IllegalStateException("GLFW unavailable");
         long window=0;
         try {
@@ -156,29 +168,27 @@ public final class WaveShaderCompileCheck {
             vao=glGenVertexArrays();glBindVertexArray(vao);
             texture=glGenTextures();buffer=glGenBuffers();
             glBindBuffer(GL_TRANSFORM_FEEDBACK_BUFFER,buffer);glBufferData(GL_TRANSFORM_FEEDBACK_BUFFER,16L,GL_DYNAMIC_COPY);
-            for(String style:new String[]{"complementary","modern","legacy","solstice"})for(boolean dh:new boolean[]{false,true}) {
-                String version=style.equals("legacy")?"#version 130\n": "#version 150 compatibility\n";
-                String v,f;
-                if(style.equals("complementary")) {
-                    v="#define OVERWORLD\n#define VERTEX_SHADER\n"+(dh?"#define DH_WATER\n":"")+source;
-                    f="#define OVERWORLD\n#define FRAGMENT_SHADER\n"+(dh?"#define DH_WATER\n":"")+source;
-                } else {
-                    boolean legacy=style.equals("legacy")||style.equals("solstice");
-                    String prefix=dh?"#define FRIENDS_DISTANT\n":"";
-                    v=prefix+(String)geometry.invoke(null,legacy?"varying ":"out ");
-                    f=prefix+(String)optics.invoke(null,legacy?"varying ":"in ",false);
+            for(String style:new String[]{"complementary","legacy","modern"}) {
+                float[][] near=null;
+                for(boolean dh:new boolean[]{false,true}) {
+                    String version=style.equals("legacy")?"#version 130\n": "#version 150 compatibility\n";
+                    String v,f;
+                    if(style.equals("complementary")) {
+                        v="#define OVERWORLD\n#define VERTEX_SHADER\n"+(dh?"#define DH_WATER\n":"")+source;
+                        f="#define OVERWORLD\n#define FRAGMENT_SHADER\n"+(dh?"#define DH_WATER\n":"")+source+"\nvoid main(){ gl_FragColor=friendsSurfaceDetail(); }";
+                    } else {
+                        v=(dh?"#define FRIENDS_DISTANT\n":"")+(String)geometry.invoke(null);
+                        f="void main(){gl_FragColor=vec4(1);}";
+                    }
+                    String label=style+(dh?" DH":" near");
+                    int p=link(version+v+"\nuniform vec3 testInput; uniform int testMode; out vec4 testPosition;\nvoid main(){ vec3 p=testInput; friendsSeaSurface=vec4(0); friendsSeaBase=vec3(p.xz,0); friendsMoveSea(p,1.0); testPosition=testMode==0?vec4(p,friendsSeaSurface.w):friendsSeaSurface; gl_Position=vec4(0,0,0,1); }",version+f,label,true);
+                    float[][] samples=exercise(p,label);
+                    if(!dh)near=samples;
+                    else for(int i=0;i<samples.length;i++)for(int k=0;k<4;k++)
+                        check(Math.abs(samples[i][k]-near[i][k])<1e-5f, label+" identical height and slope at common world point "+i+" / "+k);
                 }
-                String label=style+(dh?" DH":" near");
-                int p=link(version+v+"\nuniform vec3 testInput; out vec4 testPosition;\nvoid main(){ vec3 p=testInput; friendsMoveSea(p,1.0); testPosition=vec4(p,friendsSeaSurface.w); gl_Position=vec4(0,0,0,1); }",
-                    version+f+"\nvoid main(){ gl_FragColor=friendsSurfaceDetail(); }",label,true);
-                exercise(p,dh,label);
             }
             spectrumCheck();
-            String standalone=(String)optics.invoke(null,"",true);
-            int p=link("#version 150 compatibility\nvoid main(){gl_Position=vec4(0,0,0,1);}",
-                "#version 150 compatibility\n"+standalone+"\nvoid main(){gl_FragColor=friendsOpticalSurface(gl_FragCoord.xy,1.0);}",
-                "Photon deferred",false);
-            glDeleteProgram(p);
             System.out.println("PASS "+checks+" GLSL compile, link, transform-feedback, shoreline, LOD and amplitude checks; no Minecraft launch");
         } finally {
             if(window!=0)glfwDestroyWindow(window);
