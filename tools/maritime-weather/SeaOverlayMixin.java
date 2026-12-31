@@ -24,6 +24,7 @@ import dev.ashok.sablewaves.client.WaveOverlayRenderer;
 import dev.ashok.sablewaves.WavesConfig;
 import dev.ashok.sablewaves.ocean.OceanConditions;
 import friends.maritime.ShaderSea;
+import friends.maritime.WaveFootprint;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import org.spongepowered.asm.mixin.Mixin;
@@ -165,8 +166,10 @@ abstract class SeaOverlayMixin {
                 com.mojang.blaze3d.systems.RenderSystem.getModelViewMatrix(),
                 event.getPoseStack().last().pose(), event.getCamera().getPosition().y);
         ClientLevel level=net.minecraft.client.Minecraft.getInstance().level;
-        if (level != null && friends$view.belowView(level.getSeaLevel(),level.getMinBuildHeight(),display.waveOverlayRange,frameAmp)
-                && (!display.wakesEnabled || dev.ashok.sablewaves.net.WakeStore.sources().isEmpty())) ci.cancel();
+        if (level == null || (display.wakesEnabled && !dev.ashok.sablewaves.net.WakeStore.sources().isEmpty())) return;
+        int sea = level.getSeaLevel();
+        if (friends$view.belowView(sea, level.getMinBuildHeight(), display.waveOverlayRange, frameAmp)
+                || WaveFootprint.dry(level, event.getCamera().getPosition(), sea, display.waveOverlayRange)) ci.cancel();
     }
 
     @ModifyExpressionValue(method = "render", at = @At(value = "FIELD",
@@ -210,7 +213,7 @@ abstract class SeaOverlayMixin {
     // Anchor the native renderer's bounded water-column scan to sea level from a high shore.
     @ModifyVariable(method = "columnSurface", at = @At("HEAD"), argsOnly = true, ordinal = 2)
     private int friends$coastalScan(int cameraY, @Local(argsOnly = true) ClientLevel level) {
-        return Math.min(cameraY, level.getSeaLevel() + 16);
+        return WaveFootprint.probeY(cameraY, level.getSeaLevel());
     }
 
     // Beach swash uses the first solid top as its launch height. Ice is a lid, not a beach.

@@ -20,7 +20,11 @@ public class SeaRegionContractCheck {
    }
    return proxy;
   });ShaderSea.register(holder);
-  if(!names.equals(Set.of("friendsSeaFrame","friendsSeaAppearance","friendsSeaRegion","friendsSeaPattern","friendsWaveClock","friendsWave0","friendsWave1","friendsWave2","friendsWave3")))throw new AssertionError(names);
-  System.out.println("PASS loaded-only chunk query, biome-only scan and nine vec4 sea uniform bindings; no game/GL");
+  if(!names.equals(Set.of("friendsSeaFrame","friendsSeaAppearance","friendsSeaRegion","friendsSeaPattern","friendsSeaDetail","friendsWaveClock","friendsWave0","friendsWave1","friendsWave2","friendsWave3")))throw new AssertionError(names);
+  try(var stream=ClassLoader.getSystemResourceAsStream("friends-sea-projected.glsl")){
+   if(stream==null || !new String(stream.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8).contains("uniform vec4 friendsSeaDetail;"))
+    throw new AssertionError("Missing surface-detail input");
+  }
+  System.out.println("PASS loaded-only chunk query, biome-only scan and ten vec4 sea uniform bindings");
  }
 }
