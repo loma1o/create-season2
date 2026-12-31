@@ -55,6 +55,14 @@ public class SeaShaderSourceCheck {
             String safeReflections = SeaShaderSource.patchReflections(reflections);
             if(!safeReflections.contains("nViewPosR=ray;RVdotU=dot(ray,upVec);")
                     || !safeReflections.contains("hit.y>=friendsSeaFrame.y-0.02")
+                    || !safeReflections.contains("int sampleCount = 30;")
+                    || !safeReflections.contains("""
+                        #if defined FRIENDS_PROJECTED_SEA && !defined COMPOSITE && (defined GBUFFERS_WATER || defined DH_WATER)
+                            int refinementCount = 4;
+                        #else
+                            int refinementCount = 6;
+                        #endif
+                        """)
                     || !SeaShaderSource.patchReflections(reflections+"\n").equals(reflections+"\n")
                     || !SeaShaderSource.patchReflections(safeReflections).equals(safeReflections))
                 throw new AssertionError("Managed reflection guard");

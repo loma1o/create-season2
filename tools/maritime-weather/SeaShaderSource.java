@@ -92,6 +92,15 @@ public final class SeaShaderSource {
                     }
                 #endif
                 // ============================== End of Step 1""")
+                // Keep all 30 search steps and both depth buffers. Only shorten hit
+                // refinement in water passes, never the later composite or other worlds.
+                .replace("int refinementCount = 6;", """
+                    #if defined FRIENDS_PROJECTED_SEA && !defined COMPOSITE && (defined GBUFFERS_WATER || defined DH_WATER)
+                        int refinementCount = 4;
+                    #else
+                        int refinementCount = 6;
+                    #endif
+                    """)
                 .replace("bool possibleReflection = dot(normalize(viewRefPos - start), geoNormal) > 0.0;", """
                     bool possibleReflection = dot(normalize(viewRefPos - start), geoNormal) > 0.0;
                     #ifdef FRIENDS_PROJECTED_SEA

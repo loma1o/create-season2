@@ -164,8 +164,25 @@ public final class ProjectedSeaCheck {
                     rasterPosition=ray*t*(mesh==0?fine:coarse);
                     float w=(mode==0||mode==3||mode==4||mode==7||mode==9||mode==12)?rasterPosition.z:1.0;
                     friendsSeaSurface=vec4(0,0,0,1);friendsSeaBase=vec3((mode==4||mode==7||mode==9||mode==12)?vec2(100):(mode==5||mode==10)?vec2(7,9):vec2(0),1);friendsIceDamping=1;
+                    if(mode==14)friendsSeaBase.xy=ndc*60.0;
                     gl_Position=vec4(ndc*w,(mesh==0?.3:.8)*w,w);
                 }
+                """;
+            // Compare against the original unconditional sample across the *whole*
+            // transition. The two constant-position checks only cover its endpoints.
+            String blendTest="""
+                    if(mode==14){
+                        vec2 p=friendsSeaBase.xy,detail,farDetail;
+                        float fp=max(0.02,max(length(dFdx(p)),length(dFdy(p))));
+                        vec2 actual=friendsGeometrySurface(rasterPosition,detail).xy;
+                        vec2 projected=friendsProjectedSurface(rasterPosition,farDetail).xy;
+                        float gain=friendsProjectedGain(p);
+                        float weight=1.0-smoothstep(22.0,40.0,max(abs(p.x),abs(p.y)));
+                        vec2 slope=friendsProjectedHeight(p,max(1.0,fp)).yz+friendsFineRipple(p,max(1.0,fp));
+                        result=vec4(actual-mix(projected,slope*gain,weight),
+                                    detail-mix(farDetail,friendsOpticalRipple(p,fp,gain),weight));
+                        return;
+                    }
                 """;
             String fragment="#version 150 compatibility\n#define OVERWORLD\n#define FRAGMENT_SHADER\n"+shared+makeup+"""
                 noperspective in vec2 uv;
@@ -176,6 +193,7 @@ public final class ProjectedSeaCheck {
                 uniform vec4 nativeBump;
                 out vec4 result;
                 void main(){
+                """+blendTest+"""
                     if(mode==2){result=friendsProjectedHeight(point,1.0);return;}
                     if(mode==3){vec2 ripple;vec4 macro=friendsProjectedSurface(rasterPosition,ripple);result=vec4(ripple,macro.xy);return;}
                     if(mode==4){vec2 ripple;vec4 macro=friendsGeometrySurface(rasterPosition,ripple);result=vec4(ripple,macro.xy);return;}
@@ -215,7 +233,7 @@ public final class ProjectedSeaCheck {
             int candidate=program;
             String old;
             try(var jar=new java.util.zip.ZipFile(args.length>1?args[1]:"artifacts/friends-maritime-weather-1.4.6.jar");var in=jar.getInputStream(jar.getEntry("friends-sea-projected.glsl"))){old=new String(in.readAllBytes(),StandardCharsets.UTF_8);}
-            String oldFragment=fragment.replace(shared,old).replace(makeup,"").replace("if(mode==3){vec2 ripple;vec4 macro=friendsProjectedSurface(rasterPosition,ripple);result=vec4(ripple,macro.xy);return;}","").replaceAll("(?m)^\\s*if\\(mode==(?:[456789]|1[0-3])\\).*\\R","");
+            String oldFragment=fragment.replace(blendTest,"").replace(shared,old).replace(makeup,"").replace("if(mode==3){vec2 ripple;vec4 macro=friendsProjectedSurface(rasterPosition,ripple);result=vec4(ripple,macro.xy);return;}","").replaceAll("(?m)^\\s*if\\(mode==(?:[456789]|1[0-3])\\).*\\R","");
             v=compile(GL_VERTEX_SHADER,vertex);f=compile(GL_FRAGMENT_SHADER,oldFragment);int baseline=glCreateProgram();glAttachShader(baseline,v);glAttachShader(baseline,f);glLinkProgram(baseline);require(glGetProgrami(baseline,GL_LINK_STATUS)==GL_TRUE,glGetProgramInfoLog(baseline));glDeleteShader(v);glDeleteShader(f);
             for(float amp:new float[]{.12f,.8f,2.4f})for(int region:new int[]{0,255})for(boolean hasCoast:new boolean[]{false,true}){
                 program=baseline;setup(amp,region);if(hasCoast)coast(0,region);FloatBuffer oldPixels=render(0,0,WIDTH,HEIGHT);
@@ -321,6 +339,15 @@ public final class ProjectedSeaCheck {
                 }
                 System.out.printf("MakeUp native max %.4f, RMS %.4f, near/DH delta %.8f%n",max,Math.sqrt(sum/(WIDTH*HEIGHT)),delta);
                 glDeleteTextures(texture);
+            }
+            for(int layout : new int[]{0,1,3})for(int rain=0;rain<=1;rain++){
+                setup(.8f,255);coast(layout);
+                uniform("friendsSeaAppearance",.35f,224,3,1);
+                uniform("friendsSeaDetail",rain,12.25f,0,0);
+                FloatBuffer delta=render(14,0,WIDTH,HEIGHT);
+                float worst=0;
+                for(int i=0;i<delta.capacity();i++)worst=Math.max(worst,Math.abs(delta.get(i)));
+                require(worst<.00005f,"near/projected blend: "+layout+"/"+rain+" delta "+worst);
             }
             setup(1.4f,255);java.util.Random rng=new java.util.Random(43);
             for(int i=0;i<185;i++){float x=rng.nextFloat()*400-200,z=rng.nextFloat()*400-200;float[] a=field(x,z);float dx=(field(x+.02f,z)[0]-field(x-.02f,z)[0])/.04f;float dz=(field(x,z+.02f)[0]-field(x,z-.02f)[0])/.04f;require(Math.abs(dx-a[1])<.003f&&Math.abs(dz-a[2])<.003f,"wavelet derivative");}

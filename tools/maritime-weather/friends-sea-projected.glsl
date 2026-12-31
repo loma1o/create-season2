@@ -170,11 +170,9 @@ vec2 friendsNativeWaterDetail(sampler2D surfaceTexture,vec2 uv,vec2 drift,float 
     detail*=0.42*bump.w*(1.0-0.45*fresnel)*gain;
     return detail*min(1.0,0.22/max(length(detail),0.0001));
 }
-vec4 friendsProjectedSurface(vec3 rasterPosition,out vec2 opticalRipple) {
+vec4 friendsProjectedSample(vec3 rasterPosition,vec2 p,float detailFootprint,out vec2 opticalRipple) {
     opticalRipple=vec2(0.0);
     vec3 ray=normalize(rasterPosition);
-    vec2 p=friendsPlanePoint(rasterPosition);
-    float detailFootprint=max(0.02,max(length(dFdx(p)),length(dFdy(p))));
     float footprint=max(1.0,detailFootprint);
     if(friendsSeaBase.z<0.5)return vec4(0.0);
     vec4 first=friendsProjectedHeight(p,footprint);
@@ -193,17 +191,28 @@ vec4 friendsProjectedSurface(vec3 rasterPosition,out vec2 opticalRipple) {
     opticalRipple=friendsOpticalRipple(p,detailFootprint,gain);
     return vec4((shape.yz+friendsFineRipple(p,footprint))*gain,0.0,friendsSeaBase.z);
 }
+vec4 friendsProjectedSurface(vec3 rasterPosition,out vec2 opticalRipple) {
+    vec2 p=friendsPlanePoint(rasterPosition);
+    float detailFootprint=max(0.02,max(length(dFdx(p)),length(dFdy(p))));
+    return friendsProjectedSample(rasterPosition,p,detailFootprint,opticalRipple);
+}
 vec4 friendsProjectedSurface(vec3 rasterPosition) {
     vec2 unused;return friendsProjectedSurface(rasterPosition,unused);
 }
 vec4 friendsGeometrySurface(vec3 rasterPosition,out vec2 ripple) {
-    vec4 projected=friendsProjectedSurface(rasterPosition,ripple);
     vec2 p=friendsSeaBase.xy;
     float detailFootprint=max(0.02,max(length(dFdx(p)),length(dFdy(p))));
+    vec2 plane=friendsPlanePoint(rasterPosition);
+    float projectedFootprint=max(0.02,max(length(dFdx(plane)),length(dFdy(plane))));
+    ripple=vec2(0.0);
+    if(friendsSeaBase.z<0.5)return vec4(0.0);
     float end=min(40.0,max(8.0,friendsSeaAppearance.y));
     float range=max(abs(p.x),abs(p.y));
     float blend=1.0-smoothstep(end*0.55,end,range);
-    if(projected.w<0.5||blend<=0.0)return projected;
+    // Evaluate both derivatives before branching. The near mesh has zero projected weight.
+    vec4 projected=vec4(0.0,0.0,0.0,friendsSeaBase.z);
+    if(blend<1.0)projected=friendsProjectedSample(rasterPosition,plane,projectedFootprint,ripple);
+    if(blend<=0.0)return projected;
     float footprint=max(1.0,detailFootprint);
     float gain=friendsProjectedGain(p);
     vec4 shape=friendsProjectedHeight(p,footprint);
