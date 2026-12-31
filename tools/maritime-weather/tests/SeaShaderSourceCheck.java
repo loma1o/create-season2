@@ -56,6 +56,9 @@ public class SeaShaderSourceCheck {
             if(!safeReflections.contains("nViewPosR=ray;RVdotU=dot(ray,upVec);")
                     || !safeReflections.contains("hit.y>=friendsSeaFrame.y-0.02")
                     || !safeReflections.contains("int sampleCount = 30;")
+                    || !safeReflections.contains("if (friendsManagedReflection && lViewPos < 28.0")
+                    || !safeReflections.contains("probe < 4")
+                    || !safeReflections.contains("hit.y >= friendsSeaFrame.y - 0.02")
                     || !safeReflections.contains("""
                         #if defined FRIENDS_PROJECTED_SEA && !defined COMPOSITE && (defined GBUFFERS_WATER || defined DH_WATER)
                             int refinementCount = 4;
@@ -70,7 +73,7 @@ public class SeaShaderSourceCheck {
             String patchedCommon = SeaShaderSource.patchClouds(common);
             for (String marker : new String[]{"const float shadowDistance = 128.0; //[",
                     "#define SHADOW_QUALITY 2 //", "#define LIGHTSHAFT_QUALI_DEFINE 1 //",
-                    "#define BLOCK_REFLECT_QUALITY 1 //", "#define WATER_REFLECT_QUALITY 2 //",
+                    "#define BLOCK_REFLECT_QUALITY 1 //", "#define WATER_REFLECT_QUALITY 1 //",
                     "#define ENTITY_SHADOW 1 //", "#define CLOUD_QUALITY 2 //",
                     "#define WATER_BUMPINESS 1.50 //", "#define WATER_BUMP_SMALL 1.40 //", "#define WATER_SIZE_MULT 120 //"})
                 if (!patchedCommon.contains(marker)) throw new AssertionError("Missing default " + marker);

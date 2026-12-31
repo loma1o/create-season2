@@ -45,6 +45,7 @@ public final class SeaShaderSource {
                 .replace("const float shadowDistance = 192.0;", "const float shadowDistance = 128.0;")
                 .replace("#define LIGHTSHAFT_QUALI_DEFINE 2 //", "#define LIGHTSHAFT_QUALI_DEFINE 1 //")
                 .replace("#define BLOCK_REFLECT_QUALITY 3 //", "#define BLOCK_REFLECT_QUALITY 1 //")
+                .replace("#define WATER_REFLECT_QUALITY 2 //", "#define WATER_REFLECT_QUALITY 1 //")
                 .replace("#define WATER_BUMPINESS 1.25 //", "#define WATER_BUMPINESS 1.50 //")
                 .replace("#define WATER_BUMP_SMALL 0.75 //", "#define WATER_BUMP_SMALL 1.40 //")
                 .replace("#define WATER_SIZE_MULT 100 //", "#define WATER_SIZE_MULT 120 //")
@@ -92,6 +93,40 @@ public final class SeaShaderSource {
                     }
                 #endif
                 // ============================== End of Step 1""")
+                .replace("// ============================== End of Step 2", """
+                    #if defined FRIENDS_PROJECTED_SEA && defined GBUFFERS_WATER && defined OVERWORLD && !defined COMPOSITE && WATER_REFLECT_QUALITY == 1 && WORLD_SPACE_REFLECTIONS_INTERNAL == -1
+                        // Restore local parallax on the cheap mirror. At distance only the native
+                        // sky and mirror are used. No second DH depth search, no change to waves.
+                        if (friendsManagedReflection && lViewPos < 28.0 && nViewPosR.z < -0.05) {
+                            float stride = max(0.65, 0.16 * lViewPos);
+                            vec3 start = viewPos + 0.08 * geoNormal;
+                            for (int probe = 0; probe < 4; ++probe) {
+                                vec3 trial = start + nViewPosR * stride;
+                                vec2 uv = nvec3(gbufferProjection * vec4(trial, 1.0)).xy * 0.5 + 0.5;
+                                if (max(abs(uv.x - 0.5), abs(uv.y - 0.5)) > 0.498) break;
+                                float depth = texture2D(depthtex, uv).r;
+                                vec3 surface = ScreenToView(vec3(uv, depth));
+                                if (depth < 1.0 && abs(trial.z - surface.z) < 0.65 * stride) {
+                                    float t = (surface.z - start.z) / nViewPosR.z;
+                                    vec3 rayPoint = start + nViewPosR * t;
+                                    vec2 hitUV = nvec3(gbufferProjection * vec4(rayPoint, 1.0)).xy * 0.5 + 0.5;
+                                    float edge = max(abs(hitUV.x - 0.5), abs(hitUV.y - 0.5));
+                                    if (t > 0.1 && edge < 0.499) {
+                                        float hitDepth = texture2D(depthtex, hitUV).r;
+                                        vec3 hitView = ScreenToView(vec3(hitUV, hitDepth));
+                                        vec3 hit = (gbufferModelViewInverse * vec4(hitView, 1.0)).xyz;
+                                        if (hitDepth < 1.0 && hit.y >= friendsSeaFrame.y - 0.02 && abs(hitView.z - rayPoint.z) < 0.45 + t * 0.06) {
+                                            float weight = (1.0 - smoothstep(13.0, 28.0, lViewPos)) * (1.0 - smoothstep(0.46, 0.499, edge));
+                                            reflection = mix(reflection, vec4(pow2(texture2D(gaux2, hitUV).rgb * 2.0), 1.0), weight);
+                                            break;
+                                        }
+                                    }
+                                }
+                                stride *= 2.3;
+                            }
+                        }
+                    #endif
+                    """ + "// ============================== End of Step 2")
                 // Keep all 30 search steps and both depth buffers. Only shorten hit
                 // refinement in water passes, never the later composite or other worlds.
                 .replace("int refinementCount = 6;", """

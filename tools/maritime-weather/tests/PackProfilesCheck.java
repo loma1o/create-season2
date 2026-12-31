@@ -168,6 +168,13 @@ public final class PackProfilesCheck {
             String flag=List.of("COLORED_LIGHTING=192","COLOR_SCHEME=7","DIRECTIONAL_LIGHTMAPS","LPV_CLOUDY_FOG").get(i-1);
             for(String name:names)if(Arrays.asList(props.getProperty("profile."+name).split(" ")).contains(flag)!=name.equals(trial))
                 throw new AssertionError(name+" "+flag);
+            if (i == 1) for (String name : names) {
+                var tokens = Arrays.asList(props.getProperty("profile." + name).split(" "));
+                if (!tokens.contains("WATER_REFLECT_QUALITY=1")
+                        || tokens.stream().filter(t -> t.startsWith("WATER_REFLECT_QUALITY=")).count() != 1
+                        || name.equals(trial) && !tokens.contains("shadowDistance=192.0"))
+                    throw new AssertionError("Unexpected water or shadow setting in " + name);
+            }
             Path ini=Path.of(file+".txt");
             Properties high=PackProfiles.fresh(ini);
             if(java.nio.file.Files.exists(ini)){

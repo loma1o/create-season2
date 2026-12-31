@@ -13,6 +13,14 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class ShaderVariants {
     private static final Set<String> ready = ConcurrentHashMap.newKeySet();
 
+    /** True only for one of the pinned, successfully patched packs. */
+    public static boolean supportedPack() {
+        String pack = net.irisshaders.iris.Iris.getCurrentPackName();
+        return SeaShaderSource.PACK.equals(pack)
+                ? SeaShaderSource.supported && SeaShaderSource.projectedMaterialSupported
+                : active(pack);
+    }
+
     public static boolean active(String pack) {
         if(MakeupSea.PACK.equals(pack))return MakeupSea.active();
         if(PhotonSea.PACK.equals(pack))return PhotonSea.active();

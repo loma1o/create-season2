@@ -2,9 +2,7 @@ package friends.maritime.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import friends.maritime.SeaShaderSource;
 import friends.maritime.ShaderVariants;
-import net.irisshaders.iris.Iris;
 import net.irisshaders.iris.shadows.ShadowRenderer;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
@@ -27,12 +25,6 @@ abstract class DistantMobShadowMixin {
         boolean keep = distance2 <= 48 * 48 || mob.isPassenger() || mob.isVehicle()
                 || mob.getBbWidth() >= 1.8f || mob.getBbHeight() > 2.5f || mob.hasCustomName()
                 || mob.getMaxHealth() >= 80 || mob.isCurrentlyGlowing() || mob.isOnFire() || mob.isLeashed();
-        if (!keep) {
-            String pack = Iris.getCurrentPackName();
-            keep = SeaShaderSource.PACK.equals(pack)
-                    ? !SeaShaderSource.supported || !SeaShaderSource.projectedMaterialSupported
-                    : !ShaderVariants.active(pack);
-        }
-        return keep;
+        return keep || !ShaderVariants.supportedPack();
     }
 }

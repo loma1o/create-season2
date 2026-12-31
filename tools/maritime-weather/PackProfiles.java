@@ -22,9 +22,9 @@ public final class PackProfiles {
     private static Map<String,String> styles(String hash) {
         return switch(hash) {
             case COMPLEMENTARY -> Map.of(
-                "LOW","SHADER_STYLE=1 CLOUD_STYLE_DEFINE=1 WATER_STYLE_DEFINE=1",
-                "MEDIUM","SHADER_STYLE=1 CLOUD_STYLE_DEFINE=1 WATER_STYLE_DEFINE=2",
-                "HIGH","SHADER_STYLE=4 CLOUD_STYLE_DEFINE=3 WATER_STYLE_DEFINE=3");
+                "LOW","SHADER_STYLE=1 WATER_REFLECT_QUALITY=1 CLOUD_STYLE_DEFINE=1 WATER_STYLE_DEFINE=1",
+                "MEDIUM","SHADER_STYLE=1 WATER_REFLECT_QUALITY=1 CLOUD_STYLE_DEFINE=1 WATER_STYLE_DEFINE=2",
+                "HIGH","SHADER_STYLE=4 WATER_REFLECT_QUALITY=1 CLOUD_STYLE_DEFINE=3 WATER_STYLE_DEFINE=3");
             case "ed4d171c740aedc5ee31611bfec1629e84cdadedf5c25ba339aa1a6da7b5475f" -> Map.of(
                 "shadowless_medium","V_CLOUDS=0 CLOUD_VOL_STYLE=1 WATER_TEXTURE=1 VANILLA_WATER",
                 "low","V_CLOUDS=1 CLOUD_VOL_STYLE=1 WATER_TEXTURE=1 !VANILLA_WATER",
